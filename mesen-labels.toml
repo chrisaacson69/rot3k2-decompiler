@@ -1209,3 +1209,28 @@
 "0xB9E8" = { name = "draw_recruit_result", comment = "draw recruit/diplomacy result message by mem_7D31 (portrait + text)" }
 "0xBAE6" = { name = "prompt_develop_amounts", comment = "prompt town/flood develop amounts (player) -> mem_7D44/7D46" }
 "0xBB96" = { name = "setup_march_staging", comment = "setup march staging buffers (check_march_capacity or clear)" }
+
+[prg.bank21]
+# --- Bank 21 = player command UI (develop/aid/audience) + OPTIONS menu + AI helpers ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "execute_develop_command", comment = "execute DEVELOP on a chosen province: officer-select, prompt amounts, march+apply" }
+"0xA0EF" = { name = "cmd_develop", comment = "DEVELOP command entry: pick an adjacent own province, execute_develop_command" }
+"0xA1B8" = { name = "execute_develop_dispatch", comment = "prompt develop amounts, run_command_march (type 12), draw result" }
+"0xA226" = { name = "cmd_dispatch_officer", comment = "DISPATCH/aid command: pick a province + officer, execute_develop_dispatch" }
+"0xA2F2" = { name = "cmd_aid_province", comment = "AID command entry: validate funds/officers, run cmd_dispatch_officer" }
+"0xA33A" = { name = "finish_command", comment = "finish a command: if province now independent return, else re-enter province screen" }
+"0xA358" = { name = "ai_calc_aid_amount", comment = "AI: compute aid amount for allied provinces (sum military power /6)" }
+"0xA3B3" = { name = "ai_score_audience", comment = "AI: score requesting an imperial audience/appointment (officer fame/charisma)" }
+"0xA448" = { name = "select_envoy_officer", comment = "select an officer to send as envoy (officer-select)" }
+"0xA475" = { name = "execute_audience", comment = "execute the imperial-audience command (persuade roll, march, result text)" }
+"0xA558" = { name = "cmd_audience", comment = "AUDIENCE/court command entry: pick target, execute_audience" }
+"0xA5A5" = { name = "dispatch_player_command", comment = "dispatch player command by mem_782E hi-nibble (table mem_A8B5 / options menu)" }
+"0xA5E7" = { name = "opt_toggle_sound", comment = "options: toggle sound/music setting (mem_7845 bit5)" }
+"0xA620" = { name = "opt_quit_game", comment = "options: quit/abdicate (confirm; ending cutscene if unified)" }
+"0xA6BD" = { name = "opt_toggle_events", comment = "options: event/BGM display toggle (mem_7845 bit3)" }
+"0xA747" = { name = "opt_set_speed", comment = "options: set message speed (mem_7846, 1-10)" }
+"0xA766" = { name = "draw_options_panel", comment = "draw the options/config panel (speed + event flag)" }
+"0xA7C3" = { name = "options_menu", comment = "OPTIONS MENU loop (sound/quit/events/speed via table $A9B0)" }
+"0xAA83" = { name = "ai_find_recall_target", comment = "AI: find an officer eligible to be recalled/appointed (+15/+16 flags)" }
+"0xAAFE" = { name = "ai_try_emergency_develop", comment = "AI: emergency develop if captive ruler with surplus (apply_develop_town)" }
+"0xAB89" = { name = "ai_check_recall_target", comment = "AI: check whether the recall-target officer (+19) is still valid" }
+"0xAD83" = { name = "ai_try_persuade_or_appoint", comment = "AI: try persuade (mem_7D30=2) or appoint (0) an adjacent officer" }

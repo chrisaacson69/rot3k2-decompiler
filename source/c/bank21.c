@@ -1,42 +1,44 @@
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A003
+// $A003 execute_develop_command
 // (body @ $A008)
 
-word sub_A003(word arg1) {
+word execute_develop_command(word arg1) {
     mem_7C88 = 1;    // $A009
     mem_7916 = 1;    // $A00D
     *(byte*)(fp - 1) = officer_select_screen(0, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 4, 255, sub_D92F(*(word*)((mem_782F + 2))), 255);    // $A03F
-    if (!(*(byte*)(fp - 1))) return sub_9724();    // $A045
+    if (!(*(byte*)(fp - 1))) return begin_screen_transition();    // $A045
     end_fullscreen();    // $A053
     draw_selection_cursors();    // $A057
-    sub_96E5();    // $A05A
-    mem_7D44 = set_cursor_clamped_cbe0(0xA7FC, 0, sub_95D1(arg1));    // $A06B
+    draw_banner2();    // $A05A
+    mem_7D44 = set_cursor_clamped_cbe0(0xA7FC, 0, calc_town_dev_cap(arg1));    // $A06B
     if (((mem_7D44 == 1))) return guarded_call_c958();    // $A074
-    local10 = sub_95EB(arg1);    // $A080
-    sub_96E5();    // $A081
+    local10 = calc_flood_dev_cap(arg1);    // $A080
+    draw_banner2();    // $A081
     mem_7D46 = set_cursor_clamped_cbe0(0xA811, 0, local10);    // $A08D
     if (((mem_7D46 == 1))) return guarded_call_c958();    // $A096
-    sub_96E5();    // $A09D
+    draw_banner2();    // $A09D
     *(byte*)&local11 = sub_D92F(*(word*)((mem_782F + 2)));    // $A0AE
     if (!((sub_D92F(*(word*)((mem_782F + 2))) == *(byte*)(fp - 1)))) goto L_A0C7;    // $A0B3
     draw_fmt_mode1(0xA826);    // $A0B9
     if (!(read_button_p0_cc69())) return guarded_call_c958();    // $A0C0
     mem_7BEF = 48;    // $A0C9
     mem_7BF1 = 0;    // $A0CD
-    sub_9C8B(mem_782F, arg1);    // $A0D4
+    animate_army_march(mem_782F, arg1);    // $A0D4
     guarded_call_c958();    // $A0D8
-    call_in_bank(2, 226, 0xB5D2, arg1, *(byte*)&local11);    // $A0E7
-    return sub_9724();    // $A0EE
+    apply_multiprov_recruit(arg1, *(byte*)&local11);    // $A0E7
+    return begin_screen_transition();    // $A0EE
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A0EF
+// $A0EF cmd_develop
 // (body @ $A0F4)
 
-word sub_A0EF(void) {
-    if (!(!(sub_9757(0)))) return sub_9757(0);    // $A0F9
+word cmd_develop(void) {
+    if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $A0F9
     local9 = 0x73F4;    // $A100
     local10 = 0;    // $A102
     while (((unsigned)local10 < (unsigned)41)) {    // $A14E
-        if (sub_8E6E(mem_782F, local10)) {    // $A10F
+        if (is_province_adjacent(mem_782F, local10)) {    // $A10F
         if (is_field15_set(local9)) goto L_A139;    // $A117
         if (is_d8ba_zero(local9)) goto L_A12D;    // $A11F
         if (!(same_d8ba(mem_782F, local9))) goto L_A139;    // $A12A
@@ -48,21 +50,21 @@ L_A143:
         local10 = (local10 + 1);    // $A146
         local9 = (local9 + 25);    // $A14B
     }
-    sub_9779();    // $A155
-    sub_96E5();    // $A158
+    redraw_map_w1();    // $A155
+    draw_banner2();    // $A158
     draw_fmt_mode1(0xA83D);    // $A15E
     local11 = select_province_on_map(1);    // $A16E
-    if (((local11 == 1))) return sub_8C60(mem_782F, 0);    // $A173
+    if (((local11 == 1))) return enter_province_screen(mem_782F, 0);    // $A173
     reset_turn_counters();    // $A17F
     local11 = (local11 - 1);    // $A184
     local9 = sub_E1E2(local11);    // $A18B
     mem_7860 = local9;    // $A18D
-    sub_A003(sub_E1E2(local11));    // $A197
+    execute_develop_command(sub_E1E2(local11));    // $A197
     mem_7860 = 0;    // $A19C
     if (is_field16_bit7(mem_782F)) {    // $A1A6
-    phi_ret_a1b7 = sub_9779();    // $A1AC
+    phi_ret_a1b7 = redraw_map_w1();    // $A1AC
     } else {
-    phi_ret_a1b7 = sub_8C60(mem_782F, 1);    // $A1B3
+    phi_ret_a1b7 = enter_province_screen(mem_782F, 1);    // $A1B3
     }
 L_A1B7:
     return phi_ret_a1b7;    // $A1B7
@@ -71,29 +73,31 @@ L_A1B7:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A1B8
+// $A1B8 execute_develop_dispatch
 // (body @ $A1BD)
 
-word sub_A1B8(word arg1, word arg2) {
-    if (!(call_in_bank(2, 227, 0xBAE6, arg1))) return 1;    // $A1C9
+word execute_develop_dispatch(word arg1, word arg2) {
+    if (!(prompt_develop_amounts(arg1))) return 1;    // $A1C9
     if (!((((unsigned)mem_7D44 > (unsigned)0) || ((unsigned)mem_7D46 > (unsigned)0)))) goto L_A224;    // $A1DB
-    sub_96E5();    // $A1DE
+    draw_banner2();    // $A1DE
     draw_fmt_mode1(0xA849);    // $A1E4
     if (!(read_button_p0_cc69())) goto L_A224;    // $A1EB
-    sub_8CE8(arg2);    // $A1EF
+    mark_acted(arg2);    // $A1EF
     mem_7D30 = 12;    // $A1F4
     mem_7D38 = arg2;    // $A1F8
     mem_7D34 = arg1;    // $A1FC
-    sub_9605(mem_782F);    // $A202
-    call_in_bank(2, 227, 0xB231);    // $A20D
-    call_in_bank(2, 227, 0xB9E8);    // $A218
-    if (!(!(sub_8F17()))) return 0;    // $A21F
+    deduct_develop_spend(mem_782F);    // $A202
+    run_command_march();    // $A20D
+    draw_recruit_result();    // $A218
+    if (!(!(is_province_independent()))) return 0;    // $A21F
     return 1;    // $A225
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A226
+// $A226 cmd_dispatch_officer
 // (body @ $A22B)
 
-word sub_A226(void) {
+word cmd_dispatch_officer(void) {
     local9 = 0x73F4;    // $A22E
     local10 = 0;    // $A230
     while (((unsigned)local10 < (unsigned)41)) {    // $A270
@@ -108,8 +112,8 @@ L_A265:
         local10 = (local10 + 1);    // $A268
         local9 = (local9 + 25);    // $A26D
     }
-    sub_9779();    // $A277
-    sub_96E5();    // $A27A
+    redraw_map_w1();    // $A277
+    draw_banner2();    // $A27A
     draw_fmt_mode1(0xA854);    // $A280
     local11 = select_province_on_map(1);    // $A290
     if (((local11 == 1))) return 1;    // $A295
@@ -118,30 +122,31 @@ L_A265:
     local9 = sub_E1E2((local11 - 1));    // $A2A8
     mem_7916 = 1;    // $A2AA
     local8 = select_one_officer(2, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 0, 0);    // $A2CC
-    if (!(!(sub_973C(local8)))) return 1;    // $A2D2
+    if (!(!(toggle_fullscreen(local8)))) return 1;    // $A2D2
     mem_7860 = local9;    // $A2D8
     draw_selection_cursors();    // $A2DB
-    *(byte*)(fp - 9) = sub_A1B8(local9, local8);    // $A2E4
+    *(byte*)(fp - 9) = execute_develop_dispatch(local9, local8);    // $A2E4
     guarded_call_c958();    // $A2E7
     mem_7860 = 0;    // $A2EB
     return *(byte*)(fp - 9);    // $A2F1
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A2F2
+// $A2F2 cmd_aid_province
 // (body @ $A2F7)
 
-word sub_A2F2(void) {
+word cmd_aid_province(void) {
     if (!((*(word*)((mem_782F + 8)) || *(word*)((mem_782F + 10))))) goto L_A310;    // $A304
     if (*(word*)(*(word*)((mem_782A + 2)))) goto L_A316;    // $A30D
 L_A310:
-    return sub_899F(8);    // $A315
+    return draw_command_msg(8);    // $A315
 L_A316:
-    if (!(!(sub_9757(0)))) return sub_9757(0);    // $A31B
-    *(byte*)(fp - 1) = sub_A226();    // $A322
+    if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $A31B
+    *(byte*)(fp - 1) = cmd_dispatch_officer();    // $A322
     if (*(byte*)(fp - 1)) {    // $A328
-    phi_ret_a339 = sub_8C60(mem_782F, 1);    // $A333
+    phi_ret_a339 = enter_province_screen(mem_782F, 1);    // $A333
     } else {
-    phi_ret_a339 = sub_9779();    // $A336
+    phi_ret_a339 = redraw_map_w1();    // $A336
     }
 L_A339:
     return phi_ret_a339;    // $A339
@@ -149,18 +154,20 @@ L_A339:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A33A
+// $A33A finish_command
 // (body @ $A33F)
 
-word sub_A33A(void) {
-    if (!(!(sub_8F17()))) return sub_8F17();    // $A342
+word finish_command(void) {
+    if (!(!(is_province_independent()))) return is_province_independent();    // $A342
     mem_7C82 = (mem_7C82 | 15);    // $A34C
-    return sub_8C60(mem_782F, 1);    // $A357
+    return enter_province_screen(mem_782F, 1);    // $A357
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A358
+// $A358 ai_calc_aid_amount
 // (body @ $A35D)
 
-word sub_A358(word arg1) {
+word ai_calc_aid_amount(word arg1) {
     local9 = 0;    // $A35E
     build_officer_skill_list(arg1);    // $A367
     phi_val_a397 = 0x7BE1;    // $A36E
@@ -179,9 +186,10 @@ L_A395:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A3B3
+// $A3B3 ai_score_audience
 // (body @ $A3B8)
 
-word sub_A3B3(word arg1) {
+word ai_score_audience(word arg1) {
     local10 = *(word*)(arg1);    // $A3BA
     local9 = get_entity_namefield_word(local10, 1);    // $A3C1
     goto L_A3DA;    // $A3C3
@@ -192,7 +200,7 @@ L_A3D6:
 L_A3DA:
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A3DA
     if (((unsigned)*(byte*)(fp - 1) < (unsigned)7)) goto L_A3C6;    // $A3E2
-    if (sub_8F88()) goto L_A3ED;    // $A3E8
+    if (check_all_one_ruler()) goto L_A3ED;    // $A3E8
     return 0;    // $A3EC
 L_A3ED:
     local7 = arg1->debt;    // $A3F0
@@ -210,45 +218,47 @@ L_A418:
 L_A41A:
     local8 = phi_val_a41a;    // $A41A
     if (*(word*)(local8)) goto L_A40C;    // $A41D
-    if (!(((unsigned)sub_D8F0(local7) > (unsigned)sub_A358(local7)))) goto L_A432;    // $A42D
+    if (!(((unsigned)sub_D8F0(local7) > (unsigned)ai_calc_aid_amount(local7)))) goto L_A432;    // $A42D
     return 0;    // $A431
 L_A432:
     return ((100 - get_entity_namefield_byte(local10, 2)) + ((unsigned)*(byte*)((mem_782A + 6)) / (unsigned)3));    // $A447
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A448
+// $A448 select_envoy_officer
 // (body @ $A44D)
 
-word sub_A448(void) {
+word select_envoy_officer(void) {
     mem_7C88 = 1;    // $A44E
     mem_7916 = 1;    // $A452
     return select_one_officer(3, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 0, 10);    // $A474
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A475
+// $A475 execute_audience
 // (body @ $A47A)
 
-word sub_A475(word arg1) {
-    mem_7D38 = sub_A448();    // $A47D
-    sub_9724();    // $A480
+word execute_audience(word arg1) {
+    mem_7D38 = select_envoy_officer();    // $A47D
+    begin_screen_transition();    // $A480
     if (!(mem_7D38)) return mem_7D38;    // $A486
-    sub_8CE8(mem_7D38);    // $A48D
-    *(byte*)(fp - 1) = roll_percent(sub_A3B3(arg1));    // $A49B
-    sub_9779();    // $A49E
-    if (!(sub_8CF6(*(byte*)(fp - 1), 15, 2, 0))) return sub_8CF6(*(byte*)(fp - 1), 15, 2, 0);    // $A4AC
+    mark_acted(mem_7D38);    // $A48D
+    *(byte*)(fp - 1) = roll_percent(ai_score_audience(arg1));    // $A49B
+    redraw_map_w1();    // $A49E
+    if (!(attempt_persuade(*(byte*)(fp - 1), 15, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 15, 2, 0);    // $A4AC
     *(word*)(fp - 3) = draw_entity_name(*(word*)(arg1), 0);    // $A4B8
     mem_7D30 = 4;    // $A4BB
     mem_7D40 = arg1;    // $A4BF
     mem_7D34 = arg1->debt;    // $A4C5
     mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A4D3
-    call_in_bank(2, 227, 0xB231);    // $A4DD
-    if (!(!(call_in_bank(2, 227, 0xB360)))) return call_in_bank(2, 227, 0xB360);    // $A4EC
+    run_command_march();    // $A4DD
+    if (!(!(draw_attack_result()))) return draw_attack_result();    // $A4EC
     switch (mem_7D32) {    // $A4F3
     case 0:
         sub_E140(0x7D7A, 0xA86E);    // $A506
         sub_E157(0x7D7A, *(word*)(fp - 3));    // $A50F
         sub_E157(0x7D7A, 0xA87B);    // $A519
-        sub_8A58();    // $A51D
+        draw_ruler_portrait_once();    // $A51D
         phi_ret_a523 = sfx_cancel();    // $A520
 L_A523:
         return phi_ret_a523;    // $A523
@@ -256,36 +266,38 @@ L_A523:
         sub_E140(0x7D7A, 0xA890);    // $A52A
         sub_E157(0x7D7A, *(word*)(fp - 3));    // $A533
         sub_E157(0x7D7A, 0xA892);    // $A53D
-        sub_8A58();    // $A541
+        draw_ruler_portrait_once();    // $A541
         phi_ret_a523 = sfx_confirm();    // $A547
         goto L_A523;    // $A547
     default:
-        phi_ret_a523 = call_in_bank(2, 227, 0xB34F);    // $A555
+        phi_ret_a523 = draw_war_result();    // $A555
         goto L_A523;    // $A555
     }
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A558
+// $A558 cmd_audience
 // (body @ $A55D)
 
-word sub_A558(void) {
-    local11 = call_in_bank(2, 226, 0xB35C, 0, 3, 0);    // $A56B
-    if (!(local11)) return sub_8C60(mem_782F, 1);    // $A56D
+word cmd_audience(void) {
+    local11 = select_target_province(0, 3, 0);    // $A56B
+    if (!(local11)) return enter_province_screen(mem_782F, 1);    // $A56D
     if (is_province_flag_set(local11)) {    // $A57E
-    sub_8C60(mem_782F, 1);    // $A585
-    return sub_899F(18);    // $A58F
+    enter_province_screen(mem_782F, 1);    // $A585
+    return draw_command_msg(18);    // $A58F
     }
 L_A590:
-    if (!(!(sub_9757(1)))) return sub_9757(1);    // $A595
-    sub_9724();    // $A599
-    sub_A475(local11);    // $A59D
-    return sub_A33A();    // $A5A4
+    if (!(!(run_domestic_command(1)))) return run_domestic_command(1);    // $A595
+    begin_screen_transition();    // $A599
+    execute_audience(local11);    // $A59D
+    return finish_command();    // $A5A4
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A5A5
+// $A5A5 dispatch_player_command
 // (body @ $A5AA)
 
-word sub_A5A5(void) {
+word dispatch_player_command(void) {
     *(byte*)&local11 = ((unsigned)(mem_782E & 240) >> 4);    // $A5B3
     *(byte*)(fp - 1) = (mem_782E & 15);    // $A5BB
     switch (*(byte*)&local11) {    // $A5C1
@@ -296,15 +308,16 @@ L_A5D5:
     case 7:
         goto L_A5D5;    // $A5E0
     case 9:
-        return sub_A7C3();    // $A5E6
+        return options_menu();    // $A5E6
     }
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A5E7
+// $A5E7 opt_toggle_sound
 // (body @ $A5EC)
 
-word sub_A5E7(void) {
-    sub_96E5();    // $A5EC
+word opt_toggle_sound(void) {
+    draw_banner2();    // $A5EC
     draw_fmt_mode1(0xA8D6);    // $A5F2
     if (read_button_p0_cc69()) {    // $A5F9
     mem_7845 = (mem_7845 | 32);    // $A603
@@ -312,22 +325,23 @@ word sub_A5E7(void) {
     mem_7845 = (mem_7845 & 223);    // $A619
     }
 L_A61C:
-    return sub_A620();    // $A61F
+    return opt_quit_game();    // $A61F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A620
+// $A620 opt_quit_game
 // (body @ $A625)
 
-word sub_A620(void) {
-    sub_96E5();    // $A625
+word opt_quit_game(void) {
+    draw_banner2();    // $A625
     draw_fmt_mode1(0xA8E4);    // $A62B
     if (!(read_button_p0_cc69())) return 0;    // $A632
-    sub_97A3();    // $A637
+    close_all_windows();    // $A637
     reset_turn_counters();    // $A63A
-    sub_9779();    // $A63D
+    redraw_map_w1();    // $A63D
     *(byte*)((sub_E1C6(mem_782A) + 0x77F7)) = 0;    // $A64D
     if (scan_records_for_flag()) {    // $A651
-    sub_96E5();    // $A654
+    draw_banner2();    // $A654
     draw_fmt_mode1(0xA8EE);    // $A65A
     if (read_button_p0_cc69()) goto L_A6A1;    // $A661
     sub_E1F2();    // $A664
@@ -341,17 +355,18 @@ L_A69E:
     goto L_A69E;    // $A69E
     }
 L_A6A1:
-    sub_96E5();    // $A6A1
+    draw_banner2();    // $A6A1
     draw_fmt_mode1_c69d(0xA900, draw_entity_name(mem_782C, 0));    // $A6B0
-    sub_8DE3(mem_782F);    // $A6B7
+    set_field16_bit7(mem_782F);    // $A6B7
     return 1;    // $A6BC
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A6BD
+// $A6BD opt_toggle_events
 // (body @ $A6C2)
 
-word sub_A6BD(void) {
-    sub_96E5();    // $A6C2
+word opt_toggle_events(void) {
+    draw_banner2();    // $A6C2
     draw_fmt_mode1(0xA929);    // $A6C8
     set_cursor_clamped(8, 24);    // $A6CF
     read_button_p0(0xA931);    // $A6D6
@@ -370,7 +385,7 @@ L_A6FE:
         while (((unsigned)local10 < (unsigned)41)) {    // $A735
             if (is_field15_set(*(word*)(fp - 7))) {    // $A717
             *(byte*)(fp - 5) = 0;    // $A71B
-            sub_96E5();    // $A71E
+            draw_banner2();    // $A71E
             return draw_fmt_mode1(0xA93D);    // $A728
             }
 L_A729:
@@ -383,10 +398,11 @@ L_A729:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A747
+// $A747 opt_set_speed
 // (body @ $A74C)
 
-word sub_A747(void) {
-    sub_96E5();    // $A74C
+word opt_set_speed(void) {
+    draw_banner2();    // $A74C
     local11 = set_cursor_clamped_cbe0(0xA973, 1, 10);    // $A758
     if ((local11 != 1)) {    // $A75D
     mem_7846 = local11;    // $A761
@@ -396,9 +412,10 @@ L_A764:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A766
+// $A766 draw_options_panel
 // (body @ $A76B)
 
-word sub_A766(void) {
+word draw_options_panel(void) {
     if (mem_7920) goto L_A790;    // $A76E
     open_window(10, 10, 4);    // $A77B
     mem_7C90 = 12;    // $A780
@@ -412,24 +429,26 @@ L_A790:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $A7C3
+// $A7C3 options_menu
 // (body @ $A7C8)
 
-word sub_A7C3(void) {
+word options_menu(void) {
     do {    // $A7C8
-        sub_A766();    // $A7C8
-        sub_96E5();    // $A7CB
+        draw_options_panel();    // $A7C8
+        draw_banner2();    // $A7CB
         draw_fmt_mode1(0xA9B6);    // $A7D1
         local11 = menu_grid_select(0xA9C3, 3, 11, 13, 0, 2, 3, 1);    // $A7E3
         if ((local11 == 1)) break;    // $A7E8
     } while (!((*(*(word*)((((local11 - 1) << 1) + 0xA9B0))))()));    // $A7F4
 L_A7F7:
-    return sub_97A3();    // $A7FA
+    return close_all_windows();    // $A7FA
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $AA83
+// $AA83 ai_find_recall_target
 // (body @ $AA88)
 
-word sub_AA83(void) {
+word ai_find_recall_target(void) {
     build_officer_skill_list(mem_782F);    // $AA92
     phi_val_aaf5 = 0x7BE1;    // $AA99
     while (*(word*)(local11)) {    // $AAF5
@@ -448,17 +467,18 @@ L_AAD4:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $AAFE
+// $AAFE ai_try_emergency_develop
 // (body @ $AB03)
 
-word sub_AAFE(void) {
-    if (!(sub_8F01())) return 0;    // $AB06
+word ai_try_emergency_develop(void) {
+    if (!(is_officer_captive())) return 0;    // $AB06
     local11 = sub_F36C(sub_D8F0(mem_782F), 200);    // $AB1A
     local10 = ((unsigned)*(word*)((mem_782F + 10)) / (unsigned)(((unsigned)((get_entity_namefield_byte(mem_782C, 1) + 50) * 3) / (unsigned)110) + 2));    // $AB33
     if (((unsigned)local10 < (unsigned)local11)) {    // $AB37
     local9 = sub_F34C(sub_F34C((local11 - local10), (0x7530 - *(word*)((mem_782F + 10)))), sub_D7A8(sub_D7A8(*(word*)((mem_782F + 8)), 60), *(byte*)((mem_782F + 24))));    // $AB6C
     if (((unsigned)local9 > (unsigned)((unsigned)local11 / (unsigned)5))) {    // $AB74
-    sub_8CE8(mem_7D72);    // $AB7A
-    sub_8FC9(local9);    // $AB7F
+    mark_acted(mem_7D72);    // $AB7A
+    apply_develop_town(local9);    // $AB7F
     return sub_9DA0();    // $AB86
     }
     }
@@ -467,9 +487,10 @@ L_AB87:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $AB89
+// $AB89 ai_check_recall_target
 // (body @ $AB8E)
 
-word sub_AB89(void) {
+word ai_check_recall_target(void) {
     if (!((*(byte*)((mem_782F + 19)) != 255))) goto L_AC24;    // $AB98
     local11 = ((*(byte*)((mem_782F + 19)) * 25) + 0x73F4);    // $ABA8
     if (!(!((sub_D8BA(local11) ? 0 : 1)))) return 1;    // $ABB6
@@ -483,9 +504,10 @@ L_ABF3:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank21.asm sub $AD83
+// $AD83 ai_try_persuade_or_appoint
 // (body @ $AD88)
 
-word sub_AD83(word arg1, word arg2) {
+word ai_try_persuade_or_appoint(word arg1, word arg2) {
     if (is_province_bit_set(arg1, mem_782A)) {    // $AD90
     *(byte*)((mem_782A + 8)) = 255;    // $AD9B
     return 0;    // $AD9D
@@ -499,7 +521,7 @@ L_AD9E:
     if (!((*(byte*)((mem_782A + 33)) == 255))) goto L_AEB2;    // $ADE1
     if ((*(byte*)((mem_782A + 7)) & 2)) goto L_AEB2;    // $ADEB
     mem_7D30 = 2;    // $ADEF
-    phi_push_adfa = sub_85A1(arg1, mem_7D72);    // $ADF6
+    phi_push_adfa = score_persuade(arg1, mem_7D72);    // $ADF6
 L_ADFA:
     if (!(((unsigned)sub_D7C5(100) < (unsigned)phi_push_adfa))) goto L_AE70;    // $AE03
     phi_val_ae07 = 1;    // $AE06
@@ -508,10 +530,10 @@ L_AE07:
     phi_val_ae0b = 1;    // $AE0A
 L_AE0B:
     mem_7D32 = phi_val_ae0b;    // $AE0B
-    sub_8CE8(mem_7D72);    // $AE11
+    mark_acted(mem_7D72);    // $AE11
     mem_7D38 = mem_7D72;    // $AE18
     mem_7D34 = arg1->debt;    // $AE1E
-    call_in_bank(2, 227, 0xB231);    // $AE28
+    run_command_march();    // $AE28
     if ((mem_7D30 == 3)) {    // $AE31
     if ((mem_7D31 == 2)) goto L_AE5C;    // $AE39
     if ((mem_7D31 == 3)) goto L_AE5C;    // $AE41
@@ -524,7 +546,7 @@ L_AE5C:
     }
     }
 L_AE68:
-    if (!(sub_8F17())) goto L_AECA;    // $AE6B
+    if (!(is_province_independent())) goto L_AECA;    // $AE6B
     return 1;    // $AE6F
 L_AE70:
     phi_val_ae07 = 0;    // $AE71
@@ -542,7 +564,7 @@ L_AEB2:
     if (((unsigned)*(byte*)(fp - 1) > (unsigned)60)) goto L_AE74;    // $AEB8
 L_AEBB:
     mem_7D30 = 0;    // $AEBC
-    phi_push_adfa = sub_8693(arg1, mem_7D72);    // $AEC7
+    phi_push_adfa = score_appoint(arg1, mem_7D72);    // $AEC7
     goto L_ADFA;    // $AEC7
 L_AECA:
     return sub_9DA0();    // $AECD
