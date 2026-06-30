@@ -623,3 +623,62 @@
 "0xBE61" = { name = "dec_clamp", comment = "return max(arg1-1, arg2)" }
 "0xBE7D" = { name = "draw_battle_legend", comment = "draw the 32-cell battle terrain/command legend; prompt" }
 "0xBEF3" = { name = "shift_string_chars", comment = "add $20 to each byte of string arg1 until NUL (char re-encode)" }
+
+[prg.bank10]
+# --- Bank 10 = BATTLE CONTROLLER: init/load, deployment, player commands (move/recruit/inspect), grid placement; co-resident w/ bank 8 ---
+"0xA003" = { name = "draw_unit_move_points", comment = "draw unit arg1 remaining movement points (+17) in the window" }
+"0xA028" = { name = "battle_action_prompt", comment = "prompt for a battle action; redraw move points; return selection+1" }
+"0xA07E" = { name = "should_counterattack", comment = "defender (arg1) counterattacks? (troops>= attacker or terrain6) + 50% roll" }
+"0xA0BA" = { name = "do_charge_move", comment = "charge/follow move one step in direction arg1; resolve on-arrival attack" }
+"0xA18C" = { name = "spend_move_cost", comment = "spend movement cost for terrain arg1 ($BD0B table) from unit +17; 1 if insufficient" }
+"0xA1BC" = { name = "validate_move_dir", comment = "validate a move in direction arg1 (occupied/terrain/cost); message if invalid" }
+"0xA268" = { name = "player_move_loop", comment = "player multi-step move: read dir, validate, move unit, attack on arrival" }
+"0xA3C5" = { name = "cmd_move", comment = "player MOVE command: menu (move/cancel) -> player_move_loop" }
+"0xA470" = { name = "compute_move_range", comment = "build the reachable-cell overlay over the 12x13 grid ($7DF4 hi-nibble)" }
+"0xA529" = { name = "load_battle_state", comment = "copy province record (officers/grid) from SRAM $8004 -> $7BF5/$7C19/$7DF4" }
+"0xA587" = { name = "draw_battle_intro", comment = "battle intro screen: palette, title banner" }
+"0xA5AE" = { name = "calc_battle_stat_a5ae", comment = "compute a battle stat for officer arg1 (ext-op; has decompile gaps)" }
+"0xA605" = { name = "setup_battle_sides", comment = "setup both sides' generals/morale flags for battle (calc_battle_stat)" }
+"0xA6EB" = { name = "init_battle", comment = "INIT BATTLE: draw intro, setup sides, load_battle_state" }
+"0xA708" = { name = "battle_menu_thunk", comment = "-> battle_command_menu ($B0E5)" }
+"0xA711" = { name = "battle_phase_dispatch", comment = "BANK ENTRY: jump-table dispatch by mem_7D09 (table $BD94) = battle phase/command" }
+"0xA721" = { name = "draw_battle_cmd_window", comment = "draw the battle command-window frame (banked tiles, $B742)" }
+"0xA79F" = { name = "draw_officer_prompt", comment = "draw 'officer X' name prompt ($BDA2)" }
+"0xA7BE" = { name = "link_unit_to_battle", comment = "link unit arg2 into arg1's deployment list; set mem_7BF9 if head" }
+"0xA7E9" = { name = "get_field3_hinib", comment = "(arg+3) & 240 -- record byte+3 high nibble" }
+"0xA7F6" = { name = "draw_selected_officers", comment = "draw the selected-officers roster (names+troops) at grid slots" }
+"0xA85C" = { name = "build_deploy_list", comment = "build $7A0F array of a side's deployable (non-head) units; return count" }
+"0xA88D" = { name = "recruit_attempt_result", comment = "recruit outcome for officer arg1: 0 ineligible, 1 success (roll vs score), 2 fail" }
+"0xA8CA" = { name = "draw_prompt_a8ca", comment = "draw a prompt at window (0,0) ($BDC8)" }
+"0xA8EE" = { name = "is_recruitable", comment = "officer arg1 recruitable? (not head, different liege/province than mem_7D2C)" }
+"0xA935" = { name = "draw_officer_select_page", comment = "draw a page (<=10) of officers from list arg1 (names)" }
+"0xA9B0" = { name = "select_officer_menu", comment = "officer selection menu over the deploy list: scroll pages + pick -> record" }
+"0xAA7E" = { name = "do_recruit_officer", comment = "recruit/persuade flow: select target, pay, roll (recruit_attempt_result), defect or fail msg" }
+"0xABEA" = { name = "cmd_recruit", comment = "battle RECRUIT command: pick side officer -> do_recruit_officer" }
+"0xAC37" = { name = "list_has_deployed", comment = "list-walk: any unit with (+3 low-nibble==0) i.e. deployed" }
+"0xAC5C" = { name = "draw_battle_officer_row", comment = "draw one battle officer status row arg1 (name, troops/100, highlight)" }
+"0xAD1B" = { name = "draw_battle_officer_page", comment = "draw a page of battle officer rows (up to 8)" }
+"0xAD60" = { name = "select_deploy_officers", comment = "officer multi-select for deployment: list nav (list_scroll_select) + pick" }
+"0xAF53" = { name = "set_deploy_cursor", comment = "set deploy cursor cell to side arg1's start (mem_7D0D/0E or 7D0F/10)" }
+"0xAF7D" = { name = "deploy_units", comment = "PLAYER deploy: place each selected unit on the grid via input (BBBF)" }
+"0xB0E5" = { name = "battle_command_menu", comment = "battle command menu (deploy / recruit) -> deploy_units / cmd_recruit" }
+"0xB14C" = { name = "battle_stub_b14c", comment = "decompile GAP (rendered '?'); small battle helper -- revisit" }
+"0xB152" = { name = "place_unit_on_grid", comment = "place unit arg2 on grid at mem_7D0D/0E (or nearest free cell / random deploy slot)" }
+"0xB2AC" = { name = "place_and_mark_unit", comment = "clear unit +2 bit7, place_unit_on_grid, redraw, set +2 bit0" }
+"0xB2DD" = { name = "place_units_loop", comment = "place a chain of units (place_and_mark_unit) until list end" }
+"0xB333" = { name = "draw_deploy_msg", comment = "draw 'general X deploys' message ($BEEC)" }
+"0xB359" = { name = "find_province_home_cell", comment = "find province arg1's home cell on the grid ($7E90 owner) -> mem_7D1A/1B" }
+"0xB3B7" = { name = "deploy_unit_group", comment = "deploy a group of arg3 units at province arg4's home cells" }
+"0xB453" = { name = "deploy_or_place_unit", comment = "deploy active unit arg1 (player input) or place it on the grid (place_units_loop)" }
+"0xB4B5" = { name = "relink_deployed_unit", comment = "relink unit arg2 into arg1->town defender list ($7C27 slot by arg3)" }
+"0xB53E" = { name = "relink_cell_unit", comment = "relink unit arg2 into a grid-cell list ($7C45 by arg3/arg4)" }
+"0xB5FE" = { name = "close_battle_subwindow", comment = "-> call_in_bank(244,$A3D7) close sub-window" }
+"0xB60F" = { name = "deploy_side_units", comment = "deploy all 6 unit slots for side arg1 (deploy_or_place_unit + relink)" }
+"0xB726" = { name = "deploy_reinforcement", comment = "handle a side's reinforcement/replacement deploy (arg1 phase)" }
+"0xB82F" = { name = "run_deployment", comment = "MAIN deployment driver: 4 groups (deploy_side_units / deploy_reinforcement)" }
+"0xB8B3" = { name = "spend_battle_gold", comment = "validate move target + spend 10 gold ($7C19) for a battle action" }
+"0xB935" = { name = "draw_unit_detail", comment = "draw unit arg1 detail window (icon, names, troops/morale/loyalty/war/int)" }
+"0xBAA7" = { name = "draw_prompt_baa7", comment = "draw inspect prompt ($BFBF)" }
+"0xBABF" = { name = "battle_inspect_loop", comment = "battle INSPECT: cursor select a unit -> draw_unit_detail" }
+"0xBB1C" = { name = "ai_deploy_units", comment = "AI deployment: place all eligible units on the grid (place_unit_on_grid)" }
+"0xBC0A" = { name = "apply_recruit_cost", comment = "apply recruit/persuade gold cost ($7C19) + roll defect (recruit_attempt_result)" }
