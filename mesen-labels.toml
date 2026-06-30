@@ -1368,3 +1368,60 @@
 "0xB7C1" = { name = "draw_status_gauges", comment = "draw the 4 status gauge segments from mem_7915" }
 "0xB7E8" = { name = "draw_stat_icon_row", comment = "draw a province-stat icon+label row arg1 (table $BEC9)" }
 "0xB83F" = { name = "draw_province_detail", comment = "draw the province-detail screen (stats, gauges, governor) for mem_782E province" }
+
+[prg.bank4]
+# --- Bank 4 = AI capital-turn brain + auto-resolved field-battle sim + post-battle officer redistribution + AI domestic-action suite ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "ai_act_through_officer", comment = "AI: act through a province officer (recruit/attack/search vs the rival faction)" }
+"0xA11F" = { name = "ai_target_rival_neighbor", comment = "AI: target the rival ruler (+9) - find an officer to recruit/attack" }
+"0xA1AE" = { name = "ai_consider_neighbors", comment = "AI: consider neighbor provinces for diplomacy/attack (threat-driven)" }
+"0xA2EF" = { name = "ai_attack_strategy_province", comment = "AI: attack the strategy-target province (+8) via ai_try_persuade_or_appoint" }
+"0xA320" = { name = "ai_run_diplomacy_phase", comment = "AI: run the diplomacy/intrigue action phase (governance + N random actions)" }
+"0xA3F7" = { name = "ai_pick_attack_route", comment = "AI: pick the best attack route (adjacent enemy province by terrain cost)" }
+"0xA585" = { name = "ai_find_overstaffed_province", comment = "AI: find an own province with >=5 officers (for redistribution)" }
+"0xA601" = { name = "ai_redistribute_officers", comment = "AI: redistribute officers to a needy province (march group + multiprov recruit)" }
+"0xA793" = { name = "ai_pick_target_for_attack", comment = "AI: pick the enemy province/officer to attack (weak/wealthy) -> mem_7BF2" }
+"0xA889" = { name = "ai_build_attack_force", comment = "AI: build the attack march group (officers w/ loyalty+troops) -> $7D52" }
+"0xA9A4" = { name = "scale_by_loyalty", comment = "scale arg1 by (loyalty+support)/10 + arg2" }
+"0xA9C0" = { name = "ai_execute_attack", comment = "AI: execute attack (compare strength, set troops/gold, execute_troop_move)" }
+"0xAB3A" = { name = "ai_try_attack", comment = "AI: try to launch an attack (pick target, build force, execute)" }
+"0xABA3" = { name = "link_officer_to_side", comment = "link officer arg1 into battle side arg2's roster ($7BF5+)" }
+"0xAC0C" = { name = "roll_officer_stays", comment = "roll whether an officer stays loyal after a battle (stats + bonus)" }
+"0xAC72" = { name = "find_skilled_officer_elsewhere", comment = "find a skill-listed officer in another of the ruler's provinces" }
+"0xACDE" = { name = "redistribute_side_officers", comment = "redistribute one battle side's officers back to provinces (loyalty rolls)" }
+"0xADE5" = { name = "redistribute_all_officers", comment = "redistribute all battle sides' officers after battle (link_officer_to_side)" }
+"0xAE3E" = { name = "assign_captured_officer", comment = "assign a captured officer (post +7, status) to the victor pool ($7C07)" }
+"0xAE84" = { name = "unlink_battle_officer", comment = "unlink an officer from the battle roster (rice list)" }
+"0xAEAF" = { name = "try_recapture_officer", comment = "try to recapture/return a betrothed/marked officer to its lord (+2/+3)" }
+"0xAF42" = { name = "process_captured_officers", comment = "process the loser's captured officers (recapture or pool)" }
+"0xAF93" = { name = "resolve_battle_officers", comment = "resolve all officers after a battle (winner keeps, losers captured/dispersed)" }
+"0xB029" = { name = "return_captive_to_pool", comment = "return the captured commander (mem_7C5D) to the free pool" }
+"0xB04C" = { name = "return_grid_units_b4", comment = "return the 2 battle grid-staged unit lists ($7C27) to provinces + march anim" }
+"0xB0BB" = { name = "simulate_field_battle", comment = "auto-resolve a field battle (military-power casualties over rounds) -> mem_7BF4" }
+"0xB32F" = { name = "scale_officers_loyalty_x100", comment = "scale all province officers' loyalty x100 (pre-battle)" }
+"0xB34C" = { name = "resolve_battle_aftermath", comment = "resolve battle aftermath: officers, casualties, redistribute, mark provinces" }
+"0xB397" = { name = "ai_try_recruit_or_attack", comment = "AI: try a redistribution attack (ai_try_attack) or recruit (ai_redistribute)" }
+"0xB3D2" = { name = "ai_run_search_actions", comment = "AI: run search-officer actions (N attempts via ai_dispatch_action)" }
+"0xB43D" = { name = "ai_run_recruit_actions", comment = "AI: run recruit-officer actions (N attempts)" }
+"0xB4A6" = { name = "ai_run_develop_actions", comment = "AI: run domestic-develop actions (N attempts)" }
+"0xB50E" = { name = "ai_charisma_action_count", comment = "bonus AI action count from the lord's charisma (>=80)" }
+"0xB52E" = { name = "ai_select_action_set", comment = "select which AI action-set to run (by province support / +16 policy)" }
+"0xB557" = { name = "any_officer_full_morale", comment = "is any of the ruler's 4 battle slots' officer at full morale (+8=1)" }
+"0xB58D" = { name = "ai_run_capital_turn", comment = "AI CAPITAL TURN: run the main ruler's province turn (the AI brain entry)" }
+"0xB6D1" = { name = "ai_pay_officer_wages", comment = "AI: pay officer wages from treasury if low loyalty (+14 wealth)" }
+"0xB762" = { name = "sum_officer_troops_morale", comment = "sum province officers' troops; fold morale into mem_7D78/7D76" }
+"0xB7A8" = { name = "ai_redistribute_troops", comment = "AI: redistribute troops/morale evenly across the province's officers" }
+"0xB845" = { name = "ai_sell_surplus_food", comment = "AI: sell surplus food at market if rich (apply_market_sale -> redistribute)" }
+"0xB8E1" = { name = "ai_run_conscription", comment = "AI: run conscription across the province (N rounds)" }
+"0xB928" = { name = "find_weaker_officer", comment = "find an officer weaker (+4) than arg1 (for promotion swap)" }
+"0xB952" = { name = "ai_promote_general", comment = "AI: occasionally promote the battle-general (+4 swap)" }
+"0xB998" = { name = "ai_pick_disloyal_officer", comment = "AI: pick a disloyal/low-morale officer to reward (loyalty roll)" }
+"0xB9E5" = { name = "ai_reward_disloyal", comment = "AI: reward/train a disloyal officer to raise loyalty (gold/charges)" }
+"0xBA76" = { name = "ai_recruit_free_officer", comment = "AI: recruit a free officer from the province pool (+6)" }
+"0xBAF4" = { name = "ai_promote_to_advisor", comment = "AI: promote an officer to the advisor/general slot (+4)" }
+"0xBB3C" = { name = "ai_buy_soldier_capacity", comment = "AI: buy soldier-rations capacity (+23) if rich + high support" }
+"0xBBD2" = { name = "ai_buy_food", comment = "AI: buy food with surplus gold (+10)" }
+"0xBC52" = { name = "ai_improve_commerce", comment = "AI: improve commerce (+21) if undervalued" }
+"0xBCD1" = { name = "ai_invest_stat", comment = "AI: invest gold into a province stat via fn ptr arg2 (calc_*_amount)" }
+"0xBD15" = { name = "ai_improve_flood_control", comment = "AI: improve flood-control (+22) if behind" }
+"0xBD66" = { name = "ai_improve_support", comment = "AI: improve province support (+20) if behind" }
+"0xBDB7" = { name = "ai_dispatch_action", comment = "dispatch an AI domestic action by index arg1 (table $BEAA)" }
