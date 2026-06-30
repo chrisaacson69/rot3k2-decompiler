@@ -1143,3 +1143,69 @@
 "0xBA43" = { name = "sum_both_sides_troops", comment = "sum troops for both sides (sum_side_troops x2)" }
 "0xBA67" = { name = "animate_march_arrival", comment = "animate the marching-army arrival sprites at (arg1,arg2)" }
 "0xBB06" = { name = "highlight_attack_targets", comment = "highlight valid attack-target provinces (own adjacent, by mode arg1)" }
+
+[prg.bank3]
+# --- Bank 3 = AI strategic decision-making + command-outcome resolution ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "roll_ruler_charisma_check", comment = "chance gate scaled by ruler (mem_782C) charisma" }
+"0xA030" = { name = "ai_score_search_targets", comment = "sum AI search-value over foreign officers in skill list" }
+"0xA070" = { name = "check_foreign_neighbors", comment = "flag whether province's officers have foreign lieges (bit2)" }
+"0xA0CF" = { name = "ai_pick_defector", comment = "AI: pick a foreign officer likely to defect to ruler mem_7D34" }
+"0xA166" = { name = "ai_find_search_target", comment = "AI: scan target provinces for a recruitable/searchable officer" }
+"0xA1D6" = { name = "ai_pick_attack_target", comment = "AI: pick best adjacent foreign officer/province to attack" }
+"0xA24A" = { name = "ai_find_threat_province", comment = "AI: find a hostile adjacent province (affinity threat)" }
+"0xA2E1" = { name = "ai_update_threat_flags", comment = "AI: update per-province war/threat markers (+9, break alliances)" }
+"0xA38E" = { name = "ai_try_extort", comment = "AI: try a plunder/extort action on a weaker adjacent province" }
+"0xA45F" = { name = "ai_set_strategy_target", comment = "AI: set the ruler's strategic target province (+8)" }
+"0xA48A" = { name = "ai_decide_develop", comment = "AI: decide whether to develop (compute town/flood amounts)" }
+"0xA51B" = { name = "ai_choose_develop_target", comment = "AI: choose a province to develop (self or ally)" }
+"0xA650" = { name = "ai_try_develop", comment = "AI: attempt a develop command then resolve it" }
+"0xA693" = { name = "ai_run_province_turn", comment = "AI PROVINCE TURN: pick+execute best command (develop/extort/search/recruit/attack)" }
+"0xA721" = { name = "update_target_affinity", comment = "bump affinity toward the command's target ruler (by mem_7D30)" }
+"0xA77C" = { name = "roll_persuade_success", comment = "roll persuade/incite success (target charisma + affinity)" }
+"0xA7E9" = { name = "roll_recruit_success", comment = "roll recruit success (officer politics + affinity)" }
+"0xA832" = { name = "roll_officer_flee", comment = "roll whether a targeted officer flees/resists (+3 bit6)" }
+"0xA871" = { name = "notify_officer_lost", comment = "notify when a province loses its last officer (banked text)" }
+"0xA8A4" = { name = "remove_officer_executed", comment = "remove a targeted officer (executed/dismissed): unlink, free record" }
+"0xA905" = { name = "transfer_officer_to_target", comment = "transfer mem_7D38 officer to province mem_7D4C / ruler mem_7D4A" }
+"0xA962" = { name = "resolve_officer_capture", comment = "resolve a captured/targeted officer (execute / transfer / join)" }
+"0xA9EC" = { name = "resolve_persuade", comment = "resolve a persuade/incite outcome (loyalty, affinity, defection)" }
+"0xAADC" = { name = "apply_persuade_result", comment = "apply persuade result (support/affinity penalty, develop gain)" }
+"0xAB42" = { name = "apply_diplo_affinity", comment = "apply diplomacy affinity changes by mem_7D30" }
+"0xAB8D" = { name = "dispatch_diplo_action", comment = "dispatch diplomacy sub-action by mem_7D30 (war/hostage/bond/gift/recruit/incite)" }
+"0xABEE" = { name = "resolve_diplo_outcome", comment = "resolve a diplomacy command outcome (success/fail by mem_7D32)" }
+"0xAC31" = { name = "apply_diplo_support", comment = "apply support/affinity change after a diplomacy action" }
+"0xAC5C" = { name = "roll_capture_officer", comment = "roll whether a fleeing officer is captured (-> announce_officer_captured)" }
+"0xAC92" = { name = "resolve_command_outcome", comment = "resolve command outcome by mem_7D30 (develop/recruit/persuade/search/market/diplo)" }
+"0xADD5" = { name = "cleanup_recruit_march", comment = "cleanup after a recruit-march (restore officer troops, clear staging)" }
+"0xADFE" = { name = "run_command_resolution", comment = "run full command resolution: set target vars, resolve, dispatch result handler" }
+"0xAE69" = { name = "apply_search_result", comment = "apply search-command result (develop gain / event marker)" }
+"0xAEC6" = { name = "dispatch_search_result", comment = "dispatch search result by code arg1" }
+"0xAF12" = { name = "resolve_search", comment = "resolve a search-for-officer command" }
+"0xAF91" = { name = "dispatch_market_result", comment = "dispatch market result by code arg1 (gold/affinity)" }
+"0xB011" = { name = "resolve_market", comment = "resolve a market/trade command" }
+"0xB08F" = { name = "calc_persuade_score", comment = "compute a persuade/bribe success score (gold + officer-scaled)" }
+"0xB0D5" = { name = "roll_target_response", comment = "roll a target officer's response to a command (by mem_7D30)" }
+"0xB158" = { name = "roll_by_officer_field21", comment = "roll success scaled by officer +21" }
+"0xB16C" = { name = "eval_command_target", comment = "evaluate officer arg1 as a valid command target + roll its response" }
+"0xB231" = { name = "run_command_march", comment = "COMMAND DRIVER: march to target(s), evaluate each, resolve, march back" }
+"0xB34F" = { name = "draw_war_result", comment = "-> draw_diplo_result(mem_7D32, mem_7D34)" }
+"0xB360" = { name = "draw_attack_result", comment = "draw attack/march result by mem_7D31" }
+"0xB393" = { name = "announce_officer_captured", comment = "announce a captured officer (banked text + sfx)" }
+"0xB3D2" = { name = "apply_capture_loyalty", comment = "announce capture + set captured officer loyalty (+8)" }
+"0xB3EB" = { name = "apply_defect_result", comment = "apply a defection result (officer +3 flags, loyalty)" }
+"0xB416" = { name = "apply_recruit_join", comment = "apply a recruit-join result (officer +2 bit3, loyalty)" }
+"0xB437" = { name = "absorb_eliminated_officers", comment = "absorb an eliminated ruler's officers (affinity, clear master-list refs)" }
+"0xB46E" = { name = "calc_market_yield", comment = "compute market-command gold yield (officer politics)" }
+"0xB4B8" = { name = "pick_random_province_officer", comment = "pick a random officer from a province's list (+6)" }
+"0xB4DF" = { name = "calc_market_sell_amount", comment = "compute the amount of rice/gold to sell at market" }
+"0xB553" = { name = "apply_conscription", comment = "apply conscription across a province's officers (+16 support)" }
+"0xB59C" = { name = "apply_market_sale", comment = "apply a market sale (deduct rice/troops/gold-cap, add gold)" }
+"0xB5F7" = { name = "apply_battle_casualties_one", comment = "apply battle casualties to one officer (loyalty-scaled troop loss)" }
+"0xB672" = { name = "apply_battle_casualties_all", comment = "apply casualties across both sides' officer lists (by troop ratio)" }
+"0xB703" = { name = "setup_battle_troop_counts", comment = "sum + set up both sides' troop counts for battle ($7C1D)" }
+"0xB79D" = { name = "find_drafted_officer", comment = "find a drafted/captured officer of the current ruler (+2 bit1, +10)" }
+"0xB7DA" = { name = "ai_return_drafted_officers", comment = "AI: return drafted officers to their provinces (draft-return command)" }
+"0xB879" = { name = "ai_try_recruit_officer", comment = "AI: try to recruit/persuade a free or foreign officer" }
+"0xB9E8" = { name = "draw_recruit_result", comment = "draw recruit/diplomacy result message by mem_7D31 (portrait + text)" }
+"0xBAE6" = { name = "prompt_develop_amounts", comment = "prompt town/flood develop amounts (player) -> mem_7D44/7D46" }
+"0xBB96" = { name = "setup_march_staging", comment = "setup march staging buffers (check_march_capacity or clear)" }
