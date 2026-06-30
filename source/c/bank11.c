@@ -1,0 +1,1199 @@
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A003
+// (body @ $A008)
+
+word sub_A003(word arg1) {
+    local11 = *(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5)));    // $A013
+    sub_F412(2, 244, 0xA5AA);    // $A01B
+    return draw_fmt(0xBB6E, draw_entity_name(local11, 1));    // $A02D
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A02E
+// (body @ $A033)
+
+word sub_A02E(void) {
+    return ?;    // $A033
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A034
+// (body @ $A039)
+
+word sub_A034(void) {
+    return ?;    // $A039
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A03A
+// (body @ $A03F)
+
+word sub_A03A(word arg1, word arg2, word arg3) {
+    if (*(byte*)&arg3) {    // $A042
+    if (is_list_head(arg1)) {    // $A04A
+    arg1 = *(word*)(arg1);    // $A04F
+    }
+    }
+L_A050:
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)*(byte*)&arg2)) {    // $A05B
+        arg1 = *(word*)(arg1);    // $A056
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A05B
+    }
+    return arg1;    // $A06B
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A06C
+// (body @ $A071)
+
+word sub_A06C(void) {
+    *(byte*)(fp - 1) = 0;    // $A072
+    *(byte*)&local11 = 1;    // $A076
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $A0C1
+        local10 = *(word*)(((*(byte*)(fp - 1) << 1) + 0x7D3E));    // $A085
+        local9 = *(word*)(((*(byte*)&local11 << 1) + 0x7D3E));    // $A08F
+        if (sub_F412(2, 233, 0xAFD2, local10, local9)) goto L_A0AF;    // $A09D
+        if (sub_F412(2, 234, 0xA7E9, local10)) {    // $A0AC
+L_A0AF:
+        return 1;    // $A0B0
+        }
+L_A0B1:
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A0B5
+        *(byte*)&local11 = (*(byte*)&local11 - 1);    // $A0BD
+    }
+    return 0;    // $A0CA
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A0CB
+// (body @ $A0D0)
+
+word sub_A0CB(word arg1, word arg2) {
+    local10 = *(word*)((((*(byte*)&arg1 ? 0 : 1) << 1) + 0x7D3E));    // $A0E1
+    local9 = *(word*)(((*(byte*)&arg1 * 9) + 0x7BF9));    // $A0EC
+    if (*(byte*)&arg2) {    // $A0F0
+    if (!(((unsigned)(*(byte*)((local10 + 5)) + 19) < (unsigned)*(byte*)((local9 + 5))))) goto L_A105;    // $A0FE
+    phi_val_a107 = local9;    // $A102
+    } else {
+    phi_val_a107 = *(word*)(local9);    // $A106
+    }
+L_A107:
+    local11 = phi_val_a107;    // $A107
+    if (*(byte*)&arg2) {    // $A10B
+    sub_F34C((*(byte*)((local10 + 5)) + 20), 74);    // $A116
+    } else {
+    }
+L_A11F:
+    *(byte*)&local8 = 89;    // $A11F
+    *(byte*)(fp - 7) = 0;    // $A123
+    while (local11) {    // $A15F
+        if (((unsigned)*(byte*)((local11 + 5)) > (unsigned)sub_F36C(*(byte*)&local8, *(byte*)(fp - 7)))) {    // $A13B
+        *(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)) = local11;    // $A14A
+        *(byte*)((((unsigned)*(byte*)&arg1 >> 1) + 0x7D02)) = *(byte*)((local11 + 5));    // $A158
+        *(byte*)(fp - 7) = *(byte*)((local11 + 5));    // $A159
+        }
+L_A15C:
+        local11 = *(word*)(local11);    // $A15E
+    }
+    return (*(byte*)(fp - 7) != 0);    // $A168
+    }
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A169
+// (body @ $A16E)
+
+word sub_A169(void) {
+    return ?;    // $A16E
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A16F
+// (body @ $A174)
+
+word sub_A16F(word arg1) {
+    sub_F412(2, 244, 0xA5AA);    // $A17B
+    if (((unsigned)*(byte*)&arg1 > (unsigned)1)) {    // $A184
+    read_button_p0(0xBB8F);    // $A18A
+    phi_ret_a21e = wait_blink(1);    // $A193
+    } else {
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $A205
+        if (*(byte*)(fp - 1)) goto L_A1AE;    // $A19D
+        goto L_A1B1;    // $A1AB
+L_A1AE:
+L_A1B1:
+        *(word*)(fp - 3) = *(word*)((((*(byte*)&arg1 ? 0 : *(byte*)&arg1) << 1) + 0x7D3E));    // $A1B7
+        draw_fmt(0xBB9B, draw_entity_name(*(word*)(fp - 3), 1));    // $A1C4
+        draw_fmt(0xBB9F, *(word*)(((*(byte*)(fp - 1) << 1) + 0xBB7A)));    // $A1D5
+        if (*(byte*)(fp - 1)) goto L_A201;    // $A1DC
+        if (!((mem_7845 & 1))) goto L_A1F5;    // $A1E4
+        sub_F412(2, 244, 0xA3D7);    // $A1EE
+        goto L_A1FA;    // $A1F2
+L_A1F5:
+L_A1FA:
+        wait_blink(1);    // $A1F6
+L_A201:
+        read_button_p0(0xBBA3);    // $A1FD
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A205
+    }
+    sub_8ABE();    // $A210
+    phi_ret_a21e = sub_F412(2, 224, 0xABFD);    // $A21A
+    }
+L_A21E:
+    return phi_ret_a21e;    // $A21E
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A21F
+// (body @ $A224)
+
+word sub_A21F(word arg1) {
+    set_cursor_clamped(19, 4);    // $A227
+    read_button_p0(0xBBA5);    // $A22E
+    *(byte*)(fp - 1) = 0;    // $A233
+    while (arg1) {    // $A289
+        set_cursor_clamped(18, ((*(byte*)(fp - 1) << 1) + 5));    // $A241
+        draw_fmt(0xBBB0, draw_entity_name(arg1, 2));    // $A24F
+        set_cursor_clamped(19, ((*(byte*)(fp - 1) << 1) + 6));    // $A25B
+        draw_fmt(0xBBB3, draw_entity_name(arg1, 3));    // $A269
+        set_cursor_col_clamped(26);    // $A26F
+        draw_fmt(0xBBB6, *(byte*)((arg1 + 5)));    // $A27A
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A282
+        arg1 = *(word*)(arg1);    // $A288
+    }
+    mem_7F2C = 1;    // $A28E
+    set_cursor_clamped(18, 26);    // $A295
+    read_button_p0(0xBBBA);    // $A29C
+    return menu_grid_select(0xBBC6, *(byte*)(fp - 1), 17, 6, 0, 2, *(byte*)(fp - 1), 1);    // $A2B5
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A2B6
+// (body @ $A2BB)
+
+word sub_A2B6(word arg1) {
+    if (sub_9225(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)))) {    // $A2CA
+    sub_A003(*(byte*)&arg1);    // $A2D1
+    read_button_p0(0xBBC7);    // $A2D8
+    }
+L_A2E1:
+    wait_blink(1);    // $A2DD
+    return sub_F412(2, 224, 0xABFD);    // $A2EC
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A2ED
+// (body @ $A2F2)
+
+word sub_A2ED(void) {
+    sub_F412(2, 244, 0xBE95, 17, 3, 13, 25);    // $A2FF
+    local11 = mem_785B;    // $A306
+    local10 = (mem_785B + 325);    // $A30D
+    vm_syscall(3, 0, 3);    // $A311
+    read_banked_data(2, 250, 0xB742, local11, 130);    // $A320
+    read_banked_data(2, 250, 0xB74F, (local11 + 130), 65);    // $A332
+    read_banked_data(2, 250, 0xB74F, (local11 + 195), 130);    // $A345
+    sub_F395(local10, 0x0145, 44);    // $A34F
+    vm_syscall(8, 17, 3, 13, 25, local11, local10, 235);    // $A35F
+    return vm_syscall(3, 0, 1);    // $A36A
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A36B
+// (body @ $A370)
+
+word sub_A36B(word arg1) {
+    *(word*)(fp - 5) = *(word*)(((*(byte*)&arg1 * 9) + 0x7BF9));    // $A37A
+    if (!(sub_9225(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9))))) return sub_9225(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)));    // $A381
+    sub_F412(2, 224, 0xABFD);    // $A38C
+    sub_A2ED();    // $A390
+    do {    // $A393
+        *(word*)(fp - 3) = sub_A21F(*(word*)(fp - 5));    // $A399
+        if ((*(word*)(fp - 3) == 1)) {    // $A3A0
+        sub_F412(2, 244, 0xBEE8, 17, 3, 13, 25);    // $A3B0
+        return 0;    // $A3B5
+        }
+L_A3B6:
+        *(word*)(fp - 7) = sub_A03A(*(word*)(fp - 5), *(word*)(fp - 3), 0);    // $A3C0
+        sub_F412(2, 224, 0xAB6F, 2, 17, 4);    // $A3CD
+        read_button_p0(0xBBE2);    // $A3D4
+        read_button_p0(draw_entity_name(*(word*)(fp - 7), 1));    // $A3E0
+        read_button_p0(0xBBE6);    // $A3E7
+    } while (!(sub_F412(2, 238, 0xB02C)));    // $A3F6
+    *(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)) = *(word*)(fp - 7);    // $A406
+    *(byte*)((((unsigned)*(byte*)&arg1 >> 1) + 0x7D02)) = *(byte*)((*(word*)(fp - 7) + 5));    // $A415
+    sub_F412(2, 244, 0xBEE8, 17, 3, 13, 25);    // $A423
+    return 1;    // $A428
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A429
+// (body @ $A42E)
+
+word sub_A429(word arg1) {
+    *(byte*)(fp - 3) = 0;    // $A42F
+    phi_val_a49c = *(word*)(((*(byte*)&arg1 * 9) + 0x7BF9));    // $A43C
+    while (local11) {    // $A49C
+        if (((unsigned)get_entity_namefield_byte(local11, 2) > (unsigned)79)) {    // $A448
+        if (((unsigned)*(byte*)((local11 + 5)) > (unsigned)74)) {    // $A451
+        if ((((unsigned)sub_D7C5(100) < (unsigned)50) ? 1 : 0)) {    // $A465
+        if (((unsigned)get_entity_namefield_byte(local11, 2) > (unsigned)*(byte*)(fp - 3))) {    // $A474
+        *(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)) = local11;    // $A483
+        *(byte*)((((unsigned)*(byte*)&arg1 >> 1) + 0x7D02)) = *(byte*)((local11 + 5));    // $A491
+        *(byte*)(fp - 3) = get_entity_namefield_byte(local11, 2);    // $A498
+        }
+        }
+        }
+        }
+L_A49B:
+        phi_val_a49c = local11;    // $A49B
+        local11 = *(word*)(phi_val_a49c);    // $A49D
+    }
+    return (*(byte*)(fp - 3) != 0);    // $A4A7
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A4A8
+// (body @ $A4AD)
+
+word sub_A4A8(word arg1, word arg2) {
+    *(byte*)(fp - 1) = 0;    // $A4AE
+    *(byte*)(fp - 1) = (*(byte*)&arg2 ? 1 : 0);    // $A4BC
+    sub_A003(*(byte*)&arg1);    // $A4C3
+    draw_fmt(0xBC25, draw_entity_name(*(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)), 1));    // $A4DC
+    draw_fmt(0xBC29, *(word*)(((*(byte*)(fp - 1) << 1) + 0xBBE8)));    // $A4ED
+    return wait_blink(1);    // $A4F6
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A4F7
+// (body @ $A4FC)
+
+word sub_A4F7(word arg1, word arg2) {
+    *(byte*)(fp - 1) = (*(byte*)&arg2 ? 1 : 0);    // $A507
+    *(word*)(fp - 3) = ((*(byte*)&arg1 * 9) + 0x7BF5);    // $A513
+    if (!(sub_9225(*(word*)((((*(byte*)&arg1 * 9) + 0x7BF5) + 4))))) goto L_A5A8;    // $A51C
+    if (*(byte*)((*(word*)(fp - 3) + 8))) goto L_A5A8;    // $A523
+    if (*(byte*)&arg2) {    // $A529
+    sub_F412(2, 244, 0xA5AA);    // $A533
+    read_button_p0(draw_entity_name(*(word*)((((*(byte*)&arg1 ? 0 : 1) << 1) + 0x7D3E)), 1));    // $A54F
+    read_button_p0(0xBC5D);    // $A556
+    }
+L_A55F:
+    wait_blink(1);    // $A55B
+    if (!(sub_A429(*(byte*)&arg1))) goto L_A57C;    // $A567
+    sub_A4A8(*(byte*)&arg1, *(byte*)&arg2);    // $A572
+    phi_ret_a577 = 1;    // $A576
+L_A577:
+    return phi_ret_a577;    // $A577
+L_A578:
+    phi_ret_a577 = 0;    // $A579
+    goto L_A577;    // $A579
+    do {    // $A57C
+        sub_A003(*(byte*)&arg1);    // $A580
+        draw_fmt(0xBC7F, *(word*)(((*(byte*)(fp - 1) << 1) + 0xBC2C)));    // $A591
+        if (!(prompt_confirm())) goto L_A578;    // $A598
+    } while (!(sub_A36B(*(byte*)&arg1)));    // $A5A3
+    return 1;    // $A5A7
+L_A5A8:
+    if (sub_A0CB(*(byte*)&arg1, *(byte*)&arg2)) {    // $A5B4
+    sub_A034(*(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)), *(byte*)&arg1, *(byte*)(fp - 1));    // $A5CB
+    if (!(sub_9241((((*(byte*)&arg1 ? 0 : 2) * 9) + 0x7BF5)))) goto L_A5EE;    // $A5E5
+    if (*(byte*)&arg2) {    // $A5EB
+L_A5EE:
+    sub_F412(2, 244, 0xA5AA);    // $A5F5
+    draw_fmt(0xBC83, draw_entity_name(*(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)), 1));    // $A60E
+    read_button_p0((*(byte*)&arg2 ? 0xBC87 : 0xBC96));    // $A622
+    read_button_p0(0xBCA1);    // $A629
+    }
+L_A632:
+    wait_blink(1);    // $A62E
+    return 1;    // $A633
+    }
+L_A634:
+    if (*(byte*)&arg2) {    // $A637
+    if (sub_9241((((*(byte*)&arg1 ? 0 : 2) * 9) + 0x7BF5))) goto L_A68E;    // $A650
+    sub_F412(2, 244, 0xA5AA);    // $A65A
+    draw_fmt(0xBCB2, draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5))), 1));    // $A673
+    read_button_p0(0xBCB8);    // $A67A
+    wait_blink(1);    // $A67F
+    }
+L_A68E:
+    sub_F412(2, 224, 0xABFD);    // $A68A
+    return 0;    // $A68F
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A690
+// (body @ $A695)
+
+word sub_A690(void) {
+    vm_syscall(8, 13, 13, 6, 6, 0xBCD9, 0xBCFD, 235);    // $A6A3
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $A73E
+        local10 = *(word*)(((*(byte*)(fp - 1) << 1) + 0x7D3E));    // $A6B4
+        *(byte*)&local11 = ((*(byte*)(fp - 1) * 15) + 6);    // $A6BB
+        sub_F412(2, 224, 0xA24E, *(byte*)&local11, 9, get_entity_namefield_word(local10, 1));    // $A6D1
+        *(byte*)&local11 = ((*(byte*)(fp - 1) * 13) + 6);    // $A6DB
+        set_cursor_clamped(*(byte*)&local11, 16);    // $A6E4
+        read_button_p0(draw_entity_name(local10, 2));    // $A6EF
+        set_cursor_clamped(*(byte*)&local11, 17);    // $A6F9
+        read_button_p0(draw_entity_name(local10, 3));    // $A704
+        set_cursor_clamped(14, 11);    // $A70A
+        read_button_p0(0xBD30);    // $A711
+        *(byte*)&local11 = ((*(byte*)(fp - 1) * 5) + 12);    // $A71B
+        set_cursor_clamped(*(byte*)&local11, 12);    // $A723
+        draw_fmt(0xBD36, *(byte*)((*(word*)(((*(byte*)(fp - 1) << 1) + 0x7D3E)) + 5)));    // $A736
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A73E
+    }
+    return ((unsigned)*(byte*)(fp - 1) < (unsigned)2);    // $A749
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A74A
+// (body @ $A74F)
+
+word sub_A74A(word arg1, word arg2) {
+    *(byte*)(fp - 3) = 255;    // $A752
+    goto L_A7E1;    // $A756
+L_A759:
+    if (*(byte*)(fp - 1)) goto L_A765;    // $A75C
+    phi_push_a768 = *(byte*)&arg1;    // $A762
+    goto L_A768;    // $A762
+L_A765:
+    phi_push_a768 = *(byte*)&arg2;    // $A765
+L_A768:
+    *(byte*)&local11 = sub_D7C5(phi_push_a768);    // $A76D
+    if (!(((unsigned)*(byte*)&local11 >= (unsigned)*(byte*)((*(byte*)(fp - 1) + 0x7D02))))) goto L_A795;    // $A77E
+    if (!((*(byte*)(fp - 3) == 255))) goto L_A791;    // $A788
+    goto L_A792;    // $A78E
+L_A791:
+L_A792:
+    *(byte*)(fp - 3) = 2;    // $A792
+L_A795:
+    if (!(((unsigned)*(byte*)&local11 >= (unsigned)*(byte*)((*(byte*)(fp - 1) + 0x7D02))))) goto L_A7B1;    // $A7A3
+    phi_push_a7b4 = *(byte*)((*(byte*)(fp - 1) + 0x7D02));    // $A7AE
+    goto L_A7B4;    // $A7AE
+L_A7B1:
+    phi_push_a7b4 = *(byte*)&local11;    // $A7B1
+L_A7B4:
+    *(byte*)((*(byte*)(fp - 1) + 0x7D02)) = (*(byte*)((*(byte*)(fp - 1) + 0x7D02)) - phi_push_a7b4);    // $A7C0
+    set_cursor_clamped(((*(byte*)(fp - 1) * 5) + 12), 12);    // $A7C9
+    draw_fmt(0xBD3A, *(byte*)((*(byte*)(fp - 1) + 0x7D02)));    // $A7D9
+L_A7E1:
+    *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A7E1
+    if (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) goto L_A759;    // $A7E9
+    wait_n_frames(20);    // $A7EE
+    return *(byte*)(fp - 3);    // $A7F5
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A7F6
+// (body @ $A7FB)
+
+word sub_A7F6(void) {
+    redraw_full_screen(0);    // $A7FC
+    sub_F412(2, 224, 0xAB6F, 5, 8, 0);    // $A80A
+    sub_A690();    // $A80E
+    *(byte*)(fp - 3) = *(byte*)((mem_7D3E + 18));    // $A817
+    *(byte*)&local11 = *(byte*)((mem_7D40 + 18));    // $A820
+    *(byte*)(fp - 7) = (sub_F36C(mem_7D02, mem_7D03) - sub_F34C(mem_7D02, mem_7D03));    // $A83E
+    *(byte*)&local8 = (20 - sub_F36C(((unsigned)*(byte*)(fp - 7) / (unsigned)5), 1));    // $A851
+    if (sub_A06C()) {    // $A857
+    } else {
+    if (!(((unsigned)mem_7D02 < (unsigned)mem_7D03))) goto L_A873;    // $A86B
+    goto L_A876;    // $A870
+L_A873:
+    }
+L_A876:
+    *(byte*)&local9 = *(byte*)&local8;    // $A876
+    if (sub_A06C()) {    // $A87C
+    } else {
+    if (!(((unsigned)mem_7D02 > (unsigned)mem_7D03))) goto L_A898;    // $A890
+    goto L_A89B;    // $A895
+L_A898:
+    }
+L_A89B:
+    *(byte*)(fp - 5) = *(byte*)&local8;    // $A89B
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)10)) {    // $A8EB
+        set_cursor_clamped(13, 9);    // $A8A4
+        read_button_p0(0xBD3E);    // $A8AB
+        set_cursor_clamped(15, 10);    // $A8B1
+        draw_fmt(0xBD45, (*(byte*)(fp - 1) + 1));    // $A8BD
+        vm_syscall(14);    // $A8C2
+        play_sfx(8, 1);    // $A8C8
+        wait_for_button_x6(4);    // $A8CD
+        *(byte*)&local10 = sub_A74A(*(byte*)&local9, *(byte*)(fp - 5));    // $A8DD
+        if ((sub_A74A(*(byte*)&local9, *(byte*)(fp - 5)) != 255)) break;    // $A8E4
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A8EB
+    }
+L_A8F6:
+    wait_blink(1);    // $A8F7
+    sub_F412(2, 224, 0xABFD);    // $A902
+    clear_screen_and_wait();    // $A906
+    return *(byte*)&local10;    // $A90C
+    }
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A90D
+// (body @ $A912)
+
+word sub_A90D(word arg1, word arg2) {
+    local11 = *(word*)((((*(byte*)&arg2 ? 0 : 1) << 1) + 0x7D3E));    // $A923
+    *(byte*)(fp - 3) = *(byte*)((arg1 + 5));    // $A927
+    *(byte*)&local10 = *(byte*)((local11 + 5));    // $A92D
+    phi_ret_a979 = ((unsigned)*(byte*)&local10 > (unsigned)*(byte*)(fp - 3));    // $A939
+    if (phi_ret_a979) {    // $A939
+    *(byte*)((arg1 + 5)) = ((unsigned)((*(byte*)(fp - 3) + *(byte*)&local10) + 1) >> 1);    // $A94B
+    sub_F412(2, 244, 0xA5AA);    // $A953
+    draw_fmt(0xBD4A, draw_entity_name(arg1, 1));    // $A961
+    draw_fmt(0xBD50, *(byte*)(fp - 3), *(byte*)((arg1 + 5)));    // $A970
+    phi_ret_a979 = wait_blink(1);    // $A975
+    }
+L_A979:
+    return phi_ret_a979;    // $A979
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A97A
+// (body @ $A97F)
+
+word sub_A97A(word arg1, word arg2) {
+    local10 = *(word*)(((*(byte*)&arg1 << 1) + 0x7D3E));    // $A988
+    *(word*)(((*(byte*)&arg1 << 1) + 0x7D3E)) = 0;    // $A993
+    phi_ret_a9a3 = *(byte*)&arg2;    // $A997
+    if (phi_ret_a9a3) {    // $A997
+    phi_ret_a9a3 = sub_A90D(local10, *(byte*)&arg1);    // $A99F
+    }
+L_A9A3:
+    return phi_ret_a9a3;    // $A9A3
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A9A4
+// (body @ $A9A9)
+
+word sub_A9A4(word arg1) {
+    sub_F412(2, 224, 0xABFD);    // $A9B0
+    local10 = *(word*)(((*(byte*)&arg1 << 1) + 0x7D3E));    // $A9BD
+    *(byte*)(fp - 1) = ((unsigned)*(byte*)((local10 + 18)) >> 4);    // $A9C4
+    *(byte*)&local11 = (*(byte*)((local10 + 18)) & 15);    // $A9CD
+    *(byte*)((local10 + 18)) = 255;    // $A9D7
+    *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) = 0;    // $A9E9
+    sub_F412(2, 238, 0xAED5, *(byte*)(fp - 1), *(byte*)&local11);    // $A9F9
+    sub_8BF4(local10, (*(byte*)&arg1 ? 4 : 1));    // $AA0A
+    sub_F412(2, 238, 0xB4A5, local10, (*(byte*)&arg1 ? 0 : 2));    // $AA22
+    *(word*)(((*(byte*)&arg1 << 1) + 0x7D3E)) = 0;    // $AA30
+    return 0;    // $AA31
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AA32
+// (body @ $AA37)
+
+word sub_AA32(word arg1) {
+    sub_A16F(*(byte*)&arg1);    // $AA3B
+    if (((unsigned)*(byte*)&arg1 > (unsigned)1)) {    // $AA44
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $AA58
+        sub_A97A(*(byte*)(fp - 1), 0);    // $AA50
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $AA58
+    }
+    phi_ret_aa7f = ((unsigned)*(byte*)(fp - 1) < (unsigned)2);    // $AA63
+    } else {
+    sub_A97A((*(byte*)&arg1 ? 0 : 1), 1);    // $AA73
+    phi_ret_aa7f = sub_A9A4(*(byte*)&arg1);    // $AA7B
+    }
+L_AA7F:
+    return phi_ret_aa7f;    // $AA7F
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AA80
+// (body @ $AA85)
+
+word sub_AA80(word arg1) {
+    phi_val_aad1 = ((*(byte*)&arg1 * 9) + 0x7BF9);    // $AA8E
+    while (local11) {    // $AAD1
+        *(byte*)(fp - 3) = (sub_D7C5(5) + 5);    // $AA97
+        sub_9037(local11, *(byte*)(fp - 3));    // $AA9F
+        // ext_op ext_op_F4EF
+        // ext_op ext_op_F5A3
+        // ext_op ext_op_F4F3
+        *(word*)(0x7BF9) = sub_F412(2, 238, 0xB6D6, *(byte*)(fp - 3), (local11 + 12), /*stack underflow*/ regA);    // $AABE
+        sub_F412(2, 238, 0xADB2, local11);    // $AAC7
+        wait_for_button(10);    // $AACC
+        phi_val_aad1 = local11;    // $AAD0
+        local11 = *(word*)(phi_val_aad1);    // $AAD2
+    }
+    sub_F412(2, 244, 0xA5AA);    // $AADE
+    read_button_p0(draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5))), 1));    // $AAF4
+    return read_button_p0(0xBD74);    // $AAFF
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AB00
+// (body @ $AB05)
+
+word sub_AB00(void) {
+    mem_7F2C = 1;    // $AB06
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)3)) {    // $AB61
+        if (!(sub_A4F7(*(byte*)(fp - 1), 0))) goto L_AB5B;    // $AB16
+        *(byte*)&local11 = (*(byte*)(fp - 1) ? 0 : 2);    // $AB24
+        if (sub_A4F7(*(byte*)&local11, 1)) {    // $AB30
+        *(byte*)(fp - 3) = sub_A7F6();    // $AB36
+        sub_AA32(*(byte*)(fp - 3));    // $AB3D
+        } else {
+        sub_A2B6(*(byte*)(fp - 1));    // $AB48
+        sub_AA80(*(byte*)&local11, *(byte*)(fp - 1));    // $AB54
+        goto L_AB6C;    // $AB58
+L_AB5B:
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 2);    // $AB61
+    }
+        }
+L_AB6C:
+    return ((unsigned)*(byte*)(fp - 1) < (unsigned)3);    // $AB6C
+        }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AB6D
+// (body @ $AB72)
+
+word sub_AB6D(void) {
+    return sub_AB00();    // $AB75
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AB76
+// (body @ $AB7B)
+
+word sub_AB76(void) {
+    *(byte*)(fp - 1) = mem_7C5F;    // $AB7E
+    if ((*(byte*)(fp - 1) & 2)) {    // $AB86
+    if (!((*(byte*)(fp - 1) & 8))) goto L_AB95;    // $AB8E
+    } else {
+    if (!((*(byte*)(fp - 1) & 2))) goto L_ABA1;    // $AB9A
+    goto L_ABAE;    // $AB9E
+L_ABA1:
+    }
+L_ABAE:
+    return ((*(byte*)(fp - 1) & 8) ? 2 : 0);    // $ABAE
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $ABAF
+// (body @ $ABB4)
+
+word sub_ABAF(word arg1, word arg2) {
+    phi_ret_abf1 = *(byte*)&arg2;    // $ABB7
+    if (phi_ret_abf1) {    // $ABB7
+    *(byte*)(fp - 1) = ((*(byte*)&arg1 == 1) ? 2 : 8);    // $ABC7
+    mem_7C5F = (mem_7C5F | *(byte*)(fp - 1));    // $ABD2
+    mem_7F5E = sub_AB76();    // $ABD8
+    phi_ret_abf1 = read_banked_data(2, 244, ((mem_7F5E * 12) + 0xB9C0), 0x7D1E, 12);    // $ABED
+    }
+L_ABF1:
+    return phi_ret_abf1;    // $ABF1
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $ABF2
+// (body @ $ABF7)
+
+word sub_ABF2(word arg1, word arg2) {
+    set_cursor_in_window(0, 1);    // $ABF9
+    draw_fmt(0xBD90, draw_entity_name(arg2, 2));    // $AC07
+    draw_fmt(0xBD96, draw_entity_name(arg2, 3), ((unsigned)arg2->loyalty / (unsigned)100));    // $AC1C
+    draw_fmt(0xBDA0, draw_entity_name(arg1, 2));    // $AC2A
+    draw_fmt(0xBDA6, draw_entity_name(arg1, 3), ((unsigned)arg1->loyalty / (unsigned)100));    // $AC3F
+    return wait_for_button(3);    // $AC48
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AC49
+// (body @ $AC4E)
+
+word sub_AC49(word arg1, word arg2, word arg3) {
+    sub_F412(2, 224, 0xABFD);    // $AC55
+    mem_7D1D = 1;    // $AC5A
+    mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $AC6D
+    *(byte*)(fp - 1) = 0;    // $AC71
+    *(word*)(fp - 15) = 0;    // $AC75
+    goto L_ACB2;    // $AC77
+L_AC7A:
+    *(byte*)((*(byte*)(fp - 1) + &local8)) = 0;    // $AC85
+    if (sub_9682(*(byte*)(fp - 1), *(byte*)&arg2, *(byte*)&arg3, 0)) {    // $AC97
+    *(byte*)((*(byte*)(fp - 1) + &local8)) = 1;    // $ACA5
+    *(word*)(fp - 15) = (*(word*)(fp - 15) + 1);    // $ACA9
+    }
+L_ACAB:
+    *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $ACAF
+L_ACB2:
+    if (((unsigned)*(byte*)(fp - 1) < (unsigned)6)) goto L_AC7A;    // $ACB7
+    goto L_ADA6;    // $ACBB
+L_ACBE:
+    goto L_AD97;    // $ACBF
+L_ACC2:
+    if (!(*(byte*)((*(byte*)(fp - 1) + &local8)))) goto L_AD93;    // $ACCC
+    *(byte*)(fp - 9) = *(byte*)&arg2;    // $ACD2
+    *(byte*)&local7 = *(byte*)&arg3;    // $ACD8
+    if (!(sub_95FF((fp - 9), &local7, *(byte*)(fp - 1)))) goto L_AD93;    // $ACEB
+    *(word*)(fp - 13) = sub_9857(*(byte*)(fp - 9), *(byte*)&local7);    // $ACFA
+    if (!((*(byte*)&local11 || !((*(word*)(fp - 13) != mem_7D2C))))) goto L_AD93;    // $AD08
+    *(byte*)((*(byte*)(fp - 1) + &local8)) = 0;    // $AD16
+    mem_7D13 = *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7D58));    // $AD27
+    sub_8B75(*(byte*)(fp - 9), *(byte*)&local7, *(byte*)&arg2, *(byte*)&arg3);    // $AD3A
+    *(byte*)(fp - 11) = sub_F412(2, 233, 0xB78B, *(word*)(fp - 13), arg1, *(word*)(fp - 15), 0);    // $AD4F
+    sub_F412(2, 233, 0xB69F, *(word*)(fp - 13), arg1, *(byte*)(fp - 11));    // $AD60
+    *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7DF4)) = (*(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7DF4)) & 127);    // $AD79
+    if ((!((!(*(byte*)(fp - 11)) || ((*(byte*)(fp - 11) != 2) || (mem_7D0B != 255)))))) return (mem_7D0B != 255);    // $AD8F
+L_AD97:
+    *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $AD97
+    if (((unsigned)*(byte*)(fp - 1) < (unsigned)6)) goto L_ACC2;    // $AD9F
+L_ADA6:
+    *(byte*)&local11 = (*(byte*)&local11 + 1);    // $ADA6
+    if (((unsigned)*(byte*)&local11 < (unsigned)2)) goto L_ACBE;    // $ADAE
+    *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4)) = (*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4)) & 127);    // $ADC6
+    return *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4));    // $ADC7
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $ADC8
+// (body @ $ADCD)
+
+word sub_ADC8(word arg1, word arg2, word arg3) {
+    mem_7D1D = 1;    // $ADCE
+    local11 = mem_7D2C;    // $ADD4
+    mem_7D13 = *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7D58));    // $ADE5
+    mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $ADF8
+    sub_8B75(mem_7D1A, mem_7D1B, *(byte*)&arg2, *(byte*)&arg3);    // $AE0B
+    *(byte*)(fp - 3) = sub_F412(2, 233, 0xB78B, local11, arg1, 1, 0);    // $AE1E
+    sub_F412(2, 233, 0xB69F, local11, arg1, *(byte*)(fp - 3));    // $AE2E
+    *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) = (*(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) & 127);    // $AE47
+    return *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4));    // $AE48
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AE49
+// (body @ $AE4E)
+
+word sub_AE49(word arg1, word arg2, word arg3) {
+    if ((*(byte*)&arg3 == 4)) {    // $AE53
+    sub_F412(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $AE65
+    sub_8B75(*(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg1, *(byte*)&arg2);    // $AE79
+    sub_F412(2, 238, 0xADB2, mem_7D2C);    // $AE87
+    } else {
+    }
+L_AEA2:
+    sub_8B75(mem_7D1A, mem_7D1B, *(byte*)&arg1, *(byte*)&arg2);    // $AE9E
+    mem_7D1D = 1;    // $AEA3
+    return 1;    // $AEA6
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AEA7
+// (body @ $AEAC)
+
+word sub_AEA7(word arg1, word arg2, word arg3, word arg4) {
+    *(byte*)&local8 = 0;    // $AEAD
+    mem_7D1D = 1;    // $AEB1
+    local7 = mem_7D2C;    // $AEB7
+    *(byte*)&local9 = mem_7D1A;    // $AEBB
+    *(byte*)(fp - 7) = mem_7D1B;    // $AEC1
+    *(byte*)(fp - 1) = *(byte*)&arg2;    // $AEC7
+    *(byte*)&local11 = *(byte*)&arg3;    // $AECD
+    sub_95FF((fp - 1), &local11, (*(byte*)&arg4 - 1));    // $AEDD
+    mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $AEF1
+    mem_7D13 = *(byte*)((((*(byte*)(fp - 7) * 13) + *(byte*)&local9) + 0x7D58));    // $AF04
+    *(byte*)(fp - 3) = (sub_D7C5(10) + 1);    // $AF0D
+    sub_F412(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $AF1F
+    sub_F412(2, 244, 0xA5AA);    // $AF2A
+    sub_ABF2(local7, arg1);    // $AF30
+    goto L_B00E;    // $AF35
+L_AF38:
+    sub_8B75(*(byte*)&arg2, *(byte*)&arg3, *(byte*)&arg2, *(byte*)&arg3);    // $AF48
+    *(byte*)&local10 = sub_F412(2, 233, 0xB78B, local7, arg1, 1, 0);    // $AF5B
+    if (!((*(byte*)&local10 != 255))) goto L_AFE2;    // $AF65
+    if (!((*(byte*)&local10 == 1))) goto L_AF7F;    // $AF6D
+    sub_F412(2, 238, 0xADB2, arg1);    // $AF78
+    goto L_AFCB;    // $AF7C
+L_AF7F:
+    *(byte*)((local7 + 18)) = ((*(byte*)&arg2 << 4) | *(byte*)&arg3);    // $AF8E
+    sub_91CB(*(byte*)&local9, *(byte*)(fp - 7), *(byte*)&arg2, *(byte*)&arg3);    // $AF9F
+    sub_F412(2, 238, 0xADB2, local7);    // $AFAB
+    if ((mem_7D0B != 255)) goto L_AFCB;    // $AFB6
+L_AFCB:
+    sub_8478((*(byte*)&arg4 - 1), *(byte*)&arg2, *(byte*)&arg3, local7);    // $AFC7
+    *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4)) = (*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4)) & 127);    // $AFE0
+    return *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4));    // $AFE1
+L_AFE2:
+    sub_ABF2(local7, arg1);    // $AFE4
+    sub_F412(2, 238, 0xADB2, arg1);    // $AFF0
+    *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4)) = (*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7DF4)) & 127);    // $B009
+L_B00E:
+    *(byte*)(fp - 5) = (*(byte*)(fp - 5) + 1);    // $B00E
+    if (((unsigned)*(byte*)(fp - 5) < (unsigned)*(byte*)(fp - 3))) goto L_AF38;    // $B01A
+    if ((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7D58)) == 3)) goto L_B09C;    // $B02F
+    if ((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 32)) goto L_B09C;    // $B045
+    if ((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 15)) goto L_B09C;    // $B05A
+    if (!((((unsigned)sub_D7C5(100) < (unsigned)*(byte*)((local7 + 5))) ? 1 : 0))) goto L_B09C;    // $B071
+    *(byte*)((local7 + 18)) = ((*(byte*)(fp - 1) << 4) | *(byte*)&local11);    // $B083
+    sub_91CB(*(byte*)&local9, *(byte*)(fp - 7), *(byte*)(fp - 1), *(byte*)&local11);    // $B094
+    *(byte*)&local8 = 1;    // $B099
+L_B09C:
+    sub_F412(2, 224, 0xABFD);    // $B0A3
+    sub_F412(2, 238, 0xADB2, local7);    // $B0AF
+    *(byte*)((((*(byte*)(fp - 7) * 13) + *(byte*)&local9) + 0x7DF4)) = (*(byte*)((((*(byte*)(fp - 7) * 13) + *(byte*)&local9) + 0x7DF4)) & 127);    // $B0C8
+    phi_ret_b0f7 = *(byte*)&local8;    // $B0CC
+    if (!(phi_ret_b0f7)) goto L_B0F7;    // $B0CC
+    *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) = (*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 127);    // $B0E4
+    phi_ret_b0f7 = sub_8478((*(byte*)&arg4 - 1), *(byte*)(fp - 1), *(byte*)&local11, local7);    // $B0F3
+L_B0F7:
+    return phi_ret_b0f7;    // $B0F7
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B0F8
+// (body @ $B0FD)
+
+word sub_B0F8(word arg1, word arg2, word arg3, word arg4) {
+    *(byte*)(fp - 1) = (*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) & 15);    // $B10F
+    if (*(byte*)(fp - 1)) goto L_B136;    // $B115
+    sub_AE49(*(byte*)&arg1, *(byte*)&arg2, mem_7D0C);    // $B124
+    sub_8F4C(0xBDAE);    // $B12B
+    wait_blink(1);    // $B130
+    return 1;    // $B135
+L_B136:
+    *(word*)(fp - 5) = sub_9857(*(byte*)&arg1, *(byte*)&arg2);    // $B142
+    if (!(sub_929B(mem_7D2C, *(word*)(fp - 5)))) return 0;    // $B14D
+    *(byte*)&local11 = sub_996C(mem_7D2C);    // $B159
+    *(byte*)(fp - 3) = sub_996C(*(word*)(fp - 5));    // $B162
+    switch (mem_7D0C) {    // $B168
+    case 1:
+    default:
+L_B187:
+        sub_ADC8(*(word*)(fp - 5), *(byte*)&arg1, *(byte*)&arg2);    // $B183
+        sub_89D8(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&arg4);    // $B193
+        return 1;    // $B198
+    case 2:
+        sub_AC49(*(word*)(fp - 5), *(byte*)&arg1, *(byte*)&arg2);    // $B1A3
+        goto L_B187;    // $B1A7
+    case 4:
+        sub_AEA7(*(word*)(fp - 5), *(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg3);    // $B1B8
+        goto L_B187;    // $B1BC
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B1BF
+// (body @ $B1C4)
+
+word sub_B1BF(word arg1, word arg2) {
+    *(byte*)(fp - 5) = 0;    // $B1C5
+    local11 = sub_9857(*(byte*)&arg1, *(byte*)&arg2);    // $B1D4
+    *(byte*)&local10 = sub_996C(local11);    // $B1DA
+    *(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) = (*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) | 32);    // $B1F2
+    sub_F412(2, 238, 0xAED5, *(byte*)&arg1, *(byte*)&arg2);    // $B202
+    if (local11) {    // $B207
+    *(byte*)(fp - 5) = sub_8314(local11, 1);    // $B210
+    *(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) = (*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) & 127);    // $B228
+    }
+L_B229:
+    return *(byte*)(fp - 5);    // $B22C
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B22D
+// (body @ $B232)
+
+word sub_B22D(word arg1, word arg2, word arg3) {
+    local11 = sub_9857(*(byte*)&arg1, *(byte*)&arg2);    // $B23E
+    if (sub_9225(mem_7D2C)) {    // $B246
+    } else {
+    if (!(sub_9225(local11))) goto L_B26D;    // $B25C
+    goto L_B270;    // $B26A
+L_B26D:
+    }
+L_B270:
+    *(byte*)(fp - 3) = (*(byte*)&arg3 ? 2 : 255);    // $B270
+    return sub_F412(2, 244, 0xA404, *(byte*)(fp - 3));    // $B282
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B283
+// (body @ $B288)
+
+word sub_B283(word arg1) {
+    local11 = *(word*)(*(word*)(((sub_996C(arg1) * 9) + 0x7BF5)));    // $B295
+    sub_F412(2, 244, 0xA5AA);    // $B29D
+    draw_fmt(0xBDB6, draw_entity_name(local11, 1));    // $B2AB
+    return prompt_confirm();    // $B2B2
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B2B3
+// (body @ $B2B8)
+
+word sub_B2B3(void) {
+    *(byte*)(fp - 5) = 0;    // $B2B9
+    *(byte*)&local9 = 0;    // $B2BD
+L_B2C0:
+    *(byte*)(fp - 7) = 1;    // $B2C1
+L_B2C4:
+    mem_7D2A = 0;    // $B2C5
+    *(byte*)(fp - 1) = sub_F412(2, 234, 0xA028, 1, 0, *(byte*)(fp - 7), 0);    // $B2DA
+    *(byte*)(fp - 7) = 0;    // $B2DE
+    if ((!((*(byte*)(fp - 1) != 49)))) return (*(byte*)(fp - 1) == 49);    // $B2E7
+    *(byte*)&local11 = mem_7D1A;    // $B2EE
+    *(byte*)(fp - 3) = mem_7D1B;    // $B2F4
+    if (!(sub_95FF(&local11, (fp - 3), (*(byte*)(fp - 1) - 1)))) goto L_B2C4;    // $B308
+    *(word*)(fp - 9) = sub_9857(*(byte*)&local11, *(byte*)(fp - 3));    // $B317
+    mem_7D2A = *(word*)(fp - 9);    // $B31B
+    if (!(*(word*)(fp - 9))) goto L_B35C;    // $B320
+    if (!(sub_92FB(mem_7D2C, *(word*)(fp - 9)))) goto L_B35C;    // $B32C
+    if (!(sub_898F(mem_7D2C, *(word*)(fp - 9)))) goto L_B2C4;    // $B338
+    if (!(sub_B283(*(word*)(fp - 9)))) goto L_B2C0;    // $B341
+    *(byte*)&local9 = 1;    // $B345
+L_B35C:
+    sub_F412(2, 235, 0xABAF, sub_996C(mem_7D2C), 1);    // $B358
+    if ((mem_7D0C == 3)) {    // $B361
+    mem_7F63 = 1;    // $B365
+    *(byte*)&local10 = sub_F412(2, 233, 0xB8B3, *(byte*)&local11, *(byte*)(fp - 3));    // $B37B
+    if (sub_F412(2, 233, 0xB8B3, *(byte*)&local11, *(byte*)(fp - 3))) {    // $B37E
+    *(byte*)(fp - 5) = sub_B1BF(*(byte*)&local11, *(byte*)(fp - 3));    // $B38D
+    }
+L_B390:
+    if (*(byte*)(fp - 5)) goto L_B3AC;    // $B393
+    if (mem_7F62) goto L_B3AC;    // $B399
+L_B3AC:
+    sub_B22D(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local10);    // $B3A8
+    mem_7F62 = 0;    // $B3AD
+    sub_89D8(sub_996C(mem_7D2C), sub_996C(*(word*)(fp - 9)), *(byte*)&local9);    // $B3C3
+    *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) = (*(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) & 127);    // $B3DC
+    mem_7D1D = 1;    // $B3DE
+    return 1;    // $B3E1
+    }
+L_B3E2:
+    if (!(sub_B0F8(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)(fp - 1), *(byte*)&local9))) goto L_B2C4;    // $B3F6
+    return sub_B0F8(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)(fp - 1), *(byte*)&local9);    // $B3F9
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B3FA
+// (body @ $B3FF)
+
+word sub_B3FA(void) {
+    sub_F412(2, 244, 0xA5AA);    // $B406
+    set_cursor_in_window(1, 1);    // $B40C
+    read_button_p0(0xBDCC);    // $B413
+    *(byte*)(fp - 1) = menu_grid_select_in_window(0xBE03, 4, 0, 1, 0, 1, 4, 1);    // $B425
+    switch (*(byte*)(fp - 1)) {    // $B42B
+        case 65535: goto L_B43E;    // $B42B
+        case 0: goto L_B464;    // $B42B
+        case 1: goto L_B43F;    // $B42B
+        case 2: goto L_B43F;    // $B42B
+        case 3: goto L_B43F;    // $B42B
+        case 4: goto L_B43F;    // $B42B
+        default: goto L_B464;    // $B42B
+    }    // $B42B
+L_B43E:
+    return *(byte*)(fp - 1);    // $B43E
+L_B43F:
+    if (!((*(byte*)(fp - 1) == 1))) goto L_B44B;    // $B444
+    goto L_B454;    // $B448
+L_B44B:
+    if (!((*(byte*)(fp - 1) == 2))) goto L_B457;    // $B450
+L_B454:
+    *(byte*)(fp - 1) = 1;    // $B454
+L_B457:
+    mem_7D0C = *(byte*)(fp - 1);    // $B45A
+    sub_B2B3();    // $B45D
+    mem_7D2A = 0;    // $B461
+L_B464:
+    return 0;    // $B464
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B465
+// (body @ $B46A)
+
+word sub_B465(void) {
+    return sub_BA21();    // $B46D
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B46E
+// (body @ $B473)
+
+word sub_B46E(void) {
+    return (*(*(word*)(((mem_7D09 << 1) + 0xBE04))))();    // $B47D
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B47E
+// (body @ $B483)
+
+word sub_B47E(word arg1) {
+    *(byte*)&local11 = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B489
+    *(byte*)(fp - 3) = (*(byte*)((arg1 + 18)) & 15);    // $B492
+    if (!(!((*(byte*)((arg1 + 2)) & 64)))) return 1;    // $B49B
+    sub_99AF(arg1);    // $B4A1
+    *(byte*)(fp - 1) = sub_8FAE(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local11, *(byte*)(fp - 3));    // $B4B9
+    *(word*)(fp - 5) = (((((unsigned)((((*(byte*)((arg1 + 17)) * 10) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->loyalty / (unsigned)100)) / (unsigned)(*(byte*)(fp - 1) + 2)) + ((get_entity_namefield_word(arg1, 1) == 163) ? 20 : 0)) + (is_list_head(arg1) ? 20 : 0)) + sub_D7C5(10));    // $B50E
+    return (((unsigned)sub_D7C5(100) < (unsigned)sub_F34C(*(word*)(fp - 5), 100)) ? 1 : 0);    // $B529
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B52A
+// (body @ $B52F)
+
+word sub_B52A(word arg1, word arg2) {
+    *(word*)(arg1) = 0;    // $B531
+    *(byte*)&local11 = sub_996C(arg2);    // $B537
+    return sub_F412(2, 238, 0xB4A5, arg1, *(byte*)&local11);    // $B54A
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B54B
+// (body @ $B550)
+
+word sub_B54B(word arg1, word arg2, word arg3) {
+    sub_F412(2, 238, 0xB014, 0);    // $B558
+    *(byte*)(fp - 5) = (*(byte*)&arg3 != 255);    // $B563
+    if (sub_B47E(arg1)) {    // $B56B
+    local11 = (((arg2 - 1) * 25) + 0x73F4);    // $B577
+    if (!(*(byte*)(fp - 5))) goto L_B596;    // $B57B
+    sub_8BF4(arg1, *(byte*)&arg3);    // $B583
+    sub_F412(2, 238, 0xB54A, arg1);    // $B58F
+    goto L_B599;    // $B593
+L_B596:
+    *(word*)(arg1) = 0;    // $B598
+L_B599:
+    if (((*(byte*)((local11 + 15)) != 255) ? 1 : 0)) goto L_B5B4;    // $B5A8
+    arg1->loyalty = ((unsigned)arg1->loyalty / (unsigned)100);    // $B5B3
+L_B5B4:
+    phi_ret_b604 = sub_F412(2, 224, 0xAA33, local11, arg1);    // $B5C1
+    } else {
+    if (!(*(byte*)(fp - 5))) goto L_B5E7;    // $B5C7
+    local10 = ((*(byte*)&arg3 & 3) ? mem_7C0B : mem_7BF9);    // $B5DB
+    sub_8CB8(arg1, local10, 0, 0);    // $B5E0
+    goto L_B5FD;    // $B5E4
+L_B5E7:
+    local10 = (mem_7D0B ? mem_7C0B : mem_7BF9);    // $B5F6
+L_B5FD:
+    sub_B52A(arg1, local10);    // $B5F9
+    phi_ret_b604 = sub_8D5B(arg1, local10, 0);    // $B600
+    }
+L_B604:
+    return phi_ret_b604;    // $B604
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B605
+// (body @ $B60A)
+
+word sub_B605(word arg1) {
+    *(word*)(fp - 5) = *(word*)(((sub_996C(arg1) * 9) + 0x7BF7));    // $B616
+    *(byte*)(fp - 1) = 0;    // $B619
+    *(word*)(fp - 7) = 0x7BE1;    // $B61F
+    while (*(word*)(*(word*)(fp - 7))) {    // $B65D
+        if ((*(word*)(*(word*)(fp - 7)) == *(word*)(fp - 5))) goto L_B642;    // $B62A
+        if ((sub_D8A3(arg1) == sub_D8A3(*(word*)((*(word*)(*(word*)(fp - 7)) + 2))))) {    // $B63F
+L_B642:
+        return (((unsigned)(*(word*)(*(word*)(fp - 7)) - 0x73F4) / (unsigned)25) + 1);    // $B64D
+        }
+L_B64E:
+        *(word*)(fp - 7) = (*(word*)(fp - 7) + 2);    // $B651
+        *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $B659
+    }
+    while (((unsigned)*(byte*)(fp - 3) < (unsigned)*(byte*)(fp - 1))) {    // $B694
+        *(byte*)&local11 = sub_D7C5(*(byte*)(fp - 1));    // $B66F
+        *(word*)(*(word*)(fp - 7)) = *(word*)(((*(byte*)&local11 << 1) + 0x7BE1));    // $B67D
+        if (!(!(*(word*)(*(word*)(fp - 7))))) return (((unsigned)(*(word*)(*(word*)(fp - 7)) - 0x73F4) / (unsigned)25) + 1);    // $B681
+        *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $B694
+    }
+    return ((unsigned)*(byte*)(fp - 3) < (unsigned)*(byte*)(fp - 1));    // $B6A3
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B6A4
+// (body @ $B6A9)
+
+word sub_B6A4(void) {
+    return ?;    // $B6A9
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B6AA
+// (body @ $B6AF)
+
+word sub_B6AA(word arg1, word arg2, word arg3) {
+    if (mem_7920) goto L_B740;    // $B6B2
+    sub_F412(2, 224, 0xAB6F, 6, 8, 0);    // $B6BF
+    *(byte*)(fp - 3) = ((unsigned)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF7)) - 0x73F4) / (unsigned)25);    // $B6D4
+    read_button_p0(draw_entity_name(arg2, 0));    // $B6DE
+    read_button_p0(0xBE0C);    // $B6E5
+    phi_val_b73a = 0x7BE1;    // $B6EC
+    while (*(word*)(local11)) {    // $B73A
+        *(byte*)&local10 = ((unsigned)(*(word*)(local11) - 0x73F4) / (unsigned)25);    // $B6F8
+        draw_fmt(0xBE1F, (*(byte*)&local10 + 1));    // $B703
+        if ((*(byte*)(fp - 3) == *(byte*)&local10)) {    // $B710
+        phi_b734_0 = 0xBE27;    // $B716
+        } else {
+        if (!((sub_D8BA(*(word*)(local11)) ? 0 : 1))) goto L_B731;    // $B728
+        phi_b734_0 = 0xBE35;    // $B72E
+        goto L_B734;    // $B72E
+L_B731:
+        phi_b734_0 = 0xBE44;    // $B731
+        }
+L_B734:
+        read_button_p0(phi_b734_0);    // $B734
+        phi_val_b73a = (local11 + 2);    // $B739
+        local11 = phi_val_b73a;    // $B73A
+    }
+L_B740:
+    local11 = 0x7BE1;    // $B743
+    *(byte*)(fp - 7) = 0;    // $B745
+    while (*(word*)(local11)) {    // $B758
+        local11 = (local11 + 2);    // $B74D
+        *(byte*)(fp - 7) = (*(byte*)(fp - 7) + 1);    // $B754
+    }
+    local7 = menu_grid_select_in_window(0xBE54, *(byte*)(fp - 7), 1, 4, 0, 1, *(byte*)(fp - 7), *(byte*)&arg3);    // $B774
+    if (((local7 == 1))) return -1;    // $B779
+    *(byte*)&local8 = (((unsigned)(*(word*)((((local7 - 1) << 1) + 0x7BE1)) - 0x73F4) / (unsigned)25) + 1);    // $B78F
+    return *(byte*)&local8;    // $B795
+        }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B796
+// (body @ $B79B)
+
+word sub_B796(word arg1) {
+    phi_val_b7b4 = 0x7BE1;    // $B79E
+    while (*(word*)(local11)) {    // $B7B4
+        if ((!(((((unsigned)(*(word*)(local11) - 0x73F4) / (unsigned)25) + 1) != arg1)))) return 0;    // $B7AD
+        phi_val_b7b4 = (local11 + 2);    // $B7B3
+        local11 = phi_val_b7b4;    // $B7B4
+    }
+    return 1;    // $B7BB
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B7BC
+// (body @ $B7C1)
+
+word sub_B7BC(word arg1, word arg2, word arg3) {
+    phi_val_b846 = arg1;    // $B7C2
+    goto L_B846;    // $B7C2
+L_B7C5:
+    mem_7D1A = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B7CB
+    mem_7D1B = (*(byte*)((arg1 + 18)) & 15);    // $B7D4
+    sub_F412(2, 224, 0xABFD);    // $B7DE
+L_B7EE:
+    sub_F412(2, 238, 0xB014, 0);    // $B7EA
+    local10 = sub_B6AA(*(byte*)&arg2, arg1, 1);    // $B7F8
+    if ((arg1 == mem_7D2C)) {    // $B7FE
+    if ((local10 == 1)) {    // $B805
+    sub_F412(2, 238, 0xB014, 1);    // $B810
+    return 0;    // $B815
+    }
+    }
+L_B816:
+    if (sub_B796(local10)) goto L_B7EE;    // $B81B
+    sub_F412(2, 224, 0xABFD);    // $B825
+    sub_F412(2, 238, 0xB014, 1);    // $B831
+    sub_B54B(arg1, local10, *(byte*)&arg3);    // $B83B
+    arg1 = local11;    // $B840
+    if (local11) {    // $B842
+    phi_val_b846 = local11;    // $B845
+L_B846:
+    local11 = *(word*)(phi_val_b846);    // $B847
+    }
+L_B848:
+    if (arg1) goto L_B7C5;    // $B849
+    return 1;    // $B84D
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B84E
+// (body @ $B853)
+
+word sub_B84E(void) {
+    local10 = mem_7D2C;    // $B856
+    *(byte*)(fp - 1) = sub_F412(2, 244, 0xA82B, local10);    // $B863
+    *(byte*)&local11 = sub_996C(local10);    // $B86B
+    if (!(!(sub_8EAC(local10)))) return sub_8F4C(0xBE55);    // $B873
+    if (sub_F412(2, 238, 0xAD12, local10)) {    // $B88A
+    sub_F412(2, 244, 0xA5AA);    // $B894
+    read_button_p0(0xBE61);    // $B89B
+    phi_ret_b8d9 = prompt_confirm();    // $B8A2
+    if (phi_ret_b8d9) {    // $B8A2
+    phi_ret_b8d9 = sub_B7BC(local10, *(byte*)&local11, *(byte*)(fp - 1));    // $B8B2
+    if (phi_ret_b8d9) {    // $B8B2
+    mem_7D1D = 1;    // $B8B6
+    phi_ret_b8d9 = sub_8BE2(((*(byte*)(fp - 1) & 1) ? 1 : 0), ((*(byte*)(fp - 1) & 1) ? 2 : 6));    // $B8D5
+    }
+    }
+L_B8D9:
+    return phi_ret_b8d9;    // $B8D9
+    }
+L_B8DA:
+    sub_F412(2, 224, 0xABFD);    // $B8E1
+L_B8F1:
+    sub_F412(2, 238, 0xB014, 0);    // $B8ED
+    local9 = sub_B6AA(*(byte*)&local11, local10, 1);    // $B8FB
+    if ((local9 == 1)) goto L_B927;    // $B900
+    if (sub_B796(local9)) goto L_B8F1;    // $B908
+    mem_7D1D = 1;    // $B90C
+    sub_F412(2, 224, 0xABFD);    // $B916
+    sub_B54B(local10, local9, *(byte*)(fp - 1));    // $B920
+    goto L_B932;    // $B924
+L_B927:
+L_B932:
+    sub_F412(2, 224, 0xABFD);    // $B92E
+    return sub_F412(2, 238, 0xB014, 1);    // $B93E
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B93F
+// (body @ $B944)
+
+word sub_B93F(word arg1, word arg2, word arg3) {
+    if (!(arg1)) return arg1;    // $B945
+    if ((*(byte*)&arg3 & 128)) {    // $B950
+    } else {
+    }
+L_B965:
+    *(byte*)(fp - 3) = sub_F412(2, 244, 0xA82B, arg1);    // $B965
+    *(byte*)&arg3 = (*(byte*)&arg3 & 127);    // $B96F
+    goto L_BA1C;    // $B972
+L_B975:
+    local11 = *(word*)(arg1);    // $B977
+    if (sub_8EAC(arg1)) goto L_BA0A;    // $B97D
+    if (sub_9225(arg1)) {    // $B985
+    if (*(byte*)(((*(byte*)&arg3 * 9) + 0x7BFD))) goto L_B9F5;    // $B992
+    sub_F412(2, 224, 0xABFD);    // $B99C
+L_B9AC:
+    sub_F412(2, 238, 0xB014, 0);    // $B9A8
+    mem_7D1A = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B9B2
+    mem_7D1B = (*(byte*)((arg1 + 18)) & 15);    // $B9BB
+    *(word*)(fp - 5) = sub_B6AA(*(byte*)&arg3, arg1, 0);    // $B9C8
+    if (!((*(word*)(fp - 5) != 1))) goto L_B9AC;    // $B9CF
+    if (sub_B796(*(word*)(fp - 5))) goto L_B9AC;    // $B9D8
+    sub_F412(2, 224, 0xABFD);    // $B9E2
+    sub_F412(2, 238, 0xB014, 1);    // $B9EE
+    } else {
+    *(word*)(fp - 5) = sub_B605(arg1);    // $B9FA
+    }
+L_B9FC:
+    sub_B54B(arg1, *(word*)(fp - 5), *(byte*)(fp - 3));    // $BA03
+    goto L_BA1A;    // $BA07
+L_BA0A:
+L_BA1A:
+    sub_F412(2, 238, 0xB4A5, arg1, *(byte*)&arg2);    // $BA16
+    arg1 = local11;    // $BA1B
+L_BA1C:
+    if (arg1) goto L_B975;    // $BA1D
+    return arg1;    // $BA20
+    }
+    }
+}
+
+// Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $BA21
+// (body @ $BA26)
+
+word sub_BA21(void) {
+    *(word*)(fp - 15) = 0x7C19;    // $BA29
+    *(byte*)&local7 = ((mem_7D0B == 1) ? 0 : 2);    // $BA38
+    *(byte*)(fp - 9) = ((mem_7D0B == 1) ? 2 : 0);    // $BA48
+    goto L_BB61;    // $BA4C
+L_BA4F:
+    *(byte*)&local6 = *(byte*)(((((((unsigned)*(byte*)&local7 >> 1) << 1) * 3) + *(byte*)(fp - 13)) + 0x7D1E));    // $BA62
+    if (!(((unsigned)*(byte*)&local6 < (unsigned)4))) goto L_BB5D;    // $BA6A
+    local11 = ((*(byte*)&local6 * 9) + 0x7BF5);    // $BA76
+    if (!(*(word*)((local11 + 4)))) goto L_BA92;    // $BA7A
+    sub_B93F(*(word*)((local11 + 4)), *(byte*)(fp - 9), *(byte*)&local6);    // $BA89
+    *(word*)((local11 + 4)) = 0;    // $BA91
+L_BA92:
+    if (!(((*(byte*)&local6 & 1) == 1))) goto L_BADB;    // $BA99
+    if (!(((unsigned)mem_7D1C >= (unsigned)*(byte*)(((((unsigned)*(byte*)&local6 >> 1) + *(word*)(fp - 15)) + 18))))) goto L_BADB;    // $BAAD
+    sub_B93F(*(word*)((((((unsigned)*(byte*)&local6 >> 1) << 1) + *(word*)(fp - 15)) + 14)), *(byte*)(fp - 9), (*(byte*)&local6 + 128));    // $BAC7
+    *(word*)((((((unsigned)*(byte*)&local6 >> 1) << 1) + *(word*)(fp - 15)) + 14)) = 0;    // $BAD7
+    goto L_BB5D;    // $BAD8
+L_BADB:
+    if ((*(byte*)&local6 & 1)) goto L_BB5D;    // $BAE0
+    goto L_BB52;    // $BAE4
+L_BAE7:
+    if (!(*(word*)(((((((unsigned)*(byte*)&local6 >> 1) * 12) + (*(byte*)(fp - 11) << 1)) + *(word*)(fp - 15)) + 44)))) goto L_BB4E;    // $BAFB
+    sub_B93F(*(word*)(((((((unsigned)*(byte*)&local6 >> 1) * 12) + (*(byte*)(fp - 11) << 1)) + *(word*)(fp - 15)) + 44)), *(byte*)(fp - 9), (*(byte*)&local6 + 128));    // $BB1E
+    *(word*)(((((((unsigned)*(byte*)&local6 >> 1) * 12) + (*(byte*)(fp - 11) << 1)) + *(word*)(fp - 15)) + 20)) = 0;    // $BB37
+    *(word*)(((((((unsigned)*(byte*)&local6 >> 1) * 12) + (*(byte*)(fp - 11) << 1)) + *(word*)(fp - 15)) + 44)) = 0;    // $BB4D
+L_BB4E:
+L_BB52:
+    *(byte*)(fp - 11) = (*(byte*)(fp - 11) + 1);    // $BB52
+    if (((unsigned)*(byte*)(fp - 11) < (unsigned)6)) goto L_BAE7;    // $BB5A
+L_BB5D:
+L_BB61:
+    *(byte*)(fp - 13) = (*(byte*)(fp - 13) + 1);    // $BB61
+    if (((unsigned)*(byte*)(fp - 13) < (unsigned)3)) goto L_BA4F;    // $BB69
+    return ((unsigned)*(byte*)(fp - 13) < (unsigned)3);    // $BB6C
+}
