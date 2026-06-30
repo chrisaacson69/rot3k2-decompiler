@@ -314,7 +314,7 @@ word load_battle_terrain(void) {
         local10 = (local10 - 1);    // $A699
         local9 = (local9 - 1);    // $A69D
     }
-    return sub_F395(0x7DF4, 156, 0);    // $A6B3
+    return memset(0x7DF4, 156, 0);    // $A6B3
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A6B4
@@ -322,7 +322,7 @@ word load_battle_terrain(void) {
 // (body @ $A6B9)
 
 word build_grid_flags(void) {
-    sub_F3B8(0x7DF4, (fp - 78), 78);    // $A6C2
+    memcpy3(0x7DF4, (fp - 78), 78);    // $A6C2
     *(word*)(fp - 80) = 0x7DF4;    // $A6C9
     goto L_A73D;    // $A6CC
 L_A6CF:
@@ -374,9 +374,9 @@ word load_battle_full(word arg1, word arg2) {
     *(byte*)(fp - 1) = vm_syscall(4, 1);    // $A76D
     vm_syscall(3, 1, 0);    // $A773
     *(word*)(fp - 3) = ((((unsigned)(mem_7BF2 - 0x73F4) / (unsigned)25) * 185) + 0x8004);    // $A789
-    sub_F3B8(*(word*)(fp - 3), 0x7BF5, 36);    // $A792
-    sub_F3B8((*(word*)(fp - 3) + 36), 0x7C19, 71);    // $A7A0
-    sub_F3B8((*(word*)(fp - 3) + 107), 0x7DF4, 78);    // $A7AE
+    memcpy3(*(word*)(fp - 3), 0x7BF5, 36);    // $A792
+    memcpy3((*(word*)(fp - 3) + 36), 0x7C19, 71);    // $A7A0
+    memcpy3((*(word*)(fp - 3) + 107), 0x7DF4, 78);    // $A7AE
     vm_syscall(3, 1, *(byte*)(fp - 1));    // $A7B8
     build_grid_flags();    // $A7BC
     mem_7C19 = (mem_7C19 + *(word*)((mem_7BF2 + 8)));    // $A7C9
@@ -464,7 +464,7 @@ word scale_troops_x100(word arg1) {
 word setup_defender_side(void) {
     *(word*)(fp - 3) = 0x7BF5;    // $A8EB
     clear_units_grid_pos(*(word*)((*(word*)((*(word*)(fp - 3) + 2)) + 2)));    // $A8F4
-    if (is_province_flag_set(sub_D8A3(*(word*)((*(word*)((*(word*)(fp - 3) + 2)) + 2))))) {    // $A908
+    if (is_province_flag_set(get_officer_liege(*(word*)((*(word*)((*(word*)(fp - 3) + 2)) + 2))))) {    // $A908
     if (*(byte*)((*(word*)(fp - 3) + 8))) goto L_A964;    // $A90F
     do {    // $A912
         *(word*)(fp - 5) = mem_782F;    // $A915
@@ -596,14 +596,14 @@ L_AB10:
     *(byte*)&local11 = get_officer_skill_244(mem_7BF2, *(byte*)(fp - 3));    // $AB22
     if (!((get_officer_skill_244(mem_7BF2, *(byte*)(fp - 3)) != 255))) goto L_AB7C;    // $AB29
     *(word*)(fp - 5) = ((*(byte*)&local11 * 25) + 0x73F4);    // $AB36
-    if (!((sub_D8BA(*(word*)(fp - 5)) == arg1))) goto L_AB62;    // $AB40
+    if (!((get_province_owner(*(word*)(fp - 5)) == arg1))) goto L_AB62;    // $AB40
     if (!(((*(byte*)((*(word*)(fp - 5) + 15)) != 255) ? 1 : 0))) goto L_AB5F;    // $AB53
     if (!(*(byte*)(fp - 1))) goto L_AB7C;    // $AB59
     return *(word*)(fp - 5);    // $AB5E
 L_AB5F:
     return *(word*)(fp - 5);    // $AB61
 L_AB62:
-    if (!((sub_D8BA(*(word*)(fp - 5)) ? 0 : 1))) goto L_AB7C;    // $AB70
+    if (!((get_province_owner(*(word*)(fp - 5)) ? 0 : 1))) goto L_AB7C;    // $AB70
     if (!(!(*(byte*)(fp - 1)))) return *(word*)(fp - 5);    // $AB76
 L_AB80:
     *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $AB80
@@ -633,7 +633,7 @@ L_ABA9:
     if (!(*(word*)(((((unsigned)*(byte*)(fp - 1) >> 1) << 1) + 0x7C27)))) goto L_AC87;    // $AC11
     local6 = *(word*)((*(word*)((local9 + 2)) + 2));    // $AC19
     if (!(*(word*)((*(word*)((local9 + 2)) + 2)))) goto L_AC61;    // $AC1A
-    if (!((sub_D8A3(local8) == sub_D8A3(local6)))) goto L_AC31;    // $AC2A
+    if (!((get_officer_liege(local8) == get_officer_liege(local6)))) goto L_AC31;    // $AC2A
     phi_ac4f_0 = local6;    // $AC2E
     goto L_AC4F;    // $AC2E
 L_AC31:
@@ -710,7 +710,7 @@ L_AD14:
     check_commanders_alive(1);    // $AD18
 L_AD1F:
     process_coop_links();    // $AD1C
-    sub_E1F2();    // $AD1F
+    clear_render_state();    // $AD1F
     call_in_bank(2, 238, 0xAF7D, 1);    // $AD2A
     load_palette_set(1);    // $AD2F
     clear_grid_sprites();    // $AD33
@@ -818,7 +818,7 @@ word ai_should_coordinate_attack(word arg1, word arg2) {
     call_in_bank(2, 244, 0xA31A, (*(byte*)&arg2 ? 0 : 2), 0);    // $AF14
     *(byte*)&local7 = *(byte*)((*(word*)(((*(byte*)&arg2 * 9) + 0x7BF9)) + 18));    // $AF29
     if (mem_7F5F) {    // $AF2F
-    if ((!(((unsigned)*(byte*)(fp - 11) >= (unsigned)sub_F34C(*(byte*)(fp - 9), sub_F34C(*(byte*)&local6, 4)))))) return 1;    // $AF4A
+    if ((!(((unsigned)*(byte*)(fp - 11) >= (unsigned)min16(*(byte*)(fp - 9), min16(*(byte*)&local6, 4)))))) return 1;    // $AF4A
     if (((unsigned)*(byte*)&local6 > (unsigned)*(byte*)(fp - 9))) {    // $AF58
     // ext_op ext_op_F54D
     // TODO: UNK
@@ -1054,7 +1054,7 @@ L_B4A2:
     sub_95FF((fp - 3), &local10, *(byte*)&local7);    // $B522
     mem_7D14 = *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7D58));    // $B536
     mem_7D13 = *(byte*)((((*(byte*)(fp - 9) * 13) + *(byte*)&local8) + 0x7D58));    // $B549
-    *(byte*)(fp - 5) = (sub_D7C5(10) + 1);    // $B552
+    *(byte*)(fp - 5) = (vm_rng_mod(10) + 1);    // $B552
     call_in_bank(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $B564
     call_in_bank(2, 244, 0xA5AA);    // $B56F
     draw_combat_matchup(local4, mem_7D2A);    // $B57E
@@ -1086,7 +1086,7 @@ L_B685:
     if ((*(byte*)((((*(byte*)&local10 * 13) + *(byte*)(fp - 3)) + 0x7D58)) == 3)) goto L_B713;    // $B6A6
     if ((*(byte*)((((*(byte*)&local10 * 13) + *(byte*)(fp - 3)) + 0x7DF4)) & 32)) goto L_B713;    // $B6BC
     if ((*(byte*)((((*(byte*)&local10 * 13) + *(byte*)(fp - 3)) + 0x7DF4)) & 15)) goto L_B713;    // $B6D1
-    if (!((((unsigned)sub_D7C5(100) < (unsigned)*(byte*)((local4 + 5))) ? 1 : 0))) goto L_B713;    // $B6E8
+    if (!((((unsigned)vm_rng_mod(100) < (unsigned)*(byte*)((local4 + 5))) ? 1 : 0))) goto L_B713;    // $B6E8
     *(byte*)((local4 + 18)) = ((*(byte*)(fp - 3) << 4) | *(byte*)&local10);    // $B6FA
     move_unit_grid_flags(*(byte*)&local8, *(byte*)(fp - 9), *(byte*)(fp - 3), *(byte*)&local10);    // $B70B
     *(byte*)&local5 = 1;    // $B710
@@ -1121,7 +1121,7 @@ word build_ally_general_list(word arg1) {
     *(byte*)&local10 = 0;    // $B79B
     phi_val_b7d4 = 0x7BE1;    // $B7A1
     while (*(word*)(local11)) {    // $B7D4
-        if ((sub_D8A3(*(word*)((local9 + 4))) == sub_D8A3(*(word*)((*(word*)(local11) + 2))))) {    // $B7B8
+        if ((get_officer_liege(*(word*)((local9 + 4))) == get_officer_liege(*(word*)((*(word*)(local11) + 2))))) {    // $B7B8
         *(word*)(((*(byte*)&local10 << 1) + 0x7D30)) = *(word*)(local11);    // $B7C6
         *(byte*)&local10 = (*(byte*)&local10 + 1);    // $B7CB
         *(byte*)(fp - 3) = 1;    // $B7CF

@@ -163,7 +163,7 @@ VM bytecode disassembly
   $A112  D3                         BYTE_DEREF
   $A113  8F 14                      BYTE_ADD_imm1          +20
   $A115  B3                         PUSHL
-  $A116  E9 4C F3 04                CALL_abs_imm1          $F34C {native}, $04
+  $A116  E9 4C F3 04                CALL_abs_imm1          $F34C (min16) {native}, $04
   $A11A  D6 1F A1                   JUMP_abs               $A11F
  >$A11D  89 59                      BYTE_LOADL_imm1        +89
  >$A11F  A2 F8 FF                   BYTE_STORE_far         $FFF8
@@ -174,7 +174,7 @@ VM bytecode disassembly
   $A12C  B3                         PUSHL
   $A12D  A0 F8 FF                   BYTE_LOADL_far         $FFF8
   $A130  B3                         PUSHL
-  $A131  E9 6C F3 04                CALL_abs_imm1          $F36C {native}, $04
+  $A131  E9 6C F3 04                CALL_abs_imm1          $F36C (max16) {native}, $04
   $A135  B3                         PUSHL
   $A136  0B                         LOADL_quick   ; inline operand = 11
   $A137  75                         ADD_qimm   ; inline operand = 5
@@ -434,7 +434,7 @@ VM bytecode disassembly
   $A349  8D 2C                      BYTE_PUSH_imm1         +44
   $A34B  8E 45 01                   PUSH_imm2              $0145
   $A34E  3A                         PUSH_quick   ; inline operand = 10
-  $A34F  E9 95 F3 06                CALL_abs_imm1          $F395 {native}, $06
+  $A34F  E9 95 F3 06                CALL_abs_imm1          $F395 (memset) {native}, $06
   $A353  8E EB 00                   PUSH_imm2              $00EB
   $A356  3A                         PUSH_quick   ; inline operand = 10
   $A357  3B                         PUSH_quick   ; inline operand = 11
@@ -568,7 +568,7 @@ VM bytecode disassembly
   $A450  C8                         UCMPGT
   $A451  D8 9B A4                   JUMPF_abs              $A49B
   $A454  8D 64                      BYTE_PUSH_imm1         +100
-  $A456  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $A456  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $A45A  8B 32                      BYTE_LOADR_imm1        +50
   $A45C  C6                         UCMPLT
   $A45D  D8 64 A4                   JUMPF_abs              $A464
@@ -946,7 +946,7 @@ VM bytecode disassembly
   $A762  D6 68 A7                   JUMP_abs               $A768
  >$A765  A0 0D 00                   BYTE_LOADL_far         $000D
  >$A768  B3                         PUSHL
-  $A769  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $A769  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $A76D  A2 FE FF                   BYTE_STORE_far         $FFFE
   $A770  A0 FF FF                   BYTE_LOADL_far         $FFFF
   $A773  8C 02 7D                   LOADR_imm2             $7D02
@@ -1040,13 +1040,13 @@ VM bytecode disassembly
   $A826  B3                         PUSHL
   $A827  A5 02 7D                   BYTE_LOADL_abs         $7D02
   $A82A  B3                         PUSHL
-  $A82B  E9 4C F3 04                CALL_abs_imm1          $F34C {native}, $04
+  $A82B  E9 4C F3 04                CALL_abs_imm1          $F34C (min16) {native}, $04
   $A82F  B3                         PUSHL
   $A830  A5 03 7D                   BYTE_LOADL_abs         $7D03
   $A833  B3                         PUSHL
   $A834  A5 02 7D                   BYTE_LOADL_abs         $7D02
   $A837  B3                         PUSHL
-  $A838  E9 6C F3 04                CALL_abs_imm1          $F36C {native}, $04
+  $A838  E9 6C F3 04                CALL_abs_imm1          $F36C (max16) {native}, $04
   $A83C  B4                         POPR
   $A83D  BC                         SUB
   $A83E  A2 F9 FF                   BYTE_STORE_far         $FFF9
@@ -1055,7 +1055,7 @@ VM bytecode disassembly
   $A845  55                         LOADR_qimm   ; inline operand = 5
   $A846  B8                         UDIV
   $A847  B3                         PUSHL
-  $A848  E9 6C F3 04                CALL_abs_imm1          $F36C {native}, $04
+  $A848  E9 6C F3 04                CALL_abs_imm1          $F36C (max16) {native}, $04
   $A84C  B3                         PUSHL
   $A84D  89 14                      BYTE_LOADL_imm1        +20
   $A84F  B4                         POPR
@@ -1351,7 +1351,7 @@ VM bytecode disassembly
   $AA8D  BB                         ADD
   $AA8E  D6 D1 AA                   JUMP_abs               $AAD1
  >$AA91  65                         PUSH_qimm   ; inline operand = 5
-  $AA92  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $AA92  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $AA96  75                         ADD_qimm   ; inline operand = 5
   $AA97  A2 FD FF                   BYTE_STORE_far         $FFFD
   $AA9A  A0 FD FF                   BYTE_LOADL_far         $FFFD
@@ -1930,7 +1930,7 @@ VM bytecode disassembly
   $AF03  D3                         BYTE_DEREF
   $AF04  A9 13 7D                   BYTE_STORE_abs         $7D13
   $AF07  6A                         PUSH_qimm   ; inline operand = 10
-  $AF08  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $AF08  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $AF0C  D0                         INC
   $AF0D  A2 FD FF                   BYTE_STORE_far         $FFFD
   $AF10  A5 1B 7D                   BYTE_LOADL_abs         $7D1B
@@ -2112,7 +2112,7 @@ VM bytecode disassembly
   $B05F  D3                         BYTE_DEREF
   $B060  B3                         PUSHL
   $B061  8D 64                      BYTE_PUSH_imm1         +100
-  $B063  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $B063  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $B067  B4                         POPR
   $B068  C6                         UCMPLT
   $B069  D8 70 B0                   JUMPF_abs              $B070
@@ -2643,7 +2643,7 @@ VM bytecode disassembly
   $B4B5  E9 AE 8F 08                CALL_abs_imm1          $8FAE (count_attackable_adjacent) {native}, $08
   $B4B9  A2 FF FF                   BYTE_STORE_far         $FFFF
   $B4BC  6A                         PUSH_qimm   ; inline operand = 10
-  $B4BD  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $B4BD  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $B4C1  B3                         PUSHL
   $B4C2  3C                         PUSH_quick   ; inline operand = 12
   $B4C3  E9 B3 D5 02                CALL_abs_imm1          $D5B3 (is_list_head) {bytecode}, $02
@@ -2701,10 +2701,10 @@ VM bytecode disassembly
   $B50E  85 FB                      STORE_near             $FB
   $B510  8D 64                      BYTE_PUSH_imm1         +100
   $B512  87 FB                      PUSH_near              $FB
-  $B514  E9 4C F3 04                CALL_abs_imm1          $F34C {native}, $04
+  $B514  E9 4C F3 04                CALL_abs_imm1          $F34C (min16) {native}, $04
   $B518  B3                         PUSHL
   $B519  8D 64                      BYTE_PUSH_imm1         +100
-  $B51B  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $B51B  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $B51F  B4                         POPR
   $B520  C6                         UCMPLT
   $B521  D8 28 B5                   JUMPF_abs              $B528
@@ -2850,10 +2850,10 @@ VM bytecode disassembly
   $B630  72                         ADD_qimm   ; inline operand = 2
   $B631  B0                         DEREF
   $B632  B3                         PUSHL
-  $B633  E9 A3 D8 02                CALL_abs_imm1          $D8A3 {native}, $02
+  $B633  E9 A3 D8 02                CALL_abs_imm1          $D8A3 (get_officer_liege) {native}, $02
   $B637  B3                         PUSHL
   $B638  3C                         PUSH_quick   ; inline operand = 12
-  $B639  E9 A3 D8 02                CALL_abs_imm1          $D8A3 {native}, $02
+  $B639  E9 A3 D8 02                CALL_abs_imm1          $D8A3 (get_officer_liege) {native}, $02
   $B63D  B4                         POPR
   $B63E  C0                         CMPEQ
   $B63F  D8 4E B6                   JUMPF_abs              $B64E
@@ -2880,7 +2880,7 @@ VM bytecode disassembly
   $B664  D6 94 B6                   JUMP_abs               $B694
  >$B667  A0 FF FF                   BYTE_LOADL_far         $FFFF
   $B66A  B3                         PUSHL
-  $B66B  E9 C5 D7 02                CALL_abs_imm1          $D7C5 {native}, $02
+  $B66B  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
   $B66F  A2 FE FF                   BYTE_STORE_far         $FFFE
   $B672  87 F9                      PUSH_near              $F9
   $B674  A0 FE FF                   BYTE_LOADL_far         $FFFE
@@ -2971,7 +2971,7 @@ VM bytecode disassembly
  >$B719  0B                         LOADL_quick   ; inline operand = 11
   $B71A  B0                         DEREF
   $B71B  B3                         PUSHL
-  $B71C  E9 BA D8 02                CALL_abs_imm1          $D8BA {native}, $02
+  $B71C  E9 BA D8 02                CALL_abs_imm1          $D8BA (get_province_owner) {native}, $02
   $B720  D7 27 B7                   JUMPT_abs              $B727
   $B723  41                         LOADL_qimm   ; inline operand = 1
   $B724  D6 28 B7                   JUMP_abs               $B728

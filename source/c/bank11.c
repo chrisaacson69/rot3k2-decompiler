@@ -80,14 +80,14 @@ word pick_duel_champion(word arg1, word arg2) {
 L_A107:
     local11 = phi_val_a107;    // $A107
     if (*(byte*)&arg2) {    // $A10B
-    sub_F34C((*(byte*)((local10 + 5)) + 20), 74);    // $A116
+    min16((*(byte*)((local10 + 5)) + 20), 74);    // $A116
     } else {
     }
 L_A11F:
     *(byte*)&local8 = 89;    // $A11F
     *(byte*)(fp - 7) = 0;    // $A123
     while (local11) {    // $A15F
-        if (((unsigned)*(byte*)((local11 + 5)) > (unsigned)sub_F36C(*(byte*)&local8, *(byte*)(fp - 7)))) {    // $A13B
+        if (((unsigned)*(byte*)((local11 + 5)) > (unsigned)max16(*(byte*)&local8, *(byte*)(fp - 7)))) {    // $A13B
         *(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)) = local11;    // $A14A
         *(byte*)((((unsigned)*(byte*)&arg1 >> 1) + 0x7D02)) = *(byte*)((local11 + 5));    // $A158
         *(byte*)(fp - 7) = *(byte*)((local11 + 5));    // $A159
@@ -195,7 +195,7 @@ word draw_duel_arena(void) {
     read_banked_data(2, 250, 0xB742, local11, 130);    // $A320
     read_banked_data(2, 250, 0xB74F, (local11 + 130), 65);    // $A332
     read_banked_data(2, 250, 0xB74F, (local11 + 195), 130);    // $A345
-    sub_F395(local10, 0x0145, 44);    // $A34F
+    memset(local10, 0x0145, 44);    // $A34F
     vm_syscall(8, 17, 3, 13, 25, local11, local10, 235);    // $A35F
     return vm_syscall(3, 0, 1);    // $A36A
 }
@@ -238,7 +238,7 @@ word ai_pick_duel_champion(word arg1) {
     while (local11) {    // $A49C
         if (((unsigned)get_entity_namefield_byte(local11, 2) > (unsigned)79)) {    // $A448
         if (((unsigned)*(byte*)((local11 + 5)) > (unsigned)74)) {    // $A451
-        if ((((unsigned)sub_D7C5(100) < (unsigned)50) ? 1 : 0)) {    // $A465
+        if ((((unsigned)vm_rng_mod(100) < (unsigned)50) ? 1 : 0)) {    // $A465
         if (((unsigned)get_entity_namefield_byte(local11, 2) > (unsigned)*(byte*)(fp - 3))) {    // $A474
         *(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)) = local11;    // $A483
         *(byte*)((((unsigned)*(byte*)&arg1 >> 1) + 0x7D02)) = *(byte*)((local11 + 5));    // $A491
@@ -364,7 +364,7 @@ L_A759:
 L_A765:
     phi_push_a768 = *(byte*)&arg2;    // $A765
 L_A768:
-    *(byte*)&local11 = sub_D7C5(phi_push_a768);    // $A76D
+    *(byte*)&local11 = vm_rng_mod(phi_push_a768);    // $A76D
     if (!(((unsigned)*(byte*)&local11 >= (unsigned)*(byte*)((*(byte*)(fp - 1) + 0x7D02))))) goto L_A795;    // $A77E
     if (!((*(byte*)(fp - 3) == 255))) goto L_A791;    // $A788
     goto L_A792;    // $A78E
@@ -398,8 +398,8 @@ word run_duel(void) {
     draw_duelists();    // $A80E
     *(byte*)(fp - 3) = *(byte*)((mem_7D3E + 18));    // $A817
     *(byte*)&local11 = *(byte*)((mem_7D40 + 18));    // $A820
-    *(byte*)(fp - 7) = (sub_F36C(mem_7D02, mem_7D03) - sub_F34C(mem_7D02, mem_7D03));    // $A83E
-    *(byte*)&local8 = (20 - sub_F36C(((unsigned)*(byte*)(fp - 7) / (unsigned)5), 1));    // $A851
+    *(byte*)(fp - 7) = (max16(mem_7D02, mem_7D03) - min16(mem_7D02, mem_7D03));    // $A83E
+    *(byte*)&local8 = (20 - max16(((unsigned)*(byte*)(fp - 7) / (unsigned)5), 1));    // $A851
     if (check_duel_eligible()) {    // $A857
     } else {
     if (!(((unsigned)mem_7D02 < (unsigned)mem_7D03))) goto L_A873;    // $A86B
@@ -518,7 +518,7 @@ L_AA7F:
 word apply_postduel_losses(word arg1) {
     phi_val_aad1 = ((*(byte*)&arg1 * 9) + 0x7BF9);    // $AA8E
     while (local11) {    // $AAD1
-        *(byte*)(fp - 3) = (sub_D7C5(5) + 5);    // $AA97
+        *(byte*)(fp - 3) = (vm_rng_mod(5) + 5);    // $AA97
         apply_morale_troop_loss(local11, *(byte*)(fp - 3));    // $AA9F
         // ext_op ext_op_F4EF
         // ext_op ext_op_F5A3
@@ -711,7 +711,7 @@ word resolve_charge_attack(word arg1, word arg2, word arg3, word arg4) {
     sub_95FF((fp - 1), &local11, (*(byte*)&arg4 - 1));    // $AEDD
     mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $AEF1
     mem_7D13 = *(byte*)((((*(byte*)(fp - 7) * 13) + *(byte*)&local9) + 0x7D58));    // $AF04
-    *(byte*)(fp - 3) = (sub_D7C5(10) + 1);    // $AF0D
+    *(byte*)(fp - 3) = (vm_rng_mod(10) + 1);    // $AF0D
     call_in_bank(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $AF1F
     call_in_bank(2, 244, 0xA5AA);    // $AF2A
     draw_combat_matchup(local7, arg1);    // $AF30
@@ -742,7 +742,7 @@ L_B00E:
     if ((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7D58)) == 3)) goto L_B09C;    // $B02F
     if ((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 32)) goto L_B09C;    // $B045
     if ((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 15)) goto L_B09C;    // $B05A
-    if (!((((unsigned)sub_D7C5(100) < (unsigned)*(byte*)((local7 + 5))) ? 1 : 0))) goto L_B09C;    // $B071
+    if (!((((unsigned)vm_rng_mod(100) < (unsigned)*(byte*)((local7 + 5))) ? 1 : 0))) goto L_B09C;    // $B071
     *(byte*)((local7 + 18)) = ((*(byte*)(fp - 1) << 4) | *(byte*)&local11);    // $B083
     move_unit_grid_flags(*(byte*)&local9, *(byte*)(fp - 7), *(byte*)(fp - 1), *(byte*)&local11);    // $B094
     *(byte*)&local8 = 1;    // $B099
@@ -946,8 +946,8 @@ word roll_unit_escape(word arg1) {
     if (!(!((*(byte*)((arg1 + 2)) & 64)))) return 1;    // $B49B
     sub_99AF(arg1);    // $B4A1
     *(byte*)(fp - 1) = count_attackable_adjacent(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local11, *(byte*)(fp - 3));    // $B4B9
-    *(word*)(fp - 5) = (((((unsigned)((((*(byte*)((arg1 + 17)) * 10) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->loyalty / (unsigned)100)) / (unsigned)(*(byte*)(fp - 1) + 2)) + ((get_entity_namefield_word(arg1, 1) == 163) ? 20 : 0)) + (is_list_head(arg1) ? 20 : 0)) + sub_D7C5(10));    // $B50E
-    return (((unsigned)sub_D7C5(100) < (unsigned)sub_F34C(*(word*)(fp - 5), 100)) ? 1 : 0);    // $B529
+    *(word*)(fp - 5) = (((((unsigned)((((*(byte*)((arg1 + 17)) * 10) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->loyalty / (unsigned)100)) / (unsigned)(*(byte*)(fp - 1) + 2)) + ((get_entity_namefield_word(arg1, 1) == 163) ? 20 : 0)) + (is_list_head(arg1) ? 20 : 0)) + vm_rng_mod(10));    // $B50E
+    return (((unsigned)vm_rng_mod(100) < (unsigned)min16(*(word*)(fp - 5), 100)) ? 1 : 0);    // $B529
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B52A
@@ -1006,7 +1006,7 @@ word pick_retreat_province(word arg1) {
     *(word*)(fp - 7) = 0x7BE1;    // $B61F
     while (*(word*)(*(word*)(fp - 7))) {    // $B65D
         if ((*(word*)(*(word*)(fp - 7)) == *(word*)(fp - 5))) goto L_B642;    // $B62A
-        if ((sub_D8A3(arg1) == sub_D8A3(*(word*)((*(word*)(*(word*)(fp - 7)) + 2))))) {    // $B63F
+        if ((get_officer_liege(arg1) == get_officer_liege(*(word*)((*(word*)(*(word*)(fp - 7)) + 2))))) {    // $B63F
 L_B642:
         return (((unsigned)(*(word*)(*(word*)(fp - 7)) - 0x73F4) / (unsigned)25) + 1);    // $B64D
         }
@@ -1015,7 +1015,7 @@ L_B64E:
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $B659
     }
     while (((unsigned)*(byte*)(fp - 3) < (unsigned)*(byte*)(fp - 1))) {    // $B694
-        *(byte*)&local11 = sub_D7C5(*(byte*)(fp - 1));    // $B66F
+        *(byte*)&local11 = vm_rng_mod(*(byte*)(fp - 1));    // $B66F
         *(word*)(*(word*)(fp - 7)) = *(word*)(((*(byte*)&local11 << 1) + 0x7BE1));    // $B67D
         if (!(!(*(word*)(*(word*)(fp - 7))))) return (((unsigned)(*(word*)(*(word*)(fp - 7)) - 0x73F4) / (unsigned)25) + 1);    // $B681
         *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $B694
@@ -1048,7 +1048,7 @@ word select_retreat_province(word arg1, word arg2, word arg3) {
         if ((*(byte*)(fp - 3) == *(byte*)&local10)) {    // $B710
         phi_b734_0 = 0xBE27;    // $B716
         } else {
-        if (!((sub_D8BA(*(word*)(local11)) ? 0 : 1))) goto L_B731;    // $B728
+        if (!((get_province_owner(*(word*)(local11)) ? 0 : 1))) goto L_B731;    // $B728
         phi_b734_0 = 0xBE35;    // $B72E
         goto L_B734;    // $B72E
 L_B731:

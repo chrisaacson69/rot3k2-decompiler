@@ -11,6 +11,47 @@
 "0x00" = { name = "vm_dispatch_ptr", comment = "indirect handler addr; JMP ($00) dispatch" }
 
 [prg.bank31]
+# --- bank-31 OS-kernel BYTECODE subs ($E000-$E4D0 region, decompiled w/ $A000-base labels) ---
+"0xE003" = { name = "os_init_bridge", comment = "bank-31 boot bridge: two banked calls" }
+"0xE00F" = { name = "restore_after_battle", comment = "if mem_7BF4==255 skip; else set mem_785D=4 (screen state after battle/mode)" }
+"0xE037" = { name = "os_enter_mode_242", comment = "set mem_7C60=254, syscall(2,1,242) mode switch" }
+"0xE04C" = { name = "call_e00f_vm_saved", comment = "save/restore VM frame regs around restore_after_battle" }
+"0xE07B" = { name = "os_enter_mode_239", comment = "mem_785D=7, syscall(2,1,239) mode switch (VM frame preserved)" }
+"0xE0B4" = { name = "os_enter_mode_232", comment = "syscall(2,1,232) + restore_after_battle (VM frame preserved); called in turn flow" }
+"0xE0EA" = { name = "os_main", comment = "OS MAIN (os_entry): clear $6000-$7FFF, boot-dispatch via mem_7C60, main mode loop" }
+"0xE140" = { name = "strcpy", comment = "copy NUL-terminated string arg2 -> arg1; returns dest" }
+"0xE157" = { name = "strcat", comment = "append NUL-terminated string arg2 to end of arg1; returns dest" }
+"0xE179" = { name = "strlen", comment = "length of NUL-terminated string arg1" }
+"0xE18F" = { name = "to_upper", comment = "if arg1 in 'a'..'z', convert to uppercase (-0x20)" }
+"0xE1B4" = { name = "os_e1b4_thunks", comment = "tail-thunk block (memset/memcpy3/max16/min16 trampolines)" }
+"0xE1C6" = { name = "record_to_ruler_index", comment = "ruler record ptr -> index 0-15 ((ptr-$71D4)/34)" }
+"0xE1D4" = { name = "record_to_province_index", comment = "province record ptr -> index 0-40 ((ptr-$73F4)/25)" }
+"0xE1E2" = { name = "province_index_to_ptr", comment = "province index -> record ptr ($73F4 + idx*25)" }
+"0xE1F2" = { name = "clear_render_state", comment = "syscall(6,0,0,0): reset/clear render/UI state (before redraws)" }
+"0xE200" = { name = "clear_render_state_1", comment = "syscall(6,1,0,0): render-state reset variant" }
+"0xE20E" = { name = "weighted_avg", comment = "weighted average/merge of two values (morale/loyalty accumulation)" }
+# --- fixed-region natives CALLed from bytecode (read-confirmed; native_bytecode_called.py + manual verify) ---
+"0xD5D1" = { name = "isqrt", comment = "integer square root of 16-bit arg (shift-subtract; used for hypot/scaling)" }
+"0xD63C" = { name = "prg_ram_write_protect", comment = "== NA2: re-enable MMC5 PRG-RAM write protection" }
+"0xD646" = { name = "hide_sprites", comment = "== NA2: move all sprites offscreen (clear OAM shadow)" }
+"0xD664" = { name = "palette_fill_black", comment = "== NA2: fill the palette shadow with black" }
+"0xD681" = { name = "palette_copy_to_shadow", comment = "== NA2: copy a palette set into the palette shadow" }
+"0xD763" = { name = "mul_div", comment = "(arg1 * arg2) / arg3, 32-bit intermediate (proportional scale; 0 if divisor 0)" }
+"0xD7A8" = { name = "scale_pct", comment = "(arg1 * arg2) / 100 (scale arg1 by arg2 percent)" }
+"0xD7C5" = { name = "vm_rng_mod", comment = "random value in [0, arg) (rng syscall id$0C * arg >> 16); 0 if arg==0" }
+"0xD7F8" = { name = "add_word_capped", comment = "*(word*)arg1 += arg2, capped at arg3" }
+"0xD802" = { name = "add_byte_capped", comment = "*(byte*)arg1 += arg2, capped at arg3" }
+"0xD832" = { name = "sub_word_floored", comment = "*(word*)arg1 -= arg2, floored at 0 (delta pre-clamped to current)" }
+"0xD83B" = { name = "sub_byte_floored", comment = "*(byte*)arg1 -= arg2, floored at 0 (delta pre-clamped to current)" }
+"0xD8A3" = { name = "get_officer_liege", comment = "officer record -> liege ruler record (field+7 idx into $71D4 stride34); 0 if $FF" }
+"0xD8BA" = { name = "get_province_owner", comment = "province record -> owning ruler record (field+14 idx into $71D4 stride34); 0 if $FF" }
+"0xD8F0" = { name = "province_total_troops", comment = "sum field+12 (troops) over a province's officer list = total military strength" }
+"0xD92F" = { name = "list_count", comment = "count entries in a linked officer/record list (follow +0 next ptr)" }
+"0xD963" = { name = "native_prologue_trap_d963", comment = "near-no-op native stub: jsr native_fn_prologue + BRK(=bare RTI) + rts" }
+"0xF34C" = { name = "min16", comment = "min of two unsigned 16-bit args" }
+"0xF36C" = { name = "max16", comment = "max of two unsigned 16-bit args" }
+"0xF395" = { name = "memset", comment = "fill arg1 dest with byte arg3 for arg2 bytes" }
+"0xF3B8" = { name = "memcpy3", comment = "== NA2 memcpy_ptr: copy arg3 bytes from arg1 to arg2 (pointer args)" }
 "0xF412" = { name = "call_in_bank", comment = "GENERAL cross-bank call: call_in_bank(window, bankval, addr, args...) -> run addr in bank (bankval&31); the masking cross-bank edge (cf NA2 call_in_bank_dcd1). TODO: wire decompiler annotate to auto-resolve." }
 # --- Bank 30 bytecode UI/widget/record library (resolve in every bank) ---
 "0xC019" = { name = "get_entity_namefield_byte", comment = "read 1 byte for entity (field_19) from banked table $A844 (bank249); arg2 variant" }

@@ -54,7 +54,7 @@ word init_skill_order(void) {
 
 word init_newgame_state(void) {
     init_skill_order();    // $80A1
-    sub_E1F2();    // $80A4
+    clear_render_state();    // $80A4
     mem_6005 = 0;    // $80A8
     mem_7D02 = 0;    // $80AC
     return init_player_slots();    // $80B2
@@ -108,8 +108,8 @@ L_8137:
     *(word*)((local11 + 2)) = local9;    // $8157
     *(byte*)((local9 + 14)) = 15;    // $815C
     *(word*)((local9 + 2)) = local10;    // $8161
-    sub_E140(0x6023, 0x7D3B);    // $8168
-    sub_E140(0x602A, 0x7D42);    // $8172
+    strcpy(0x6023, 0x7D3B);    // $8168
+    strcpy(0x602A, 0x7D42);    // $8172
     mem_601D = ((unsigned)(mem_7D4A * mem_7D49) % (unsigned)101);    // $8182
     while (((unsigned)*(byte*)(fp - 7) < (unsigned)3)) {    // $81AE
         *(byte*)((*(byte*)(fp - 7) + 0x601A)) = (wait_for_button_x6_d183(21) + 80);    // $8199
@@ -456,7 +456,7 @@ L_87B3:
 
 word scenario_select(void) {
     reset_turn_counters();    // $87B9
-    sub_E1F2();    // $87BC
+    clear_render_state();    // $87BC
     local10 = 0;    // $87C0
     do {    // $87C1
         call_in_bank(2, 240, 0xB26C, local10, 0);    // $87CA
@@ -916,7 +916,7 @@ word run_custom_ruler_creation(void) {
     draw_setup_banner();    // $8F2B
     fade_out_palette(0, 16);    // $8F31
     set_screen_enable(1);    // $8F36
-    sub_E1F2();    // $8F3A
+    clear_render_state();    // $8F3A
     draw_custom_intro();    // $8F3D
     draw_ruler_face((mem_7D3A + 1));    // $8F45
     fade_in_palette(0, 16);    // $8F4C
@@ -928,7 +928,7 @@ word run_custom_ruler_creation(void) {
     custom_ruler_menu();    // $8F5F
     fade_out_palette(0, 16);    // $8F65
     set_screen_enable(0);    // $8F6A
-    sub_E1F2();    // $8F6E
+    clear_render_state();    // $8F6E
     reset_turn_counters();    // $8F71
     redraw_map_w();    // $8F74
     return fade_in_palette(0, 16);    // $8F7E
@@ -939,9 +939,9 @@ word run_custom_ruler_creation(void) {
 // (body @ $8F84)
 
 word init_name_entry(void) {
-    sub_F395(0x7D3B, 7, 0);    // $8F89
-    sub_F395(0x7D42, 7, 0);    // $8F92
-    sub_F395(0x7D60, 7, 0);    // $8F9B
+    memset(0x7D3B, 7, 0);    // $8F89
+    memset(0x7D42, 7, 0);    // $8F92
+    memset(0x7D60, 7, 0);    // $8F9B
     mem_7D00 = 0;    // $8FA0
     return vm_syscall(7, 14, 8, 14, 1, 0, 0);    // $8FAE
 }
@@ -1002,20 +1002,20 @@ L_906A:
     if ((local9 != 32)) goto L_90C1;    // $906E
     if (local11) goto L_908F;    // $9072
     if (local10) goto L_908F;    // $9076
-    sub_E140(0x7D3B, 0x9EA2);    // $907F
-    sub_E140(0x7D42, 0x9EA6);    // $9089
+    strcpy(0x7D3B, 0x9EA2);    // $907F
+    strcpy(0x7D42, 0x9EA6);    // $9089
     return 1;    // $908E
 L_908F:
     if (local11) goto L_90B5;    // $9090
-    sub_E140(0x7D3B, 0x7D60);    // $9099
-    sub_F395(0x7D60, 7, 0);    // $90A2
+    strcpy(0x7D3B, 0x7D60);    // $9099
+    memset(0x7D60, 7, 0);    // $90A2
     *(byte*)(fp - 13) = 0;    // $90A7
     mem_7D00 = 1;    // $90AB
     local11 = (local11 + 1);    // $90B0
     phi_val_911f = 0;    // $90B2
     goto L_911F;    // $90B2
 L_90B5:
-    sub_E140(0x7D42, 0x7D60);    // $90BB
+    strcpy(0x7D42, 0x7D60);    // $90BB
     return 0;    // $90C0
 L_90C1:
     local9 = (local9 - 1);    // $90C3
@@ -1035,7 +1035,7 @@ L_911F:
 L_9120:
     if ((local10 < 6)) goto L_9015;    // $9123
     draw_entered_name();    // $9126
-    sub_E140((local11 ? 0x7D42 : 0x7D3B), 0x7D60);    // $913A
+    strcpy((local11 ? 0x7D42 : 0x7D3B), 0x7D60);    // $913A
     mem_7D60 = 0;    // $913F
     local11 = (local11 + 1);    // $9144
     mem_7D00 = 1;    // $9146
@@ -1055,7 +1055,7 @@ word enter_ruler_name(void) {
     sub_BEF3(0x7D3B);    // $9170
 L_917B:
     sub_BEF3(0x7D42);    // $9177
-    local11 = ((sub_E179(0x7D3B) + sub_E179(0x7D42)) + 1);    // $918D
+    local11 = ((strlen(0x7D3B) + strlen(0x7D42)) + 1);    // $918D
     set_cursor_clamped(14, 8);    // $9190
     draw_fmt(0x9EAC, 0x7D3B);    // $919A
     draw_fmt(0x9EAF, 0x7D42);    // $91A4
@@ -1274,8 +1274,8 @@ word draw_ruler_face(word arg1) {
     set_text_color_clamp3(0);    // $945E
     set_cursor_clamped(23, 16);    // $9466
     draw_fmt(0x9F8F, *(byte*)&arg1);    // $9471
-    local11 = sub_E1E2((*(byte*)&arg1 - 1));    // $947E
-    return sub_E1E2((*(byte*)&arg1 - 1));    // $947F
+    local11 = province_index_to_ptr((*(byte*)&arg1 - 1));    // $947E
+    return province_index_to_ptr((*(byte*)&arg1 - 1));    // $947F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $9480

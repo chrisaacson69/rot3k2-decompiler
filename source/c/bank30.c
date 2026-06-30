@@ -106,37 +106,37 @@ L_C141:
     switch (arg2) {    // $C163
     case 0:
         if (*(byte*)&local10) goto L_C185;    // $C175
-        sub_E140(0x7905, 0x6023);    // $C17E
+        strcpy(0x7905, 0x6023);    // $C17E
         goto L_C196;    // $C182
 L_C185:
 L_C196:
         phi_c199_0 = 0xDDCA;    // $C196
 L_C199:
-        sub_F3B8(*(word*)((((local11 << 1) << 1) + 0xA004)), 0x7905, 8);    // $C192
-        sub_E157(0x7905, phi_c199_0);    // $C19C
+        memcpy3(*(word*)((((local11 << 1) << 1) + 0xA004)), 0x7905, 8);    // $C192
+        strcat(0x7905, phi_c199_0);    // $C19C
     default:
 L_C1BC:
-        sub_E157(0x7905, (*(byte*)&local10 ? *(word*)((((local11 << 1) << 1) + 0xA006)) : 0x602A));    // $C1B8
+        strcat(0x7905, (*(byte*)&local10 ? *(word*)((((local11 << 1) << 1) + 0xA006)) : 0x602A));    // $C1B8
         vm_syscall(3, 2, *(byte*)(fp - 3));    // $C1C2
         return 0x7905;    // $C1C9
     case 1:
         if (*(byte*)&local10) goto L_C1DD;    // $C1CD
-        sub_E140(0x7905, 0x6023);    // $C1D6
+        strcpy(0x7905, 0x6023);    // $C1D6
         goto L_C1EE;    // $C1DA
 L_C1DD:
 L_C1EE:
         phi_c199_0 = 0xDDCC;    // $C1F1
-        sub_F3B8(*(word*)((((local11 << 1) << 1) + 0xA004)), 0x7905, 8);    // $C1EA
+        memcpy3(*(word*)((((local11 << 1) << 1) + 0xA004)), 0x7905, 8);    // $C1EA
         goto L_C199;    // $C1F1
     case 2:
         if (*(byte*)&local10) goto L_C207;    // $C1F7
         phi_c1fd_0 = 0x6023;    // $C1FA
 L_C1FD:
-        sub_E140(0x7905, phi_c1fd_0);    // $C200
+        strcpy(0x7905, phi_c1fd_0);    // $C200
         goto L_C1BC;    // $C204
 L_C207:
 L_C211:
-        sub_F3B8(*(word*)((((local11 << 1) << 1) + 0xA004)), 0x7905, 8);    // $C214
+        memcpy3(*(word*)((((local11 << 1) << 1) + 0xA004)), 0x7905, 8);    // $C214
         goto L_C1BC;    // $C218
     case 3:
         if (*(byte*)&local10) goto L_C227;    // $C21E
@@ -209,7 +209,7 @@ word draw_record_icon(word arg1, word arg2) {
     case 0:
     default:
     }
-    sub_F3B8(local11, 0x7905, 6);    // $C2FF
+    memcpy3(local11, 0x7905, 6);    // $C2FF
     vm_syscall(3, 2, *(byte*)(fp - 3));    // $C309
     return 0x7905;    // $C310
 }
@@ -220,8 +220,8 @@ word draw_record_icon(word arg1, word arg2) {
 
 word list_position_status(word arg1) {
     if (!(!(is_list_head(arg1)))) return 0;    // $C31B
-    local11 = sub_D8A3(arg1);    // $C325
-    if (!(sub_D8A3(arg1))) return 4;    // $C326
+    local11 = get_officer_liege(arg1);    // $C325
+    if (!(get_officer_liege(arg1))) return 4;    // $C326
     phi_val_c33b = (local11 + 2);    // $C32D
     while (local10) {    // $C33B
         if ((!((*(word*)((local10 + 2)) != arg1)))) return 1;    // $C335
@@ -238,7 +238,7 @@ word list_position_status(word arg1) {
 
 word calc_loyalty_pct(word arg1) {
     if (!(arg1->loyalty)) return 100;    // $C355
-    return sub_F34C(sub_D763(arg1->wealth, 100, arg1->loyalty), 100);    // $C370
+    return min16(mul_div(arg1->wealth, 100, arg1->loyalty), 100);    // $C370
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $C371
@@ -247,7 +247,7 @@ word calc_loyalty_pct(word arg1) {
 
 word calc_loyalty_pct_div(word arg1) {
     if (!(arg1->loyalty)) return 100;    // $C379
-    return sub_F34C(((unsigned)arg1->wealth / (unsigned)arg1->loyalty), 100);    // $C38F
+    return min16(((unsigned)arg1->wealth / (unsigned)arg1->loyalty), 100);    // $C38F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $C390
@@ -355,7 +355,7 @@ word set_cursor_clamped_c43f(word arg1) {
 // (body @ $C44F)
 
 word read_button_p0(word arg1) {
-    return sub_D963(arg1, 0);    // $C455
+    return native_prologue_trap_d963(arg1, 0);    // $C455
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $C456
@@ -363,7 +363,7 @@ word read_button_p0(word arg1) {
 // (body @ $C45B)
 
 word draw_fmt_mode1(word arg1) {
-    return sub_D963(arg1, 1);    // $C461
+    return native_prologue_trap_d963(arg1, 1);    // $C461
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $C462
@@ -452,13 +452,13 @@ L_C55A:
     *(byte*)(fp - 1) = *(byte*)((*(word*)(fp - 3) - 1));    // $C57F
     }
 L_C582:
-    if ((sub_E18F(*(byte*)(fp - 1)) == 76)) {    // $C58D
+    if ((to_upper(*(byte*)(fp - 1)) == 76)) {    // $C58D
     *(byte*)(fp - 17) = 1;    // $C591
     *(word*)(fp - 3) = (*(word*)(fp - 3) + 1);    // $C597
     *(byte*)(fp - 1) = *(byte*)((*(word*)(fp - 3) - 1));    // $C59B
     }
 L_C59E:
-    switch (sub_E18F(*(byte*)(fp - 1))) {    // $C5A6
+    switch (to_upper(*(byte*)(fp - 1))) {    // $C5A6
         case 0: goto L_C67D;    // $C5A6
         case 67: goto L_C5FD;    // $C5A6
         case 68: goto L_C5BF;    // $C5A6
@@ -480,7 +480,7 @@ L_C5CC:
 L_C5E8:
     arg2 = (arg2 + 2);    // $C5EA
     *(word*)(fp - 15) = *(word*)((arg2 + -2));    // $C5EE
-    local2 = (local2 - sub_E179(*(word*)(fp - 15)));    // $C5F9
+    local2 = (local2 - strlen(*(word*)(fp - 15)));    // $C5F9
     goto L_C61B;    // $C5FA
 L_C5FD:
     local2 = (local2 - 1);    // $C5FF
@@ -522,7 +522,7 @@ L_C67D:
     return 32;    // $C67D
 L_C67E:
     *(byte*)(*(word*)(fp - 26)) = 0;    // $C681
-    return sub_D963((fp - 176), arg3);    // $C68B
+    return native_prologue_trap_d963((fp - 176), arg3);    // $C68B
     }
     }
 }
@@ -887,11 +887,11 @@ L_CB7F:
     local6 = phi_val_cb7f;    // $CB7F
     } else {
     if (!(*(byte*)(fp - 37))) goto L_CB99;    // $CB86
-    sub_F3B8((fp - 28), &local1, local9);    // $CB92
+    memcpy3((fp - 28), &local1, local9);    // $CB92
     goto L_CBA4;    // $CB96
 L_CB99:
 L_CBA4:
-    sub_F395(&local1, local9, 48);    // $CBA0
+    memset(&local1, local9, 48);    // $CBA0
     *(byte*)(fp - 37) = (*(byte*)(fp - 37) ^ 1);    // $CBAA
     }
 L_CBAD:
@@ -1231,11 +1231,11 @@ word set_screen_enable(word arg1) {
 word redraw_full_screen(word arg1) {
     vram_buffer_alloc(0, 0, 32, 30);    // $CFB8
     load_attr_buffer();    // $CFBC
-    sub_D664(0, 32);    // $CFC2
+    palette_fill_black(0, 32);    // $CFC2
     set_screen_enable(1);    // $CFC7
-    sub_E1F2();    // $CFCB
+    clear_render_state();    // $CFCB
     if (arg1) {    // $CFCF
-    phi_ret_cfe2 = sub_D681(0, 32, arg1);    // $CFDA
+    phi_ret_cfe2 = palette_copy_to_shadow(0, 32, arg1);    // $CFDA
     } else {
     phi_ret_cfe2 = load_palette_set(0);    // $CFDE
     }
@@ -1249,7 +1249,7 @@ L_CFE2:
 // (body @ $CFE8)
 
 word clear_screen_and_wait(void) {
-    sub_D664(0, 32);    // $CFEB
+    palette_fill_black(0, 32);    // $CFEB
     vram_buffer_free(0, 0, 32, 30);    // $CFF5
     set_screen_enable(0);    // $CFFA
     return read_button_p0_d033();    // $D001
@@ -1275,7 +1275,7 @@ word load_attr_buffer(void) {
 // (body @ $D038)
 
 word read_button_p0_d033(void) {
-    return sub_D681(0, 32, 0x7C61);    // $D042
+    return palette_copy_to_shadow(0, 32, 0x7C61);    // $D042
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D043
@@ -1331,7 +1331,7 @@ L_D100:
 L_D10B:
     *(byte*)(fp - 3) = (*(byte*)(fp - 3) - 1);    // $D10B
     if (((unsigned)*(byte*)(fp - 3) > (unsigned)0)) goto L_D0C0;    // $D113
-    sub_D664(arg1, arg2);    // $D118
+    palette_fill_black(arg1, arg2);    // $D118
     vm_syscall(14);    // $D11D
     mem_7C87 = 0;    // $D122
     return 0;    // $D125
@@ -1372,7 +1372,7 @@ word wait_blink(word arg1) {
 // (body @ $D16E)
 
 word roll_percent(word arg1) {
-    return (((unsigned)sub_D7C5(100) < (unsigned)*(byte*)&arg1) ? 1 : 0);    // $D182
+    return (((unsigned)vm_rng_mod(100) < (unsigned)*(byte*)&arg1) ? 1 : 0);    // $D182
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D183
@@ -1380,7 +1380,7 @@ word roll_percent(word arg1) {
 // (body @ $D188)
 
 word wait_for_button_x6_d183(word arg1) {
-    return sub_D7C5(*(byte*)&arg1);    // $D190
+    return vm_rng_mod(*(byte*)&arg1);    // $D190
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D191
@@ -1430,7 +1430,7 @@ word play_current_record_theme(void) {
 word load_palette_set(word arg1) {
     *(byte*)(fp - 1) = vm_syscall(4, 2);    // $D223
     vm_syscall(3, 2, 249);    // $D22B
-    sub_D681(0, 32, ((*(byte*)&arg1 << 5) + 0xBE5A));    // $D23C
+    palette_copy_to_shadow(0, 32, ((*(byte*)&arg1 << 5) + 0xBE5A));    // $D23C
     vm_syscall(3, 2, *(byte*)(fp - 1));    // $D246
     mem_7C87 = 1;    // $D24B
     return 1;    // $D24E
@@ -1664,7 +1664,7 @@ word is_field16_bit2(word arg1) {
 // (body @ $D4E7)
 
 word is_province_flag_set(word arg1) {
-    return (((unsigned)*(byte*)((sub_E1C6(arg1) + 0x77F7)) > (unsigned)0) ? 1 : 0);    // $D4FB
+    return (((unsigned)*(byte*)((record_to_ruler_index(arg1) + 0x77F7)) > (unsigned)0) ? 1 : 0);    // $D4FB
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D4FC
@@ -1690,7 +1690,7 @@ L_D523:
 // (body @ $D529)
 
 word is_province_bit_set(word arg1, word arg2) {
-    return (((1 << sub_E1C6(arg2)) & arg1->dams) ? 1 : 0);    // $D540
+    return (((1 << record_to_ruler_index(arg2)) & arg1->dams) ? 1 : 0);    // $D540
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D541
@@ -1728,7 +1728,7 @@ word list_contains(word arg1, word arg2) {
 // (body @ $D58A)
 
 word same_d8ba(word arg1, word arg2) {
-    return ((sub_D8BA(arg1) == sub_D8BA(arg2)) ? 1 : 0);    // $D59F
+    return ((get_province_owner(arg1) == get_province_owner(arg2)) ? 1 : 0);    // $D59F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D5A0
@@ -1736,7 +1736,7 @@ word same_d8ba(word arg1, word arg2) {
 // (body @ $D5A5)
 
 word is_d8ba_zero(word arg1) {
-    return (sub_D8BA(arg1) ? 0 : 1);    // $D5B2
+    return (get_province_owner(arg1) ? 0 : 1);    // $D5B2
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D5B3
@@ -1744,7 +1744,7 @@ word is_d8ba_zero(word arg1) {
 // (body @ $D5B8)
 
 word is_list_head(word arg1) {
-    local11 = sub_D8A3(arg1);    // $D5BD
+    local11 = get_officer_liege(arg1);    // $D5BD
     if (!(!(local11))) return ((*(word*)(local11) == arg1) ? 1 : 0);    // $D5BF
     return 0;    // $D5D0
 }

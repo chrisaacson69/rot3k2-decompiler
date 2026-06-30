@@ -97,19 +97,19 @@ word play_ending_cutscene(void) {
     vm_syscall(8, 8, 17, 16, 2, 0x9EA8, 0x9EC8, 242);    // $8169
     if (wait_or_skip_frames(120)) goto L_8449;    // $8173
     fade_out_palette(0, 16);    // $8179
-    sub_E1F2();    // $817D
+    clear_render_state();    // $817D
     reveal_image_palette_ramp(1, 0, 16, 0);    // $8185
     vm_syscall(8, 3, 14, 26, 2, 0x9F58, 0x9F8C, 242);    // $8198
     if (wait_or_skip_frames(120)) goto L_8449;    // $81A2
     fade_out_palette(0, 16);    // $81A8
-    sub_E1F2();    // $81AC
+    clear_render_state();    // $81AC
     reveal_image_palette_ramp(1, 0, 16, 0);    // $81B4
     vm_syscall(8, 13, 10, 7, 3, 0x9FC0, 0x9FD5, 242);    // $81C6
     vm_syscall(8, 3, 14, 28, 2, 0x9EE8, 0x9F20, 242);    // $81D9
     if (wait_or_skip_frames(120)) goto L_8449;    // $81E3
-    sub_E1F2();    // $81E6
+    clear_render_state();    // $81E6
     if (wait_or_skip_frames(60)) goto L_8449;    // $81EF
-    sub_D681(0, 16, 0x8CB8);    // $81F8
+    palette_copy_to_shadow(0, 16, 0x8CB8);    // $81F8
     vm_syscall(14);    // $81FD
     vm_syscall(8, 5, 10, 21, 9, 0x9D2E, 0x9DEB, 242);    // $8210
     vm_syscall(8, 13, 3, 7, 9, 0xBED2, 0xBF11, 243);    // $8222
@@ -153,7 +153,7 @@ L_82D6:
     if (wait_or_skip_frames(120)) goto L_82D0;    // $82DC
     vm_syscall(7, 13, 3, 7, 9, 0, 0);    // $82E6
     vm_syscall(7, 14, 18, 5, 4, 0, 0);    // $82F2
-    sub_D681(12, 4, 0x8D34);    // $82FB
+    palette_copy_to_shadow(12, 4, 0x8D34);    // $82FB
     vm_syscall(14);    // $8300
     if (wait_or_skip_frames(120)) goto L_82D0;    // $830A
 L_8315:
@@ -166,11 +166,11 @@ L_8315:
     if (wait_or_skip_frames(30)) goto L_8449;    // $8337
     goto L_83C9;    // $833B
 L_833E:
-    sub_D681(0, 16, 0x8CB8);    // $8344
+    palette_copy_to_shadow(0, 16, 0x8CB8);    // $8344
     vm_syscall(14);    // $8349
-    sub_E1F2();    // $834D
+    clear_render_state();    // $834D
     vm_syscall(8, 12, 7, 8, 8, ((*(byte*)(fp - 1) << 6) + 0x9A2E), ((*(byte*)(fp - 1) << 6) + 0x9B2E), 242);    // $836C
-    sub_D681(0, 16, (((*(byte*)(fp - 1) + 2) << 4) + 0x8CB8));    // $837E
+    palette_copy_to_shadow(0, 16, (((*(byte*)(fp - 1) + 2) << 4) + 0x8CB8));    // $837E
     vm_syscall(14);    // $8383
     goto L_83B0;    // $8388
 L_838B:
@@ -183,11 +183,11 @@ L_83B0:
 L_83C9:
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $83C9
     if (((unsigned)*(byte*)(fp - 1) < (unsigned)4)) goto L_833E;    // $83D1
-    sub_D681(0, 16, 0x8CB8);    // $83DA
+    palette_copy_to_shadow(0, 16, 0x8CB8);    // $83DA
     vm_syscall(14);    // $83DF
-    sub_E1F2();    // $83E3
+    clear_render_state();    // $83E3
     vm_syscall(8, 8, 7, 16, 8, 0x9C2E, 0x9CAE, 242);    // $83F5
-    sub_D681(0, 16, 0x8D18);    // $83FF
+    palette_copy_to_shadow(0, 16, 0x8D18);    // $83FF
     vm_syscall(14);    // $8404
     goto L_8429;    // $8409
 L_840C:
@@ -200,13 +200,13 @@ L_8429:
     mem_7C87 = 1;    // $843F
 L_8449:
     fade_out_palette(0, 16);    // $8445
-    sub_E1F2();    // $8449
+    clear_render_state();    // $8449
     if (audio_is_playing_wrap()) goto L_845C;    // $844F
     play_music_track(0);    // $8453
 L_845C:
     set_sound_param_wrap(1);    // $8458
     wait_n_frames(120);    // $845E
-    sub_D681(0, 16, 0x8D28);    // $8468
+    palette_copy_to_shadow(0, 16, 0x8D28);    // $8468
     vm_syscall(8, 3, 9, 21, 9, 0x9D2E, 0x9DEB, 242);    // $847B
     wait_n_frames(120);    // $8481
     vm_syscall(8, 18, 21, 6, 5, 0xBE3C, 0xBE5A, 243);    // $8495
@@ -214,7 +214,7 @@ L_845C:
     wait_n_frames(120);    // $84AF
     vm_syscall(8, 4, 2, 12, 8, 0xBD7C, 0xBDDC, 243);    // $84C1
     wait_n_frames(120);    // $84C7
-    sub_D681(16, 16, 0x8D38);    // $84D2
+    palette_copy_to_shadow(16, 16, 0x8D38);    // $84D2
     goto L_84EF;    // $84D7
 L_84DA:
     draw_sprite_grid(0x8F62, (*(byte*)&local11 << 3), 88, 5, 6);    // $84E7
@@ -226,8 +226,8 @@ L_84EF:
     fill_palette_color(33);    // $8509
     fill_palette_color(48);    // $850F
     vm_syscall(8, 24, 11, 5, 6, 0xBF78, 0xBF96, 243);    // $8522
-    sub_D646(0, 30);    // $8529
-    sub_D681(16, 16, 0x8D48);    // $8534
+    hide_sprites(0, 30);    // $8529
+    palette_copy_to_shadow(16, 16, 0x8D48);    // $8534
     goto L_8663;    // $8539
 L_853C:
     goto L_8647;    // $853D
@@ -242,7 +242,7 @@ L_8540:
     wait_n_frames(3);    // $85CC
     draw_sprite_grid(0x8F8C, (208 - (*(byte*)(fp - 1) * 24)), ((*(byte*)(fp - 1) * 34) + 72), 4, 4);    // $85EB
     wait_n_frames(2);    // $85F0
-    sub_D646(0, 64);    // $85F7
+    hide_sprites(0, 64);    // $85F7
     draw_sprite_grid(0x8F86, (208 - (*(byte*)(fp - 1) * 24)), ((*(byte*)(fp - 1) * 34) + 80), 3, 2);    // $8616
     wait_n_frames(3);    // $861B
     draw_sprite_grid(0x8F80, (208 - (*(byte*)(fp - 1) * 24)), ((*(byte*)(fp - 1) * 34) + 80), 3, 2);    // $863A
@@ -250,7 +250,7 @@ L_8540:
 L_8647:
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $8647
     if (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) goto L_8540;    // $864F
-    sub_D646(0, 64);    // $8655
+    hide_sprites(0, 64);    // $8655
     wait_n_frames(60);    // $865B
 L_8663:
     *(byte*)&local11 = (*(byte*)&local11 + 1);    // $8663
@@ -271,12 +271,12 @@ L_86B9:
     if ((read_button(0) != 9)) goto L_86B9;    // $86CA
 L_86CD:
     maybe_reset_audio();    // $86CD
-    sub_D646(0, 64);    // $86D3
-    sub_D681(0, 16, 0x8CB8);    // $86DD
+    hide_sprites(0, 64);    // $86D3
+    palette_copy_to_shadow(0, 16, 0x8CB8);    // $86DD
     vm_syscall(14);    // $86E2
-    sub_D681(16, 16, 0x8CB8);    // $86ED
+    palette_copy_to_shadow(16, 16, 0x8CB8);    // $86ED
     vm_syscall(14);    // $86F2
-    return sub_E1F2();    // $86F9
+    return clear_render_state();    // $86F9
     }
 }
 
@@ -290,13 +290,13 @@ word ending_entry_dispatch(void) {
     switch (mem_7C60) {    // $870B
     case 255:
         mem_7C87 = 0;    // $8719
-        sub_E1F2();    // $871C
-        sub_D646(0, 64);    // $8722
+        clear_render_state();    // $871C
+        hide_sprites(0, 64);    // $8722
         vm_syscall(1, 0, 1);    // $8729
         vm_syscall(5, 0x8CA8);    // $8731
-        sub_D681(0, 16, 0x8CB8);    // $873B
+        palette_copy_to_shadow(0, 16, 0x8CB8);    // $873B
         vm_syscall(14);    // $8740
-        sub_D681(16, 16, 0x8CB8);    // $874B
+        palette_copy_to_shadow(16, 16, 0x8CB8);    // $874B
         vm_syscall(14);    // $8750
         play_ending_cutscene();    // $8754
         vm_syscall(5, 0x8CB0);    // $875B
@@ -305,7 +305,7 @@ word ending_entry_dispatch(void) {
         mem_7C87 = 0;    // $8768
     default:
 L_876E:
-        return sub_E1F2();    // $876E
+        return clear_render_state();    // $876E
     case 254:
         play_grand_ending();    // $876F
         goto L_876E;    // $8772
@@ -325,7 +325,7 @@ word flash_screen_loop(void) {
         } else {
         }
 L_8797:
-        sub_D681(0, 32, 0x8FB8);    // $8793
+        palette_copy_to_shadow(0, 32, 0x8FB8);    // $8793
         local11 = (local11 + 1);    // $8799
     } while (((unsigned)local11 < (unsigned)0x01F4));    // $879F
     return ((unsigned)local11 < (unsigned)0x01F4);    // $87A2
@@ -348,7 +348,7 @@ word show_victor_ruler(void) {
     set_cursor_clamped(8, 21);    // $87EC
     draw_fmt_mode1_c69d(0x8FD8, mem_6006, draw_entity_name(mem_7D00, 0));    // $87FF
     wait_n_frames(0x0258);    // $8806
-    return sub_E1F2();    // $880D
+    return clear_render_state();    // $880D
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank18.asm sub $880E
@@ -452,7 +452,7 @@ L_895E:
 // (body @ $8970)
 
 word show_ending_lord_summary(void) {
-    sub_D664(0, 32);    // $8973
+    palette_fill_black(0, 32);    // $8973
     draw_ending_frames_880e();    // $8977
     vm_syscall(8, 11, 6, 10, 8, 0x9496, 0x94E6, 242);    // $8988
     load_palette_set(0);    // $898D
@@ -473,7 +473,7 @@ L_89C3:
         wait_n_frames(0x0258);    // $89F7
         *(byte*)(fp - 7) = (*(byte*)(fp - 7) + 1);    // $89FF
     }
-    sub_E1F2();    // $8A0A
+    clear_render_state();    // $8A0A
     return wait_n_frames(120);    // $8A13
 }
 
@@ -500,7 +500,7 @@ L_8A54:
 // (body @ $8A7B)
 
 word draw_ending_mural(void) {
-    sub_D681(0, 16, 0x90A5);    // $8A81
+    palette_copy_to_shadow(0, 16, 0x90A5);    // $8A81
     goto L_8A97;    // $8A86
 L_8A89:
     draw_ending_column(((unsigned)*(byte*)(fp - 1) / (unsigned)6));    // $8A8F
@@ -593,8 +593,8 @@ L_8C34:
 // (body @ $8C51)
 
 word show_final_the_end(void) {
-    sub_E1F2();    // $8C51
-    sub_D681(0, 16, 0x90C5);    // $8C5A
+    clear_render_state();    // $8C51
+    palette_copy_to_shadow(0, 16, 0x90C5);    // $8C5A
     wait_n_frames(60);    // $8C60
     vm_syscall(8, 11, 11, 10, 6, 0xBD04, 0xBD40, 243);    // $8C72
     wait_n_frames(20);    // $8C78
