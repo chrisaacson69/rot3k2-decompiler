@@ -1312,3 +1312,59 @@
 "0xB764" = { name = "ai_execute_strategy_target", comment = "AI: execute the ruler's strategy target (recruit/persuade adjacent province)" }
 "0xB82D" = { name = "ai_run_governor_turn", comment = "AI: run a province governor's turn (swap context, choose+march command)" }
 "0xB873" = { name = "ai_run_subject_province", comment = "AI: run a non-capital province's AI turn (strategy target, surrender, governor)" }
+
+[prg.bank6]
+# --- Bank 6 = diplomacy/intrigue command handlers (break/gift/threaten/ally/incite/lure/spy/marriage/release/return) + advisor-audience + province-detail screen ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "finish_diplomacy_command", comment = "finish: if province now independent return, else re-enter province screen" }
+"0xA021" = { name = "select_envoy_b6", comment = "select an envoy officer for a diplomacy command (officer-select)" }
+"0xA04E" = { name = "cmd_break_alliance", comment = "BREAK-ALLIANCE command: pick allied province, break_alliance, announce" }
+"0xA08E" = { name = "execute_gift", comment = "execute GIFT/tribute: select envoy, prompt gold, march, result (mem_7D30=3)" }
+"0xA1AE" = { name = "cmd_gift", comment = "GIFT/tribute command: pick target, execute_gift" }
+"0xA1FD" = { name = "execute_threaten", comment = "execute THREATEN/coerce: persuade roll, march, result (mem_7D30=2)" }
+"0xA2CA" = { name = "cmd_threaten", comment = "THREATEN command: pick target, validate, execute_threaten" }
+"0xA335" = { name = "execute_propose_alliance", comment = "execute PROPOSE-alliance: persuade roll, march, result (mem_7D30=1)" }
+"0xA418" = { name = "officers_share_skill_province", comment = "check arg1's skill-listed officers share a home province (alliance eligibility)" }
+"0xA49F" = { name = "highlight_alliance_targets", comment = "highlight valid alliance-target provinces + map-pick" }
+"0xA551" = { name = "cmd_propose_alliance", comment = "ALLIANCE command: clear stale target, pick target, execute_propose_alliance" }
+"0xA5E7" = { name = "execute_request_support", comment = "execute REQUEST-subordination: persuade roll, march, result (mem_7D30=0)" }
+"0xA6B4" = { name = "cmd_request_support", comment = "REQUEST-subordination command: pick target, execute_request_support" }
+"0xA6EA" = { name = "dispatch_command_b6", comment = "dispatch a player diplomacy command by mem_782E hi-nibble (table $BAE9)" }
+"0xA772" = { name = "select_target_officer", comment = "select a target ruler's officer (officer-select, mode arg1)" }
+"0xA7A2" = { name = "highlight_foreign_pick", comment = "highlight foreign provinces + map-pick -> mem_7D34 (prompt arg1)" }
+"0xA815" = { name = "execute_incite_attack", comment = "execute INCITE-officer-vs-liege: roll, march, result (mem_7D30=11)" }
+"0xA8E9" = { name = "setup_incite_attack", comment = "setup incite-attack: select target ruler's officer + our envoy, execute" }
+"0xA94F" = { name = "cmd_incite_attack", comment = "INCITE-ATTACK command: highlight, setup_incite_attack" }
+"0xA977" = { name = "execute_lure_officer", comment = "execute LURE/defect-officer: roll, march, result (mem_7D30=9)" }
+"0xAA41" = { name = "setup_lure_officer", comment = "setup lure-officer: select target officer + envoy, execute_lure_officer" }
+"0xAAA7" = { name = "cmd_lure_officer", comment = "LURE-officer command: highlight foreign, setup_lure_officer" }
+"0xAACF" = { name = "execute_spy", comment = "execute SPY/sabotage: roll, march, result (mem_7D30=7)" }
+"0xABA3" = { name = "cmd_spy", comment = "SPY command: pick foreign province w/ officers, select target, execute_spy" }
+"0xACF3" = { name = "draw_alliance_result", comment = "draw alliance/diplomacy result text by mem_7D32 (perspective arg2)" }
+"0xAD54" = { name = "draw_alliance_result2", comment = "draw a diplomacy result text variant (officer arg1)" }
+"0xADC4" = { name = "select_alliance_officer", comment = "select an officer for an alliance/marriage (officer-select)" }
+"0xADF4" = { name = "execute_marriage_alliance", comment = "execute MARRIAGE/bond between two provinces' officers (mem_7D30=6)" }
+"0xAEF9" = { name = "cmd_marriage", comment = "MARRIAGE command: multiselect 2 own provinces, execute_marriage_alliance" }
+"0xAF78" = { name = "collect_captive_officers", comment = "collect a ruler's captured/drafted officers into $7A0F (mode arg1)" }
+"0xAFF0" = { name = "execute_release_captive", comment = "execute RELEASE: free a captive officer back to its province" }
+"0xB085" = { name = "cmd_release_captive", comment = "RELEASE command: pick province, execute_release_captive" }
+"0xB0FD" = { name = "execute_return_officer", comment = "execute RETURN-officer (mem_7D30=8): march, result" }
+"0xB1B3" = { name = "setup_return_officer", comment = "setup return-officer: select target officer + envoy, execute_return_officer" }
+"0xB1FE" = { name = "cmd_return_officer", comment = "RETURN-officer command: pick foreign province, setup_return_officer" }
+"0xB296" = { name = "collect_loyal_officers", comment = "collect own full-loyalty officers into $7A0F (defection candidates)" }
+"0xB2DF" = { name = "execute_send_defector", comment = "execute SEND own officer as defector to ruler mem_7D34" }
+"0xB3D2" = { name = "cmd_send_defector", comment = "SEND-DEFECTOR command: highlight foreign, execute_send_defector" }
+"0xB3E5" = { name = "cmd_captive_menu", comment = "CAPTIVE/foreign-officer command menu (release/return/defect via table $BDE2)" }
+"0xB426" = { name = "draw_officer_number", comment = "format+append a number (officer index) to the message buffer" }
+"0xB466" = { name = "ai_pick_lure_officer", comment = "AI: pick a foreign officer worth luring (troop/province heuristics) -> mode" }
+"0xB4DB" = { name = "build_random_rumor", comment = "build a random-rumor message about a random ruler/officer" }
+"0xB567" = { name = "draw_random_flavor", comment = "draw a random flavor/rumor banked message" }
+"0xB579" = { name = "collect_advisor_candidates", comment = "collect candidate advisor topics/officers (bank-240 $B1C4 filter) into $7A0F" }
+"0xB5E0" = { name = "draw_advisor_rumor", comment = "draw an advisor's rumor about a random officer" }
+"0xB631" = { name = "draw_recruit_suggestion", comment = "advisor suggests recruiting a foreign officer (ai_pick_lure_officer + message)" }
+"0xB6D2" = { name = "draw_treasury_warning", comment = "advisor warns of empty treasury (mem_782F+6 rice list)" }
+"0xB6E8" = { name = "draw_governor_report", comment = "advisor reports on a province governor (officer +9 match)" }
+"0xB72F" = { name = "draw_random_advisor_topic", comment = "pick+draw a random advisor topic (table $BEA6) else flavor" }
+"0xB758" = { name = "run_advisor_audience", comment = "run the advisor-audience scene (mem_782A+4 advisor: gauge, portrait, topic)" }
+"0xB7C1" = { name = "draw_status_gauges", comment = "draw the 4 status gauge segments from mem_7915" }
+"0xB7E8" = { name = "draw_stat_icon_row", comment = "draw a province-stat icon+label row arg1 (table $BEC9)" }
+"0xB83F" = { name = "draw_province_detail", comment = "draw the province-detail screen (stats, gauges, governor) for mem_782E province" }
