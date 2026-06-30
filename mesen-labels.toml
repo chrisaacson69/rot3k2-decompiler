@@ -11,6 +11,7 @@
 "0x00" = { name = "vm_dispatch_ptr", comment = "indirect handler addr; JMP ($00) dispatch" }
 
 [prg.bank31]
+"0xF412" = { name = "call_in_bank", comment = "GENERAL cross-bank call: call_in_bank(window, bankval, addr, args...) -> run addr in bank (bankval&31); the masking cross-bank edge (cf NA2 call_in_bank_dcd1). TODO: wire decompiler annotate to auto-resolve." }
 # --- Bank 30 bytecode UI/widget/record library (resolve in every bank) ---
 "0xC019" = { name = "get_entity_namefield_byte", comment = "read 1 byte for entity (field_19) from banked table $A844 (bank249); arg2 variant" }
 "0xC05F" = { name = "get_entity_namefield_word", comment = "read word for entity from $A848 (bank249) by field_19; arg2 case" }
@@ -505,3 +506,58 @@
 "0xB998" = { name = "officer_attr_diff", comment = "abs difference of two officers' $B847-attr" }
 "0xB9BA" = { name = "find_free_popup_pos", comment = "compute a popup (x,y) avoiding the 2 selection-cursor cells -> *arg1,*arg2" }
 "0xBA3C" = { name = "draw_map_popup", comment = "if mem_7845&4: open a popup at a free pos, blit banked message arg1" }
+
+[prg.bank8]
+# --- Bank 8 = TACTICAL BATTLE command/action layer (12x13 grid $7DF4/$7D58); co-resident w/ engine banks 9/10/11/12 ---
+"0x8003" = { name = "battle_dispatch_cmd", comment = "cross-bank dispatch to battle engine bank arg1&31 (vm_syscall 2); set mem_7D09=arg2" }
+"0x8019" = { name = "cell_blocks_unit", comment = "cell (arg2,arg3) blocks unit arg1? (grid owner $7E90 != prov, or flags $7DF4&47)" }
+"0x8059" = { name = "set_cell_flag", comment = "set grid cell (arg1,arg2) $7DF4 bit arg3" }
+"0x80AD" = { name = "register_unit_attack", comment = "inc unit attack-count (mem_7D2C+17), show 'attacks: N' popup; set mem_7D1D" }
+"0x8120" = { name = "unit_command_menu", comment = "per-unit battle command menu (menu_grid_select 6 opts: move/attack/...); dispatch via battle_dispatch_cmd" }
+"0x81F5" = { name = "is_field16_bit4", comment = "(arg+16)&16" }
+"0x8202" = { name = "run_battle_ai_units", comment = "AI side turn: for up-to-4 units, run command (unit_command_menu/dispatch); per grid row mem_7D1C" }
+"0x829F" = { name = "run_battle_side_turn", comment = "battle side turn entry: prompt, dispatch side commands, AI (run_battle_ai_units)" }
+"0x8314" = { name = "unit_take_casualty", comment = "unit arg1 takes loss: morale/troop reduction, or flee (unit_flee_battle) if loyalty<100" }
+"0x8382" = { name = "resolve_melee_attack", comment = "melee: attacker(arg1,arg2) vs defender(arg3,arg4); calc_melee_damage, apply troop loss, capture if routed" }
+"0x8478" = { name = "attack_adjacent_enemy", comment = "try 3 attack directions ($9AA2) from unit; resolve_melee_attack on first valid enemy" }
+"0x8504" = { name = "post_command_check", comment = "after a unit command: auto-retreat check (check_unit_auto_retreat) + battle-end (set_battle_result)" }
+"0x8536" = { name = "spread_fire", comment = "roll to set fire flag (bit6) on cells along a line ($9AB4) from (arg1,arg2)" }
+"0x860D" = { name = "process_fire_phase", comment = "apply fire (bit5/bit6) across the 12x13 grid: damage units, redraw" }
+"0x86D8" = { name = "process_battle_hazards", comment = "environmental phase (wind mem_7C25/event mem_7C26): fire/flood spread (spread_fire/process_fire_phase)" }
+"0x8761" = { name = "unit_flee_battle", comment = "unit arg1 flees: pick escape province, eliminate_unit, message + portrait" }
+"0x87E0" = { name = "check_unit_auto_retreat", comment = "if unit arg1 on a fire cell, auto-take casualty (unit_take_casualty)" }
+"0x882D" = { name = "scan_side_for_desertion", comment = "scan a side's officer list for low-troop desertion (unit_defect)" }
+"0x88BF" = { name = "run_battle_daily_events", comment = "end-of-day events: desertion scan, ploys (mem_7C5F), hazards (process_battle_hazards)" }
+"0x898F" = { name = "can_units_cooperate", comment = "two units can co-act? (same parity, not already cooperating mem_7C5F)" }
+"0x89D8" = { name = "merge_defeated_side", comment = "merge a defeated side's units into victor: relink rosters, announce" }
+"0x8ABE" = { name = "battle_wait_blink", comment = "wait_blink(1) -- pause for input w/ cursor blink" }
+"0x8AC9" = { name = "draw_unit_cursor", comment = "draw the 4-sprite selection cursor at the active unit's grid cell (mem_7D1A/7D1B)" }
+"0x8B4F" = { name = "play_attack_anim", comment = "attack animation: draw_unit_cursor + 5x play_sfx(3) flash" }
+"0x8B75" = { name = "animate_attack_focus", comment = "focus/animate camera between attacker (arg1,arg2) and target (arg3,arg4) cells" }
+"0x8BE2" = { name = "set_battle_result", comment = "set battle-end state: mem_7D0B=arg1, mem_7BF4=arg2" }
+"0x8BF4" = { name = "remove_unit_from_battle", comment = "unlink unit arg1 from its side roster; update mem_7D2C/2E; set_battle_result if side empty" }
+"0x8CB8" = { name = "eliminate_unit", comment = "remove/capture unit arg1 (clear stats if arg3), relink to province arg2 (append_unit_to_pool)" }
+"0x8D5B" = { name = "announce_unit_result", comment = "announce unit arg1 defeat/capture (banked message via call_in_bank)" }
+"0x8D85" = { name = "set_unit_target_province", comment = "set unit arg1 destination: +7 province arg2, +9=1, +8 troops arg3" }
+"0x8DAA" = { name = "append_unit_to_pool", comment = "append unit arg1 to a province defender pool ($7BF5/$7C07 by side parity)" }
+"0x8DE5" = { name = "unit_defect", comment = "unit arg1 defects to the enemy side: relink, update grid flags, announce" }
+"0x8EAC" = { name = "build_retreat_targets", comment = "build list ($7BE1) of provinces unit arg1 can retreat to (adjacency $78FF)" }
+"0x8F4C" = { name = "show_battle_number", comment = "draw a small popup with number arg1 (call_in_bank window draw)" }
+"0x8F89" = { name = "list_has_undeployed", comment = "list-walk: any unit in list arg1 with (+3 low-nibble==0)?" }
+"0x8FAE" = { name = "count_attackable_adjacent", comment = "count enemy units in 6 dirs from (arg3,arg4) attackable by side (arg1,arg2)" }
+"0x9020" = { name = "reduce_unit_troops", comment = "reduce unit arg1 troops (+12) by pct arg2 (F34C)" }
+"0x9037" = { name = "apply_morale_troop_loss", comment = "troop loss scaled by morale/loyalty (D7A8 + reduce_unit_troops)" }
+"0x9061" = { name = "battle_helper_9061", comment = "DECOMPILE GAP (lossy opcode rendered '?'); revisit -- small battle helper" }
+"0x9067" = { name = "terrain_attack_base", comment = "base attack value for terrain type arg1 (rng(10) + table $9B1E)" }
+"0x908F" = { name = "calc_attack_strength", comment = "attack strength: defender troops/terrain vs attacker arg1 (terrain_attack_base, rng)" }
+"0x911E" = { name = "unit_combat_rating", comment = "unit arg1 combat rating: (+5 leader stat *3 + troops+16 + loyalty%); +20 if name==163" }
+"0x9155" = { name = "calc_melee_damage", comment = "melee damage from attacker/defender ratings (arg1-arg2), terrain $9B25, rng" }
+"0x91CB" = { name = "move_unit_grid_flags", comment = "copy unit grid flags (low nibble) from cell (arg1,arg2) to (arg3,arg4); clear source" }
+"0x9225" = { name = "is_unit_active", comment = "arg1 valid and its province (D8A3) is active/player (is_province_flag_set)" }
+"0x9241" = { name = "is_unit_town_active", comment = "is_unit_active(arg1->town)" }
+"0x924F" = { name = "is_valid_move_cell", comment = "cell (arg3,arg4): type==1, occupied, not blocked (sub_9A1E) -> valid move target" }
+"0x929B" = { name = "can_attack", comment = "unit arg1 can attack arg2? (different sides, not allied, ploy state mem_7F5E)" }
+"0x92FB" = { name = "are_units_allied", comment = "units arg1,arg2 share an alliance entry ($7D1E stride3)" }
+"0x9340" = { name = "move_unit_to_cell", comment = "move unit arg1 to cell (arg2,arg3): set +18 pos, move_unit_grid_flags, redraw, wait" }
+"0x93A0" = { name = "ai_pursue_enemy", comment = "AI: scan 6 dirs from (arg1,arg2) for a weaker enemy to chase + resolve_melee_attack" }
+"0x94DC" = { name = "do_unit_move", comment = "unit move action: step toward target (arg2), spend movement (+17), attack on arrival (attack_adjacent_enemy)" }
