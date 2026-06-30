@@ -436,3 +436,72 @@
 "0x8BA3" = { name = "draw_ending_scene", comment = "compose an ending scene via draw_ending_blocks loops" }
 "0x8C4C" = { name = "show_final_the_end", comment = "final screen: draw $90C5, blit $BD04, then infinite-loop blit $A8BA (THE END / halt)" }
 "0x8C92" = { name = "play_grand_ending", comment = "grand ending: show_victor_ruler -> show_ending_lord_summary -> draw_ending_mural -> draw_ending_scene -> show_final_the_end" }
+
+[prg.bank0]
+# --- Bank 0 = app-layer record/game-state API + boot dispatch + map/window UI + officer lists ---
+"0xA003" = { name = "draw_face_metasprite", comment = "compose+draw an officer face/portrait from bitfield arg3 (banked tile data $AF04/$B2C4)" }
+"0xA24E" = { name = "draw_face_or_icon", comment = "draw arg3: >0x8000=composed portrait (draw_face_metasprite); else preset icon by range (banked blit)" }
+"0xA2EC" = { name = "intro_check_player_provinces", comment = "scan 42 provinces $73F4/25; player-owned (flag+16&16) -> play theme+intro; start music 2" }
+"0xA38B" = { name = "init_ui_and_map_state", comment = "init cursor/window/scroll state vars (mem_7C8C..mem_7925), palette, screen on" }
+"0xA401" = { name = "boot_mode_dispatch", comment = "mem_7C60: 0->enter_strategic_map, 1->intro_check_player_provinces, 2->init_ui_and_map_state" }
+"0xA42C" = { name = "draw_province_owner_sprite", comment = "draw province arg1's owner marker on the map (get_record_map_coord + syscall7)" }
+"0xA48D" = { name = "draw_all_province_sprites", comment = "loop all provinces ($73F4/25), draw_province_owner_sprite" }
+"0xA4A8" = { name = "redraw_strategic_map", comment = "map redraw state machine (mem_7C81&15 phase): sprites, date header, fade-in" }
+"0xA56B" = { name = "enter_strategic_map", comment = "reset turn counters + redraw_strategic_map" }
+"0xA57A" = { name = "draw_season_banner", comment = "draw season/turn banner by arg1 (season = mem_6008/3)" }
+"0xA670" = { name = "relink_town_record", comment = "set arg2's link within arg1->town list (sub_BAC7)" }
+"0xA690" = { name = "load_officer_to_workbuf", comment = "copy officer arg1's 185-byte record to work buffer $7BF5/$7C19" }
+"0xA6D5" = { name = "select_record", comment = "set mem_7A0F=arg1; call sub_E07B" }
+"0xA6E2" = { name = "clear_officer_post", comment = "clear officer arg1 assignment flags (+2&209, +3&15, +10=255)" }
+"0xA701" = { name = "transfer_officer_to_liege", comment = "reassign officer arg1 to a new liege; relink lists, announce" }
+"0xA784" = { name = "dismiss_officer", comment = "remove officer arg2 from service (clear loyalty/+16, unlink, pool)" }
+"0xA7C9" = { name = "apply_loyalty_drop", comment = "officer +8 -= f(power diff) -- loyalty/strength penalty" }
+"0xA7F5" = { name = "assign_officer_to_province", comment = "set officer arg1 location +7=province arg2, loyalty, relink" }
+"0xA857" = { name = "lookup_terrain_combat_mod", comment = "table lookup (banked $BE3B/$BA8C) by arg coords -> modifier byte or 255" }
+"0xA8CD" = { name = "get_officer_skill_244", comment = "read officer arg1 skill/attr arg2 from bank244 table $A004 (-1; 255=none)" }
+"0xA909" = { name = "build_officer_skill_list", comment = "gather officer arg1's up-to-6 skills ($78FF) into list $7BE1" }
+"0xA95B" = { name = "link_officer_into_province", comment = "insert officer arg2 into province arg1 roster (+14 loc, list ops)" }
+"0xA99D" = { name = "clear_officer_record", comment = "reset officer arg1 record (list-ptr/+16/+17/+14/+18/+19)" }
+"0xA9CE" = { name = "unlink_officer_from_list", comment = "remove officer arg2 from arg1's linked list" }
+"0xAA01" = { name = "append_officer_to_pool", comment = "append officer arg2 to arg1's free/unassigned list" }
+"0xAA33" = { name = "relink_officer", comment = "move officer arg1 into arg2's list (full relink w/ flags)" }
+"0xAAAB" = { name = "push_free_record", comment = "push record arg1 onto the free-record list mem_77F5" }
+"0xAAC1" = { name = "unlink_record", comment = "remove record arg2 from arg1's list" }
+"0xAAF0" = { name = "set_field2_bit0", comment = "set record arg1 +2 bit0" }
+"0xAAFE" = { name = "set_window_origin", comment = "store active window (mem_7920) origin/size at $791A/$791B/$7916" }
+"0xAB6F" = { name = "open_window", comment = "push mem_7920, set origin, alloc VRAM, blit frame (region arg3 from $BE47)" }
+"0xABFD" = { name = "close_window", comment = "pop the top window (mem_7920--), free its VRAM" }
+"0xAC48" = { name = "save_screen_region", comment = "save VRAM region (arg1..4) to buffer $7DAC (syscall24)" }
+"0xAC74" = { name = "restore_screen_region", comment = "restore VRAM region from buffer $7DAC (syscall8)" }
+"0xAC9F" = { name = "move_window", comment = "relocate active window to (arg1,arg2): save/free old, alloc/restore new" }
+"0xAD41" = { name = "get_officer_display_stat", comment = "officer arg1 stat by arg2: 1-3=attr(+3+n), 4=+15, 5=+8, 6=field/100" }
+"0xAD74" = { name = "draw_officer_roster_row", comment = "draw roster row arg1 (name, stat arg2, highlight flags mem_7922)" }
+"0xAE56" = { name = "draw_officer_roster_page", comment = "draw a page of roster rows (col header arg2), up to 8" }
+"0xAECC" = { name = "clear_selection_flags", comment = "clear the $7926 selection-flag array (233 bytes)" }
+"0xAEDD" = { name = "draw_info_message", comment = "draw an info/status message by type arg1 (banked messages, names)" }
+"0xAF87" = { name = "draw_confirm_window", comment = "draw a small window + prompt $BF46" }
+"0xAFA1" = { name = "begin_fullscreen", comment = "alloc 32x30 VRAM, fade out, enable screen" }
+"0xAFC0" = { name = "end_fullscreen", comment = "fade out, disable+free screen (unless mem_7C88), fade back in" }
+"0xAFF0" = { name = "draw_icon_2x2", comment = "draw a 2x2 tile icon arg3 at (arg1,arg2) (banked $B9AC)" }
+"0xB015" = { name = "draw_labeled_box", comment = "draw a labeled box/button arg3 at (arg1,arg2)" }
+"0xB061" = { name = "draw_map_frame", comment = "draw the strategic-map border frame (corner/edge tiles via syscall7)" }
+"0xB0E8" = { name = "draw_command_panel", comment = "draw map frame + 3 command boxes (draw_labeled_box)" }
+"0xB10D" = { name = "draw_status_number", comment = "draw number arg1 at (3,25)" }
+"0xB125" = { name = "command_menu_nav", comment = "directional nav over the command boxes; returns chosen command (0/1/2)" }
+"0xB1D6" = { name = "draw_roster_count_header", comment = "draw officer-list header/count (sub_F412 banked)" }
+"0xB23D" = { name = "list_scroll_select", comment = "scrollable list cursor: return selected index, or up/down/cancel codes (-1/0x4000/0x8000)" }
+"0xB356" = { name = "select_one_officer", comment = "wrapper over officer_select_screen returning the chosen officer record" }
+"0xB3B0" = { name = "officer_select_screen", comment = "officer roster / multi-select UI: open, draw pages, navigate, pick arg6 officers" }
+"0xB67B" = { name = "officer_rank_value", comment = "min of officer's 3 attrs (+4,+5,+6 via sub_F36C) -- officer ranking key" }
+"0xB698" = { name = "officer_avg_attr", comment = "average of officer's 3 attrs ((+4+ +5+ +6)/3)" }
+"0xB6B1" = { name = "pick_best_officer", comment = "scan list arg1 (len arg2); return officer w/ highest (avg/2 + +8 + +9*5%) score" }
+"0xB733" = { name = "move_officer_to_front", comment = "relink officer arg2 to the head of arg1's list" }
+"0xB758" = { name = "choose_province_officer", comment = "pick a province officer: player officer_select_screen or AI pick_best_officer, then assign" }
+"0xB7FA" = { name = "draw_map_select_cursor", comment = "draw blinking map selection box at (arg1,arg2) (syscall9 sprite 81)" }
+"0xB820" = { name = "is_field17_bit6", comment = "(arg+17)&64 -- record flag bit6" }
+"0xB835" = { name = "province_at_map_cell", comment = "map cell (arg1,arg2) -> province record ptr via banked $B7D2 LUT (0 if none)" }
+"0xB86E" = { name = "button_repeat_delay", comment = "auto-repeat: wait while button==arg1 up to arg2 frames; return repeat speed" }
+"0xB8A5" = { name = "select_province_on_map", comment = "strategic-map cursor: navigate provinces; A=select (return prov#), B=cancel(-1)" }
+"0xB998" = { name = "officer_attr_diff", comment = "abs difference of two officers' $B847-attr" }
+"0xB9BA" = { name = "find_free_popup_pos", comment = "compute a popup (x,y) avoiding the 2 selection-cursor cells -> *arg1,*arg2" }
+"0xBA3C" = { name = "draw_map_popup", comment = "if mem_7845&4: open a popup at a free pos, blit banked message arg1" }
