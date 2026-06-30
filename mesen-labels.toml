@@ -786,3 +786,66 @@
 "0xB868" = { name = "any_ally_wants_flee", comment = "any ally general in $7D30 wants to flee (ai_should_flee_b800)" }
 "0xB889" = { name = "calc_side_battle_power", comment = "compute side arg1's total battle power (formation strength * leader stat)" }
 "0xB90F" = { name = "ai_battle_strategy", comment = "AI STRATEGIC BATTLE DECISION per side: attack / hold / flee (power+morale compare, $7D06 stance)" }
+
+[prg.bank13]
+# --- Bank 13 = ANNUAL/SEASONAL WORLD-PROCESSING engine ($8000 lib; process_world_turn $8235): harvest/tax, officer aging/death/defection, disasters, events ---
+"0x8003" = { name = "world_turn_entry", comment = "set bank + run process_world_turn (sub_8235)" }
+"0x8023" = { name = "find_officer_by_id", comment = "find officer with name-id arg1 in master list ($6031 stride21)" }
+"0x8068" = { name = "pick_free_officer", comment = "pick best recruitable officer for province arg1 (skill list, rng)" }
+"0x8109" = { name = "relink_rice_record", comment = "relink record into arg1->rice (food) list" }
+"0x8130" = { name = "run_recruit_and_events", comment = "run officer-migration + random event + annual officer processing" }
+"0x813F" = { name = "run_seasonal_event", comment = "run scripted/seasonal event by type arg1 (search/plague/flood/disaster)" }
+"0x81B7" = { name = "run_officer_aging", comment = "officer aging + wandering-officer appearance" }
+"0x81C3" = { name = "check_unification", comment = "game-won check: all 41 provinces under one ruler" }
+"0x8224" = { name = "redraw_map_wrap", comment = "-> redraw_strategic_map" }
+"0x8235" = { name = "process_world_turn", comment = "WORLD TURN: advance month/year, events, harvest/tax, defection, growth, redraw" }
+"0x82C3" = { name = "sort_province_officers", comment = "selection-sort a province's officers by avg attr" }
+"0x8400" = { name = "recompute_province_power", comment = "recompute every province's power ranking ($71D4+12) + sort" }
+"0x84ED" = { name = "officer_departs", comment = "officer leaves service: unlink, announce, reassign a replacement" }
+"0x8565" = { name = "grow_population", comment = "grow province population stat (+24) toward 80" }
+"0x8587" = { name = "find_replacement_officer", comment = "find a replacement officer in the province for arg2 (relink)" }
+"0x85EF" = { name = "calc_officer_affinity", comment = "compute an officer's loyalty/affinity score vs liege" }
+"0x8684" = { name = "process_officer_loyalty", comment = "per-province officer loyalty/defection processing loop" }
+"0x86F9" = { name = "init_ruler_relations", comment = "init a new ruler's affinity/relations matrix ($71D4+14 / +10)" }
+"0x8768" = { name = "init_province_owner", comment = "init a province's owner fields on conquest" }
+"0x8795" = { name = "init_province_record", comment = "init a province record to defaults" }
+"0x87E1" = { name = "find_free_ruler_slot", comment = "find a free ruler slot ($71D4 stride34, 16 slots)" }
+"0x8810" = { name = "officer_declares_independence", comment = "INDEPENDENCE: an officer becomes a new ruler/lord (new slot, relations, announce)" }
+"0x8935" = { name = "run_defection_sweep", comment = "officer DEFECTION sweep: per province, officers may defect/declare independence" }
+"0x8A70" = { name = "play_alert_sfx", comment = "play alert sfx 6x" }
+"0x8A94" = { name = "redraw_province_owners", comment = "redraw all 41 provinces' owner sprites on the map" }
+"0x8B26" = { name = "highlight_event_provinces", comment = "highlight event-affected provinces (flag +17 bit6) + redraw" }
+"0x8BB4" = { name = "boost_province_stats", comment = "boost a province's stats (prosperity event): support/output/dams/troops/loyalty" }
+"0x8C8B" = { name = "run_revolt_event", comment = "disaffected-province check: low-support provinces revolt/boost (popup)" }
+"0x8DB8" = { name = "damage_province_troops", comment = "reduce a province's officers' troops (disaster), optional skill change" }
+"0x8E1F" = { name = "apply_event_to_province", comment = "apply event arg1 (growth/flood/plague/quake) to province arg2" }
+"0x8F99" = { name = "list_add_unique", comment = "append byte arg2 to list arg1 if not already present" }
+"0x8FBF" = { name = "collect_affected_provinces", comment = "collect provinces spread-affected from arg1 (adjacency, rng)" }
+"0x9023" = { name = "run_spreading_event", comment = "run a spreading event (flood/plague to neighbors): collect, apply, highlight, announce" }
+"0x90B7" = { name = "event_plague", comment = "run plague event (spread from $7832)" }
+"0x90C8" = { name = "event_flood", comment = "run flood event (spread from $783B)" }
+"0x90D9" = { name = "event_quake", comment = "run earthquake/random-disaster event (rng provinces)" }
+"0x9185" = { name = "event_famine", comment = "run famine event (16 provinces from $A94F table)" }
+"0x9232" = { name = "event_fire", comment = "run fire/single-province disaster ($783B seed)" }
+"0x9275" = { name = "event_locust", comment = "run locust/blight event (provinces w/ high food $4E20)" }
+"0x9318" = { name = "roll_random_event", comment = "roll + dispatch a random event by chance (table $AA05)" }
+"0x9390" = { name = "run_officer_migration", comment = "officers wander/recruit between provinces (rng)" }
+"0x9443" = { name = "reduce_province_troops", comment = "drop a province's officers' troops by arg2% (disaster)" }
+"0x94A0" = { name = "calc_gold_income", comment = "compute a province's gold income (support/output/dams/loyalty)" }
+"0x94ED" = { name = "calc_food_income", comment = "compute a province's rice/food income" }
+"0x953C" = { name = "run_food_harvest", comment = "HARVEST: each province collects rice/food, capped 30000" }
+"0x961B" = { name = "run_gold_tax", comment = "TAX: each province collects gold, capped 30000" }
+"0x96FC" = { name = "init_officer_record", comment = "init officer record arg1 from data ($B4A4 stride3)" }
+"0x973B" = { name = "run_monthly_upkeep", comment = "monthly upkeep: officer status drift, loyalty recovery" }
+"0x97D5" = { name = "officer_dies", comment = "officer dies/removed: unlink, announce, succession (choose_province_officer)" }
+"0x98CA" = { name = "announce_officer_event", comment = "announce a notable officer event (popup + portrait)" }
+"0x9935" = { name = "check_officer_death", comment = "officer death-by-lifespan check (age vs $AAB6 table) -> announce" }
+"0x99C7" = { name = "has_province_heir", comment = "is there another officer in the same province to inherit" }
+"0x9A4D" = { name = "process_officer_annual", comment = "process one officer's annual fate (death/defect/heir)" }
+"0x9A9F" = { name = "sweep_free_officers", comment = "sweep all provinces' free/captive officers (aging, relink)" }
+"0x9B4D" = { name = "process_ruler_officers", comment = "process one ruler's officers (annual loop)" }
+"0x9B96" = { name = "run_annual_officer_processing", comment = "ANNUAL: process all 16 rulers' officers + free pool" }
+"0x9BE9" = { name = "relink_to_rice_list", comment = "relink officer arg2 into arg1->rice (food) list" }
+"0x9C0F" = { name = "find_officer_province", comment = "find which province (lists town/rice/+6) officer arg1 is in" }
+"0x9C89" = { name = "process_officer_appearance", comment = "process a pending wandering-officer appearance (mem_7848)" }
+"0x9D95" = { name = "spawn_free_officer", comment = "spawn a new wandering officer from the free-record pool" }
