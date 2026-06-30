@@ -396,13 +396,13 @@ word run_duel(void) {
     redraw_full_screen(0);    // $A7FC
     open_window(5, 8, 0);    // $A80A
     draw_duelists();    // $A80E
-    *(byte*)(fp - 3) = *(byte*)((mem_7D3E + 18));    // $A817
+    *(byte*)(fp - 3) = *(byte*)((duel_champions + 18));    // $A817
     *(byte*)&local11 = *(byte*)((mem_7D40 + 18));    // $A820
-    *(byte*)(fp - 7) = (max16(mem_7D02, mem_7D03) - min16(mem_7D02, mem_7D03));    // $A83E
+    *(byte*)(fp - 7) = (max16(input_amount, mem_7D03) - min16(input_amount, mem_7D03));    // $A83E
     *(byte*)&local8 = (20 - max16(((unsigned)*(byte*)(fp - 7) / (unsigned)5), 1));    // $A851
     if (check_duel_eligible()) {    // $A857
     } else {
-    if (!(((unsigned)mem_7D02 < (unsigned)mem_7D03))) goto L_A873;    // $A86B
+    if (!(((unsigned)input_amount < (unsigned)mem_7D03))) goto L_A873;    // $A86B
     goto L_A876;    // $A870
 L_A873:
     }
@@ -410,7 +410,7 @@ L_A876:
     *(byte*)&local9 = *(byte*)&local8;    // $A876
     if (check_duel_eligible()) {    // $A87C
     } else {
-    if (!(((unsigned)mem_7D02 > (unsigned)mem_7D03))) goto L_A898;    // $A890
+    if (!(((unsigned)input_amount > (unsigned)mem_7D03))) goto L_A898;    // $A890
     goto L_A89B;    // $A895
 L_A898:
     }
@@ -669,13 +669,13 @@ L_ADA6:
 word resolve_single_attack(word arg1, word arg2, word arg3) {
     mem_7D1D = 1;    // $ADCE
     local11 = battle_active_unit;    // $ADD4
-    mem_7D13 = *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7D58));    // $ADE5
+    mem_7D13 = *(byte*)((((battle_cursor_row * 13) + battle_cursor_col) + 0x7D58));    // $ADE5
     mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $ADF8
-    animate_attack_focus(mem_7D1A, mem_7D1B, *(byte*)&arg2, *(byte*)&arg3);    // $AE0B
+    animate_attack_focus(battle_cursor_col, battle_cursor_row, *(byte*)&arg2, *(byte*)&arg3);    // $AE0B
     *(byte*)(fp - 3) = resolve_duel(local11, arg1, 1, 0);    // $AE1E
     redraw_units(local11, arg1, *(byte*)(fp - 3));    // $AE2E
-    *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) = (*(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) & 127);    // $AE47
-    return *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4));    // $AE48
+    *(byte*)((((battle_cursor_row * 13) + battle_cursor_col) + 0x7DF4)) = (*(byte*)((((battle_cursor_row * 13) + battle_cursor_col) + 0x7DF4)) & 127);    // $AE47
+    return *(byte*)((((battle_cursor_row * 13) + battle_cursor_col) + 0x7DF4));    // $AE48
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AE49
@@ -684,13 +684,13 @@ word resolve_single_attack(word arg1, word arg2, word arg3) {
 
 word animate_attack_step(word arg1, word arg2, word arg3) {
     if ((*(byte*)&arg3 == 4)) {    // $AE53
-    call_in_bank(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $AE65
+    call_in_bank(2, 238, 0xAED5, battle_cursor_col, battle_cursor_row);    // $AE65
     animate_attack_focus(*(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg1, *(byte*)&arg2);    // $AE79
     call_in_bank(2, 238, 0xADB2, battle_active_unit);    // $AE87
     } else {
     }
 L_AEA2:
-    animate_attack_focus(mem_7D1A, mem_7D1B, *(byte*)&arg1, *(byte*)&arg2);    // $AE9E
+    animate_attack_focus(battle_cursor_col, battle_cursor_row, *(byte*)&arg1, *(byte*)&arg2);    // $AE9E
     mem_7D1D = 1;    // $AEA3
     return 1;    // $AEA6
     }
@@ -704,15 +704,15 @@ word resolve_charge_attack(word arg1, word arg2, word arg3, word arg4) {
     *(byte*)&local8 = 0;    // $AEAD
     mem_7D1D = 1;    // $AEB1
     local7 = battle_active_unit;    // $AEB7
-    *(byte*)&local9 = mem_7D1A;    // $AEBB
-    *(byte*)(fp - 7) = mem_7D1B;    // $AEC1
+    *(byte*)&local9 = battle_cursor_col;    // $AEBB
+    *(byte*)(fp - 7) = battle_cursor_row;    // $AEC1
     *(byte*)(fp - 1) = *(byte*)&arg2;    // $AEC7
     *(byte*)&local11 = *(byte*)&arg3;    // $AECD
     sub_95FF((fp - 1), &local11, (*(byte*)&arg4 - 1));    // $AEDD
     mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $AEF1
     mem_7D13 = *(byte*)((((*(byte*)(fp - 7) * 13) + *(byte*)&local9) + 0x7D58));    // $AF04
     *(byte*)(fp - 3) = (vm_rng_mod(10) + 1);    // $AF0D
-    call_in_bank(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $AF1F
+    call_in_bank(2, 238, 0xAED5, battle_cursor_col, battle_cursor_row);    // $AF1F
     call_in_bank(2, 244, 0xA5AA);    // $AF2A
     draw_combat_matchup(local7, arg1);    // $AF30
     goto L_B00E;    // $AF35
@@ -851,8 +851,8 @@ L_B2C4:
     *(byte*)(fp - 1) = battle_action_prompt(1, 0, *(byte*)(fp - 7), 0);    // $B2DA
     *(byte*)(fp - 7) = 0;    // $B2DE
     if ((!((*(byte*)(fp - 1) != 49)))) return (*(byte*)(fp - 1) == 49);    // $B2E7
-    *(byte*)&local11 = mem_7D1A;    // $B2EE
-    *(byte*)(fp - 3) = mem_7D1B;    // $B2F4
+    *(byte*)&local11 = battle_cursor_col;    // $B2EE
+    *(byte*)(fp - 3) = battle_cursor_row;    // $B2F4
     if (!(sub_95FF(&local11, (fp - 3), (*(byte*)(fp - 1) - 1)))) goto L_B2C4;    // $B308
     *(word*)(fp - 9) = sub_9857(*(byte*)&local11, *(byte*)(fp - 3));    // $B317
     battle_target_unit = *(word*)(fp - 9);    // $B31B
@@ -876,7 +876,7 @@ L_B3AC:
     defender_response(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local10);    // $B3A8
     mem_7F62 = 0;    // $B3AD
     merge_defeated_side(sub_996C(battle_active_unit), sub_996C(*(word*)(fp - 9)), *(byte*)&local9);    // $B3C3
-    *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) = (*(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) & 127);    // $B3DC
+    *(byte*)((((battle_cursor_row * 13) + battle_cursor_col) + 0x7DF4)) = (*(byte*)((((battle_cursor_row * 13) + battle_cursor_col) + 0x7DF4)) & 127);    // $B3DC
     mem_7D1D = 1;    // $B3DE
     return 1;    // $B3E1
     }
@@ -933,7 +933,7 @@ word withdraw_thunk(void) {
 // (body @ $B473)
 
 word duel_phase_dispatch(void) {
-    return (*(*(word*)(((mem_7D09 << 1) + 0xBE04))))();    // $B47D
+    return (*(*(word*)(((mem_7D09 << 1) + duel_phase_handlers))))();    // $B47D
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $B47E
@@ -1095,8 +1095,8 @@ word retreat_side_units(word arg1, word arg2, word arg3) {
     phi_val_b846 = arg1;    // $B7C2
     goto L_B846;    // $B7C2
 L_B7C5:
-    mem_7D1A = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B7CB
-    mem_7D1B = (*(byte*)((arg1 + 18)) & 15);    // $B7D4
+    battle_cursor_col = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B7CB
+    battle_cursor_row = (*(byte*)((arg1 + 18)) & 15);    // $B7D4
     close_window();    // $B7DE
 L_B7EE:
     call_in_bank(2, 238, 0xB014, 0);    // $B7EA
@@ -1184,8 +1184,8 @@ L_B975:
     close_window();    // $B99C
 L_B9AC:
     call_in_bank(2, 238, 0xB014, 0);    // $B9A8
-    mem_7D1A = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B9B2
-    mem_7D1B = (*(byte*)((arg1 + 18)) & 15);    // $B9BB
+    battle_cursor_col = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B9B2
+    battle_cursor_row = (*(byte*)((arg1 + 18)) & 15);    // $B9BB
     *(word*)(fp - 5) = select_retreat_province(*(byte*)&arg3, arg1, 0);    // $B9C8
     if (!((*(word*)(fp - 5) != 1))) goto L_B9AC;    // $B9CF
     if (is_province_not_in_retreatlist(*(word*)(fp - 5))) goto L_B9AC;    // $B9D8

@@ -1543,14 +1543,14 @@ L_9DA4:
     if (phi_ret_9dd5) goto L_9DD5;    // $9DAA
 L_9DB0:
     sub_A6CA();    // $9DAD
-    phi_ret_9dd5 = mem_77F5;    // $9DB3
+    phi_ret_9dd5 = free_officer_pool;    // $9DB3
     if (!(phi_ret_9dd5)) goto L_9DD5;    // $9DB3
     phi_ret_9dd5 = ((unsigned)mem_7847 > (unsigned)cur_year);    // $9DBD
     if (phi_ret_9dd5) goto L_9DD5;    // $9DBD
-    local11 = mem_77F5;    // $9DC3
-    mem_77F5 = *(word*)(local11);    // $9DC6
+    local11 = free_officer_pool;    // $9DC3
+    free_officer_pool = *(word*)(local11);    // $9DC6
     if (process_officer_appearance(local11)) goto L_9DA4;    // $9DCE
-    mem_77F5 = local11;    // $9DD2
+    free_officer_pool = local11;    // $9DD2
     phi_ret_9dd5 = local11;    // $9DD2
 L_9DD5:
     return phi_ret_9dd5;    // $9DD5

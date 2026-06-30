@@ -13,7 +13,7 @@ word finish_diplomacy_command(void) {
 // (body @ $A026)
 
 word select_envoy_b6(void) {
-    mem_7C88 = 1;    // $A027
+    officer_select_keep = 1;    // $A027
     select_mode = 1;    // $A02B
     return select_one_officer(3, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 10);    // $A04D
 }
@@ -51,12 +51,12 @@ word execute_gift(word arg1) {
     mark_acted(cmd_officer);    // $A0D2
     cmd_type = 3;    // $A0D7
     cmd_target = arg1->list_next;    // $A0DD
-    mem_7D44 = local11;    // $A0E1
-    mem_7D46 = 0;    // $A0E5
+    develop_town_amt = local11;    // $A0E1
+    develop_flood_amt = 0;    // $A0E5
     *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - local11);    // $A0F1
     cmd_result = 0;    // $A0F3
     run_command_march();    // $A0FD
-    if (((mem_7D31 == 2) || (mem_7D31 == 3))) {    // $A10E
+    if (((ai_cmd_result == 2) || (ai_cmd_result == 3))) {    // $A10E
     *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) + local11);    // $A11A
     }
 L_A11B:
@@ -178,7 +178,7 @@ word execute_propose_alliance(word arg1) {
     if (!(attempt_persuade(*(byte*)(fp - 1), 19, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 19, 2, 0);    // $A370
     cmd_type = 1;    // $A375
     cmd_target = arg1->list_next;    // $A37B
-    mem_7D3E = work_record;    // $A381
+    duel_champions = work_record;    // $A381
     cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A38F
     run_command_march();    // $A399
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A3A8
@@ -381,7 +381,7 @@ L_A75F:
 // (body @ $A777)
 
 word select_target_officer(word arg1) {
-    mem_7C88 = 1;    // $A778
+    officer_select_keep = 1;    // $A778
     select_mode = 1;    // $A77C
     return select_one_officer(*(byte*)&arg1, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 11);    // $A7A1
 }
@@ -457,7 +457,7 @@ word setup_incite_attack(void) {
     return 0;    // $A90A
 L_A90B:
     reset_turn_counters();    // $A90B
-    mem_7C88 = 1;    // $A90F
+    officer_select_keep = 1;    // $A90F
     select_mode = -128;    // $A914
     cmd_target_officer = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 12);    // $A92A
     begin_screen_transition();    // $A92D
@@ -524,7 +524,7 @@ word setup_lure_officer(void) {
     return 0;    // $AA62
 L_AA63:
     reset_turn_counters();    // $AA63
-    mem_7C88 = 1;    // $AA67
+    officer_select_keep = 1;    // $AA67
     select_mode = -128;    // $AA6C
     cmd_target_officer = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 14);    // $AA82
     begin_screen_transition();    // $AA85
@@ -695,12 +695,12 @@ word select_alliance_officer(word arg1) {
 // (body @ $ADF9)
 
 word execute_marriage_alliance(word arg1, word arg2) {
-    mem_7C88 = 1;    // $ADFA
+    officer_select_keep = 1;    // $ADFA
     local11 = select_alliance_officer(arg1);    // $AE02
     begin_screen_transition();    // $AE03
     if (!(local11)) return local11;    // $AE07
     mark_acted(local11);    // $AE0C
-    mem_7C88 = 1;    // $AE11
+    officer_select_keep = 1;    // $AE11
     local10 = select_alliance_officer(arg2);    // $AE19
     begin_screen_transition();    // $AE1A
     if (local10) goto L_AE2C;    // $AE1E
@@ -803,7 +803,7 @@ L_AFD8:
 word execute_release_captive(void) {
     reset_turn_counters();    // $AFF5
     *(byte*)(fp - 3) = collect_captive_officers(1);    // $AFFD
-    mem_7C88 = 1;    // $B001
+    officer_select_keep = 1;    // $B001
     select_mode = -128;    // $B006
     local11 = select_one_officer(0, *(byte*)(fp - 3), 0, 0, 15);    // $B01C
     begin_screen_transition();    // $B01D
@@ -887,7 +887,7 @@ L_B16B:
 
 word setup_return_officer(word arg1) {
     reset_turn_counters();    // $B1B8
-    mem_7C88 = 1;    // $B1BC
+    officer_select_keep = 1;    // $B1BC
     select_mode = -128;    // $B1C1
     cmd_target_officer = select_one_officer(0, *(byte*)&arg1, 0, 0, 16);    // $B1D8
     begin_screen_transition();    // $B1DB
@@ -963,7 +963,7 @@ L_B2F3:
     return 0;    // $B2F9
 L_B2FA:
     reset_turn_counters();    // $B2FA
-    mem_7C88 = 1;    // $B2FE
+    officer_select_keep = 1;    // $B2FE
     select_mode = -128;    // $B303
     local11 = select_one_officer(4, *(byte*)(fp - 3), 3, 0, 17);    // $B31A
     if (!(!(toggle_fullscreen(local11)))) return 1;    // $B320

@@ -5,7 +5,7 @@
 word mark_selected_acted(word arg1) {
     phi_val_a024 = 0;    // $A009
     while (((unsigned)local11 < (unsigned)*(byte*)&arg1)) {    // $A024
-        if (*(byte*)((local11 + 0x7926))) {    // $A012
+        if (select_flags[local11]) {    // $A012
         local10 = *(word*)(((local11 << 1) + 0x7A0F));    // $A01C
         }
 L_A022:
@@ -53,7 +53,7 @@ word execute_improve_support(void) {
     local10 = ((unsigned)local10 / (unsigned)local9);    // $A0C1
     phi_val_a108 = 0;    // $A0C3
     while (((unsigned)local8 < (unsigned)*(byte*)&local5)) {    // $A108
-        if (*(byte*)((local8 + 0x7926))) {    // $A0CC
+        if (select_flags[local8]) {    // $A0CC
         *(word*)(fp - 13) = *(word*)(((local8 << 1) + 0x7A0F));    // $A0D6
         local10 = (((unsigned)local11 < (unsigned)(local10 << 1)) ? local11 : local10);    // $A0E6
         *(byte*)(fp - 11) = calc_support_amount(*(word*)(fp - 13), local10);    // $A0EE
@@ -113,7 +113,7 @@ word execute_flood_control(void) {
     local10 = ((unsigned)local10 / (unsigned)local9);    // $A21D
     phi_val_a264 = 0;    // $A21F
     while (((unsigned)local8 < (unsigned)*(byte*)&local5)) {    // $A264
-        if (*(byte*)((local8 + 0x7926))) {    // $A228
+        if (select_flags[local8]) {    // $A228
         *(word*)(fp - 13) = *(word*)(((local8 << 1) + 0x7A0F));    // $A232
         local10 = (((unsigned)local11 < (unsigned)(local10 << 1)) ? local11 : local10);    // $A242
         *(byte*)(fp - 11) = calc_flood_amount(*(word*)(fp - 13), local10);    // $A24A
@@ -327,7 +327,7 @@ word execute_commerce(void) {
     local9 = ((unsigned)local9 / (unsigned)local8);    // $A628
     phi_val_a674 = 0;    // $A62A
     while (((unsigned)local7 < (unsigned)*(byte*)&local5)) {    // $A674
-        if (*(byte*)((local7 + 0x7926))) {    // $A633
+        if (select_flags[local7]) {    // $A633
         local11 = *(word*)(((local7 << 1) + 0x7A0F));    // $A63D
         local9 = (((unsigned)local10 < (unsigned)(local9 << 1)) ? local10 : local9);    // $A64C
         *(byte*)(fp - 13) = calc_market_yield(local11, local9);    // $A65A
@@ -572,7 +572,7 @@ word cmd_view_officer(word arg1) {
     if (!(*(byte*)(fp - 1))) return *(byte*)(fp - 1);    // $AC03
 L_AC10:
     vram_buffer_alloc(2, 11, 28, 10);    // $AC0C
-    mem_7C88 = 1;    // $AC11
+    officer_select_keep = 1;    // $AC11
     select_mode = 0;    // $AC15
     *(word*)(fp - 3) = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 31);    // $AC2C
     fade_out_palette(0, 16);    // $AC31
@@ -824,7 +824,7 @@ word show_province_info(word arg1) {
 word select_inspect_officer(void) {
     if (!(!(run_domestic_command(0)))) return 0;    // $B164
     reset_turn_counters();    // $B169
-    mem_7C88 = 1;    // $B16D
+    officer_select_keep = 1;    // $B16D
     select_mode = 1;    // $B171
     local11 = select_one_officer(0, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 32);    // $B194
     begin_screen_transition();    // $B195

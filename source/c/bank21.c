@@ -3,19 +3,19 @@
 // (body @ $A008)
 
 word execute_develop_command(word arg1) {
-    mem_7C88 = 1;    // $A009
+    officer_select_keep = 1;    // $A009
     select_mode = 1;    // $A00D
     *(byte*)(fp - 1) = officer_select_screen(0, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 4, 255, list_count(*(word*)((active_record + 2))), 255);    // $A03F
     if (!(*(byte*)(fp - 1))) return begin_screen_transition();    // $A045
     end_fullscreen();    // $A053
     draw_selection_cursors();    // $A057
     draw_banner2();    // $A05A
-    mem_7D44 = set_cursor_clamped_cbe0(msg_take_how_much_gold, 0, calc_town_dev_cap(arg1));    // $A06B
-    if (((mem_7D44 == 1))) return guarded_call_c958();    // $A074
+    develop_town_amt = set_cursor_clamped_cbe0(msg_take_how_much_gold, 0, calc_town_dev_cap(arg1));    // $A06B
+    if (((develop_town_amt == 1))) return guarded_call_c958();    // $A074
     local10 = calc_flood_dev_cap(arg1);    // $A080
     draw_banner2();    // $A081
-    mem_7D46 = set_cursor_clamped_cbe0(msg_take_how_much_rice, 0, local10);    // $A08D
-    if (((mem_7D46 == 1))) return guarded_call_c958();    // $A096
+    develop_flood_amt = set_cursor_clamped_cbe0(msg_take_how_much_rice, 0, local10);    // $A08D
+    if (((develop_flood_amt == 1))) return guarded_call_c958();    // $A096
     draw_banner2();    // $A09D
     *(byte*)&local11 = list_count(*(word*)((active_record + 2)));    // $A0AE
     if (!((list_count(*(word*)((active_record + 2))) == *(byte*)(fp - 1)))) goto L_A0C7;    // $A0B3
@@ -58,9 +58,9 @@ L_A143:
     reset_turn_counters();    // $A17F
     local11 = (local11 - 1);    // $A184
     local9 = province_index_to_ptr(local11);    // $A18B
-    mem_7860 = local9;    // $A18D
+    map_sel_cursor = local9;    // $A18D
     execute_develop_command(province_index_to_ptr(local11));    // $A197
-    mem_7860 = 0;    // $A19C
+    map_sel_cursor = 0;    // $A19C
     if (is_field16_bit7(active_record)) {    // $A1A6
     phi_ret_a1b7 = redraw_map_w1();    // $A1AC
     } else {
@@ -78,7 +78,7 @@ L_A1B7:
 
 word execute_develop_dispatch(word arg1, word arg2) {
     if (!(prompt_develop_amounts(arg1))) return 1;    // $A1C9
-    if (!((((unsigned)mem_7D44 > (unsigned)0) || ((unsigned)mem_7D46 > (unsigned)0)))) goto L_A224;    // $A1DB
+    if (!((((unsigned)develop_town_amt > (unsigned)0) || ((unsigned)develop_flood_amt > (unsigned)0)))) goto L_A224;    // $A1DB
     draw_banner2();    // $A1DE
     draw_fmt_mode1(msg_send_goods);    // $A1E4
     if (!(read_button_p0_cc69())) goto L_A224;    // $A1EB
@@ -117,17 +117,17 @@ L_A265:
     draw_fmt_mode1(msg_send_where);    // $A280
     local11 = select_province_on_map(1);    // $A290
     if (((local11 == 1))) return 1;    // $A295
-    mem_7C88 = 1;    // $A29B
+    officer_select_keep = 1;    // $A29B
     reset_turn_counters();    // $A29E
     local9 = province_index_to_ptr((local11 - 1));    // $A2A8
     select_mode = 1;    // $A2AA
     local8 = select_one_officer(2, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 0);    // $A2CC
     if (!(!(toggle_fullscreen(local8)))) return 1;    // $A2D2
-    mem_7860 = local9;    // $A2D8
+    map_sel_cursor = local9;    // $A2D8
     draw_selection_cursors();    // $A2DB
     *(byte*)(fp - 9) = execute_develop_dispatch(local9, local8);    // $A2E4
     guarded_call_c958();    // $A2E7
-    mem_7860 = 0;    // $A2EB
+    map_sel_cursor = 0;    // $A2EB
     return *(byte*)(fp - 9);    // $A2F1
 }
 
@@ -229,7 +229,7 @@ L_A432:
 // (body @ $A44D)
 
 word select_envoy_officer(void) {
-    mem_7C88 = 1;    // $A44E
+    officer_select_keep = 1;    // $A44E
     select_mode = 1;    // $A452
     return select_one_officer(3, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 10);    // $A474
 }
@@ -535,13 +535,13 @@ L_AE0B:
     cmd_target = arg1->list_next;    // $AE1E
     run_command_march();    // $AE28
     if ((cmd_type == 3)) {    // $AE31
-    if ((mem_7D31 == 2)) goto L_AE5C;    // $AE39
-    if ((mem_7D31 == 3)) goto L_AE5C;    // $AE41
-    if (((unsigned)mem_7D31 < (unsigned)2)) {    // $AE49
+    if ((ai_cmd_result == 2)) goto L_AE5C;    // $AE39
+    if ((ai_cmd_result == 3)) goto L_AE5C;    // $AE41
+    if (((unsigned)ai_cmd_result < (unsigned)2)) {    // $AE49
     if ((cmd_result == 1)) goto L_AE5C;    // $AE51
     if ((cmd_result == 3)) {    // $AE59
 L_AE5C:
-    *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) + mem_7D44);    // $AE67
+    *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) + develop_town_amt);    // $AE67
     }
     }
     }
@@ -554,9 +554,9 @@ L_AE70:
 L_AE74:
     if (!(((unsigned)*(word*)((active_record + 8)) > (unsigned)0x012C))) goto L_AEBB;    // $AE7D
     cmd_type = 3;    // $AE81
-    mem_7D44 = min16(0x03E8, (vm_rng_mod((*(word*)((active_record + 8)) - 200)) + 100));    // $AE9B
-    *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - mem_7D44);    // $AEA9
-    mem_7D46 = 0;    // $AEAB
+    develop_town_amt = min16(0x03E8, (vm_rng_mod((*(word*)((active_record + 8)) - 200)) + 100));    // $AE9B
+    *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - develop_town_amt);    // $AEA9
+    develop_flood_amt = 0;    // $AEAB
 L_AEAE:
     phi_val_ae0b = 0;    // $AEAF
     goto L_AE0B;    // $AEAF

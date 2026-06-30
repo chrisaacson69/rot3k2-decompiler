@@ -56,7 +56,7 @@ word init_newgame_state(void) {
     init_skill_order();    // $80A1
     clear_render_state();    // $80A4
     scenario = 0;    // $80A8
-    mem_7D02 = 0;    // $80AC
+    input_amount = 0;    // $80AC
     return init_player_slots();    // $80B2
 }
 
@@ -73,8 +73,8 @@ word redraw_map_w(void) {
 // (body @ $80C9)
 
 word assign_players_to_rulers(void) {
-    while (((unsigned)*(byte*)(fp - 1) < (unsigned)mem_7D02)) {    // $810A
-        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $80E0
+    while (((unsigned)*(byte*)(fp - 1) < (unsigned)input_amount)) {    // $810A
+        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + scenario_ruler_data)))) {    // $80E0
         mem_7806 = (*(byte*)(fp - 1) + 1);    // $80E7
         mem_6009 = (mem_6009 + 1);    // $80EE
         } else {
@@ -83,7 +83,7 @@ word assign_players_to_rulers(void) {
 L_8106:
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $810A
     }
-    return ((unsigned)*(byte*)(fp - 1) < (unsigned)mem_7D02);    // $8119
+    return ((unsigned)*(byte*)(fp - 1) < (unsigned)input_amount);    // $8119
         }
 }
 
@@ -96,7 +96,7 @@ word create_custom_ruler(void) {
     if ((*(word*)((local10 + 19)) == 1)) {    // $812A
     *(word*)(local10) = 0;    // $812F
     } else {
-    mem_77F5 = 0;    // $8134
+    free_officer_pool = 0;    // $8134
     }
 L_8137:
     local10 = 0x71BF;    // $813A
@@ -137,8 +137,8 @@ L_8137:
 
 word setup_custom_ruler(void) {
     phi_val_822d = 0;    // $820E
-    while (((unsigned)local11 < (unsigned)mem_7D02)) {    // $822D
-        if ((*(byte*)((local11 + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $8222
+    while (((unsigned)local11 < (unsigned)input_amount)) {    // $822D
+        if ((*(byte*)((local11 + 0x7D04)) == *(byte*)((scenario + scenario_ruler_data)))) {    // $8222
         create_custom_ruler();    // $8225
         } else {
         phi_val_822d = (local11 + 1);    // $822C
@@ -146,7 +146,7 @@ word setup_custom_ruler(void) {
     }
         }
 L_8238:
-    return ((unsigned)local11 < (unsigned)mem_7D02);    // $8238
+    return ((unsigned)local11 < (unsigned)input_amount);    // $8238
         }
 }
 
@@ -189,7 +189,7 @@ word draw_player_grid(word arg1, word arg2) {
         *(word*)(fp - 3) = (((*(byte*)(fp - 1) % 3) * 9) + 5);    // $82DE
         *(word*)(fp - 5) = (((((unsigned)*(byte*)(fp - 1) / (unsigned)3) % 2) << 1) + 23);    // $82EA
         draw_player_slot(*(byte*)(fp - 1), *(word*)(fp - 3), *(word*)(fp - 5));    // $82F4
-        if (((unsigned)*(byte*)(fp - 1) < (unsigned)(*(byte*)((scenario + 0xBF0C)) - 1))) {    // $8307
+        if (((unsigned)*(byte*)(fp - 1) < (unsigned)(*(byte*)((scenario + scenario_ruler_data)) - 1))) {    // $8307
         *(byte*)&local9 = (*(byte*)((*(byte*)(fp - 1) + 0x600A)) & 15);    // $8314
         }
 L_832D:
@@ -231,9 +231,9 @@ word prompt_player_count(void) {
     local10 = mem_7C8C;    // $83AC
     do {    // $83AD
         mem_7C8C = local10;    // $83AE
-        local11 = prompt_number_input(0, *(byte*)((scenario + 0xBF0C)));    // $83BF
+        local11 = prompt_number_input(0, *(byte*)((scenario + scenario_ruler_data)));    // $83BF
     } while ((local11 == 1));    // $83C4
-    mem_7D02 = local11;    // $83C8
+    input_amount = local11;    // $83C8
     return local11;    // $83CB
 }
 
@@ -242,7 +242,7 @@ word prompt_player_count(void) {
 // (body @ $83D1)
 
 word draw_ruler_select(word arg1) {
-    if ((*(byte*)&arg1 != *(byte*)((scenario + 0xBF0C)))) {    // $83DF
+    if ((*(byte*)&arg1 != *(byte*)((scenario + scenario_ruler_data)))) {    // $83DF
     open_window_w(16, 11, 3);    // $83E6
     local11 = *(word*)((((*(byte*)&arg1 - 1) * 34) + 0x71D4));    // $83F6
     local10 = get_entity_namefield_word(local11, 1);    // $83FD
@@ -280,7 +280,7 @@ L_8499:
 word all_players_assigned(word arg1) {
     *(byte*)&local11 = 1;    // $84A3
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)*(byte*)&arg1)) {    // $84CB
-        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $84BD
+        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + scenario_ruler_data)))) {    // $84BD
         *(byte*)&local11 = 0;    // $84C1
         } else {
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $84CB
@@ -303,7 +303,7 @@ word finalize_province_owners(word arg1) {
 L_84F9:
     *(byte*)(fp - 5) = *(byte*)((local11 + 14));    // $84FC
     if (!((*(byte*)((local11 + 14)) != 255))) goto L_854C;    // $8503
-    if (((unsigned)*(byte*)(fp - 5) >= (unsigned)(*(byte*)((scenario + 0xBF0C)) - 1))) {    // $8515
+    if (((unsigned)*(byte*)(fp - 5) >= (unsigned)(*(byte*)((scenario + scenario_ruler_data)) - 1))) {    // $8515
 L_8518:
     } else {
     *(byte*)&local9 = 1;    // $851D
@@ -339,10 +339,10 @@ L_857D:
 
 word assign_players_loop(void) {
     prompt_player_count();    // $858C
-    if (!(mem_7D02)) return mem_7D02;    // $8592
-    *(byte*)&local10 = *(byte*)((scenario + 0xBF0C));    // $859E
+    if (!(input_amount)) return input_amount;    // $8592
+    *(byte*)&local10 = *(byte*)((scenario + scenario_ruler_data));    // $859E
     *(byte*)&local9 = (((unsigned)*(byte*)&local10 > (unsigned)6) ? 0 : 1);    // $85AE
-    *(byte*)(fp - 3) = draw_player_grid(1, *(byte*)((scenario + 0xBF0C)));    // $85BF
+    *(byte*)(fp - 3) = draw_player_grid(1, *(byte*)((scenario + scenario_ruler_data)));    // $85BF
     *(byte*)&local11 = 1;    // $85C3
     *(byte*)(fp - 5) = 1;    // $85C7
     goto L_86D3;    // $85CA
@@ -369,7 +369,7 @@ L_85F3:
 L_8637:
     *(word*)(fp - 9) = *(byte*)((((*(word*)(fp - 9) - 1) * 25) + 0x7402));    // $8642
     if ((*(word*)(fp - 9) == 255)) {    // $864A
-    *(word*)(fp - 9) = *(byte*)((scenario + 0xBF0C));    // $8655
+    *(word*)(fp - 9) = *(byte*)((scenario + scenario_ruler_data));    // $8655
     mem_7D3A = (*(word*)(fp - 11) - 1);    // $865A
     } else {
     *(word*)(fp - 9) = (*(word*)(fp - 9) + 1);    // $8663
@@ -394,18 +394,18 @@ L_869A:
     *(byte*)(fp - 3) = draw_player_grid(*(byte*)(fp - 5), *(byte*)&local10);    // $86C9
     *(byte*)&local11 = (*(byte*)&local11 + 1);    // $86D0
 L_86D3:
-    if (((unsigned)*(byte*)&local11 <= (unsigned)mem_7D02)) goto L_85F3;    // $86DC
+    if (((unsigned)*(byte*)&local11 <= (unsigned)input_amount)) goto L_85F3;    // $86DC
     draw_all_province_sprites();    // $86E6
     goto L_870B;    // $86EB
 L_86EE:
-    if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $8701
+    if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + scenario_ruler_data)))) {    // $8701
     }
 L_8707:
     run_custom_ruler_creation();    // $8704
 L_870B:
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $870B
-    if (((unsigned)*(byte*)(fp - 1) < (unsigned)mem_7D02)) goto L_86EE;    // $8717
-    return ((unsigned)*(byte*)(fp - 1) < (unsigned)mem_7D02);    // $871A
+    if (((unsigned)*(byte*)(fp - 1) < (unsigned)input_amount)) goto L_86EE;    // $8717
+    return ((unsigned)*(byte*)(fp - 1) < (unsigned)input_amount);    // $871A
     }
     }
     }
@@ -475,7 +475,7 @@ word scenario_select(void) {
         local10 = 0;    // $881F
         mem_7D1C = 0;    // $8820
         while (((unsigned)local10 < (unsigned)scenario)) {    // $8837
-            mem_7D1C = (mem_7D1C + *(byte*)((local10 + 0xBF0C)));    // $8831
+            mem_7D1C = (mem_7D1C + scenario_ruler_data[local10]);    // $8831
             local10 = (local10 + 1);    // $8836
         }
         call_in_bank(2, 240, 0xB26C, scenario, 2);    // $884D
@@ -526,7 +526,7 @@ word run_setup_phases(void) {
         }
 L_88DC:
         if ((*(byte*)(fp - 1) == 1)) {    // $88E1
-        if (all_players_assigned(mem_7D02)) goto L_88F2;    // $88EC
+        if (all_players_assigned(input_amount)) goto L_88F2;    // $88EC
 L_88F2:
         draw_custom_start_cursor();    // $88EF
         }
@@ -539,7 +539,7 @@ L_88FA:
 L_891E:
         close_window();    // $891A
         if (*(byte*)(fp - 1)) goto L_8935;    // $8921
-        if (mem_7D02) goto L_8935;    // $8927
+        if (input_amount) goto L_8935;    // $8927
         reset_setup_state();    // $892A
         place_scenario_rulers();    // $892D
         sub_BE03();    // $8930
@@ -557,7 +557,7 @@ L_8935:
 word run_new_game(void) {
     local11 = vm_syscall(4, 2);    // $8950
     vm_syscall(3, 2, 233);    // $8956
-    mem_7860 = 0;    // $895B
+    map_sel_cursor = 0;    // $895B
     mem_785E = 0;    // $895E
     init_newgame_state();    // $8961
     load_palette_set(0);    // $8965
@@ -692,7 +692,7 @@ word allocate_ruler_stats(void) {
     *(byte*)(fp - 1) = 50;    // $8B49
     goto L_8B81;    // $8B4D
 L_8B50:
-    *(byte*)((*(byte*)&local11 + 0x7D4B)) = *(byte*)((((mem_7D51 * 3) + *(byte*)&local11) + 0xBF7E));    // $8B68
+    *(byte*)((*(byte*)&local11 + 0x7D4B)) = *(byte*)((((mem_7D51 * 3) + *(byte*)&local11) + ruler_stat_table));    // $8B68
     draw_stat_row(*(byte*)&local11, (*(byte*)&local11 ? 0 : 3));    // $8B79
 L_8B81:
     *(byte*)&local11 = (*(byte*)&local11 + 1);    // $8B81
@@ -727,8 +727,8 @@ L_8C04:
     draw_stat_row(local9, 0);    // $8C31
     return draw_stat_footer();    // $8C38
 L_8C39:
-    *(byte*)(fp - 1) = (*(byte*)(fp - 1) + (*(byte*)((local9 + 0x7D4B)) - *(byte*)((((mem_7D51 * 3) + local9) + 0xBF7E))));    // $8C53
-    *(byte*)((local9 + 0x7D4B)) = *(byte*)((((mem_7D51 * 3) + local9) + 0xBF7E));    // $8C68
+    *(byte*)(fp - 1) = (*(byte*)(fp - 1) + (*(byte*)((local9 + 0x7D4B)) - *(byte*)((((mem_7D51 * 3) + local9) + ruler_stat_table))));    // $8C53
+    *(byte*)((local9 + 0x7D4B)) = *(byte*)((((mem_7D51 * 3) + local9) + ruler_stat_table));    // $8C68
     goto L_8C04;    // $8C69
 L_8C6C:
     *(byte*)&local11 = sub_BE48(*(byte*)((local9 + 0x7D4B)));    // $8C77
@@ -737,7 +737,7 @@ L_8C6C:
     *(byte*)((local9 + 0x7D4B)) = *(byte*)&local11;    // $8C9A
     goto L_8C01;    // $8C9F
 L_8CA2:
-    *(byte*)&local11 = sub_BE61(*(byte*)((local9 + 0x7D4B)), *(byte*)((((mem_7D51 * 3) + local9) + 0xBF7E)));    // $8CBA
+    *(byte*)&local11 = sub_BE61(*(byte*)((local9 + 0x7D4B)), *(byte*)((((mem_7D51 * 3) + local9) + ruler_stat_table)));    // $8CBA
     if (!((*(byte*)&local11 != *(byte*)((local9 + 0x7D4B))))) goto L_8C04;    // $8CC9
     *(byte*)((local9 + 0x7D4B)) = *(byte*)&local11;    // $8CD5
     goto L_8C01;    // $8CDA
@@ -769,7 +769,7 @@ L_8D03:
 L_8D0B:
     goto L_8D42;    // $8D0C
 L_8D0F:
-    *(byte*)((*(byte*)&local11 + 0x7D4B)) = *(byte*)((((mem_7D51 * 3) + *(byte*)&local11) + 0xBF7E));    // $8D27
+    *(byte*)((*(byte*)&local11 + 0x7D4B)) = *(byte*)((((mem_7D51 * 3) + *(byte*)&local11) + ruler_stat_table));    // $8D27
     draw_stat_row(*(byte*)&local11, ((*(byte*)&local11 == local9) ? 3 : 0));    // $8D3A
 L_8D42:
     *(byte*)&local11 = (*(byte*)&local11 + 1);    // $8D42
@@ -1203,7 +1203,7 @@ word reset_setup_state(void) {
         *(byte*)((*(byte*)(fp - 1) + 0x7D04)) = 0;    // $9384
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $9389
     }
-    mem_7D02 = 0;    // $9395
+    input_amount = 0;    // $9395
     difficulty = 2;    // $9399
     option_flags = (option_flags | 8);    // $93A2
     return option_flags;    // $93A5
@@ -1441,7 +1441,7 @@ L_97C5:
     *(word*)(fp - 41) = (*(word*)(fp - 41) + 21);    // $97C9
 L_97CB:
     if (!(local10)) goto L_9650;    // $97CC
-    mem_77F5 = *(word*)(fp - 41);    // $97D1
+    free_officer_pool = *(word*)(fp - 41);    // $97D1
     read_banked_data(2, 251, (((scenario << 1) << 1) + 0xA006), &local11, 2);    // $97E7
     read_banked_data(2, 251, ((local11 * 22) + 0xA01C), (fp - 37), 22);    // $97FE
     mem_7847 = *(byte*)(fp - 37);    // $9805

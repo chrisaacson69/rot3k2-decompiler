@@ -92,7 +92,7 @@ L_A2EB:
 // (body @ $A2F1)
 
 word intro_check_player_provinces(void) {
-    mem_7860 = 0;    // $A2F2
+    map_sel_cursor = 0;    // $A2F2
     mem_785E = 0;    // $A2F5
     *(byte*)(fp - 3) = 0;    // $A2F9
     work_record = 0x73F4;    // $A2FF
@@ -152,11 +152,11 @@ word init_ui_and_map_state(void) {
     mem_7923 = 0;    // $A3D8
     mem_7925 = 255;    // $A3DE
     work_record = 0;    // $A3E2
-    mem_7BF4 = 255;    // $A3E8
+    battle_outcome = 255;    // $A3E8
     open_window_count = 0;    // $A3EC
     mem_7C8A = 0;    // $A3F0
     reset_turn_counters();    // $A3F3
-    mem_7C88 = 0;    // $A3F7
+    officer_select_keep = 0;    // $A3F7
     mem_7C89 = 255;    // $A3FD
     return 255;    // $A400
 }
@@ -354,8 +354,8 @@ word load_officer_to_workbuf(word arg1) {
     *(byte*)(fp - 3) = vm_syscall(4, 1);    // $A69B
     vm_syscall(3, 1, 0);    // $A6A1
     local11 = ((record_to_province_index(arg1) * 185) + 0x8004);    // $A6B2
-    memcpy3(local11, 0x7BF5, 36);    // $A6B9
-    memcpy3((local11 + 36), 0x7C19, 71);    // $A6C6
+    memcpy3(local11, battle_side_records, 36);    // $A6B9
+    memcpy3((local11 + 36), battle_troop_counts, 71);    // $A6C6
     return vm_syscall(3, 1, *(byte*)(fp - 3));    // $A6D4
 }
 
@@ -364,7 +364,7 @@ word load_officer_to_workbuf(word arg1) {
 // (body @ $A6DA)
 
 word select_record(word arg1) {
-    mem_7A0F = arg1;    // $A6DB
+    officer_work_list = arg1;    // $A6DB
     return os_enter_mode_239();    // $A6E1
 }
 
@@ -512,8 +512,8 @@ word build_officer_skill_list(word arg1) {
     call_in_bank(2, 240, 0xB32A);    // $A91C
     local11 = 0;    // $A921
     do {    // $A922
-        *(byte*)(fp - 5) = get_officer_skill_244(arg1, *(byte*)((local11 + 0x78FF)));    // $A92E
-        if ((get_officer_skill_244(arg1, *(byte*)((local11 + 0x78FF))) != 255)) {    // $A935
+        *(byte*)(fp - 5) = get_officer_skill_244(arg1, skill_order[local11]);    // $A92E
+        if ((get_officer_skill_244(arg1, skill_order[local11]) != 255)) {    // $A935
         *(word*)(fp - 7) = (*(word*)(fp - 7) + 2);    // $A93B
         *(word*)((*(word*)(fp - 7) + -2)) = province_index_to_ptr(*(byte*)(fp - 5));    // $A948
         local10 = (local10 + 1);    // $A94B
@@ -648,9 +648,9 @@ L_AAAA:
 // (body @ $AAB0)
 
 word push_free_record(word arg1) {
-    *(word*)(arg1) = mem_77F5;    // $AAB4
+    *(word*)(arg1) = free_officer_pool;    // $AAB4
     arg1->field_19 = -1;    // $AABB
-    mem_77F5 = arg1;    // $AABD
+    free_officer_pool = arg1;    // $AABD
     return arg1;    // $AAC0
 }
 
@@ -712,7 +712,7 @@ L_AB6D:
 // (body @ $AB74)
 
 word open_window(word arg1, word arg2, word arg3) {
-    *(byte*)(fp - 1) = *(byte*)(((*(byte*)&arg3 << 1) + 0xBE47));    // $AB7D
+    *(byte*)(fp - 1) = *(byte*)(((*(byte*)&arg3 << 1) + window_pos_table));    // $AB7D
     *(byte*)&local11 = *(byte*)(((*(byte*)&arg3 << 1) + 0xBE48));    // $AB89
     open_window_count = (open_window_count + 1);    // $AB90
     set_window_origin(*(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg3);    // $AB9F
@@ -732,7 +732,7 @@ word close_window(void) {
     if (!(open_window_count)) return open_window_count;    // $AC05
     open_window_count = (open_window_count - 1);    // $AC0D
     *(byte*)&local11 = *(byte*)((open_window_count + 0x7917));    // $AC18
-    return vram_buffer_free(*(byte*)(((open_window_count << 1) + 0x791A)), *(byte*)(((open_window_count << 1) + 0x791B)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE47)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE48)));    // $AC47
+    return vram_buffer_free(*(byte*)(((open_window_count << 1) + 0x791A)), *(byte*)(((open_window_count << 1) + 0x791B)), *(byte*)(((*(byte*)&local11 << 1) + window_pos_table)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE48)));    // $AC47
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank00.asm sub $AC48
@@ -763,7 +763,7 @@ word move_window(word arg1, word arg2) {
     *(byte*)&local11 = select_mode[open_window_count];    // $ACAC
     *(byte*)(fp - 3) = *(byte*)((((open_window_count - 1) << 1) + 0x791A));    // $ACB9
     *(byte*)&local10 = *(byte*)((((open_window_count - 1) << 1) + 0x791B));    // $ACC6
-    *(byte*)(fp - 5) = *(byte*)(((*(byte*)&local11 << 1) + 0xBE47));    // $ACD2
+    *(byte*)(fp - 5) = *(byte*)(((*(byte*)&local11 << 1) + window_pos_table));    // $ACD2
     *(byte*)&local9 = *(byte*)(((*(byte*)&local11 << 1) + 0xBE48));    // $ACDE
     save_screen_region(*(byte*)(fp - 3), *(byte*)&local10, *(byte*)(fp - 5), *(byte*)&local9);    // $ACF1
     vram_buffer_free(*(byte*)(fp - 3), *(byte*)&local10, *(byte*)(fp - 5), *(byte*)&local9);    // $AD05
@@ -858,7 +858,7 @@ L_AEC8:
 // (body @ $AED1)
 
 word clear_selection_flags(void) {
-    return memset(0x7926, 233, 0);    // $AEDC
+    return memset(select_flags, 233, 0);    // $AEDC
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank00.asm sub $AEDD
@@ -935,14 +935,14 @@ word begin_fullscreen(void) {
 // (body @ $AFC5)
 
 word end_fullscreen(void) {
-    if (mem_7C88) goto L_AFEB;    // $AFC8
+    if (officer_select_keep) goto L_AFEB;    // $AFC8
     fade_out_palette(0, 16);    // $AFCE
     clear_render_state();    // $AFD2
     set_screen_enable(0);    // $AFD6
     vram_buffer_free(0, 0, 32, 30);    // $AFE0
 L_AFEB:
     fade_in_palette(0, 16);    // $AFE7
-    mem_7C88 = 0;    // $AFEC
+    officer_select_keep = 0;    // $AFEC
     return 0;    // $AFEF
 }
 
@@ -1085,7 +1085,7 @@ L_B214:
     call_in_bank(2, 240, 0xB37D, *(word*)(fp - 7), *(word*)(fp - 15), *(byte*)&arg2, *(byte*)&arg1);    // $B22B
     phi_ret_b23c = select_mode;    // $B232
     if (phi_ret_b23c) {    // $B232
-    phi_ret_b23c = list_walk_bd3e(0x7A0F);    // $B238
+    phi_ret_b23c = list_walk_bd3e(officer_work_list);    // $B238
     }
 L_B23C:
     return phi_ret_b23c;    // $B23C
@@ -1302,14 +1302,14 @@ L_B5DA:
     if ((turn_phase_flags & 1)) goto L_B5F2;    // $B5E7
     if (is_field2_bit0(local11)) goto L_B44C;    // $B5EF
 L_B5F2:
-    if (!(*(byte*)((local8 + 0x7926)))) goto L_B60C;    // $B5F8
+    if (!(select_flags[local8])) goto L_B60C;    // $B5F8
     *(byte*)(fp - 5) = (*(byte*)(fp - 5) - 1);    // $B5FF
     goto L_B626;    // $B609
 L_B60C:
     if ((*(byte*)(fp - 5) == *(byte*)&arg6)) goto L_B44C;    // $B615
     *(byte*)(fp - 5) = (*(byte*)(fp - 5) + 1);    // $B61C
 L_B626:
-    *(byte*)((local8 + 0x7926)) = 1;    // $B626
+    select_flags[local8] = 1;    // $B626
     if (!(((unsigned)local8 < (unsigned)*(byte*)&local10))) goto L_B646;    // $B62E
     if (!(((unsigned)local8 >= (unsigned)(*(byte*)(fp - 3) - 1)))) goto L_B646;    // $B639
 L_B646:
@@ -1395,10 +1395,10 @@ L_B77C:
     *(byte*)(fp - 3) = collect_officers(arg1, 1);    // $B782
     if (is_province_flag_set(get_province_owner(arg1))) {    // $B78F
     if (is_field16_bit2(arg1)) goto L_B7E9;    // $B797
-    local9 = mem_7860;    // $B79D
-    if (mem_7860) goto L_B7B0;    // $B7A1
+    local9 = map_sel_cursor;    // $B79D
+    if (map_sel_cursor) goto L_B7B0;    // $B7A1
     if ((mem_785E == arg1)) goto L_B7B0;    // $B7A9
-    mem_7860 = arg1;    // $B7AD
+    map_sel_cursor = arg1;    // $B7AD
 L_B7B0:
     *(byte*)&local10 = record_to_province_index(arg1);    // $B7B5
     mem_7921 = 0;    // $B7B9
@@ -1408,7 +1408,7 @@ L_B7B0:
     select_mode = -128;    // $B7CC
     local11 = select_one_officer(5, *(byte*)(fp - 3), 0, 2, 255);    // $B7DD
     active_record = local8;    // $B7DF
-    mem_7860 = local9;    // $B7E3
+    map_sel_cursor = local9;    // $B7E3
     } else {
     local11 = pick_best_officer(arg1, *(byte*)(fp - 3));    // $B7F2
     }
@@ -1545,8 +1545,8 @@ word find_free_popup_pos(word arg1, word arg2) {
     local11 = ((((unsigned)get_record_map_coord(mem_785E, 1) / (unsigned)12) << 1) + ((unsigned)get_record_map_coord(mem_785E, 0) >> 4));    // $B9E1
     }
 L_B9E2:
-    if (mem_7860) {    // $B9E5
-    local10 = ((((unsigned)get_record_map_coord(mem_7860, 1) / (unsigned)12) << 1) + ((unsigned)get_record_map_coord(mem_7860, 0) >> 4));    // $BA00
+    if (map_sel_cursor) {    // $B9E5
+    local10 = ((((unsigned)get_record_map_coord(map_sel_cursor, 1) / (unsigned)12) << 1) + ((unsigned)get_record_map_coord(map_sel_cursor, 0) >> 4));    // $BA00
     }
 L_BA01:
     local9 = (open_window_count ? 2 : 1);    // $BA0C

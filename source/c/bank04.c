@@ -121,7 +121,7 @@ L_A288:
     cmd_type = 1;    // $A2A1
     cmd_officer = ai_officer;    // $A2A7
     cmd_target = *(word*)((local8 + 2));    // $A2AD
-    mem_7D3E = local10;    // $A2B1
+    duel_champions = local10;    // $A2B1
     cmd_result = ((((unsigned)vm_rng_mod(100) < (unsigned)score_develop_politics(local8, ai_officer)) ? 1 : 0) ? 0 : 1);    // $A2D5
     run_command_march();    // $A2DF
     if (!(!(is_province_independent()))) return 1;    // $A2E6
@@ -322,8 +322,8 @@ L_A720:
 L_A749:
     return 0;    // $A74A
 L_A74B:
-    mem_7D44 = ((unsigned)*(word*)((active_record + 8)) / (unsigned)3);    // $A752
-    mem_7D46 = ((unsigned)(*(word*)((active_record + 10)) * local9) / (unsigned)(local10 + 1));    // $A761
+    develop_town_amt = ((unsigned)*(word*)((active_record + 8)) / (unsigned)3);    // $A752
+    develop_flood_amt = ((unsigned)(*(word*)((active_record + 10)) * local9) / (unsigned)(local10 + 1));    // $A761
     mem_7BEF = 48;    // $A766
     mem_7BF1 = 0;    // $A76A
     if (!(is_province_flag_set(active_ruler))) goto L_A77F;    // $A774
@@ -449,8 +449,8 @@ word ai_execute_attack(void) {
     clear_stale_target();    // $A9C9
     if (mem_7D50) goto L_AAB1;    // $A9CF
     local11 = scale_by_loyalty(min16(0x01C2, call_in_bank(2, 227, 0xBC22, work_record)), 85, *(word*)((work_record + 2)));    // $A9F5
-    local10 = scale_by_loyalty(mem_7D6C, 50, mem_7D52);    // $AA02
-    if (is_list_head(mem_7D52)) {    // $AA0A
+    local10 = scale_by_loyalty(mem_7D6C, 50, march_group);    // $AA02
+    if (is_list_head(march_group)) {    // $AA0A
     local10 = scale_pct(local10, 70);    // $AA14
     }
 L_AA15:
@@ -638,7 +638,7 @@ L_ADDE:
 // (body @ $ADEA)
 
 word redistribute_all_officers(void) {
-    if (((unsigned)mem_7BF4 < (unsigned)4)) {    // $ADEF
+    if (((unsigned)battle_outcome < (unsigned)4)) {    // $ADEF
     *(byte*)&local10 = 0;    // $ADF3
     } else {
     *(byte*)&local10 = 2;    // $ADFB
@@ -702,7 +702,7 @@ word try_recapture_officer(word arg1) {
     unlink_battle_officer(arg1);    // $AECD
     assign_captured_officer(arg1, *(byte*)((arg1 + 10)), 100);    // $AED8
     draw_banner2();    // $AEDC
-    draw_fmt_mode1_c69d(0xBDF8, draw_entity_name(*(word*)(mem_7BF5), 0));    // $AEED
+    draw_fmt_mode1_c69d(0xBDF8, draw_entity_name(*(word*)(battle_side_records), 0));    // $AEED
     draw_fmt_mode1_c69d(msg_s_army_was_a_hidden, draw_entity_name(arg1, 0));    // $AEFB
     return 1;    // $AF00
     }
@@ -713,7 +713,7 @@ L_AF01:
     assign_captured_officer(arg1, *(byte*)((local11 + 7)), 100);    // $AF17
     draw_banner2();    // $AF1B
     draw_fmt(0xBE21, draw_entity_name(arg1, 0));    // $AF28
-    draw_fmt(msg_s_army_had_a_secret, draw_entity_name(*(word*)(mem_7BF5), 0));    // $AF3A
+    draw_fmt(msg_s_army_had_a_secret, draw_entity_name(*(word*)(battle_side_records), 0));    // $AF3A
     return 1;    // $AF3F
     }
 L_AF40:
@@ -756,7 +756,7 @@ word resolve_battle_officers(void) {
     local9 = *(word*)(local10);    // $AFAF
     if (try_recapture_officer(local10)) {    // $AFB5
     process_captured_officers(local9);    // $AFB9
-    mem_7BF4 = 2;    // $AFBE
+    battle_outcome = 2;    // $AFBE
     draw_banner2();    // $AFC1
     draw_fmt_mode1_c69d(msg_the_governor_of_s_army, *(word*)(fp - 11));    // $AFC9
     return 0;    // $AFCE
@@ -833,7 +833,7 @@ L_B0A4:
 
 word simulate_field_battle(void) {
     mem_7D00 = 0;    // $B0C1
-    mem_7BF4 = 0;    // $B0C5
+    battle_outcome = 0;    // $B0C5
     local10 = mem_7C09;    // $B0CB
     local5 = get_record_map_coord(work_record, 0);    // $B0D4
     local4 = get_record_map_coord(work_record, 1);    // $B0DD
@@ -846,12 +846,12 @@ word simulate_field_battle(void) {
     animate_march_arrival((local5 << 3), (local4 << 3));    // $B13D
     // ext_op test_nonzero32
     if (sum_province_troops(0)) goto L_B157;    // $B14F
-    mem_7BF4 = 2;    // $B153
+    battle_outcome = 2;    // $B153
     return 2;    // $B156
 L_B157:
     // ext_op test_nonzero32
     if (sum_province_troops(2)) goto L_B16D;    // $B165
-    mem_7BF4 = 6;    // $B169
+    battle_outcome = 6;    // $B169
     return 6;    // $B16C
 L_B16D:
     // ext_op ext_add32
@@ -861,9 +861,9 @@ L_B16D:
     // ext_op sdiv32
     // ext_op ext_cmp_gt32
     if (sum_both_sides_troops(2)) {    // $B19B
-    if (find_skilled_officer_elsewhere(mem_7BF5)) {    // $B1A5
+    if (find_skilled_officer_elsewhere(battle_side_records)) {    // $B1A5
     mem_7D00 = 1;    // $B1A9
-    mem_7BF4 = 3;    // $B1AD
+    battle_outcome = 3;    // $B1AD
     return 3;    // $B1B0
     }
     }
@@ -873,12 +873,12 @@ L_B1B1:
     while (((unsigned)*(byte*)&local8 < (unsigned)6)) {    // $B2EA
         animate_march_arrival((local5 << 3), (local4 << 3));    // $B1CC
         if (setup_battle_troop_counts(0)) {    // $B1DC
-        mem_7BF4 = 0;    // $B1E0
+        battle_outcome = 0;    // $B1E0
         return 0;    // $B1E3
         }
 L_B1E4:
         if (setup_battle_troop_counts(1)) {    // $B1F0
-        mem_7BF4 = 4;    // $B1F4
+        battle_outcome = 4;    // $B1F4
         return 4;    // $B1F7
         }
 L_B1F8:
@@ -891,12 +891,12 @@ L_B1F8:
         apply_battle_casualties_all(local7, local6);    // $B276
         // ext_op test_nonzero32
         if (sum_side_troops(0)) goto L_B290;    // $B288
-        mem_7BF4 = 2;    // $B28C
+        battle_outcome = 2;    // $B28C
         return 2;    // $B28F
 L_B290:
         // ext_op test_nonzero32
         if (sum_side_troops(2)) goto L_B2A6;    // $B29E
-        mem_7BF4 = 6;    // $B2A2
+        battle_outcome = 6;    // $B2A2
         return 6;    // $B2A5
 L_B2A6:
         // ext_op ext_add32
@@ -906,8 +906,8 @@ L_B2A6:
         // ext_op sdiv32
         // ext_op ext_cmp_gt32
         if (sum_both_sides_troops(2)) {    // $B2D4
-        if (find_skilled_officer_elsewhere(mem_7BF5)) {    // $B2DE
-        mem_7BF4 = 3;    // $B2E2
+        if (find_skilled_officer_elsewhere(battle_side_records)) {    // $B2DE
+        battle_outcome = 3;    // $B2E2
         return 3;    // $B2E5
         }
         }
@@ -920,7 +920,7 @@ L_B2E6:
     // ext_op ext_load_b_frame
     // ext_op sdiv32
     // ext_op ext_cmp_gt32
-    mem_7BF4 = (sum_both_sides_troops(2) ? 3 : 6);    // $B32B
+    battle_outcome = (sum_both_sides_troops(2) ? 3 : 6);    // $B32B
     return (sum_both_sides_troops(2) ? 3 : 6);    // $B32E
 }
 
@@ -950,7 +950,7 @@ L_B35D:
     simulate_field_battle();    // $B35A
     redistribute_all_officers();    // $B35D
     mem_7C5F = 0;    // $B361
-    mem_7BF4 = (mem_7BF4 | 128);    // $B36C
+    battle_outcome = (battle_outcome | 128);    // $B36C
     local11 = 0;    // $B370
     local10 = 0x73F4;    // $B374
     while (((unsigned)local11 < (unsigned)41)) {    // $B38C
@@ -1075,7 +1075,7 @@ word any_officer_full_morale(void) {
 
 word ai_run_capital_turn(void) {
     if (!(scan_records_for_flag())) goto L_B5D1;    // $B595
-    if ((active_ruler != mem_7807)) goto L_B5D1;    // $B59F
+    if ((active_ruler != province_turn_order)) goto L_B5D1;    // $B59F
     if (!((*(word*)((active_ruler + 2)) == active_record))) goto L_B5D1;    // $B5AB
     reset_turn_counters();    // $B5AE
     enter_province_screen(active_record, 1);    // $B5B5

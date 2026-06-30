@@ -4,6 +4,43 @@
 # Format the toolchain parses:  "0xADDR" = { name = "...", comment = "..." }
 
 [ram]
+# --- battle/conquest/command working scalars (data-walk) ---
+"0x7D1A" = { name = "battle_cursor_col", comment = "active battle-grid cell column (cmd_move/cmd_attack/deploy)" }
+"0x7D1B" = { name = "battle_cursor_row", comment = "active battle-grid cell row" }
+"0x7D0D" = { name = "ai_move_col", comment = "AI chosen move-target cell column" }
+"0x7D0E" = { name = "ai_move_row", comment = "AI chosen move-target cell row" }
+"0x7D44" = { name = "develop_town_amt", comment = "town/output develop amount for the current command" }
+"0x7D46" = { name = "develop_flood_amt", comment = "flood-control develop amount for the current command" }
+"0x7E02" = { name = "conquest_attacker", comment = "conquering ruler record (setup_conquest_sides)" }
+"0x7E04" = { name = "conquest_defender", comment = "losing/defending ruler record" }
+"0x7E06" = { name = "conquest_side_flag", comment = "conquest perspective flag (1 = player is attacker)" }
+"0x7E08" = { name = "attacker_bucket", comment = "attacker's officer redistribution bucket" }
+"0x7E0A" = { name = "defender_bucket", comment = "defender's officer redistribution bucket" }
+"0x7BF4" = { name = "battle_outcome", comment = "battle/conquest outcome code (simulate_field_battle; |128 mode)" }
+"0x7D31" = { name = "ai_cmd_result", comment = "AI command result code (parallel to cmd_result)" }
+"0x7C88" = { name = "officer_select_keep", comment = "keep the officer-select fullscreen open across a command" }
+"0x7860" = { name = "map_sel_cursor", comment = "map/officer selection cursor (pairs with $785E)" }
+"0x7D02" = { name = "input_amount", comment = "generic numeric input/working value (conscript gold, duel HP, player count)" }
+"0x7D2E" = { name = "menu_state", comment = "strategic/unit command-menu cursor state" }
+# --- working arrays + record-array bases (data-walk) ---
+"0x6031" = { name = "officer_array", comment = "officer master record array (215 slots, stride 21)" }
+"0x71D4" = { name = "ruler_array", comment = "ruler/faction record array (16 slots, stride 34)" }
+"0x73F4" = { name = "province_array", comment = "province record array (41 slots, stride 25)" }
+"0x7DF4" = { name = "battle_grid_flags", comment = "12x13 battle-grid cell occupancy/unit flags" }
+"0x7D58" = { name = "battle_grid_terrain", comment = "12x13 battle-grid terrain/type" }
+"0x7863" = { name = "aftermath_grid", comment = "post-battle grid occupancy buffer (per province SRAM +107)" }
+"0x7A0F" = { name = "officer_work_list", comment = "collected-officer working list (collect_officers fills; select screens read)" }
+"0x7926" = { name = "select_flags", comment = "per-slot selection flags for multi-officer/province select" }
+"0x7BE1" = { name = "target_prov_list", comment = "valid command-target province list (build_target_province_list fills)" }
+"0x7BF5" = { name = "battle_side_records", comment = "battle-side records (stride 9; attacker/defender + coop)" }
+"0x7C45" = { name = "grid_cell_units", comment = "per-grid-cell staged unit-list heads (6 cells)" }
+"0x7C27" = { name = "grid_unit_lists", comment = "staged grid unit lists (per side)" }
+"0x7C19" = { name = "battle_troop_counts", comment = "per-side battle troop counts" }
+"0x78FF" = { name = "skill_order", comment = "officer skill display order (init_skill_order)" }
+"0x7D3E" = { name = "duel_champions", comment = "the two duel champion officer ptrs" }
+"0x7D52" = { name = "march_group", comment = "staged march/command officer group ($7D52 list)" }
+"0x7807" = { name = "province_turn_order", comment = "province iteration order for the turn loop ($7807)" }
+"0x77F5" = { name = "free_officer_pool", comment = "head of the free/unassigned officer pool" }
 # --- ROTK2 game-state globals (data-walk: provenance via data_xref + code walk) ---
 "0x6005" = { name = "scenario", comment = "selected scenario number 0-5 (load_scenario_data)" }
 "0x6006" = { name = "cur_year", comment = "current game year (age = cur_year - birthyear; draw_date_header)" }
@@ -539,6 +576,7 @@
 "0x8C92" = { name = "play_grand_ending", comment = "grand ending: show_victor_ruler -> show_ending_lord_summary -> draw_ending_mural -> draw_ending_scene -> show_final_the_end" }
 
 [prg.bank0]
+"0xBE47" = { name = "window_pos_table", comment = "popup-window position table" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0xBD9A" = { name = "msg_now_resume_fighting", comment = "Now resume fighting" }
 "0xBDAE" = { name = "msg_in_province", comment = "in Province %2d" }
@@ -755,6 +793,7 @@
 "0xBEF3" = { name = "shift_string_chars", comment = "add $20 to each byte of string arg1 until NUL (char re-encode)" }
 
 [prg.bank10]
+"0xBD94" = { name = "battle_phase_handlers", comment = "battle_phase_dispatch jump table" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0xBCDC" = { name = "msg_mobility", comment = "Mobility:" }
 "0xBD34" = { name = "msg_1_normal_2_move_enemy", comment = "1.Normal/n/n 2.Move/n   enemy" }
@@ -835,6 +874,7 @@
 "0xBC0A" = { name = "apply_recruit_cost", comment = "apply recruit/persuade gold cost ($7C19) + roll defect (recruit_attempt_result)" }
 
 [prg.bank11]
+"0xBE04" = { name = "duel_phase_handlers", comment = "duel_phase_dispatch jump table" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0xBB6E" = { name = "msg_master", comment = "Master/n%s./n" }
 "0xBB8F" = { name = "msg_it_s_a_tie", comment = "It's a/ntie!" }
@@ -904,6 +944,7 @@
 "0xBA21" = { name = "run_post_battle_resolution", comment = "POST-BATTLE: resolve every side/cell unit's fate (resolve_unit_list_fate over $7D1E formation)" }
 
 [prg.bank12]
+"0xBD5F" = { name = "battle_setup_handlers", comment = "battle_setup_dispatch jump table" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0xBD45" = { name = "msg_position_where", comment = "/nPosition/nwhere?" }
 "0xBD56" = { name = "msg_data_err", comment = "data err" }
@@ -1094,6 +1135,8 @@
 "0x9CA8" = { name = "run_special_event", comment = "run a random reward/special unification event (pick, illustrate, reward)" }
 
 [prg.bank17]
+"0xBF0C" = { name = "scenario_ruler_data", comment = "per-scenario ruler/player assignment data" }
+"0xBF7E" = { name = "ruler_stat_table", comment = "custom-ruler stat-allocation lookup" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0x9C34" = { name = "msg_new", comment = "New" }
 "0x9C3E" = { name = "msg_1_scenario_4_wars_2", comment = "1:Scenario   4:Wars/n2:Ruler/n3:Level" }
@@ -1193,6 +1236,7 @@
 "0x982F" = { name = "load_scenario_data", comment = "LOAD SCENARIO DATA (top): header, custom fields, adjacency, rulers, officers" }
 
 [prg.bank1]
+"0xB7F4" = { name = "gauge_tile_data", comment = "war-preparedness gauge segment tile data" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0x9E58" = { name = "msg_master_your_orders_for_province", comment = "Master %s,/nyour orders for/nProvince %2d ?" }
 "0x9E82" = { name = "msg_no_17s_now_plotting_strategy", comment = "No.%2d %-17s/nnow plotting strategy" }
@@ -1294,6 +1338,7 @@
 "0x9C8B" = { name = "animate_army_march", comment = "animate an army marching between two provinces (draw_march_sprite)" }
 
 [prg.bank2]
+"0xBD1C" = { name = "result_msg_handlers", comment = "draw_command_result_popup dispatch by command type (mem_7D30)" }
 # --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
 "0xBB80" = { name = "msg_s_army_has_invaded_send", comment = "'s/narmy has/ninvaded-/nSend men?" }
 "0xBB9F" = { name = "msg_switch_sides_when_we_invade", comment = "Switch/nsides when/nwe invade,/nyou'll be/nrewarded!" }

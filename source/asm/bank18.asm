@@ -969,10 +969,10 @@ VM bytecode disassembly
   $87A8  A5 02 74                   BYTE_LOADL_abs         $7402
   $87AB  8B 22                      BYTE_LOADR_imm1        +34
   $87AD  B5                         MULT
-  $87AE  8C D4 71                   LOADR_imm2             $71D4
+  $87AE  8C D4 71                   LOADR_imm2             $71D4 (ruler_array)
   $87B1  BB                         ADD
-  $87B2  A8 02 7D                   STORE_abs              $7D02
-  $87B5  A4 02 7D                   LOADL_abs              $7D02
+  $87B2  A8 02 7D                   STORE_abs              $7D02 (input_amount)
+  $87B5  A4 02 7D                   LOADL_abs              $7D02 (input_amount)
   $87B8  B0                         DEREF
   $87B9  A8 00 7D                   STORE_abs              $7D00
   $87BC  AC 75 87                   CALL_abs               $8775 (flash_screen_loop) {bytecode}
@@ -1069,11 +1069,11 @@ VM bytecode disassembly
   $8876  0C                         LOADL_quick   ; inline operand = 12
   $8877  B0                         DEREF
   $8878  27                         STORE_quick   ; inline operand = 7
-  $8879  8A 0F 7A                   LOADL_imm2             $7A0F
+  $8879  8A 0F 7A                   LOADL_imm2             $7A0F (officer_work_list)
   $887C  29                         STORE_quick   ; inline operand = 9
   $887D  40                         LOADL_qimm   ; inline operand = 0
   $887E  A2 FC FF                   BYTE_STORE_far         $FFFC
-  $8881  8A F4 73                   LOADL_imm2             $73F4
+  $8881  8A F4 73                   LOADL_imm2             $73F4 (province_array)
   $8884  2B                         STORE_quick   ; inline operand = 11
   $8885  40                         LOADL_qimm   ; inline operand = 0
   $8886  A2 FD FF                   BYTE_STORE_far         $FFFD
@@ -1130,7 +1130,7 @@ VM bytecode disassembly
   $88D8  A2 0B 00                   BYTE_STORE_far         $000B
   $88DB  D0                         INC
   $88DC  A2 FF FF                   BYTE_STORE_far         $FFFF
-  $88DF  8A 0F 7A                   LOADL_imm2             $7A0F
+  $88DF  8A 0F 7A                   LOADL_imm2             $7A0F (officer_work_list)
   $88E2  29                         STORE_quick   ; inline operand = 9
   $88E3  40                         LOADL_qimm   ; inline operand = 0
   $88E4  A2 FE FF                   BYTE_STORE_far         $FFFE
@@ -1226,7 +1226,7 @@ VM bytecode disassembly
   $8988  E9 E6 EE 10                CALL_abs_imm1          $EEE6 (vm_syscall) {native}, $10
   $898C  60                         PUSH_qimm   ; inline operand = 0
   $898D  E9 18 D2 02                CALL_abs_imm1          $D218 (load_palette_set) {bytecode}, $02
-  $8991  A4 02 7D                   LOADL_abs              $7D02
+  $8991  A4 02 7D                   LOADL_abs              $7D02 (input_amount)
   $8994  74                         ADD_qimm   ; inline operand = 4
   $8995  B0                         DEREF
   $8996  29                         STORE_quick   ; inline operand = 9
@@ -1246,7 +1246,7 @@ VM bytecode disassembly
   $89B8  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $89BC  8E 2C 01                   PUSH_imm2              $012C
   $89BF  E9 59 C8 02                CALL_abs_imm1          $C859 (wait_n_frames) {bytecode}, $02
- >$89C3  AA 02 7D                   PUSH_abs               $7D02
+ >$89C3  AA 02 7D                   PUSH_abs               $7D02 (input_amount)
   $89C6  E9 71 88 02                CALL_abs_imm1          $8871 (collect_allied_provinces) {bytecode}, $02
   $89CA  B3                         PUSHL
   $89CB  E9 CF 88 02                CALL_abs_imm1          $88CF (sort_province_list) {bytecode}, $02
@@ -1256,7 +1256,7 @@ VM bytecode disassembly
   $89D4  E9 4B 88 02                CALL_abs_imm1          $884B (draw_scene_with_prompt) {bytecode}, $02
   $89D8  A0 F9 FF                   BYTE_LOADL_far         $FFF9
   $89DB  D2                         LSHIFT1
-  $89DC  8C 0F 7A                   LOADR_imm2             $7A0F
+  $89DC  8C 0F 7A                   LOADR_imm2             $7A0F (officer_work_list)
   $89DF  BB                         ADD
   $89E0  B0                         DEREF
   $89E1  B3                         PUSHL

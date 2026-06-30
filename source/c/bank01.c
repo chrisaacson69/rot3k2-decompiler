@@ -953,8 +953,8 @@ word calc_persuade_delta(word arg1, word arg2) {
 // (body @ $9196)
 
 word apply_gift_affinity(void) {
-    add_word_capped((*(word*)((cmd_subtarget + 2)) + 8), mem_7D44, 0x7530);    // $91A3
-    *(byte*)(fp - 1) = (calc_persuade_delta(mem_7D44, cmd_officer) + vm_rng_mod(3));    // $91B9
+    add_word_capped((*(word*)((cmd_subtarget + 2)) + 8), develop_town_amt, 0x7530);    // $91A3
+    *(byte*)(fp - 1) = (calc_persuade_delta(develop_town_amt, cmd_officer) + vm_rng_mod(3));    // $91B9
     adjust_affinity(active_ruler, cmd_subtarget, (-*(byte*)(fp - 1)));    // $91C7
     return adjust_affinity(cmd_subtarget, active_ruler, (-*(byte*)(fp - 1)));    // $91DA
 }
@@ -1002,9 +1002,9 @@ word form_bond(void) {
 word set_hostage_link(void) {
     *(byte*)((active_ruler + 30)) = ((unsigned)(cmd_subtarget - 0x71D4) / (unsigned)34);    // $9295
     *(byte*)((active_ruler + 7)) = (*(byte*)((active_ruler + 7)) & 247);    // $92A1
-    *(byte*)((active_ruler + 31)) = ((unsigned)(mem_7D3E - 0x73F4) / (unsigned)25);    // $92B2
-    *(byte*)((active_ruler + 32)) = ((unsigned)(get_province_owner(mem_7D3E) - 0x71D4) / (unsigned)34);    // $92C7
-    return ((unsigned)(get_province_owner(mem_7D3E) - 0x71D4) / (unsigned)34);    // $92C8
+    *(byte*)((active_ruler + 31)) = ((unsigned)(duel_champions - 0x73F4) / (unsigned)25);    // $92B2
+    *(byte*)((active_ruler + 32)) = ((unsigned)(get_province_owner(duel_champions) - 0x71D4) / (unsigned)34);    // $92C7
+    return ((unsigned)(get_province_owner(duel_champions) - 0x71D4) / (unsigned)34);    // $92C8
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $92C9
@@ -1164,8 +1164,8 @@ word calc_flood_dev_cap(word arg1) {
 // (body @ $960A)
 
 word deduct_develop_spend(word arg1) {
-    arg1->gold = (arg1->gold - mem_7D44);    // $9613
-    arg1->rice = (arg1->rice - mem_7D46);    // $961D
+    arg1->gold = (arg1->gold - develop_town_amt);    // $9613
+    arg1->rice = (arg1->rice - develop_flood_amt);    // $961D
     return arg1->rice;    // $961E
 }
 
@@ -1174,8 +1174,8 @@ word deduct_develop_spend(word arg1) {
 // (body @ $9624)
 
 word apply_develop_gain(word arg1) {
-    add_word_capped((arg1 + 8), mem_7D44, 0x7530);    // $962D
-    return add_word_capped((arg1 + 10), mem_7D46, 0x7530);    // $963E
+    add_word_capped((arg1 + 8), develop_town_amt, 0x7530);    // $962D
+    return add_word_capped((arg1 + 10), develop_flood_amt, 0x7530);    // $963E
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $963F
@@ -1353,7 +1353,7 @@ word cmd_conscript(void) {
         // ext_op ext_mod32
         // ext_op ext_noop
         mem_7D04 = *(byte*)((local11 + 16));    // $9825
-        mem_7D02 = (mem_7D02 + local10);    // $982E
+        input_amount = (input_amount + local10);    // $982E
         *(byte*)((local11 + 16)) = 100;    // $9837
         *(word*)((local11 + 12)) = 0;    // $983C
         phi_val_983e = local11;    // $983D
@@ -1370,7 +1370,7 @@ word draw_gauge_segment(word arg1) {
     phi_ret_9882 = ((unsigned)mem_7915 <= (unsigned)*(byte*)&arg1);    // $9854
     if (phi_ret_9882) {    // $9854
     *(byte*)(fp - 1) = (((*(byte*)&arg1 - mem_7915) * 7) + 2);    // $9863
-    phi_ret_9882 = vm_syscall(8, *(byte*)(fp - 1), 3, 7, 2, ((*(byte*)&arg1 * 14) + 0xB7F4), 0xB864, 245);    // $987E
+    phi_ret_9882 = vm_syscall(8, *(byte*)(fp - 1), 3, 7, 2, ((*(byte*)&arg1 * 14) + gauge_tile_data), 0xB864, 245);    // $987E
     }
 L_9882:
     return phi_ret_9882;    // $9882
@@ -1429,7 +1429,7 @@ word strategic_command_menu(void) {
     read_banked_data(2, 245, 0xB864, (fp - 36), 14);    // $999F
     cur_command = 255;    // $99A6
     local8 = active_record;    // $99AC
-    mem_7D2E = (mem_7D2E & 3);    // $99B2
+    menu_state = (menu_state & 3);    // $99B2
     *(byte*)(fp - 1) = 255;    // $99B8
     *(byte*)&local11 = 0;    // $99BC
 L_99BF:
@@ -1437,9 +1437,9 @@ L_99BF:
     draw_confirm_box(0);    // $99C6
     goto L_9A1E;    // $99CA
 L_99CD:
-    if (!((mem_7D2E != *(byte*)(fp - 1)))) goto L_99EB;    // $99D6
-    update_gauge(mem_7D2E, *(byte*)(fp - 1));    // $99E1
-    *(byte*)(fp - 1) = mem_7D2E;    // $99E8
+    if (!((menu_state != *(byte*)(fp - 1)))) goto L_99EB;    // $99D6
+    update_gauge(menu_state, *(byte*)(fp - 1));    // $99E1
+    *(byte*)(fp - 1) = menu_state;    // $99E8
 L_99EB:
     vm_syscall(7, 1, 3, 1, 1, (mem_7915 ? 226 : 0), 0);    // $99FF
 L_9A1E:
@@ -1463,8 +1463,8 @@ L_9A4D:
     cur_command = 255;    // $9A5B
     return 255;    // $9A5E
 L_9A5F:
-    if (!(subcommand_menu(mem_7D2E))) goto L_99BF;    // $9A67
-    return update_gauge(mem_7D2E, *(byte*)(fp - 1));    // $9A76
+    if (!(subcommand_menu(menu_state))) goto L_99BF;    // $9A67
+    return update_gauge(menu_state, *(byte*)(fp - 1));    // $9A76
 L_9A77:
     redraw_map_w1();    // $9A77
     draw_banner2();    // $9A7A
@@ -1477,7 +1477,7 @@ L_9A89:
     goto L_9AA3;    // $9A94
 L_9A97:
 L_9AA3:
-    update_gauge(mem_7D2E, *(byte*)(fp - 1));    // $9A9F
+    update_gauge(menu_state, *(byte*)(fp - 1));    // $9A9F
     cur_command = 144;    // $9AA6
     return 144;    // $9AA9
 L_9AAA:
@@ -1490,15 +1490,15 @@ L_9AB9:
     goto L_99BF;    // $9ABF
 L_9AC2:
     if (*(byte*)&local11) goto L_99BF;    // $9AC5
-    update_gauge(mem_7D2E, *(byte*)(fp - 1));    // $9AD0
+    update_gauge(menu_state, *(byte*)(fp - 1));    // $9AD0
     goto L_9AB6;    // $9AD5
 L_9AD8:
     if (*(byte*)&local11) goto L_99BF;    // $9ADB
-    if (mem_7D2E) goto L_9B7C;    // $9AE1
+    if (menu_state) goto L_9B7C;    // $9AE1
     if (!(mem_7915)) goto L_99BF;    // $9AE7
-    update_gauge(mem_7D2E, *(byte*)(fp - 1));    // $9AF2
+    update_gauge(menu_state, *(byte*)(fp - 1));    // $9AF2
     mem_7915 = (mem_7915 - 1);    // $9AFA
-    read_banked_data(2, 245, ((mem_7915 * 14) + 0xB7F4), &local1, 14);    // $9B10
+    read_banked_data(2, 245, ((mem_7915 * 14) + gauge_tile_data), &local1, 14);    // $9B10
     local9 = 7;    // $9B15
 L_9B16:
     *(byte*)(fp - 38) = *(byte*)((local9 + (fp - 23)));    // $9B1E
@@ -1515,18 +1515,18 @@ L_9B74:
     draw_gauge_segment(phi_push_9b74);    // $9B75
     goto L_9AB9;    // $9B79
 L_9B7C:
-    phi_val_9b80 = (mem_7D2E - 1);    // $9B7F
+    phi_val_9b80 = (menu_state - 1);    // $9B7F
 L_9B80:
-    mem_7D2E = phi_val_9b80;    // $9B80
+    menu_state = phi_val_9b80;    // $9B80
     wait_n_frames(10);    // $9B84
     goto L_99BF;    // $9B88
 L_9B8B:
     if (*(byte*)&local11) goto L_99BF;    // $9B8E
-    if ((mem_7D2E != 3)) goto L_9C31;    // $9B96
+    if ((menu_state != 3)) goto L_9C31;    // $9B96
     if (!(((unsigned)mem_7915 < (unsigned)4))) goto L_99BF;    // $9B9E
-    update_gauge(mem_7D2E, *(byte*)(fp - 1));    // $9BA9
+    update_gauge(menu_state, *(byte*)(fp - 1));    // $9BA9
     mem_7915 = (mem_7915 + 1);    // $9BB1
-    read_banked_data(2, 245, (((mem_7915 + 3) * 14) + 0xB7F4), &local1, 14);    // $9BC8
+    read_banked_data(2, 245, (((mem_7915 + 3) * 14) + gauge_tile_data), &local1, 14);    // $9BC8
     local9 = 0;    // $9BCD
 L_9BCE:
     *(byte*)(fp - 38) = *(byte*)((local9 + &local1));    // $9BD6
@@ -1541,7 +1541,7 @@ L_9BCE:
     phi_push_9b74 = (mem_7915 + 3);    // $9C2E
     goto L_9B74;    // $9C2E
 L_9C31:
-    phi_val_9b80 = (mem_7D2E + 1);    // $9C35
+    phi_val_9b80 = (menu_state + 1);    // $9C35
     goto L_9B80;    // $9C35
 }
 

@@ -337,8 +337,8 @@ L_8797:
 // (body @ $87A8)
 
 word show_victor_ruler(void) {
-    mem_7D02 = ((mem_7402 * 34) + 0x71D4);    // $87B2
-    mem_7D00 = *(word*)(mem_7D02);    // $87B9
+    input_amount = ((mem_7402 * 34) + 0x71D4);    // $87B2
+    mem_7D00 = *(word*)(input_amount);    // $87B9
     flash_screen_loop();    // $87BC
     play_music_track(12);    // $87C0
     set_sound_param_wrap(1);    // $87C5
@@ -456,7 +456,7 @@ word show_ending_lord_summary(void) {
     draw_ending_frames_880e();    // $8977
     vm_syscall(8, 11, 6, 10, 8, 0x9496, 0x94E6, 242);    // $8988
     load_palette_set(0);    // $898D
-    local9 = *(word*)((mem_7D02 + 4));    // $8996
+    local9 = *(word*)((input_amount + 4));    // $8996
     if (local9) {    // $8998
     draw_scene_with_prompt(1);    // $899C
     draw_record_title_5_18(local9);    // $89A1
@@ -465,7 +465,7 @@ word show_ending_lord_summary(void) {
     }
 L_89C3:
     wait_n_frames(0x012C);    // $89BF
-    sort_province_list(collect_allied_provinces(mem_7D02));    // $89CB
+    sort_province_list(collect_allied_provinces(input_amount));    // $89CB
     while (((unsigned)*(byte*)(fp - 7) < (unsigned)3)) {    // $89FF
         draw_scene_with_prompt(0);    // $89D4
         draw_record_title_5_18(*(word*)(((*(byte*)(fp - 7) << 1) + 0x7A0F)));    // $89E2

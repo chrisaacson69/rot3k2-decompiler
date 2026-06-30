@@ -65,7 +65,7 @@ L_80D8:
 // (body @ $80E1)
 
 word move_captives_to_province(void) {
-    local10 = *(word*)((mem_7E08 + 4));    // $80E6
+    local10 = *(word*)((attacker_bucket + 4));    // $80E6
     if (!(*(word*)((work_record + 2)))) goto L_811D;    // $80EC
     local11 = list_tail(*(word*)((work_record + 2)));    // $8100
     if (!(is_list_head(*(word*)((work_record + 2))))) goto L_8112;    // $810B
@@ -102,10 +102,10 @@ L_8158:
 
 word return_grid_units(void) {
     while (((unsigned)*(byte*)&local11 < (unsigned)6)) {    // $8192
-        if (*(word*)((((mem_7E06 * 12) + (*(byte*)&local11 << 1)) + 0x7C2D))) {    // $8175
+        if (*(word*)((((conquest_side_flag * 12) + (*(byte*)&local11 << 1)) + 0x7C2D))) {    // $8175
         }
 L_818E:
-        prepend_officer(*(word*)((((mem_7E06 * 12) + (*(byte*)&local11 << 1)) + 0x7C45)));    // $818A
+        prepend_officer(*(word*)((((conquest_side_flag * 12) + (*(byte*)&local11 << 1)) + 0x7C45)));    // $818A
         *(byte*)&local11 = (*(byte*)&local11 + 1);    // $8192
     }
     return ((unsigned)*(byte*)&local11 < (unsigned)6);    // $819D
@@ -147,25 +147,25 @@ L_81E5:
 // (body @ $81ED)
 
 word bucket_officer(word arg1) {
-    if (!((get_officer_liege(arg1) == mem_7E02))) goto L_820F;    // $81F6
-    if (*(word*)((mem_7E08 + 4))) goto L_8208;    // $81FE
-    phi_push_8246 = (mem_7E08 + 4);    // $8205
+    if (!((get_officer_liege(arg1) == conquest_attacker))) goto L_820F;    // $81F6
+    if (*(word*)((attacker_bucket + 4))) goto L_8208;    // $81FE
+    phi_push_8246 = (attacker_bucket + 4);    // $8205
     goto L_8246;    // $8205
 L_8208:
-    phi_val_8239 = (mem_7E08 + 4);    // $820C
+    phi_val_8239 = (attacker_bucket + 4);    // $820C
     goto L_8239;    // $820C
 L_820F:
-    if (*(word*)((mem_7E08 + 6))) goto L_821E;    // $8214
-    phi_push_8246 = (mem_7E08 + 6);    // $821B
+    if (*(word*)((attacker_bucket + 6))) goto L_821E;    // $8214
+    phi_push_8246 = (attacker_bucket + 6);    // $821B
     goto L_8246;    // $821B
 L_821E:
     if (is_list_head(arg1)) {    // $8223
-    *(word*)(arg1) = *(word*)((mem_7E08 + 6));    // $822C
-    *(word*)((mem_7E08 + 6)) = arg1;    // $8233
+    *(word*)(arg1) = *(word*)((attacker_bucket + 6));    // $822C
+    *(word*)((attacker_bucket + 6)) = arg1;    // $8233
     return arg1;    // $8234
     }
 L_8235:
-    phi_val_8239 = (mem_7E08 + 6);    // $8238
+    phi_val_8239 = (attacker_bucket + 6);    // $8238
 L_8239:
     phi_push_8246 = list_tail(*(word*)(phi_val_8239));    // $8242
 L_8246:
@@ -239,7 +239,7 @@ L_82D2:
 word compute_conquest_mode(void) {
     *(byte*)(fp - 1) = mem_7C5F;    // $82DB
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) & 10);    // $82E4
-    if ((mem_7E06 != 1)) goto L_82FB;    // $82EC
+    if ((conquest_side_flag != 1)) goto L_82FB;    // $82EC
     if ((*(byte*)(fp - 1) & 8)) {    // $82F4
     goto L_830D;    // $82F8
 L_82FB:
@@ -264,41 +264,41 @@ word merge_officers_by_mode(void) {
     compute_conquest_mode();    // $832E
     switch (mem_7C5F) {    // $8334
     case 0:
-        local11 = mem_7E0A;    // $8346
+        local11 = defender_bucket;    // $8346
         *(byte*)(fp - 3) = 0;    // $8348
         while (((unsigned)*(byte*)(fp - 3) < (unsigned)2)) {    // $836A
-            extract_faction_officers((mem_7E08 + 9), local11);    // $8354
+            extract_faction_officers((attacker_bucket + 9), local11);    // $8354
             distribute_officers(local11);    // $8359
             *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $8361
             local11 = (local11 + 9);    // $8367
         }
         consolidate_province_officers();    // $8372
-        local11 = (mem_7E08 + 9);    // $8379
+        local11 = (attacker_bucket + 9);    // $8379
         if (*(word*)((local11 + 2))) {    // $837D
         *(byte*)&local10 = merge_officer_list(local11, *(word*)((local11 + 4)));    // $8389
         }
 L_838C:
-        phi_push_8390 = (mem_7E0A + 6);    // $838F
+        phi_push_8390 = (defender_bucket + 6);    // $838F
 L_8390:
         *(word*)(phi_push_8390) = 0;    // $8392
 L_8396:
-        phi_push_8397 = (mem_7E0A + 15);    // $8396
+        phi_push_8397 = (defender_bucket + 15);    // $8396
 L_8397:
         *(word*)(phi_push_8397) = 0;    // $8399
     default:
-        if ((mem_7E06 == 1)) goto L_83C8;    // $839F
-        unlink_officer_from_list(mem_7E02, work_record);    // $83AF
+        if ((conquest_side_flag == 1)) goto L_83C8;    // $839F
+        unlink_officer_from_list(conquest_attacker, work_record);    // $83AF
 L_83C4:
-        link_officer_into_province(mem_7E02, work_record);    // $83C0
+        link_officer_into_province(conquest_attacker, work_record);    // $83C0
         return *(byte*)&local10;    // $83C7
 L_83C8:
-        link_officer_into_province(mem_7E02, work_record);    // $83D5
+        link_officer_into_province(conquest_attacker, work_record);    // $83D5
         if (!(mem_7E00)) goto L_83C4;    // $83DC
         draw_province_owner_sprite(work_record);    // $83E9
         goto L_83C4;    // $83ED
     case 1:
-        distribute_officers((mem_7E08 + 9));    // $83F5
-        local11 = mem_7E0A;    // $83FC
+        distribute_officers((attacker_bucket + 9));    // $83F5
+        local11 = defender_bucket;    // $83FC
         *(byte*)(fp - 3) = 0;    // $83FE
         while (((unsigned)*(byte*)(fp - 3) < (unsigned)2)) {    // $8416
             distribute_officers(local11);    // $8405
@@ -306,37 +306,37 @@ L_83C8:
             local11 = (local11 + 9);    // $8413
         }
         consolidate_province_officers();    // $841E
-        *(word*)((mem_7E0A + 6)) = 0;    // $8427
-        phi_push_8390 = (mem_7E08 + 15);    // $842C
+        *(word*)((defender_bucket + 6)) = 0;    // $8427
+        phi_push_8390 = (attacker_bucket + 15);    // $842C
         goto L_8390;    // $842C
     case 2:
-        extract_faction_officers((mem_7E0A + 9), mem_7E0A);    // $8437
-        local11 = mem_7E0A;    // $843E
+        extract_faction_officers((defender_bucket + 9), defender_bucket);    // $8437
+        local11 = defender_bucket;    // $843E
         *(byte*)(fp - 3) = 0;    // $8440
         while (((unsigned)*(byte*)(fp - 3) < (unsigned)2)) {    // $8462
-            extract_faction_officers((mem_7E08 + 9), local11);    // $844C
+            extract_faction_officers((attacker_bucket + 9), local11);    // $844C
             distribute_officers(local11);    // $8451
             *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $8459
             local11 = (local11 + 9);    // $845F
         }
         consolidate_province_officers();    // $846A
-        merge_officer_list((mem_7E0A + 9), *(word*)((mem_7E0A + 13)));    // $8478
-        *(byte*)&local10 = merge_officer_list((mem_7E08 + 9), *(word*)((mem_7E08 + 13)));    // $848B
-        phi_push_8397 = (mem_7E0A + 6);    // $8492
+        merge_officer_list((defender_bucket + 9), *(word*)((defender_bucket + 13)));    // $8478
+        *(byte*)&local10 = merge_officer_list((attacker_bucket + 9), *(word*)((attacker_bucket + 13)));    // $848B
+        phi_push_8397 = (defender_bucket + 6);    // $8492
         goto L_8397;    // $8492
     case 3:
-        extract_faction_officers((mem_7E0A + 9), mem_7E0A);    // $849D
-        local11 = mem_7E0A;    // $84A4
+        extract_faction_officers((defender_bucket + 9), defender_bucket);    // $849D
+        local11 = defender_bucket;    // $84A4
         *(byte*)(fp - 3) = 0;    // $84A6
         while (((unsigned)*(byte*)(fp - 3) < (unsigned)2)) {    // $84BE
             distribute_officers(local11);    // $84AD
             *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $84B5
             local11 = (local11 + 9);    // $84BB
         }
-        distribute_officers((mem_7E08 + 9));    // $84CB
+        distribute_officers((attacker_bucket + 9));    // $84CB
         consolidate_province_officers();    // $84CF
-        merge_officer_list((mem_7E0A + 9), *(word*)((mem_7E0A + 13)));    // $84DD
-        *(word*)((mem_7E0A + 6)) = 0;    // $84E7
+        merge_officer_list((defender_bucket + 9), *(word*)((defender_bucket + 13)));    // $84DD
+        *(word*)((defender_bucket + 6)) = 0;    // $84E7
         goto L_8396;    // $84EB
     }
 }
@@ -401,7 +401,7 @@ L_857C:
 L_8593:
     strcpy(0x7E0E, local9);    // $8597
     local8 = (16 - ((unsigned)strlen(0x7E0E) >> 1));    // $85A9
-    *(byte*)(fp - 3) = ((local11 == mem_7E02) ? 1 : 0);    // $85B7
+    *(byte*)(fp - 3) = ((local11 == conquest_attacker) ? 1 : 0);    // $85B7
     switch (mem_7C5F) {    // $85BD
     case 0:
 L_85CD:
@@ -432,11 +432,11 @@ L_862B:
         if (!((*(byte*)(fp - 3) == 1))) goto L_8616;    // $8636
         goto L_862B;    // $8639
     }
-    mem_7C90 = ((local11 == mem_7E02) ? (*(byte*)(fp - 3) == 1) : 2);    // $863D
+    mem_7C90 = ((local11 == conquest_attacker) ? (*(byte*)(fp - 3) == 1) : 2);    // $863D
     phi_8643_0 = 0xA584;    // $8640
 L_8643:
     read_button_p0(phi_8643_0);    // $8643
-    if ((local11 == mem_7E02)) {    // $864C
+    if ((local11 == conquest_attacker)) {    // $864C
     phi_8658_0 = mem_A555;    // $8652
     } else {
     phi_8658_0 = mem_A557;    // $8655
@@ -459,14 +459,14 @@ L_866B:
 
 word draw_conquest_result(void) {
     *(byte*)&local11 = 0;    // $8672
-    *(byte*)(fp - 1) = is_province_flag_set(mem_7E02);    // $867C
-    if ((*(word*)((*(word*)(mem_7E04) + 19)) == 1)) {    // $8689
-    *(word*)((*(word*)(mem_7E04) + 19)) = mem_7C98;    // $8696
+    *(byte*)(fp - 1) = is_province_flag_set(conquest_attacker);    // $867C
+    if ((*(word*)((*(word*)(conquest_defender) + 19)) == 1)) {    // $8689
+    *(word*)((*(word*)(conquest_defender) + 19)) = mem_7C98;    // $8696
     *(byte*)&local11 = 1;    // $8698
     }
 L_869B:
-    local10 = draw_entity_name(*(word*)(mem_7E04), 0);    // $86A5
-    if (((mem_7BF4 != 3) || !(*(byte*)(fp - 1)))) {    // $86B1
+    local10 = draw_entity_name(*(word*)(conquest_defender), 0);    // $86A5
+    if (((battle_outcome != 3) || !(*(byte*)(fp - 1)))) {    // $86B1
     }
 L_86BC:
     strcpy(0x7E0E, local10);    // $86B8
@@ -475,7 +475,7 @@ L_86BC:
     *(byte*)&local11 = 0;    // $86DC
     }
 L_86DF:
-    switch (mem_7BF4) {    // $86E2
+    switch (battle_outcome) {    // $86E2
         case 0: goto L_86F7;    // $86E2
         case 1: goto L_871F;    // $86E2
         case 2: goto L_878C;    // $86E2
@@ -499,12 +499,12 @@ L_8708:
 L_871F:
     strcat(0x7E0E, 0xA59B);    // $8725
     local9 = (local9 - 1);    // $872B
-    if ((*(word*)((mem_7E08 + 6)) == *(word*)(mem_7E04))) {    // $8738
+    if ((*(word*)((attacker_bucket + 6)) == *(word*)(conquest_defender))) {    // $8738
     strcat(0x7E0E, 0xA59F);    // $8741
     mem_7C90 = 7;    // $8746
     } else {
     mem_7C90 = 5;    // $874D
-    if ((mem_7BF4 != 1)) goto L_875E;    // $8755
+    if ((battle_outcome != 1)) goto L_875E;    // $8755
     phi_8761_0 = 0xA5A5;    // $875B
     goto L_8761;    // $875B
 L_875E:
@@ -550,7 +550,7 @@ word setup_conquest_sides(void) {
     *(word*)(fp - 3) = 0x7C07;    // $87DC
     *(word*)(fp - 5) = 0x7BF5;    // $87E1
     *(word*)(fp - 9) = mem_7C07;    // $87E6
-    *(word*)(fp - 11) = mem_7BF5;    // $87EB
+    *(word*)(fp - 11) = battle_side_records;    // $87EB
     if (is_province_flag_set(*(word*)(fp - 9))) goto L_8808;    // $87F3
     if (is_province_flag_set(*(word*)(fp - 11))) {    // $87FC
     *(word*)(fp - 7) = *(word*)(fp - 5);    // $8801
@@ -559,24 +559,24 @@ word setup_conquest_sides(void) {
     }
 L_880E:
     *(word*)(fp - 13) = *(word*)(fp - 9);    // $880E
-    if (((unsigned)mem_7BF4 < (unsigned)4)) {    // $8815
-    mem_7E02 = *(word*)(fp - 9);    // $881A
-    mem_7E04 = *(word*)(fp - 11);    // $881F
-    mem_7E06 = 1;    // $8823
-    mem_7E08 = *(word*)(fp - 3);    // $8828
+    if (((unsigned)battle_outcome < (unsigned)4)) {    // $8815
+    conquest_attacker = *(word*)(fp - 9);    // $881A
+    conquest_defender = *(word*)(fp - 11);    // $881F
+    conquest_side_flag = 1;    // $8823
+    attacker_bucket = *(word*)(fp - 3);    // $8828
     phi_val_8845 = *(word*)(fp - 5);    // $882D
     } else {
-    mem_7E02 = *(word*)(fp - 11);    // $8832
-    mem_7E04 = *(word*)(fp - 9);    // $8837
-    mem_7E06 = 0;    // $883B
-    mem_7E08 = *(word*)(fp - 5);    // $8840
+    conquest_attacker = *(word*)(fp - 11);    // $8832
+    conquest_defender = *(word*)(fp - 9);    // $8837
+    conquest_side_flag = 0;    // $883B
+    attacker_bucket = *(word*)(fp - 5);    // $8840
     phi_val_8845 = *(word*)(fp - 3);    // $8843
     }
 L_8845:
-    mem_7E0A = phi_val_8845;    // $8845
+    defender_bucket = phi_val_8845;    // $8845
     detach_conquered_officer();    // $8848
     *(byte*)(fp - 1) = merge_officers_by_mode();    // $884E
-    if ((*(word*)(*(word*)(fp - 7)) == mem_7E02)) {    // $8858
+    if ((*(word*)(*(word*)(fp - 7)) == conquest_attacker)) {    // $8858
     phi_8861_0 = 15;    // $885C
     } else {
     phi_8861_0 = 16;    // $885F
@@ -616,11 +616,11 @@ L_88B8:
 // (body @ $88C6)
 
 word clear_conquest_state(void) {
-    mem_7E02 = 0;    // $88C7
-    mem_7E04 = 0;    // $88CB
-    mem_7E06 = 0;    // $88CF
-    mem_7E08 = 0;    // $88D3
-    mem_7E0A = 0;    // $88D7
+    conquest_attacker = 0;    // $88C7
+    conquest_defender = 0;    // $88CB
+    conquest_side_flag = 0;    // $88CF
+    attacker_bucket = 0;    // $88D3
+    defender_bucket = 0;    // $88D7
     return 0;    // $88DA
 }
 
@@ -630,9 +630,9 @@ word clear_conquest_state(void) {
 
 word process_conquest(void) {
     clear_conquest_state();    // $88E0
-    mem_7E00 = (mem_7BF4 & 128);    // $88EA
-    if (!((mem_7BF4 & 128))) goto L_88FA;    // $88ED
-    mem_7BF4 = (mem_7BF4 & 127);    // $88F7
+    mem_7E00 = (battle_outcome & 128);    // $88EA
+    if (!((battle_outcome & 128))) goto L_88FA;    // $88ED
+    battle_outcome = (battle_outcome & 127);    // $88F7
 L_88FA:
     *(byte*)((work_record + 15)) = 255;    // $8902
     *(byte*)(fp - 1) = setup_conquest_sides();    // $8906
@@ -644,10 +644,10 @@ L_88FA:
     if (!(*(byte*)(fp - 1))) goto L_892E;    // $8923
 L_892E:
     transfer_spoils(*(byte*)(fp - 1));    // $892A
-    if ((mem_7E02 != mem_7C07)) goto L_894C;    // $8935
-    if (!(is_province_flag_set(mem_7E02))) goto L_894C;    // $893F
+    if ((conquest_attacker != mem_7C07)) goto L_894C;    // $8935
+    if (!(is_province_flag_set(conquest_attacker))) goto L_894C;    // $893F
 L_894C:
-    maybe_surrender_event(mem_7E02, work_record);    // $8948
+    maybe_surrender_event(conquest_attacker, work_record);    // $8948
     close_window();    // $8953
     return vm_syscall(5, 0xA62D);    // $895F
 }
@@ -657,7 +657,7 @@ L_894C:
 // (body @ $8965)
 
 word set_province_governor(word arg1, word arg2) {
-    local11 = mem_7E04;    // $8968
+    local11 = conquest_defender;    // $8968
     local9 = draw_entity_name(arg1, 0);    // $896F
     *(byte*)&local10 = ((unsigned)(local11 - 0x71D4) / (unsigned)34);    // $8978
     select_record(arg1);    // $8983
@@ -683,7 +683,7 @@ word draw_conquest_summary(word arg1) {
     draw_face_or_icon(70, 12, get_entity_namefield_word(*(word*)(arg1), 1));    // $89E3
     set_cursor_xy_signed(38, 40);    // $89EB
     draw_fmt_mode1(0xA64A);    // $89F2
-    if ((arg1 == mem_7E02)) {    // $89FB
+    if ((arg1 == conquest_attacker)) {    // $89FB
     phi_8a07_0 = 0xA64F;    // $8A01
     } else {
     phi_8a07_0 = 0xA653;    // $8A04
@@ -733,10 +733,10 @@ L_8ADE:
 // (body @ $8B0F)
 
 word append_to_defender_bucket(word arg1) {
-    if (*(word*)((mem_7E08 + 6))) goto L_8B1F;    // $8B14
+    if (*(word*)((attacker_bucket + 6))) goto L_8B1F;    // $8B14
     goto L_8B32;    // $8B1C
 L_8B1F:
-    local11 = list_tail(*(word*)((mem_7E08 + 6)));    // $8B30
+    local11 = list_tail(*(word*)((attacker_bucket + 6)));    // $8B30
 L_8B32:
     *(word*)(local11) = arg1;    // $8B33
     return arg1;    // $8B34
@@ -748,10 +748,10 @@ L_8B32:
 
 word move_loser_grid_units(void) {
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)6)) {    // $8B70
-        if (*(word*)(((((mem_7E06 ^ 1) * 12) + (*(byte*)(fp - 1) << 1)) + 0x7C2D))) {    // $8B51
+        if (*(word*)(((((conquest_side_flag ^ 1) * 12) + (*(byte*)(fp - 1) << 1)) + 0x7C2D))) {    // $8B51
         }
 L_8B6C:
-        append_to_defender_bucket(*(word*)(((((mem_7E06 ^ 1) * 12) + (*(byte*)(fp - 1) << 1)) + 0x7C45)));    // $8B68
+        append_to_defender_bucket(*(word*)(((((conquest_side_flag ^ 1) * 12) + (*(byte*)(fp - 1) << 1)) + 0x7C45)));    // $8B68
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $8B70
     }
     return ((unsigned)*(byte*)(fp - 1) < (unsigned)6);    // $8B7B
@@ -762,17 +762,17 @@ L_8B6C:
 // (body @ $8B81)
 
 word detach_conquered_officer(void) {
-    if (!(mem_7E06)) return mem_7E06;    // $8B84
+    if (!(conquest_side_flag)) return conquest_side_flag;    // $8B84
     local11 = *(word*)((work_record + 2));    // $8B8D
     if (*(word*)((work_record + 2))) {    // $8B8E
-    if (*(word*)((mem_7E08 + 6))) goto L_8BA1;    // $8B96
+    if (*(word*)((attacker_bucket + 6))) goto L_8BA1;    // $8B96
 L_8B99:
     goto L_8BCA;    // $8B9E
 L_8BA1:
-    local10 = list_tail(*(word*)((mem_7E08 + 6)));    // $8BB2
+    local10 = list_tail(*(word*)((attacker_bucket + 6)));    // $8BB2
     if (!(is_list_head(local11))) goto L_8BC9;    // $8BB8
     *(word*)(local10) = *(word*)(local11);    // $8BBE
-    *(word*)(local11) = *(word*)((mem_7E08 + 6));    // $8BC5
+    *(word*)(local11) = *(word*)((attacker_bucket + 6));    // $8BC5
     goto L_8B99;    // $8BC6
 L_8BC9:
 L_8BCA:
@@ -780,7 +780,7 @@ L_8BCA:
     *(word*)((work_record + 2)) = 0;    // $8BD2
     }
 L_8BD3:
-    unlink_officer_from_list(mem_7E04, work_record);    // $8BE0
+    unlink_officer_from_list(conquest_defender, work_record);    // $8BE0
     return clear_officer_record(work_record);    // $8BF2
 }
 
@@ -789,7 +789,7 @@ L_8BD3:
 // (body @ $8BF8)
 
 word transfer_spoils(word arg1) {
-    local8 = *(word*)((mem_7E08 + 9));    // $8BFD
+    local8 = *(word*)((attacker_bucket + 9));    // $8BFD
     local9 = *(word*)((local8 + 2));    // $8C01
     phi_ret_8cda = local9;    // $8C03
     if (phi_ret_8cda) {    // $8C03
@@ -805,12 +805,12 @@ L_8C52:
     *(word*)((work_record + 10)) = (*(word*)((work_record + 10)) - local10);    // $8C5B
     add_byte_capped((local8 + 6), (*(byte*)&arg1 << 1), 100);    // $8C66
     draw_window_msg_df12();    // $8C6A
-    if (is_province_flag_set(mem_7E02)) {    // $8C74
+    if (is_province_flag_set(conquest_attacker)) {    // $8C74
     draw_fmt(0xA6D5, draw_entity_name(*(word*)(local8), 0));    // $8C83
     draw_fmt(msg_gold_and_rice, local11, local10);    // $8C8C
     draw_fmt(msg_as_thanks_for_their_cooperation);    // $8C93
     } else {
-    draw_fmt(msg_gave, draw_entity_name(*(word*)(mem_7E02), 0));    // $8CA8
+    draw_fmt(msg_gave, draw_entity_name(*(word*)(conquest_attacker), 0));    // $8CA8
     draw_fmt((is_province_flag_set(local8) ? 0xA720 : 0xA724), draw_entity_name(*(word*)(local8), 0));    // $8CC7
     }
 L_8CD4:
@@ -831,7 +831,7 @@ word reset_province_postbattle(word arg1, word arg2) {
     *(byte*)((work_record + 17)) = (*(byte*)((work_record + 17)) & 199);    // $8CF9
     *(byte*)((work_record + 18)) = 255;    // $8D03
     *(byte*)((work_record + 19)) = 255;    // $8D0D
-    *(word*)((work_record + 8)) = (mem_7C1B + mem_7C19);    // $8D1A
+    *(word*)((work_record + 8)) = (mem_7C1B + battle_troop_counts);    // $8D1A
     if (((unsigned)*(word*)((work_record + 8)) > (unsigned)0x7530)) {    // $8D24
     *(word*)((work_record + 8)) = 0x7530;    // $8D2F
     }
@@ -865,7 +865,7 @@ L_8D74:
     local9 = *(word*)((local11 + 2));    // $8D77
     if (!(*(word*)((local11 + 2)))) goto L_8DB4;    // $8D78
     if (!(*(word*)(((*(byte*)(fp - 3) << 1) + 0x7C27)))) goto L_8DB4;    // $8D84
-    if (!(((mem_7E0A + 9) == local11))) goto L_8DA2;    // $8D8D
+    if (!(((defender_bucket + 9) == local11))) goto L_8DA2;    // $8D8D
     merge_officer_list(local11, *(word*)(((*(byte*)(fp - 3) << 1) + 0x7C27)));    // $8D9B
     goto L_8DB4;    // $8D9F
 L_8DA2:
@@ -896,7 +896,7 @@ word clear_unit_aftermath_cell(word arg1) {
 // (body @ $8E0F)
 
 word build_aftermath_grid(void) {
-    memcpy3(0x7863, (fp - 78), 78);    // $8E18
+    memcpy3(aftermath_grid, (fp - 78), 78);    // $8E18
     *(word*)(fp - 80) = 0x7863;    // $8E1F
     goto L_8E93;    // $8E22
 L_8E25:
@@ -950,7 +950,7 @@ word load_province_aftermath(word arg1) {
     local11 = ((((unsigned)(arg1 - 0x73F4) / (unsigned)25) * 185) + 0xA004);    // $8EDD
     memcpy3(local11, 0x7E4A, 36);    // $8EE4
     memcpy3((local11 + 36), 0x7E6E, 71);    // $8EF1
-    memcpy3((local11 + 107), 0x7863, 78);    // $8EFE
+    memcpy3((local11 + 107), aftermath_grid, 78);    // $8EFE
     build_aftermath_grid();    // $8F02
     return vm_syscall(3, 2, *(byte*)(fp - 3));    // $8F0F
 }
@@ -1029,7 +1029,7 @@ word save_province_aftermath(word arg1) {
     *(word*)(fp - 3) = ((((unsigned)(arg1 - 0x73F4) / (unsigned)25) * 185) + 0xA004);    // $8FF6
     memcpy3(0x7E4A, *(word*)(fp - 3), 36);    // $8FFF
     memcpy3(0x7E6E, (*(word*)(fp - 3) + 36), 71);    // $900D
-    memcpy3(0x7863, (*(word*)(fp - 3) + 107), 78);    // $901B
+    memcpy3(aftermath_grid, (*(word*)(fp - 3) + 107), 78);    // $901B
     return vm_syscall(3, 2, *(byte*)(fp - 1));    // $9029
 }
 
@@ -1043,7 +1043,7 @@ L_9033:
     phi_val_9053 = ((*(byte*)(fp - 9) * 9) + 0x7E50);    // $903C
     goto L_9053;    // $903C
 L_903F:
-    if ((get_officer_liege(local10) == mem_7E04)) {    // $9048
+    if ((get_officer_liege(local10) == conquest_defender)) {    // $9048
     *(byte*)((local10 + 7)) = 255;    // $9051
     }
 L_9052:
@@ -1123,14 +1123,14 @@ word transfer_eliminated_holdings(void) {
     goto L_91F5;    // $9175
 L_9178:
     if ((get_province_owner(*(word*)(fp - 3)) ? 0 : 1)) goto L_91E5;    // $9186
-    if (!((get_province_owner(*(word*)(fp - 3)) != mem_7E04))) goto L_91E5;    // $9193
+    if (!((get_province_owner(*(word*)(fp - 3)) != conquest_defender))) goto L_91E5;    // $9193
     if (!(((*(byte*)((*(word*)(fp - 3) + 15)) != 255) ? 1 : 0))) goto L_91E5;    // $91A6
     load_province_aftermath(*(word*)(fp - 3));    // $91AB
-    if ((mem_7E65 != mem_7E04)) goto L_91C4;    // $91B6
+    if ((mem_7E65 != conquest_defender)) goto L_91C4;    // $91B6
     clear_eliminated_ruler(1, *(word*)(fp - 3));    // $91BC
     *(byte*)&local8 = 1;    // $91C1
 L_91C4:
-    if ((mem_7E53 != mem_7E04)) goto L_91D9;    // $91CB
+    if ((mem_7E53 != conquest_defender)) goto L_91D9;    // $91CB
     clear_eliminated_ruler(0, *(word*)(fp - 3));    // $91D1
     *(byte*)&local8 = 1;    // $91D6
 L_91D9:
@@ -1153,11 +1153,11 @@ word ruler_has_province(void) {
     *(word*)(fp - 3) = 0x73F4;    // $920B
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)41)) {    // $9269
         if ((get_province_owner(*(word*)(fp - 3)) ? 0 : 1)) goto L_9259;    // $921E
-        if (!((get_province_owner(*(word*)(fp - 3)) == mem_7E04))) goto L_9243;    // $922B
+        if (!((get_province_owner(*(word*)(fp - 3)) == conquest_defender))) goto L_9243;    // $922B
         if (!(((*(byte*)((*(word*)(fp - 3) + 15)) != 255) ? 1 : 0))) goto L_9259;    // $923E
         return 1;    // $9242
 L_9243:
-        if ((!((*(byte*)((*(word*)(fp - 3) + 15)) != ((unsigned)(mem_7E04 - 0x71D4) / (unsigned)34))))) return 1;    // $9254
+        if ((!((*(byte*)((*(word*)(fp - 3) + 15)) != ((unsigned)(conquest_defender - 0x71D4) / (unsigned)34))))) return 1;    // $9254
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $925D
         *(word*)(fp - 3) = (*(word*)(fp - 3) + 25);    // $9265
     }
@@ -1180,9 +1180,9 @@ word reward_coop_allies(void) {
     if (!(mem_7C5F)) return mem_7C5F;    // $9298
     switch (mem_7C5F) {    // $929F
     case 1:
-        local11 = *(word*)((mem_7E08 + 9));    // $92B5
+        local11 = *(word*)((attacker_bucket + 9));    // $92B5
         local10 = (local11 + 6);    // $92B8
-        phi_92bf_0 = mem_7E02;    // $92BC
+        phi_92bf_0 = conquest_attacker;    // $92BC
         phi_92bf_1 = local11;    // $92BC
         phi_92bf_2 = 40;    // $92BC
 L_92BF:
@@ -1190,14 +1190,14 @@ L_92BF:
     default:
         return sub_byte_floored(local10, 25);    // $92CA
     case 3:
-        local11 = *(word*)((mem_7E08 + 9));    // $92D0
+        local11 = *(word*)((attacker_bucket + 9));    // $92D0
         local10 = (local11 + 6);    // $92D3
-        set_affinity(mem_7E02, local11, 40);    // $92DA
+        set_affinity(conquest_attacker, local11, 40);    // $92DA
     case 2:
         sub_byte_floored(local10, 25);    // $92E1
-        local11 = *(word*)((mem_7E0A + 9));    // $92EA
+        local11 = *(word*)((defender_bucket + 9));    // $92EA
         local10 = (local11 + 6);    // $92ED
-        phi_92bf_0 = mem_7E04;    // $92F4
+        phi_92bf_0 = conquest_defender;    // $92F4
         phi_92bf_1 = local11;    // $92F4
         phi_92bf_2 = 40;    // $92F4
         goto L_92BF;    // $92F4
@@ -1212,9 +1212,9 @@ word transfer_captured_commander(void) {
     local9 = mem_7C5D;    // $92FF
     local10 = mem_7C00;    // $9303
     if (!(local9)) return local9;    // $9305
-    if ((mem_7E06 != 1)) goto L_9342;    // $930E
-    local11 = *(word*)((mem_7E04 + 2));    // $9316
-    if (*(word*)((mem_7E04 + 2))) goto L_9322;    // $9317
+    if ((conquest_side_flag != 1)) goto L_9342;    // $930E
+    local11 = *(word*)((conquest_defender + 2));    // $9316
+    if (*(word*)((conquest_defender + 2))) goto L_9322;    // $9317
     phi_9352_0 = 0xA784;    // $931F
     phi_9352_1 = local10;    // $931F
     phi_9352_2 = local9;    // $931F
@@ -1239,10 +1239,10 @@ L_9352:
 // (body @ $9360)
 
 word clear_ruler_refs(void) {
-    *(byte*)(fp - 1) = ((unsigned)(mem_7E04 - 0x71D4) / (unsigned)34);    // $936A
+    *(byte*)(fp - 1) = ((unsigned)(conquest_defender - 0x71D4) / (unsigned)34);    // $936A
     collect_provinces(1);    // $9375
     while (*(word*)(*(word*)(fp - 3))) {    // $93A2
-        if ((*(word*)(fp - 5) == mem_7E04)) goto L_939F;    // $9385
+        if ((*(word*)(fp - 5) == conquest_defender)) goto L_939F;    // $9385
         if ((*(byte*)((*(word*)(fp - 5) + 30)) == *(byte*)(fp - 1))) {    // $9393
         *(byte*)((*(word*)(fp - 5) + 30)) = 255;    // $939E
         }
@@ -1258,9 +1258,9 @@ L_939F:
 // (body @ $93B2)
 
 word dismiss_province_officers(void) {
-    local10 = *(word*)((mem_7E04 + 2));    // $93B7
-    if (*(word*)((mem_7E04 + 2))) goto L_93EA;    // $93B8
-    return *(word*)((mem_7E04 + 2));    // $93BB
+    local10 = *(word*)((conquest_defender + 2));    // $93B7
+    if (*(word*)((conquest_defender + 2))) goto L_93EA;    // $93B8
+    return *(word*)((conquest_defender + 2));    // $93BB
 L_93BC:
     unlink_record(local11, local9);    // $93C5
 L_93D6:
@@ -1337,8 +1337,8 @@ L_94DA:
 // (body @ $94EE)
 
 word handle_released_officer(word arg1) {
-    local11 = find_officer_liege(mem_7E04, *(word*)((mem_7E0A + 2)));    // $94FB
-    if (!(find_officer_liege(mem_7E04, *(word*)((mem_7E0A + 2))))) return 1;    // $94FC
+    local11 = find_officer_liege(conquest_defender, *(word*)((defender_bucket + 2)));    // $94FB
+    if (!(find_officer_liege(conquest_defender, *(word*)((defender_bucket + 2))))) return 1;    // $94FC
     draw_window_msg_df12();    // $9501
     draw_fmt_mode1_c69d(msg_was_set_free, draw_entity_name(arg1, 0));    // $950E
     *(byte*)((local11 + 16)) = (*(byte*)((local11 + 16)) & 251);    // $951C
@@ -1356,12 +1356,12 @@ word reassign_captured_officer(word arg1) {
     return dismiss_officer(work_record, arg1);    // $9548
 L_9549:
     local8 = get_officer_liege(arg1);    // $954E
-    if (!((*(word*)(mem_7E0A) == local8))) goto L_955E;    // $9555
+    if (!((*(word*)(defender_bucket) == local8))) goto L_955E;    // $9555
     goto L_9573;    // $955B
 L_955E:
-    local9 = (mem_7E0A + 9);    // $9562
+    local9 = (defender_bucket + 9);    // $9562
     if ((*(word*)(local9) == local8)) goto L_9572;    // $9567
-    local9 = (mem_7E08 + 9);    // $956E
+    local9 = (attacker_bucket + 9);    // $956E
     local8 = *(word*)(local9);    // $9571
 L_9572:
 L_9573:
@@ -1389,14 +1389,14 @@ word is_rebel_province_officer(word arg1) {
 // (body @ $95C2)
 
 word relink_under_faction(word arg1, word arg2) {
-    if ((arg2 == mem_7E08)) goto L_95EB;    // $95C7
+    if ((arg2 == attacker_bucket)) goto L_95EB;    // $95C7
     local10 = arg2->list_next;    // $95CD
     local9 = *(word*)(arg2);    // $95D0
     local11 = find_officer_liege(local9, local10);    // $95D7
     if (find_officer_liege(local9, local10)) goto L_95F3;    // $95D8
     return dismiss_officer(work_record, arg1);    // $95EA
 L_95EB:
-    local9 = mem_7E02;    // $95EE
+    local9 = conquest_attacker;    // $95EE
     local11 = work_record;    // $95F2
 L_95F3:
     if ((*(byte*)((arg1 + 7)) != 255)) {    // $95FA
@@ -1417,9 +1417,9 @@ L_9612:
 word roll_officer_recruit(word arg1, word arg2) {
     if (!(find_officer_liege(get_officer_liege(arg2), work_record))) return 1;    // $964B
     local11 = *(word*)(arg1);    // $9652
-    if ((((unsigned)vm_rng_mod(100) < (unsigned)((unsigned)((100 - *(byte*)(((((unsigned)(mem_7E04 - 0x71D4) / (unsigned)34) + local11) + 14))) + *(byte*)((arg2 + 6))) >> 1)) ? 1 : 0)) {    // $967F
+    if ((((unsigned)vm_rng_mod(100) < (unsigned)((unsigned)((100 - *(byte*)(((((unsigned)(conquest_defender - 0x71D4) / (unsigned)34) + local11) + 14))) + *(byte*)((arg2 + 6))) >> 1)) ? 1 : 0)) {    // $967F
     if (((unsigned)cur_year < (unsigned)200)) {    // $9689
-    sub_byte_floored(((((unsigned)(local11 - 0x71D4) / (unsigned)34) + mem_7E04) + 14), 50);    // $969C
+    sub_byte_floored(((((unsigned)(local11 - 0x71D4) / (unsigned)34) + conquest_defender) + 14), 50);    // $969C
     return 0;    // $96A1
     }
     }
@@ -1486,7 +1486,7 @@ word process_captives(void) {
     *(byte*)(fp - 19) = 0;    // $97DB
     goto L_987A;    // $97DE
 L_97E1:
-    if ((local4 == mem_7E0A)) goto L_986D;    // $97E6
+    if ((local4 == defender_bucket)) goto L_986D;    // $97E6
     local11 = *(word*)((local4 + 6));    // $97EC
     if (!(*(word*)((local4 + 6)))) goto L_986D;    // $97ED
     if (is_list_head(local11)) {    // $97F5

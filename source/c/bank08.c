@@ -65,10 +65,10 @@ L_811B:
 word unit_command_menu(word arg1) {
     while (arg1) {    // $81EF
         battle_active_unit = arg1;    // $8129
-        mem_7D2E = *(word*)(arg1);    // $812E
+        menu_state = *(word*)(arg1);    // $812E
         sub_99AF(arg1);    // $8132
-        mem_7D1A = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $813C
-        mem_7D1B = (*(byte*)((arg1 + 18)) & 15);    // $8145
+        battle_cursor_col = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $813C
+        battle_cursor_row = (*(byte*)((arg1 + 18)) & 15);    // $8145
         call_in_bank(2, 238, 0xAC49);    // $814F
         call_in_bank(2, 238, 0xAC89, arg1);    // $815B
         call_in_bank(2, 238, 0xB014, 1);    // $8167
@@ -90,7 +90,7 @@ L_8192:
         goto L_81EA;    // $8198
 L_819B:
         register_unit_attack(1);    // $819C
-        arg1 = mem_7D2E;    // $81A3
+        arg1 = menu_state;    // $81A3
         goto L_81C0;    // $81A4
 L_81A7:
         return 1;    // $81A8
@@ -101,7 +101,7 @@ L_81C0:
         call_in_bank(2, 238, 0xB014, 0);    // $81C8
         if (!(mem_7D1D)) goto L_81E0;    // $81CF
         if (post_command_check()) goto L_81A7;    // $81D5
-        arg1 = mem_7D2E;    // $81DB
+        arg1 = menu_state;    // $81DB
         mem_7D1D = 0;    // $81DD
 L_81E0:
         if (arg1) continue;    // $81E1
@@ -541,8 +541,8 @@ word battle_wait_blink(void) {
 // (body @ $8ACE)
 
 word draw_unit_cursor(void) {
-    *(byte*)&local11 = mem_7D1A;    // $8AD1
-    *(byte*)(fp - 3) = mem_7D1B;    // $8AD7
+    *(byte*)&local11 = battle_cursor_col;    // $8AD1
+    *(byte*)(fp - 3) = battle_cursor_row;    // $8AD7
     call_in_bank(2, 238, 0xAEBC, &local11, (fp - 3));    // $8AE9
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)4)) {    // $8B43
         *(byte*)&local10 = (*(byte*)&local11 << 3);    // $8AF6
@@ -591,14 +591,14 @@ L_8B8A:
     goto L_8BBB;    // $8B8F
 L_8B92:
     if (*(byte*)(fp - 3)) {    // $8B95
-    mem_7D1A = *(byte*)&arg1;    // $8B9B
+    battle_cursor_col = *(byte*)&arg1;    // $8B9B
     phi_val_8bad = *(byte*)&arg2;    // $8BA1
     } else {
-    mem_7D1A = *(byte*)&arg3;    // $8BA7
+    battle_cursor_col = *(byte*)&arg3;    // $8BA7
     phi_val_8bad = *(byte*)&arg4;    // $8BAA
     }
 L_8BAD:
-    mem_7D1B = phi_val_8bad;    // $8BAD
+    battle_cursor_row = phi_val_8bad;    // $8BAD
     play_attack_anim();    // $8BB0
     *(byte*)(fp - 3) = 0;    // $8BB4
 L_8BBB:
@@ -607,8 +607,8 @@ L_8BBB:
 L_8BCA:
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $8BCA
     if (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) goto L_8B8A;    // $8BD2
-    mem_7D1A = *(byte*)&arg1;    // $8BD8
-    mem_7D1B = *(byte*)&arg2;    // $8BDE
+    battle_cursor_col = *(byte*)&arg1;    // $8BD8
+    battle_cursor_row = *(byte*)&arg2;    // $8BDE
     return *(byte*)&arg2;    // $8BE1
     }
 }
@@ -619,7 +619,7 @@ L_8BCA:
 
 word set_battle_result(word arg1, word arg2) {
     mem_7D0B = *(byte*)&arg1;    // $8BEA
-    mem_7BF4 = *(byte*)&arg2;    // $8BF0
+    battle_outcome = *(byte*)&arg2;    // $8BF0
     return *(byte*)&arg2;    // $8BF3
 }
 
@@ -634,8 +634,8 @@ word remove_unit_from_battle(word arg1, word arg2) {
     if ((arg1 != battle_active_unit)) goto L_8C25;    // $8C1E
     battle_active_unit = 0;    // $8C22
 L_8C25:
-    if ((arg1 != mem_7D2E)) goto L_8C31;    // $8C2A
-    mem_7D2E = local11;    // $8C2E
+    if ((arg1 != menu_state)) goto L_8C31;    // $8C2A
+    menu_state = local11;    // $8C2E
 L_8C31:
     if (local11) goto L_8C75;    // $8C32
     if (local10) goto L_8C71;    // $8C36
