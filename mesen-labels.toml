@@ -923,3 +923,73 @@
 "0x9BBF" = { name = "pick_random_unrevealed_event", comment = "pick a random not-yet-seen event (mem_784E bitmask)" }
 "0x9BDF" = { name = "draw_event_illustration", comment = "draw an event illustration (banked $BDBE/$BE6D image rows)" }
 "0x9CA8" = { name = "run_special_event", comment = "run a random reward/special unification event (pick, illustrate, reward)" }
+
+[prg.bank17]
+# --- Bank 17 = NEW-GAME / SCENARIO SETUP + custom-ruler creation ($8000 lib, co-resident w/ front-end bank16; run_new_game $8945) ---
+"0x8003" = { name = "draw_setup_banner", comment = "draw setup season/title banner (draw_season_banner 1)" }
+"0x8015" = { name = "draw_portrait_w", comment = "-> draw_face_or_icon(arg1,arg2,arg3)" }
+"0x8029" = { name = "open_window_w", comment = "-> open_window(arg1,arg2,arg3)" }
+"0x8046" = { name = "init_player_slots", comment = "init 12 player slots ($7D10=3, $7D04=0)" }
+"0x8073" = { name = "init_skill_order", comment = "init officer skill order list ($78FF = 0..5)" }
+"0x809C" = { name = "init_newgame_state", comment = "init new-game state (skill order, mem_6005/7D02, player slots)" }
+"0x80B3" = { name = "redraw_map_w", comment = "-> redraw_strategic_map" }
+"0x80C4" = { name = "assign_players_to_rulers", comment = "map each player slot to its chosen scenario ruler ($BF0C / $77F6)" }
+"0x811A" = { name = "create_custom_ruler", comment = "create the custom-ruler record + first province (stats, age, gold/troops)" }
+"0x8208" = { name = "setup_custom_ruler", comment = "find the custom-ruler slot among players and create_custom_ruler" }
+"0x8239" = { name = "draw_player_slot", comment = "draw a player-slot status line (ruler name / 'COM')" }
+"0x82C7" = { name = "draw_player_grid", comment = "draw the player-assignment grid of ruler portraits" }
+"0x834C" = { name = "confirm_scenario_menu", comment = "scenario-confirm menu (begin / re-pick)" }
+"0x8394" = { name = "prompt_player_count", comment = "prompt number of human players (0..rulers)" }
+"0x83CC" = { name = "draw_ruler_select", comment = "draw ruler-selection detail (stats) + confirm" }
+"0x849D" = { name = "all_players_assigned", comment = "check whether all player slots are assigned a ruler" }
+"0x84DE" = { name = "finalize_province_owners", comment = "finalize province ownership by player/ruler assignment" }
+"0x8587" = { name = "assign_players_loop", comment = "MAIN player<->ruler assignment loop (pick ruler + start province per player)" }
+"0x871B" = { name = "apply_scenario_modifier", comment = "apply a scenario handicap multiplier to a ruler's provinces/troops" }
+"0x875E" = { name = "apply_scenario_balance", comment = "apply scenario balance modifiers ($BB36 table) per difficulty" }
+"0x87B4" = { name = "scenario_select", comment = "SCENARIO SELECT screen (6 scenarios; sets mem_6005)" }
+"0x8861" = { name = "draw_custom_start_cursor", comment = "draw the custom-ruler start-province cursor sprite" }
+"0x888D" = { name = "run_setup_phases", comment = "new-game setup phase loop (scenario confirm / player assign / custom / start)" }
+"0x8945" = { name = "run_new_game", comment = "NEW-GAME ENTRY: title music -> scenario_select -> setup phases -> (or load) -> start" }
+"0x89C9" = { name = "draw_setup_window", comment = "draw a setup window (syscall7) + prompt" }
+"0x89EA" = { name = "prompt_birth_month", comment = "prompt custom ruler birth month (1-12) -> mem_7D4A" }
+"0x8A1C" = { name = "prompt_birth_day", comment = "prompt custom ruler birth day (1-31) -> mem_7D49" }
+"0x8A4F" = { name = "prompt_birth_year", comment = "prompt custom ruler birth/start year (1-99) -> mem_7D4E" }
+"0x8A82" = { name = "prompt_ruler_sex", comment = "prompt custom ruler sex/gender -> mem_7D50" }
+"0x8ABB" = { name = "draw_stat_row", comment = "draw a stat-allocation row arg1 (label + value $7D4B)" }
+"0x8B06" = { name = "draw_stat_rows", comment = "draw two stat rows (highlight arg1, normal arg2)" }
+"0x8B1E" = { name = "draw_stat_footer", comment = "draw the stat-allocation footer box" }
+"0x8B31" = { name = "allocate_ruler_stats", comment = "STAT ALLOCATION: distribute points among 3 stats (war/lead/int) for custom ruler" }
+"0x8D6A" = { name = "clear_province_highlights", comment = "clear all provinces' event-highlight flags (+17 bit6)" }
+"0x8DAB" = { name = "pick_start_province", comment = "pick custom-ruler START PROVINCE via map cursor -> mem_7D3A" }
+"0x8E26" = { name = "compute_ruler_face", comment = "compute custom ruler portrait/face code from sex/stats/traits -> mem_7D4F" }
+"0x8E7B" = { name = "prompt_birthdate", comment = "prompt full birthdate (month/day/year)" }
+"0x8E8A" = { name = "finalize_custom_ruler", comment = "finalize custom ruler (allocate stats, compute face, draw)" }
+"0x8E9F" = { name = "custom_ruler_menu", comment = "CUSTOM-RULER creation menu (name / birthdate+stats / sex / start province)" }
+"0x8EF1" = { name = "draw_custom_intro", comment = "draw custom-ruler creation intro text" }
+"0x8F26" = { name = "run_custom_ruler_creation", comment = "run the full custom-ruler creation flow (name, traits, stats, start)" }
+"0x8F7F" = { name = "init_name_entry", comment = "init name-entry state ($7D3B/$7D42/$7D60 buffers)" }
+"0x8FAF" = { name = "draw_entered_name", comment = "draw the currently-entered name characters" }
+"0x8FFF" = { name = "name_entry_input", comment = "NAME ENTRY: kana grid input loop (surname then given name)" }
+"0x9151" = { name = "enter_ruler_name", comment = "NAME ENTRY window (legend $BE7D, surname + given via name_entry_input)" }
+"0x91C4" = { name = "confirm_begin", comment = "draw 'begin game?' prompt + confirm" }
+"0x91D7" = { name = "draw_difficulty", comment = "draw difficulty value (mem_7844)" }
+"0x91F0" = { name = "prompt_difficulty", comment = "prompt difficulty level (1-3) -> mem_7844" }
+"0x921F" = { name = "draw_event_setting", comment = "draw historical-events on/off setting" }
+"0x9248" = { name = "prompt_events_setting", comment = "prompt historical-events on/off -> mem_7845 bit3" }
+"0x9275" = { name = "boost_custom_province", comment = "boost a custom/historical ruler's province stats (gold/troops/attrs)" }
+"0x92D5" = { name = "set_all_provinces_flag", comment = "set all 41 provinces +17 bits (48)" }
+"0x9307" = { name = "place_scenario_rulers", comment = "place a scenario's historical rulers ($9F01 table) + boost" }
+"0x9368" = { name = "reset_setup_state", comment = "reset setup state for a restart (clear slots, mem_7844/7845)" }
+"0x93A6" = { name = "classify_ruler_traits", comment = "classify ruler birth day/sex into a portrait/trait bucket (0-5)" }
+"0x93EA" = { name = "draw_birth_month", comment = "draw birth-month name ($9F38)" }
+"0x9409" = { name = "draw_birth_day", comment = "draw birth-day number" }
+"0x9421" = { name = "draw_birth_year", comment = "draw birth-year number" }
+"0x9439" = { name = "draw_sex_label", comment = "draw sex/gender label ($9D22)" }
+"0x9458" = { name = "draw_ruler_face", comment = "draw ruler face/portrait by index (sub_E1E2)" }
+"0x9480" = { name = "load_saved_game", comment = "LOAD: read 2 save slots (call_in_bank bank16 $AD03), validate, return ok" }
+"0x9511" = { name = "load_scenario_header", comment = "load scenario header (mem_6005*20 -> $6006, 20 bytes, bank248)" }
+"0x9533" = { name = "clear_custom_fields", comment = "clear custom-ruler temp fields ($601A-$6021)" }
+"0x955C" = { name = "load_adjacency_table", comment = "load province-adjacency table ($A07C bank248 -> $77F7)" }
+"0x9579" = { name = "init_ruler_records", comment = "init all 16 ruler records to defaults (faction id from $A0DE)" }
+"0x9627" = { name = "load_scenario_officers", comment = "load all scenario officers from banked tables (bank249/251): stats, posts, liege" }
+"0x982F" = { name = "load_scenario_data", comment = "LOAD SCENARIO DATA (top): header, custom fields, adjacency, rulers, officers" }
