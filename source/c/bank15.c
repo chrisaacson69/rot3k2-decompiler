@@ -5,7 +5,7 @@
 word conquest_entry(void) {
     *(byte*)(fp - 1) = vm_syscall(4, 2);    // $800E
     vm_syscall(3, 2, 240);    // $8016
-    if ((mem_785D == 4)) {    // $801F
+    if ((screen_state == 4)) {    // $801F
     process_conquest();    // $8022
     } else {
     }
@@ -30,7 +30,7 @@ word merge_officer_list(word arg1, word arg2) {
     goto L_8080;    // $8060
 L_8063:
     if ((get_province_owner(local10) ? 0 : 1)) {    // $8070
-    if (mem_7E00) {    // $8076
+    if (conquest_is_player) {    // $8076
     *(byte*)(fp - 1) = 1;    // $807A
     }
     }
@@ -293,7 +293,7 @@ L_83C4:
         return *(byte*)&local10;    // $83C7
 L_83C8:
         link_officer_into_province(conquest_attacker, work_record);    // $83D5
-        if (!(mem_7E00)) goto L_83C4;    // $83DC
+        if (!(conquest_is_player)) goto L_83C4;    // $83DC
         draw_province_owner_sprite(work_record);    // $83E9
         goto L_83C4;    // $83ED
     case 1:
@@ -408,9 +408,9 @@ L_85CD:
     default:
 L_85D3:
         format_officer_name1((arg1 + 9));    // $85CF
-        if (mem_7E00) goto L_85F9;    // $85D6
+        if (conquest_is_player) goto L_85F9;    // $85D6
         clear_render_state();    // $85D9
-        mem_7C90 = local8;    // $85DD
+        cursor_x = local8;    // $85DD
         set_cursor_clamped(local8, 12);    // $85E2
         draw_fmt_mode1(0x7E0E);    // $85E9
 L_85F9:
@@ -432,7 +432,7 @@ L_862B:
         if (!((*(byte*)(fp - 3) == 1))) goto L_8616;    // $8636
         goto L_862B;    // $8639
     }
-    mem_7C90 = ((local11 == conquest_attacker) ? (*(byte*)(fp - 3) == 1) : 2);    // $863D
+    cursor_x = ((local11 == conquest_attacker) ? (*(byte*)(fp - 3) == 1) : 2);    // $863D
     phi_8643_0 = 0xA584;    // $8640
 L_8643:
     read_button_p0(phi_8643_0);    // $8643
@@ -444,7 +444,7 @@ L_8643:
 L_8658:
     draw_fmt_mode1(phi_8658_0);    // $8658
     wait_for_button_x6(30);    // $865E
-    phi_ret_866b = mem_7E00;    // $8665
+    phi_ret_866b = conquest_is_player;    // $8665
     if (phi_ret_866b) {    // $8665
     phi_ret_866b = draw_conquest_window();    // $8668
     }
@@ -490,7 +490,7 @@ L_86F7:
     local9 = (local9 - 1);    // $8703
     phi_val_8705 = 8;    // $8704
 L_8705:
-    mem_7C90 = phi_val_8705;    // $8705
+    cursor_x = phi_val_8705;    // $8705
 L_8708:
     clear_render_state();    // $8708
     set_cursor_clamped(local9, 12);    // $870D
@@ -501,9 +501,9 @@ L_871F:
     local9 = (local9 - 1);    // $872B
     if ((*(word*)((attacker_bucket + 6)) == *(word*)(conquest_defender))) {    // $8738
     strcat(0x7E0E, 0xA59F);    // $8741
-    mem_7C90 = 7;    // $8746
+    cursor_x = 7;    // $8746
     } else {
-    mem_7C90 = 5;    // $874D
+    cursor_x = 5;    // $874D
     if ((battle_outcome != 1)) goto L_875E;    // $8755
     phi_8761_0 = 0xA5A5;    // $875B
     goto L_8761;    // $875B
@@ -518,7 +518,7 @@ L_8768:
     goto L_8708;    // $8778
 L_877B:
     strcat(0x7E0E, 0xA5C7);    // $8781
-    phi_val_8705 = (mem_7C90 + 4);    // $8789
+    phi_val_8705 = (cursor_x + 4);    // $8789
     goto L_8705;    // $8789
 L_878C:
     if (!(*(byte*)(fp - 1))) goto L_87A0;    // $878F
@@ -549,7 +549,7 @@ L_87C3:
 word setup_conquest_sides(void) {
     *(word*)(fp - 3) = 0x7C07;    // $87DC
     *(word*)(fp - 5) = 0x7BF5;    // $87E1
-    *(word*)(fp - 9) = mem_7C07;    // $87E6
+    *(word*)(fp - 9) = conquest_target_prov;    // $87E6
     *(word*)(fp - 11) = battle_side_records;    // $87EB
     if (is_province_flag_set(*(word*)(fp - 9))) goto L_8808;    // $87F3
     if (is_province_flag_set(*(word*)(fp - 11))) {    // $87FC
@@ -584,7 +584,7 @@ L_8845:
 L_8861:
     play_music_track(phi_8861_0);    // $8861
     set_sound_param_wrap(0);    // $8866
-    if (mem_7E00) {    // $886D
+    if (conquest_is_player) {    // $886D
     draw_window_msg_df12();    // $8870
     draw_commander_name(*(word*)(fp - 7));    // $8875
     do {    // $8879
@@ -630,7 +630,7 @@ word clear_conquest_state(void) {
 
 word process_conquest(void) {
     clear_conquest_state();    // $88E0
-    mem_7E00 = (battle_outcome & 128);    // $88EA
+    conquest_is_player = (battle_outcome & 128);    // $88EA
     if (!((battle_outcome & 128))) goto L_88FA;    // $88ED
     battle_outcome = (battle_outcome & 127);    // $88F7
 L_88FA:
@@ -644,7 +644,7 @@ L_88FA:
     if (!(*(byte*)(fp - 1))) goto L_892E;    // $8923
 L_892E:
     transfer_spoils(*(byte*)(fp - 1));    // $892A
-    if ((conquest_attacker != mem_7C07)) goto L_894C;    // $8935
+    if ((conquest_attacker != conquest_target_prov)) goto L_894C;    // $8935
     if (!(is_province_flag_set(conquest_attacker))) goto L_894C;    // $893F
 L_894C:
     maybe_surrender_event(conquest_attacker, work_record);    // $8948
@@ -1209,7 +1209,7 @@ L_92BF:
 // (body @ $92FC)
 
 word transfer_captured_commander(void) {
-    local9 = mem_7C5D;    // $92FF
+    local9 = captured_commander;    // $92FF
     local10 = mem_7C00;    // $9303
     if (!(local9)) return local9;    // $9305
     if ((conquest_side_flag != 1)) goto L_9342;    // $930E

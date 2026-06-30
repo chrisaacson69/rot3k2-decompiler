@@ -21,8 +21,8 @@ word execute_develop_command(word arg1) {
     if (!((list_count(*(word*)((active_record + 2))) == *(byte*)(fp - 1)))) goto L_A0C7;    // $A0B3
     draw_fmt_mode1(msg_abandon_this_province);    // $A0B9
     if (!(read_button_p0_cc69())) return guarded_call_c958();    // $A0C0
-    mem_7BEF = 48;    // $A0C9
-    mem_7BF1 = 0;    // $A0CD
+    march_step_count = 48;    // $A0C9
+    march_sprite_mode = 0;    // $A0CD
     animate_army_march(active_record, arg1);    // $A0D4
     guarded_call_c958();    // $A0D8
     apply_multiprov_recruit(arg1, *(byte*)&local11);    // $A0E7
@@ -248,7 +248,7 @@ word execute_audience(word arg1) {
     if (!(attempt_persuade(*(byte*)(fp - 1), 15, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 15, 2, 0);    // $A4AC
     *(word*)(fp - 3) = draw_entity_name(*(word*)(arg1), 0);    // $A4B8
     cmd_type = 4;    // $A4BB
-    mem_7D40 = arg1;    // $A4BF
+    diplo_target_ruler = arg1;    // $A4BF
     cmd_target = arg1->list_next;    // $A4C5
     cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A4D3
     run_command_march();    // $A4DD
@@ -339,7 +339,7 @@ word opt_quit_game(void) {
     close_all_windows();    // $A637
     reset_turn_counters();    // $A63A
     redraw_map_w1();    // $A63D
-    *(byte*)((record_to_ruler_index(active_ruler) + 0x77F7)) = 0;    // $A64D
+    adjacency_table[record_to_ruler_index(active_ruler)] = 0;    // $A64D
     if (scan_records_for_flag()) {    // $A651
     draw_banner2();    // $A654
     draw_fmt_mode1(0xA8EE);    // $A65A
@@ -418,7 +418,7 @@ L_A764:
 word draw_options_panel(void) {
     if (open_window_count) goto L_A790;    // $A76E
     open_window(10, 10, 4);    // $A77B
-    mem_7C90 = 12;    // $A780
+    cursor_x = 12;    // $A780
     set_cursor_clamped(12, 11);    // $A785
 L_A790:
     read_button_p0(msg_now_1_wait_2_hex);    // $A78C

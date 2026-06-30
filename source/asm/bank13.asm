@@ -189,7 +189,7 @@ VM bytecode disassembly
   $8160  E9 95 F3 06                CALL_abs_imm1          $F395 (memset) {native}, $06
   $8164  8E FF 00                   PUSH_imm2              $00FF
   $8167  69                         PUSH_qimm   ; inline operand = 9
-  $8168  8E 32 78                   PUSH_imm2              $7832
+  $8168  8E 32 78                   PUSH_imm2              $7832 (event_province)
   $816B  E9 95 F3 06                CALL_abs_imm1          $F395 (memset) {native}, $06
  >$816F  A0 0B 00                   BYTE_LOADL_far         $000B
   $8172  52                         LOADR_qimm   ; inline operand = 2
@@ -211,7 +211,7 @@ VM bytecode disassembly
   $8195  D8 9E 81                   JUMPF_abs              $819E
   $8198  AC C8 90                   CALL_abs               $90C8 (event_flood) {bytecode}
   $819B  D6 6F 81                   JUMP_abs               $816F
- >$819E  A5 32 78                   BYTE_LOADL_abs         $7832
+ >$819E  A5 32 78                   BYTE_LOADL_abs         $7832 (event_province)
   $81A1  8C FF 00                   LOADR_imm2             $00FF
   $81A4  C1                         CMPNE
   $81A5  D8 6F 81                   JUMPF_abs              $816F
@@ -1186,7 +1186,7 @@ VM bytecode disassembly
   $8882  BC                         SUB
   $8883  8B 22                      BYTE_LOADR_imm1        +34
   $8885  B8                         UDIV
-  $8886  8C F7 77                   LOADR_imm2             $77F7
+  $8886  8C F7 77                   LOADR_imm2             $77F7 (adjacency_table)
   $8889  BB                         ADD
   $888A  B3                         PUSHL
   $888B  40                         LOADL_qimm   ; inline operand = 0
@@ -1354,7 +1354,7 @@ VM bytecode disassembly
   $89B9  2A                         STORE_quick   ; inline operand = 10
   $89BA  0A                         LOADL_quick   ; inline operand = 10
   $89BB  D7 B1 89                   JUMPT_abs              $89B1
-  $89BE  A5 09 60                   BYTE_LOADL_abs         $6009
+  $89BE  A5 09 60                   BYTE_LOADL_abs         $6009 (active_officer_count)
   $89C1  8B 10                      BYTE_LOADR_imm1        +16
   $89C3  C9                         UCMPGE
   $89C4  D7 58 8A                   JUMPT_abs              $8A58
@@ -1436,9 +1436,9 @@ VM bytecode disassembly
   $8A49  E9 10 88 06                CALL_abs_imm1          $8810 (officer_declares_independence) {bytecode}, $06
   $8A4D  41                         LOADL_qimm   ; inline operand = 1
   $8A4E  A2 F8 FF                   BYTE_STORE_far         $FFF8
-  $8A51  A5 09 60                   BYTE_LOADL_abs         $6009
+  $8A51  A5 09 60                   BYTE_LOADL_abs         $6009 (active_officer_count)
   $8A54  D0                         INC
-  $8A55  A9 09 60                   BYTE_STORE_abs         $6009
+  $8A55  A9 09 60                   BYTE_STORE_abs         $6009 (active_officer_count)
  >$8A58  0B                         LOADL_quick   ; inline operand = 11
   $8A59  8F 19                      BYTE_ADD_imm1          +25
   $8A5B  2B                         STORE_quick   ; inline operand = 11
@@ -1593,7 +1593,7 @@ VM bytecode disassembly
   $8B76  D9 02 00 00 00 83 8B 01 00 89 8B 8F ... SWITCH_noncontig       count=2   ; .table 2 (key,target) + default (noncontiguous); SWITCH 0=>$8B83 1=>$8B89 default=>$8B8F
  >$8B83  8A 3B 78                   LOADL_imm2             $783B
   $8B86  D6 A4 8B                   JUMP_abs               $8BA4
- >$8B89  8A 32 78                   LOADL_imm2             $7832
+ >$8B89  8A 32 78                   LOADL_imm2             $7832 (event_province)
   $8B8C  D6 A4 8B                   JUMP_abs               $8BA4
  >$8B8F  CF                         RETURN
  >$8B90  8D 40                      BYTE_PUSH_imm1         +64
@@ -2366,7 +2366,7 @@ VM bytecode disassembly
 ; sub $90B7   (frame_off=+0, body @ $90BC)
 ; ============================================================
   $90BC  8E DD A8                   PUSH_imm2              $A8DD
-  $90BF  8E 32 78                   PUSH_imm2              $7832
+  $90BF  8E 32 78                   PUSH_imm2              $7832 (event_province)
   $90C2  61                         PUSH_qimm   ; inline operand = 1
   $90C3  E9 23 90 06                CALL_abs_imm1          $9023 (run_spreading_event) {bytecode}, $06
   $90C7  CF                         RETURN
@@ -2629,7 +2629,7 @@ VM bytecode disassembly
   $92DC  E9 C5 D7 02                CALL_abs_imm1          $D7C5 (vm_rng_mod) {native}, $02
  >$92E0  A2 FD FF                   BYTE_STORE_far         $FFFD
   $92E3  A0 FD FF                   BYTE_LOADL_far         $FFFD
-  $92E6  A9 32 78                   BYTE_STORE_abs         $7832
+  $92E6  A9 32 78                   BYTE_STORE_abs         $7832 (event_province)
   $92E9  63                         PUSH_qimm   ; inline operand = 3
   $92EA  8E 3C BA                   PUSH_imm2              $BA3C
   $92ED  8E E0 00                   PUSH_imm2              $00E0
@@ -2693,7 +2693,7 @@ VM bytecode disassembly
   $936A  D8 71 93                   JUMPF_abs              $9371
   $936D  41                         LOADL_qimm   ; inline operand = 1
   $936E  D6 82 93                   JUMP_abs               $9382
- >$9371  A5 32 78                   BYTE_LOADL_abs         $7832
+ >$9371  A5 32 78                   BYTE_LOADL_abs         $7832 (event_province)
   $9374  8C FF 00                   LOADR_imm2             $00FF
   $9377  C1                         CMPNE
   $9378  D8 7F 93                   JUMPF_abs              $937F
@@ -2741,7 +2741,7 @@ VM bytecode disassembly
   $93CD  81 F9                      LOADL_near             $F9
   $93CF  7A                         ADD_qimm   ; inline operand = 10
   $93D0  D3                         BYTE_DEREF
-  $93D1  8C F7 77                   LOADR_imm2             $77F7
+  $93D1  8C F7 77                   LOADR_imm2             $77F7 (adjacency_table)
   $93D4  BB                         ADD
   $93D5  D3                         BYTE_DEREF
   $93D6  D7 1F 94                   JUMPT_abs              $941F

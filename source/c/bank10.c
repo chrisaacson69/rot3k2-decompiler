@@ -342,7 +342,7 @@ word battle_menu_thunk(void) {
 // (body @ $A716)
 
 word battle_phase_dispatch(void) {
-    return (*(*(word*)(((mem_7D09 << 1) + battle_phase_handlers))))();    // $A720
+    return (*(*(word*)(((battle_phase << 1) + battle_phase_handlers))))();    // $A720
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank10.asm sub $A721
@@ -472,7 +472,7 @@ L_A8ED:
 word is_recruitable(word arg1) {
     if (!(!(is_list_head(arg1)))) return 0;    // $A8F8
     if (!((*(byte*)((arg1 + 7)) != *(byte*)((battle_active_unit + 7))))) goto L_A933;    // $A908
-    if ((!(((*(byte*)((arg1 + 7)) != ((unsigned)(battle_side_records - 0x71D4) / (unsigned)34)) || (*(byte*)((arg1 + 7)) == ((unsigned)(mem_7C07 - 0x71D4) / (unsigned)34)))))) return 1;    // $A92E
+    if ((!(((*(byte*)((arg1 + 7)) != ((unsigned)(battle_side_records - 0x71D4) / (unsigned)34)) || (*(byte*)((arg1 + 7)) == ((unsigned)(conquest_target_prov - 0x71D4) / (unsigned)34)))))) return 1;    // $A92E
     return 0;    // $A934
 }
 
@@ -596,7 +596,7 @@ L_ABC0:
 word cmd_recruit(void) {
     *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, battle_active_unit);    // $ABFD
     if (!(call_in_bank(2, 238, 0xAD12, battle_active_unit))) return show_battle_number(0xBE4C);    // $AC0E
-    *(word*)(fp - 3) = ((*(byte*)(fp - 1) & 1) ? mem_7C0B : mem_7BF9);    // $AC2A
+    *(word*)(fp - 3) = ((*(byte*)(fp - 1) & 1) ? ai_path_cursor : mem_7BF9);    // $AC2A
     return do_recruit_officer(*(word*)(fp - 3), *(byte*)(fp - 1));    // $AC36
 }
 
@@ -750,14 +750,14 @@ word set_deploy_cursor(word arg1) {
     phi_val_af67 = ai_move_col;    // $AF61
     goto L_AF67;    // $AF61
 L_AF64:
-    phi_val_af67 = mem_7D0F;    // $AF64
+    phi_val_af67 = deploy_cursor;    // $AF64
 L_AF67:
     battle_cursor_col = phi_val_af67;    // $AF67
     if (*(byte*)&arg1) goto L_AF76;    // $AF6D
     phi_val_af79 = ai_move_row;    // $AF73
     goto L_AF79;    // $AF73
 L_AF76:
-    phi_val_af79 = mem_7D10;    // $AF76
+    phi_val_af79 = deploy_state;    // $AF76
 L_AF79:
     battle_cursor_row = phi_val_af79;    // $AF79
     return phi_val_af79;    // $AF7C
@@ -914,8 +914,8 @@ word place_and_mark_unit(word arg1, word arg2, word arg3) {
 // (body @ $B2E2)
 
 word place_units_loop(word arg1, word arg2, word arg3) {
-    mem_7D11 = mem_7D0F;    // $B2E5
-    mem_7D12 = mem_7D10;    // $B2EB
+    melee_target_col = deploy_cursor;    // $B2E5
+    melee_target_row = deploy_state;    // $B2EB
     call_in_bank(2, 243, 0xABC3, ai_move_col, ai_move_row, 0);    // $B2FE
     while (arg2) {    // $B32E
         *(byte*)((arg2 + 18)) = 255;    // $B30C
@@ -1002,7 +1002,7 @@ word deploy_or_place_unit(word arg1, word arg2, word arg3, word arg4, word arg5)
     if ((*(byte*)&arg2 & 1)) goto L_B4AA;    // $B45D
     if (is_unit_active(arg1)) {    // $B465
     if (*(byte*)(((*(byte*)&arg2 * 9) + 0x7BFD))) goto L_B4AA;    // $B472
-    if ((arg1 == mem_7C5D)) goto L_B4AA;    // $B47A
+    if ((arg1 == captured_commander)) goto L_B4AA;    // $B47A
     call_in_bank(2, 244, 0xBE5D, arg4, *(byte*)&arg5);    // $B489
     deploy_unit_group(arg1, *(byte*)&arg2, *(byte*)&arg3, arg4);    // $B497
     phi_ret_b4b4 = call_in_bank(2, 244, 0xBDF5, arg4);    // $B4A7
@@ -1108,7 +1108,7 @@ word deploy_side_units(word arg1) {
         *(word*)(fp - 9) = *(word*)(((((((unsigned)*(byte*)&arg1 >> 1) * 12) + (*(byte*)((*(byte*)&local9 + 0x78FF)) << 1)) + *(word*)(fp - 11)) + 20));    // $B656
         if (*(word*)(fp - 9)) {    // $B65A
         if (*(byte*)(fp - 7)) goto L_B692;    // $B660
-        if ((mem_7D1C == 1)) {    // $B668
+        if ((ai_battle_target == 1)) {    // $B668
         call_in_bank(2, 244, 0xA5AA);    // $B672
         read_button_p0(msg_reinforce_ments_have_arrived_w);    // $B679
         close_battle_subwindow();    // $B67D
@@ -1142,8 +1142,8 @@ L_B713:
 word deploy_reinforcement(word arg1, word arg2, word arg3) {
     local11 = ((*(byte*)&arg1 * 9) + 0x7BF5);    // $B734
     *(byte*)(fp - 9) = sub_98EB(*(word*)((local11 + 2)));    // $B73D
-    local8 = mem_7C5D;    // $B743
-    if (((unsigned)mem_7D1C >= (unsigned)*(byte*)&arg2)) {    // $B74D
+    local8 = captured_commander;    // $B743
+    if (((unsigned)ai_battle_target >= (unsigned)*(byte*)&arg2)) {    // $B74D
     if ((*(byte*)&arg1 == 1)) {    // $B755
     if (local8) {    // $B759
     if (*(byte*)(fp - 9)) {    // $B75F
@@ -1163,7 +1163,7 @@ L_B796:
     local10 = list_tail(mem_7BF9);    // $B7C5
     *(word*)(local10) = local8;    // $B7C8
     *(word*)(local8) = 0;    // $B7CB
-    mem_7C5D = 0;    // $B7CD
+    captured_commander = 0;    // $B7CD
     }
     }
     }

@@ -722,7 +722,7 @@ L_AE65:
     cmd_result = (*(byte*)(fp - 5) ? 0 : 1);    // $AE7D
     cmd_officer = local11;    // $AE81
     cmd_target = arg1->list_next;    // $AE87
-    mem_7D40 = arg2;    // $AE8B
+    diplo_target_ruler = arg2;    // $AE8B
     run_command_march();    // $AE95
     if (draw_attack_result()) {    // $AEA4
     } else {
@@ -733,7 +733,7 @@ L_AEB0:
     cmd_result = (*(byte*)&local9 ? 0 : 1);    // $AEC5
     cmd_officer = local10;    // $AEC9
     cmd_target = arg2->list_next;    // $AECF
-    mem_7D40 = arg1;    // $AED3
+    diplo_target_ruler = arg1;    // $AED3
     run_command_march();    // $AEDD
     phi_ret_aef8 = draw_attack_result();    // $AEEC
     if (phi_ret_aef8) goto L_AEF8;    // $AEEC
@@ -1269,7 +1269,7 @@ L_B7C0:
 
 word draw_status_gauges(void) {
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)4)) {    // $B7DC
-        draw_gauge_segment((*(byte*)(fp - 1) + mem_7915));    // $B7D4
+        draw_gauge_segment((*(byte*)(fp - 1) + war_gauge_level));    // $B7D4
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $B7DC
     }
     return ((unsigned)*(byte*)(fp - 1) < (unsigned)4);    // $B7E7

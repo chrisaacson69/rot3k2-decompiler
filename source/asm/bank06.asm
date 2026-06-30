@@ -1642,7 +1642,7 @@ VM bytecode disassembly
   $AE86  B0                         DEREF
   $AE87  A8 34 7D                   STORE_abs              $7D34 (cmd_target)
   $AE8A  0D                         LOADL_quick   ; inline operand = 13
-  $AE8B  A8 40 7D                   STORE_abs              $7D40
+  $AE8B  A8 40 7D                   STORE_abs              $7D40 (diplo_target_ruler)
   $AE8E  8E 31 B2                   PUSH_imm2              $B231
   $AE91  8E E3 00                   PUSH_imm2              $00E3
   $AE94  62                         PUSH_qimm   ; inline operand = 2
@@ -1673,7 +1673,7 @@ VM bytecode disassembly
   $AECE  B0                         DEREF
   $AECF  A8 34 7D                   STORE_abs              $7D34 (cmd_target)
   $AED2  0C                         LOADL_quick   ; inline operand = 12
-  $AED3  A8 40 7D                   STORE_abs              $7D40
+  $AED3  A8 40 7D                   STORE_abs              $7D40 (diplo_target_ruler)
   $AED6  8E 31 B2                   PUSH_imm2              $B231
   $AED9  8E E3 00                   PUSH_imm2              $00E3
   $AEDC  62                         PUSH_qimm   ; inline operand = 2
@@ -1725,7 +1725,7 @@ VM bytecode disassembly
   $AF3D  D8 4D AF                   JUMPF_abs              $AF4D
   $AF40  A0 FF FF                   BYTE_LOADL_far         $FFFF
   $AF43  D2                         LSHIFT1
-  $AF44  8C BF 7B                   LOADR_imm2             $7BBF
+  $AF44  8C BF 7B                   LOADR_imm2             $7BBF (ruler_work_list)
   $AF47  BB                         ADD
   $AF48  B0                         DEREF
   $AF49  29                         STORE_quick   ; inline operand = 9
@@ -1734,7 +1734,7 @@ VM bytecode disassembly
   $AF4E  A2 FE FF                   BYTE_STORE_far         $FFFE
   $AF51  A0 FF FF                   BYTE_LOADL_far         $FFFF
   $AF54  D2                         LSHIFT1
-  $AF55  8C BF 7B                   LOADR_imm2             $7BBF
+  $AF55  8C BF 7B                   LOADR_imm2             $7BBF (ruler_work_list)
   $AF58  BB                         ADD
   $AF59  B0                         DEREF
   $AF5A  2A                         STORE_quick   ; inline operand = 10
@@ -2854,7 +2854,7 @@ VM bytecode disassembly
 ; ============================================================
   $B7C6  40                         LOADL_qimm   ; inline operand = 0
   $B7C7  D6 DC B7                   JUMP_abs               $B7DC
- >$B7CA  A5 15 79                   BYTE_LOADL_abs         $7915
+ >$B7CA  A5 15 79                   BYTE_LOADL_abs         $7915 (war_gauge_level)
   $B7CD  B3                         PUSHL
   $B7CE  A0 FF FF                   BYTE_LOADL_far         $FFFF
   $B7D1  B4                         POPR

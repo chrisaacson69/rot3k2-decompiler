@@ -75,7 +75,7 @@ L_8129:
     redraw_flags = 255;    // $812F
 L_813A:
     enter_province_screen(active_record, 1);    // $8136
-    mem_785E = active_record;    // $813D
+    sel_cursor = active_record;    // $813D
     turn_phase_flags = (turn_phase_flags & 254);    // $8148
 L_8152:
     play_record_theme(active_record);    // $814E
@@ -137,7 +137,7 @@ L_8283:
     if (*(word*)(local11)) goto L_81C3;    // $8288
     return *(word*)(local11);    // $828B
 L_828C:
-    mem_785E = active_record;    // $828F
+    sel_cursor = active_record;    // $828F
     if (is_province_flag_set(active_ruler)) {    // $8299
     if (((*(byte*)((active_record + 16)) & 4) ? 1 : 0)) goto L_82B5;    // $82AC
     run_player_province_turn();    // $82AF
@@ -163,7 +163,7 @@ L_8316:
     }
 L_8352:
     vm_syscall(8, (local8 - 1), local7, 1, 1, 0, (fp - 5), 255);    // $834E
-    mem_785E = 0;    // $8353
+    sel_cursor = 0;    // $8353
     if (!(is_alliance_pending())) goto L_836B;    // $8359
     *(byte*)((active_ruler + 7)) = (*(byte*)((active_ruler + 7)) & 254);    // $8367
     goto L_825E;    // $8368
@@ -277,7 +277,7 @@ word score_recruit(word arg1, word arg2, word arg3) {
 // (body @ $8510)
 
 word score_search(word arg1, word arg2, word arg3) {
-    if ((((unsigned)mem_6009 >= (unsigned)16) || (*(byte*)((arg2 + 2)) & 2))) {    // $851E
+    if ((((unsigned)active_officer_count >= (unsigned)16) || (*(byte*)((arg2 + 2)) & 2))) {    // $851E
     *(byte*)(fp - 1) = 0;    // $8522
     } else {
     *(byte*)(fp - 1) = ((((unsigned)*(byte*)((arg3 + 6)) / (unsigned)5) + get_entity_namefield_byte(arg2, 2)) + 100);    // $8538
@@ -336,7 +336,7 @@ word score_develop_arms(word arg1, word arg2) {
     } else {
     }
 L_868C:
-    *(byte*)(fp - 1) = score_develop(arg1, arg2, 1, mem_7C07);    // $868C
+    *(byte*)(fp - 1) = score_develop(arg1, arg2, 1, conquest_target_prov);    // $868C
     return *(byte*)(fp - 1);    // $8692
     }
 }
@@ -455,7 +455,7 @@ L_887F:
 word draw_march_sprite(word arg1, word arg2, word arg3, word arg4) {
     mem_7D2F = (mem_7D2F + 1);    // $888C
     *(byte*)&local11 = ((((unsigned)((unsigned)mem_7D2F >> 3) % (unsigned)3) << 1) << 1);    // $8898
-    *(byte*)(fp - 1) = (mem_7BF1 | (*(byte*)&arg3 ? 64 : 0));    // $88AD
+    *(byte*)(fp - 1) = (march_sprite_mode | (*(byte*)&arg3 ? 64 : 0));    // $88AD
     if (*(byte*)&arg4) {    // $88B3
     phi_push_88cd = (*(byte*)&local11 + (*(byte*)&arg3 ? 108 : 107));    // $88C9
     } else {
@@ -543,9 +543,9 @@ word draw_banked_msg_string(word arg1) {
 // (body @ $8A5D)
 
 word draw_ruler_portrait_once(void) {
-    if (mem_7D4F) goto L_8A7E;    // $8A60
+    if (portrait_drawn) goto L_8A7E;    // $8A60
     draw_face_or_icon(2, 21, get_entity_namefield_word(cmd_officer, 1));    // $8A76
-    mem_7D4F = 1;    // $8A7B
+    portrait_drawn = 1;    // $8A7B
 L_8A7E:
     return draw_msg_banner();    // $8A81
 }
@@ -1367,9 +1367,9 @@ word cmd_conscript(void) {
 // (body @ $984B)
 
 word draw_gauge_segment(word arg1) {
-    phi_ret_9882 = ((unsigned)mem_7915 <= (unsigned)*(byte*)&arg1);    // $9854
+    phi_ret_9882 = ((unsigned)war_gauge_level <= (unsigned)*(byte*)&arg1);    // $9854
     if (phi_ret_9882) {    // $9854
-    *(byte*)(fp - 1) = (((*(byte*)&arg1 - mem_7915) * 7) + 2);    // $9863
+    *(byte*)(fp - 1) = (((*(byte*)&arg1 - war_gauge_level) * 7) + 2);    // $9863
     phi_ret_9882 = vm_syscall(8, *(byte*)(fp - 1), 3, 7, 2, ((*(byte*)&arg1 * 14) + gauge_tile_data), 0xB864, 245);    // $987E
     }
 L_9882:
@@ -1390,7 +1390,7 @@ word update_gauge(word arg1, word arg2) {
     phi_push_98bd = *(byte*)&arg2;    // $98BA
     }
 L_98BD:
-    phi_ret_98c8 = draw_gauge_segment((mem_7915 + phi_push_98bd));    // $98C4
+    phi_ret_98c8 = draw_gauge_segment((war_gauge_level + phi_push_98bd));    // $98C4
 L_98C8:
     return phi_ret_98c8;    // $98C8
     }
@@ -1401,7 +1401,7 @@ L_98C8:
 // (body @ $98CE)
 
 word subcommand_menu(word arg1) {
-    *(byte*)(fp - 7) = (mem_7915 + *(byte*)&arg1);    // $98D7
+    *(byte*)(fp - 7) = (war_gauge_level + *(byte*)&arg1);    // $98D7
     local10 = *(byte*)((*(byte*)(fp - 7) + 0x9F57));    // $98E2
     local9 = *(byte*)((*(byte*)(fp - 7) + 0x9F5F));    // $98EB
     *(word*)(fp - 9) = (((*(byte*)&arg1 == 3) ? 0 : 2) + (*(byte*)&arg1 * 7));    // $9901
@@ -1441,9 +1441,9 @@ L_99CD:
     update_gauge(menu_state, *(byte*)(fp - 1));    // $99E1
     *(byte*)(fp - 1) = menu_state;    // $99E8
 L_99EB:
-    vm_syscall(7, 1, 3, 1, 1, (mem_7915 ? 226 : 0), 0);    // $99FF
+    vm_syscall(7, 1, 3, 1, 1, (war_gauge_level ? 226 : 0), 0);    // $99FF
 L_9A1E:
-    vm_syscall(7, 30, 3, 1, 1, ((mem_7915 == 4) ? 0 : 225), 0);    // $9A1A
+    vm_syscall(7, 30, 3, 1, 1, ((war_gauge_level == 4) ? 0 : 225), 0);    // $9A1A
     local10 = read_button(0);    // $9A23
     if (!(read_button(0))) goto L_9A1E;    // $9A24
     switch (local10) {    // $9A28
@@ -1495,10 +1495,10 @@ L_9AC2:
 L_9AD8:
     if (*(byte*)&local11) goto L_99BF;    // $9ADB
     if (menu_state) goto L_9B7C;    // $9AE1
-    if (!(mem_7915)) goto L_99BF;    // $9AE7
+    if (!(war_gauge_level)) goto L_99BF;    // $9AE7
     update_gauge(menu_state, *(byte*)(fp - 1));    // $9AF2
-    mem_7915 = (mem_7915 - 1);    // $9AFA
-    read_banked_data(2, 245, ((mem_7915 * 14) + gauge_tile_data), &local1, 14);    // $9B10
+    war_gauge_level = (war_gauge_level - 1);    // $9AFA
+    read_banked_data(2, 245, ((war_gauge_level * 14) + gauge_tile_data), &local1, 14);    // $9B10
     local9 = 7;    // $9B15
 L_9B16:
     *(byte*)(fp - 38) = *(byte*)((local9 + (fp - 23)));    // $9B1E
@@ -1510,7 +1510,7 @@ L_9B16:
     vm_syscall(8, 2, 3, 1, 2, (fp - 38), (fp - 40), 255);    // $9B64
     local9 = (local9 - 1);    // $9B6A
     if ((local9 > 0)) goto L_9B16;    // $9B6E
-    phi_push_9b74 = mem_7915;    // $9B71
+    phi_push_9b74 = war_gauge_level;    // $9B71
 L_9B74:
     draw_gauge_segment(phi_push_9b74);    // $9B75
     goto L_9AB9;    // $9B79
@@ -1523,10 +1523,10 @@ L_9B80:
 L_9B8B:
     if (*(byte*)&local11) goto L_99BF;    // $9B8E
     if ((menu_state != 3)) goto L_9C31;    // $9B96
-    if (!(((unsigned)mem_7915 < (unsigned)4))) goto L_99BF;    // $9B9E
+    if (!(((unsigned)war_gauge_level < (unsigned)4))) goto L_99BF;    // $9B9E
     update_gauge(menu_state, *(byte*)(fp - 1));    // $9BA9
-    mem_7915 = (mem_7915 + 1);    // $9BB1
-    read_banked_data(2, 245, (((mem_7915 + 3) * 14) + gauge_tile_data), &local1, 14);    // $9BC8
+    war_gauge_level = (war_gauge_level + 1);    // $9BB1
+    read_banked_data(2, 245, (((war_gauge_level + 3) * 14) + gauge_tile_data), &local1, 14);    // $9BC8
     local9 = 0;    // $9BCD
 L_9BCE:
     *(byte*)(fp - 38) = *(byte*)((local9 + &local1));    // $9BD6
@@ -1538,7 +1538,7 @@ L_9BCE:
     vm_syscall(8, 29, 3, 1, 2, (fp - 38), (fp - 40), 255);    // $9C1D
     local9 = (local9 + 1);    // $9C23
     if ((local9 < 7)) goto L_9BCE;    // $9C27
-    phi_push_9b74 = (mem_7915 + 3);    // $9C2E
+    phi_push_9b74 = (war_gauge_level + 3);    // $9C2E
     goto L_9B74;    // $9C2E
 L_9C31:
     phi_val_9b80 = (menu_state + 1);    // $9C35
@@ -1562,7 +1562,7 @@ word invoke_end_turn(void) {
 // (body @ $9C5E)
 
 word lerp_march_pos(word arg1, word arg2, word arg3) {
-    return (((((arg2 - arg1) << 3) * arg3) / mem_7BEF) + (arg1 << 3));    // $9C6F
+    return (((((arg2 - arg1) << 3) * arg3) / march_step_count) + (arg1 << 3));    // $9C6F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $9C70
@@ -1588,7 +1588,7 @@ L_9CA0:
     vm_syscall(14);    // $9CB1
     *(byte*)(fp - 7) = (((unsigned)get_record_map_coord(arg1, 0) > (unsigned)get_record_map_coord(arg2, 0)) ? 0 : 1);    // $9CCC
     phi_val_9d08 = 0;    // $9CD0
-    while ((local11 < mem_7BEF)) {    // $9D08
+    while ((local11 < march_step_count)) {    // $9D08
         local10 = lerp_march_pos(get_record_map_coord(arg1, 0), get_record_map_coord(arg2, 0), local11);    // $9CE6
         local9 = lerp_march_pos(get_record_map_coord(arg1, 1), get_record_map_coord(arg2, 1), local11);    // $9CFA
         draw_march_sprite(local10, local9, *(byte*)(fp - 7), 1);    // $9D02

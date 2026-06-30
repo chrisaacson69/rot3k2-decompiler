@@ -4,6 +4,58 @@
 # Format the toolchain parses:  "0xADDR" = { name = "...", comment = "..." }
 
 [ram]
+# --- RAM/SRAM long tail: battle-state, command-pipeline, UI, staging (data-walk; provenance) ---
+"0x7D09" = { name = "battle_phase", comment = "tactical-battle phase (battle_dispatch_cmd/phase dispatch)" }
+"0x7D0C" = { name = "battle_action_type", comment = "selected battle action type (cmd_attack/exec_battle_action)" }
+"0x7D0F" = { name = "deploy_cursor", comment = "unit-deploy grid cursor (place_units/set_deploy_cursor)" }
+"0x7D10" = { name = "deploy_state", comment = "deployment state/slot (init_player_slots/place_units)" }
+"0x7D11" = { name = "melee_target_col", comment = "melee/duel target cell column (resolve_melee)" }
+"0x7D12" = { name = "melee_target_row", comment = "melee/duel target cell row" }
+"0x7D13" = { name = "attack_result_a", comment = "attack-resolution working value A (resolve_*_attack)" }
+"0x7D14" = { name = "attack_result_b", comment = "attack-resolution working value B" }
+"0x7D1C" = { name = "ai_battle_target", comment = "AI battle target cell/unit (ai_battle_strategy)" }
+"0x7D1E" = { name = "coop_formation", comment = "coop-attack formation state (set_coop_formation)" }
+"0x7D06" = { name = "ai_battle_mode", comment = "AI battle aggression/mode (ai_battle_strategy/consider_special)" }
+"0x7D36" = { name = "recruit_target_prov", comment = "recruit/incite target province (cmd_recruit/incite)" }
+"0x7D3A" = { name = "target_prov_idx", comment = "a target/start province index (custom-ruler start, command result)" }
+"0x7D40" = { name = "diplo_target_ruler", comment = "diplomacy target ruler (marriage/audience/result)" }
+"0x7D48" = { name = "reward_type", comment = "reward/recruit type or banked-message index" }
+"0x7D4A" = { name = "cmd_aux_ruler", comment = "secondary command ruler/province (market/birth/command)" }
+"0x7D4F" = { name = "portrait_drawn", comment = "draw_ruler_portrait_once guard flag" }
+"0x7D51" = { name = "coop_side", comment = "coop/march side index (check_march_capacity/launch_attack)" }
+"0x7D69" = { name = "transfer_officer_count", comment = "number of officers in a troop-transfer group" }
+"0x7D6C" = { name = "transfer_troops", comment = "troops being transferred/staged" }
+"0x7D6E" = { name = "transfer_extra", comment = "troop-transfer secondary amount" }
+"0x7D70" = { name = "transfer_gold", comment = "gold being transferred" }
+"0x7D76" = { name = "redistrib_total", comment = "total troops/morale being redistributed (sum_officer_troops_morale)" }
+"0x7D3B" = { name = "ruler_name_buffer", comment = "custom-ruler name entry buffer (enter_ruler_name)" }
+"0x7D4B" = { name = "ruler_stat_buffer", comment = "custom-ruler stat-allocation buffer (allocate_ruler_stats)" }
+"0x7E00" = { name = "conquest_is_player", comment = "conquest involves the human player (flag)" }
+"0x7915" = { name = "war_gauge_level", comment = "war-preparedness gauge level (draw_status_gauges)" }
+"0x791A" = { name = "window_origin_x", comment = "active-window origin column (set_window_origin)" }
+"0x791B" = { name = "window_origin_y", comment = "active-window origin row" }
+"0x7922" = { name = "roster_scroll", comment = "officer-roster scroll position" }
+"0x7925" = { name = "roster_cursor", comment = "officer-roster/select cursor" }
+"0x7C8C" = { name = "cursor_x_save", comment = "saved cursor X (prompt screens)" }
+"0x7C90" = { name = "cursor_x", comment = "draw cursor column (set_cursor)" }
+"0x7C92" = { name = "cursor_x_max", comment = "draw cursor column max" }
+"0x785E" = { name = "sel_cursor", comment = "selection cursor (pairs with map_sel_cursor)" }
+"0x785D" = { name = "screen_state", comment = "screen/transition state byte" }
+"0x7BEF" = { name = "march_step_count", comment = "army-march animation step count (lerp_march_pos)" }
+"0x7BF1" = { name = "march_sprite_mode", comment = "march sprite draw mode (draw_march_sprite)" }
+"0x7BF7" = { name = "retreat_prov", comment = "selected retreat province (battle)" }
+"0x7C07" = { name = "conquest_target_prov", comment = "the province being conquered (battle/conquest)" }
+"0x7C09" = { name = "conquest_attacker_prov", comment = "the attacking province (battle/conquest)" }
+"0x7C0B" = { name = "ai_path_cursor", comment = "AI movement path working cell (ai_decide_movement)" }
+"0x7C25" = { name = "hazard_param_a", comment = "battle hazard (fire/flood) parameter A" }
+"0x7C26" = { name = "hazard_param_b", comment = "battle hazard parameter B" }
+"0x7C2D" = { name = "grid_cell_array", comment = "battle-grid per-cell data base (count_grid_units/relink_cell_unit)" }
+"0x7C5D" = { name = "captured_commander", comment = "the captured enemy commander officer" }
+"0x7BBF" = { name = "ruler_work_list", comment = "working ruler/province list ($7BBF; search/marriage/roster)" }
+"0x7BFD" = { name = "ai_recruit_flag", comment = "AI recruit/transport eligibility flag" }
+"0x77F7" = { name = "adjacency_table", comment = "province adjacency table (load_adjacency_table)" }
+"0x7832" = { name = "event_province", comment = "random-event seed/target province (roll_random_event)" }
+"0x6009" = { name = "active_officer_count", comment = "count of active (assigned) officers" }
 # --- battle/conquest/command working scalars (data-walk) ---
 "0x7D1A" = { name = "battle_cursor_col", comment = "active battle-grid cell column (cmd_move/cmd_attack/deploy)" }
 "0x7D1B" = { name = "battle_cursor_row", comment = "active battle-grid cell row" }

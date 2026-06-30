@@ -3,7 +3,7 @@
 // (body @ $8008)
 
 word battle_dispatch_cmd(word arg1, word arg2) {
-    mem_7D09 = *(byte*)&arg2;    // $800B
+    battle_phase = *(byte*)&arg2;    // $800B
     return vm_syscall(2, 2, *(byte*)&arg1);    // $8018
 }
 
@@ -154,9 +154,9 @@ L_8274:
 L_8281:
     run_battle_daily_events();    // $827E
     if (((mem_7D0B != 255))) return 0;    // $8288
-    mem_7D1C = (mem_7D1C + 1);    // $8291
+    ai_battle_target = (ai_battle_target + 1);    // $8291
 L_8294:
-    if (((unsigned)mem_7D1C < (unsigned)31)) goto L_820E;    // $829A
+    if (((unsigned)ai_battle_target < (unsigned)31)) goto L_820E;    // $829A
     return 1;    // $829E
 }
 
@@ -242,7 +242,7 @@ L_8429:
     local6 = scale_pct(min16(*(word*)((local11 + 12)), local7), calc_loyalty_pct(local11));    // $843E
     reduce_unit_troops(local11, local6);    // $8441
     if (((unsigned)*(word*)((local11 + 12)) < (unsigned)local7)) {    // $844A
-    mem_7D0C = 1;    // $844E
+    battle_action_type = 1;    // $844E
     eliminate_unit(local11, local10, 1, 0);    // $8455
     announce_unit_result(local11, local10, 0);    // $845C
     return 1;    // $8461
@@ -357,7 +357,7 @@ L_86CC:
 // (body @ $86DD)
 
 word process_battle_hazards(void) {
-    if ((mem_7C25 == 3)) {    // $86E2
+    if ((hazard_param_a == 3)) {    // $86E2
     phi_ret_8760 = call_in_bank(2, 238, 0xB65B);    // $86F0
     } else {
     goto L_8752;    // $86F4
@@ -365,12 +365,12 @@ L_86F7:
     goto L_8743;    // $86F8
 L_86FB:
     if (!((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 32))) goto L_873F;    // $870E
-    if ((mem_7C26 != 6)) goto L_872F;    // $8716
+    if ((hazard_param_b != 6)) goto L_872F;    // $8716
     call_in_bank(2, 238, 0xB60D, *(byte*)(fp - 1), *(byte*)&local11);    // $8728
     goto L_873F;    // $872C
 L_872F:
 L_873F:
-    spread_fire(*(byte*)(fp - 1), *(byte*)&local11, mem_7C26);    // $873B
+    spread_fire(*(byte*)(fp - 1), *(byte*)&local11, hazard_param_b);    // $873B
 L_8743:
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $8743
     if (((unsigned)*(byte*)(fp - 1) < (unsigned)13)) goto L_86FB;    // $874B
@@ -414,7 +414,7 @@ word check_unit_auto_retreat(word arg1) {
     *(byte*)&local11 = (*(byte*)((arg1 + 18)) & 15);    // $87F9
     phi_ret_882c = (*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 32);    // $880F
     if (phi_ret_882c) {    // $880F
-    if ((arg1 == mem_7C0B)) {    // $8817
+    if ((arg1 == ai_path_cursor)) {    // $8817
     }
 L_8826:
     call_in_bank(2, 238, 0xB6F4, 1);    // $8822

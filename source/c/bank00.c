@@ -93,7 +93,7 @@ L_A2EB:
 
 word intro_check_player_provinces(void) {
     map_sel_cursor = 0;    // $A2F2
-    mem_785E = 0;    // $A2F5
+    sel_cursor = 0;    // $A2F5
     *(byte*)(fp - 3) = 0;    // $A2F9
     work_record = 0x73F4;    // $A2FF
     local11 = 1;    // $A303
@@ -135,22 +135,22 @@ L_A38A:
 // (body @ $A390)
 
 word init_ui_and_map_state(void) {
-    mem_7C8C = 0;    // $A391
+    cursor_x_save = 0;    // $A391
     mem_7C8E = 0;    // $A395
-    mem_7C90 = 0;    // $A399
-    mem_7C92 = 31;    // $A39E
+    cursor_x = 0;    // $A399
+    cursor_x_max = 31;    // $A39E
     mem_7C94 = 0;    // $A3A2
     mem_7C95 = 0x01A3;    // $A3A8
     vm_syscall(1, 0, 1);    // $A3AE
     vm_syscall(6, 0, 0, 0);    // $A3B6
     vm_syscall(5, 0xBDBE);    // $A3BE
     load_palette_set(0);    // $A3C3
-    mem_7915 = 0;    // $A3C8
+    war_gauge_level = 0;    // $A3C8
     select_mode = 0;    // $A3CC
     mem_7921 = 1;    // $A3D0
-    mem_7922 = 0;    // $A3D4
+    roster_scroll = 0;    // $A3D4
     mem_7923 = 0;    // $A3D8
-    mem_7925 = 255;    // $A3DE
+    roster_cursor = 255;    // $A3DE
     work_record = 0;    // $A3E2
     battle_outcome = 255;    // $A3E8
     open_window_count = 0;    // $A3EC
@@ -720,7 +720,7 @@ word open_window(word arg1, word arg2, word arg3) {
     local10 = *(word*)((((*(byte*)&arg3 << 1) << 1) + 0xBE51));    // $ABC1
     local9 = *(word*)((((*(byte*)&arg3 << 1) << 1) + 0xBE53));    // $ABCC
     vm_syscall(8, *(byte*)&arg1, *(byte*)&arg2, *(byte*)(fp - 1), *(byte*)&local11, local10, local9, 250);    // $ABE3
-    mem_7C90 = (*(byte*)&arg1 + 1);    // $ABEB
+    cursor_x = (*(byte*)&arg1 + 1);    // $ABEB
     return set_cursor_clamped((*(byte*)&arg1 + 1), (*(byte*)&arg2 + 1));    // $ABFC
 }
 
@@ -801,11 +801,11 @@ word draw_officer_roster_row(word arg1, word arg2, word arg3) {
     local11 = *(word*)(((*(byte*)&arg1 << 1) + 0x7A0F));    // $AD82
     local9 = (((*(byte*)&arg1 & 7) << 1) + 6);    // $AD8A
     set_text_color_clamp3(0);    // $AD8C
-    if (!((mem_7922 & 1))) goto L_ADA5;    // $AD95
+    if (!((roster_scroll & 1))) goto L_ADA5;    // $AD95
     if (!(is_field2_bit0(local11))) goto L_ADA5;    // $AD9D
 L_ADA5:
     set_text_color_clamp3(3);    // $ADA1
-    if (!((mem_7922 & 2))) goto L_ADBA;    // $ADAA
+    if (!((roster_scroll & 2))) goto L_ADBA;    // $ADAA
     if (is_field3_lonib_zero(local11)) goto L_ADBA;    // $ADB2
 L_ADBA:
     set_text_color_clamp3(1);    // $ADB6
@@ -901,7 +901,7 @@ L_AF4D:
         draw_fmt(phi_af4d_0, phi_af4d_1);    // $AF4D
         goto L_AF2A;    // $AF51
     case 2:
-        draw_fmt(msg_master_who_will_rule_province, draw_entity_name(*(word*)(get_province_owner(province_index_to_ptr(mem_7925))), 0), (mem_7925 + 1));    // $AF71
+        draw_fmt(msg_master_who_will_rule_province, draw_entity_name(*(word*)(get_province_owner(province_index_to_ptr(roster_cursor))), 0), (roster_cursor + 1));    // $AF71
         goto L_AF2A;    // $AF75
     case 3:
         phi_af4d_0 = 0xBF35;    // $AF84
@@ -1205,7 +1205,7 @@ L_B3F1:
     goto L_B427;    // $B417
 L_B41A:
 L_B427:
-    mem_7922 = ((turn_phase_flags & 1) ? 2 : 3);    // $B427
+    roster_scroll = ((turn_phase_flags & 1) ? 2 : 3);    // $B427
     *(byte*)&local10 = draw_officer_roster_page(1, *(byte*)&arg4, 1);    // $B434
     fade_in_palette(0, 16);    // $B43A
     *(byte*)(fp - 5) = 0;    // $B43F
@@ -1291,10 +1291,10 @@ L_B59D:
     local8 = ((*(byte*)(fp - 3) + local6) + -2);    // $B5A4
     local11 = *(word*)(((local8 << 1) + 0x7A0F));    // $B5AC
     if (!((*(byte*)&arg7 != 255))) goto L_B5DA;    // $B5B4
-    if (!((mem_7922 & 1))) goto L_B5C7;    // $B5BC
+    if (!((roster_scroll & 1))) goto L_B5C7;    // $B5BC
     if (is_field2_bit0(local11)) goto L_B44C;    // $B5C4
 L_B5C7:
-    if (!((mem_7922 & 2))) goto L_B5F2;    // $B5CC
+    if (!((roster_scroll & 2))) goto L_B5F2;    // $B5CC
     if (is_field3_lonib_zero(local11)) goto L_B5F2;    // $B5D4
     goto L_B44C;    // $B5D7
 L_B5DA:
@@ -1397,12 +1397,12 @@ L_B77C:
     if (is_field16_bit2(arg1)) goto L_B7E9;    // $B797
     local9 = map_sel_cursor;    // $B79D
     if (map_sel_cursor) goto L_B7B0;    // $B7A1
-    if ((mem_785E == arg1)) goto L_B7B0;    // $B7A9
+    if ((sel_cursor == arg1)) goto L_B7B0;    // $B7A9
     map_sel_cursor = arg1;    // $B7AD
 L_B7B0:
     *(byte*)&local10 = record_to_province_index(arg1);    // $B7B5
     mem_7921 = 0;    // $B7B9
-    mem_7925 = *(byte*)&local10;    // $B7BF
+    roster_cursor = *(byte*)&local10;    // $B7BF
     local8 = active_record;    // $B7C5
     active_record = 0;    // $B7C7
     select_mode = -128;    // $B7CC
@@ -1541,8 +1541,8 @@ word officer_attr_diff(word arg1, word arg2) {
 word find_free_popup_pos(word arg1, word arg2) {
     local10 = -1;    // $B9C1
     local11 = -1;    // $B9C2
-    if (mem_785E) {    // $B9C6
-    local11 = ((((unsigned)get_record_map_coord(mem_785E, 1) / (unsigned)12) << 1) + ((unsigned)get_record_map_coord(mem_785E, 0) >> 4));    // $B9E1
+    if (sel_cursor) {    // $B9C6
+    local11 = ((((unsigned)get_record_map_coord(sel_cursor, 1) / (unsigned)12) << 1) + ((unsigned)get_record_map_coord(sel_cursor, 0) >> 4));    // $B9E1
     }
 L_B9E2:
     if (map_sel_cursor) {    // $B9E5

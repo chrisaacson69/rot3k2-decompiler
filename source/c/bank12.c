@@ -60,7 +60,7 @@ L_A15C:
     set_cell_flag(*(byte*)&local10, *(byte*)(fp - 5), *(byte*)&arg1);    // $A188
     *(byte*)((arg2 + 18)) = ((*(byte*)&local10 << 4) | *(byte*)(fp - 5));    // $A19B
     if (((unsigned)mem_7D00 < (unsigned)55)) goto L_A1D0;    // $A1A2
-    if (((unsigned)*(word*)((mem_7C0B + 12)) < (unsigned)0x03E8)) goto L_A1D0;    // $A1AE
+    if (((unsigned)*(word*)((ai_path_cursor + 12)) < (unsigned)0x03E8)) goto L_A1D0;    // $A1AE
     if ((*(byte*)((((*(byte*)(fp - 5) * 13) + *(byte*)&local10) + 0x7D58)) == 1)) goto L_A1DA;    // $A1C3
     if (((unsigned)arg2->troops > (unsigned)0x05DB)) {    // $A1CD
 L_A1D0:
@@ -78,7 +78,7 @@ L_A1DC:
 // (body @ $A1E3)
 
 word ai_pick_approach_cell(word arg1, word arg2) {
-    *(byte*)(fp - 7) = call_in_bank(2, 244, 0xA7F5, mem_7C0B, 0);    // $A1F2
+    *(byte*)(fp - 7) = call_in_bank(2, 244, 0xA7F5, ai_path_cursor, 0);    // $A1F2
     *(byte*)(fp - 9) = call_in_bank(2, 244, 0xA7F5, mem_7BF9, 0);    // $A204
     *(byte*)&local8 = (80 - (*(byte*)(fp - 7) * 10));    // $A211
     *(byte*)&local9 = 255;    // $A217
@@ -102,7 +102,7 @@ L_A26F:
         if (cell_blocks_unit(work_record, *(byte*)(fp - 3), *(byte*)&local10)) goto L_A343;    // $A2C6
         set_cell_flag(*(byte*)(fp - 3), *(byte*)&local10, *(byte*)&arg2);    // $A2D5
         *(byte*)((arg1 + 18)) = ((*(byte*)(fp - 3) << 4) | *(byte*)&local10);    // $A2E8
-        if (((unsigned)*(word*)((mem_7C0B + 12)) < (unsigned)0x03E8)) goto L_A337;    // $A2F2
+        if (((unsigned)*(word*)((ai_path_cursor + 12)) < (unsigned)0x03E8)) goto L_A337;    // $A2F2
         if ((0 || ((unsigned)*(byte*)((arg1 + 5)) > (unsigned)84))) {    // $A312
         if (((unsigned)arg1->troops > (unsigned)0x07CF)) {    // $A31C
         if (((unsigned)*(byte*)(fp - 9) > (unsigned)*(byte*)(fp - 7))) {    // $A328
@@ -139,8 +139,8 @@ word place_unit_redraw(word arg1, word arg2, word arg3) {
 // (body @ $A389)
 
 word place_unit_chain(word arg1, word arg2, word arg3) {
-    mem_7D11 = mem_7D0F;    // $A38C
-    mem_7D12 = mem_7D10;    // $A392
+    melee_target_col = deploy_cursor;    // $A38C
+    melee_target_row = deploy_state;    // $A392
     call_in_bank(2, 243, 0xABC3, ai_move_col, ai_move_row, 0);    // $A3A5
     *(byte*)&local10 = sub_98EB(arg3);    // $A3AE
     while (arg2) {    // $A3DF
@@ -174,14 +174,14 @@ word set_side_start_cursor(word arg1) {
     phi_val_a41e = ai_move_col;    // $A418
     goto L_A41E;    // $A418
 L_A41B:
-    phi_val_a41e = mem_7D0F;    // $A41B
+    phi_val_a41e = deploy_cursor;    // $A41B
 L_A41E:
     battle_cursor_col = phi_val_a41e;    // $A41E
     if (*(byte*)&arg1) goto L_A42D;    // $A424
     phi_val_a430 = ai_move_row;    // $A42A
     goto L_A430;    // $A42A
 L_A42D:
-    phi_val_a430 = mem_7D10;    // $A42D
+    phi_val_a430 = deploy_state;    // $A42D
 L_A430:
     battle_cursor_row = phi_val_a430;    // $A430
     return phi_val_a430;    // $A433
@@ -253,9 +253,9 @@ L_A50D:
     ai_move_row = *(byte*)(fp - 1);    // $A52B
     }
 L_A52E:
-    if (((((unsigned)(mem_7C09 - 0x73F4) / (unsigned)25) + 1) == *(byte*)((((*(byte*)(fp - 1) * 13) + *(byte*)&local11) + 0x7E90)))) {    // $A54C
-    mem_7D0F = *(byte*)&local11;    // $A552
-    mem_7D10 = *(byte*)(fp - 1);    // $A558
+    if (((((unsigned)(conquest_attacker_prov - 0x73F4) / (unsigned)25) + 1) == *(byte*)((((*(byte*)(fp - 1) * 13) + *(byte*)&local11) + 0x7E90)))) {    // $A54C
+    deploy_cursor = *(byte*)&local11;    // $A552
+    deploy_state = *(byte*)(fp - 1);    // $A558
     }
 L_A55B:
 L_A55F:
@@ -395,7 +395,7 @@ L_A800:
     *(word*)((work_record + 8)) = 0;    // $A806
     *(word*)((work_record + 10)) = 0;    // $A80D
     mem_7F5E = get_coop_ploy_state();    // $A819
-    return read_banked_data(2, 244, ((mem_7F5E * 12) + 0xB9C0), 0x7D1E, 12);    // $A832
+    return read_banked_data(2, 244, ((mem_7F5E * 12) + 0xB9C0), coop_formation, 12);    // $A832
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A833
@@ -476,7 +476,7 @@ word setup_defender_side(void) {
         if ((*(byte*)(fp - 1) == 255)) break;    // $A94E
     } while (!(prompt_msg_confirm()));    // $A954
 L_A957:
-    mem_785E = 0;    // $A958
+    sel_cursor = 0;    // $A958
     relink_conquered_units(*(word*)(fp - 3));    // $A95D
     } else {
     }
@@ -545,11 +545,11 @@ word deploy_all_sides(void) {
 L_AA5F:
     call_in_bank(2, 244, 0xBE5D, *(word*)((*(word*)(fp - 5) + 2)), 0);    // $AA5B
     if (!((!(is_unit_town_active(*(word*)(fp - 5))) || *(byte*)((*(word*)(fp - 5) + 8))))) goto L_AA79;    // $AA6C
-    if (is_unit_town_active(0x7C07)) {    // $AA76
+    if (is_unit_town_active(conquest_target_prov)) {    // $AA76
 L_AA79:
     }
 L_AA88:
-    call_in_bank(2, 244, 0xBE5D, mem_7C09, 1);    // $AA84
+    call_in_bank(2, 244, 0xBE5D, conquest_attacker_prov, 1);    // $AA84
     *(byte*)(fp - 1) = 0;    // $AA89
     goto L_AAB6;    // $AA8E
 L_AA91:
@@ -695,7 +695,7 @@ L_ACEC:
 
 word init_battle_setup(void) {
     battle_outcome = 255;    // $ACF5
-    mem_7D1C = 1;    // $ACF9
+    ai_battle_target = 1;    // $ACF9
     load_battle_terrain();    // $ACFC
     check_commanders_alive(0);    // $AD00
     if (is_field16_bit4(work_record)) goto L_AD14;    // $AD0B
@@ -720,7 +720,7 @@ L_AD1F:
 // (body @ $AD45)
 
 word battle_setup_dispatch(void) {
-    return (*(*(word*)(((mem_7D09 << 1) + battle_setup_handlers))))();    // $AD4F
+    return (*(*(word*)(((battle_phase << 1) + battle_setup_handlers))))();    // $AD4F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AD50
@@ -803,7 +803,7 @@ L_AEAE:
 word ai_should_coordinate_attack(word arg1, word arg2) {
     *(byte*)(fp - 11) = *(byte*)((((unsigned)*(byte*)&arg2 >> 1) + 0x7D00));    // $AECA
     *(byte*)&local6 = *(byte*)(((*(byte*)&arg2 ? 0 : 1) + 0x7D00));    // $AEDD
-    *(byte*)(fp - 9) = ((30 - mem_7D1C) + 1);    // $AEE9
+    *(byte*)(fp - 9) = ((30 - ai_battle_target) + 1);    // $AEE9
     // ext_op ext_store_a_at_pop
     call_in_bank(2, 244, 0xA31A, *(byte*)&arg2, 0);    // $AEF8
     // ext_op ext_store_a_at_pop
@@ -901,8 +901,8 @@ word resolve_coop_attack(void) {
     mem_7F63 = 1;    // $B0B7
     if (!(battle_target_unit)) goto L_B130;    // $B0BD
     ai_pick_move_target(battle_active_unit);    // $B0CA
-    mem_7D11 = ((unsigned)*(byte*)((battle_target_unit + 18)) >> 4);    // $B0D6
-    mem_7D12 = (*(byte*)((battle_target_unit + 18)) & 15);    // $B0E1
+    melee_target_col = ((unsigned)*(byte*)((battle_target_unit + 18)) >> 4);    // $B0D6
+    melee_target_row = (*(byte*)((battle_target_unit + 18)) & 15);    // $B0E1
     *(word*)(fp - 5) = battle_target_unit;    // $B0E7
     if (!(are_units_allied(battle_active_unit, *(word*)(fp - 5)))) goto L_B101;    // $B0F2
     can_units_cooperate(battle_active_unit, *(word*)(fp - 5));    // $B0FA
@@ -911,12 +911,12 @@ L_B101:
 L_B102:
     *(byte*)(fp - 3) = 0;    // $B102
     set_coop_formation(sub_996C(battle_active_unit), *(byte*)(fp - 3));    // $B118
-    *(byte*)(fp - 1) = sub_996C(sub_9857(mem_7D11, mem_7D12));    // $B12D
+    *(byte*)(fp - 1) = sub_996C(sub_9857(melee_target_col, melee_target_row));    // $B12D
 L_B130:
-    *(byte*)&local11 = roll_terrain_attack(mem_7D11, mem_7D12);    // $B143
-    if (!(roll_terrain_attack(mem_7D11, mem_7D12))) goto L_B158;    // $B146
+    *(byte*)&local11 = roll_terrain_attack(melee_target_col, melee_target_row);    // $B143
+    if (!(roll_terrain_attack(melee_target_col, melee_target_row))) goto L_B158;    // $B146
 L_B158:
-    mark_attack_cell(mem_7D11, mem_7D12, battle_target_unit);    // $B154
+    mark_attack_cell(melee_target_col, melee_target_row, battle_target_unit);    // $B154
     if (mem_7F62) goto L_B169;    // $B15B
     draw_battle_msg_b090(*(byte*)&local11);    // $B162
     goto L_B16D;    // $B166
@@ -944,7 +944,7 @@ word ai_target_worth_coordinated(word arg1) {
 
 word resolve_coordinated_attack(word arg1, word arg2, word arg3) {
     mem_7D1D = 1;    // $B211
-    mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $B224
+    attack_result_b = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $B224
     if (are_units_allied(battle_active_unit, arg1)) {    // $B22F
     can_units_cooperate(battle_active_unit, arg1);    // $B236
     } else {
@@ -988,7 +988,7 @@ L_B329:
     *(word*)(fp - 15) = sub_9857(*(byte*)(fp - 9), *(byte*)&local7);    // $B361
     if (!((*(byte*)&local11 || !((*(word*)(fp - 15) != battle_active_unit))))) goto L_B40A;    // $B36F
     *(byte*)((*(byte*)(fp - 1) + &local8)) = 0;    // $B37D
-    mem_7D13 = *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7D58));    // $B38E
+    attack_result_a = *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7D58));    // $B38E
     animate_attack_focus(*(byte*)(fp - 9), *(byte*)&local7, *(byte*)&arg2, *(byte*)&arg3);    // $B3A1
     *(byte*)(fp - 11) = resolve_duel(*(word*)(fp - 15), arg1, *(word*)(fp - 17), 1);    // $B3B6
     redraw_units(*(word*)(fp - 15), arg1, *(byte*)(fp - 11));    // $B3C7
@@ -1040,8 +1040,8 @@ L_B4A2:
     *(byte*)&local10 = *(byte*)&local11;    // $B4F5
     *(byte*)&local7 = call_in_bank(2, 238, 0xB382, battle_cursor_col, battle_cursor_row, *(byte*)(fp - 1), *(byte*)&local11);    // $B513
     sub_95FF((fp - 3), &local10, *(byte*)&local7);    // $B522
-    mem_7D14 = *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7D58));    // $B536
-    mem_7D13 = *(byte*)((((*(byte*)(fp - 9) * 13) + *(byte*)&local8) + 0x7D58));    // $B549
+    attack_result_b = *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7D58));    // $B536
+    attack_result_a = *(byte*)((((*(byte*)(fp - 9) * 13) + *(byte*)&local8) + 0x7D58));    // $B549
     *(byte*)(fp - 5) = (vm_rng_mod(10) + 1);    // $B552
     call_in_bank(2, 238, 0xAED5, battle_cursor_col, battle_cursor_row);    // $B564
     call_in_bank(2, 244, 0xA5AA);    // $B56F
@@ -1205,7 +1205,7 @@ word ai_battle_strategy(void) {
     *(byte*)(fp - 3) = 1;    // $B91C
     while (((unsigned)*(byte*)&local11 < (unsigned)2)) {    // $BA5A
         *(word*)(fp - 11) = (((*(byte*)&local11 << 1) * 9) + 0x7BF5);    // $B92C
-        *(byte*)(fp - 1) = (30 - mem_7D1C);    // $B936
+        *(byte*)(fp - 1) = (30 - ai_battle_target);    // $B936
         *(byte*)&local10 = *(byte*)((*(byte*)&local11 + 0x7D00));    // $B941
         *(byte*)(fp - 5) = *(byte*)((*(byte*)(fp - 3) + 0x7D00));    // $B94C
         *(word*)(fp - 7) = calc_side_battle_power((*(byte*)&local11 << 1), 0);    // $B959

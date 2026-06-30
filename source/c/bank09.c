@@ -6,9 +6,9 @@ word has_adjacent_enemy(word arg1, word arg2) {
     while (((unsigned)*(byte*)&local11 < (unsigned)6)) {    // $A066
         *(byte*)(fp - 1) = *(byte*)((*(byte*)&local11 + 0x78FF));    // $A014
         set_target_cell(*(byte*)&arg1, *(byte*)&arg2);    // $A01F
-        if (!(sub_95FF(0x7D11, 0x7D12, *(byte*)(fp - 1)))) goto L_A062;    // $A031
-        if (!((*(byte*)((((mem_7D12 * 13) + mem_7D11) + 0x7DF4)) & 15))) goto L_A062;    // $A046
-        if (!(sub_9A1E(*(byte*)&arg1, *(byte*)&arg2, mem_7D11, mem_7D12))) return 1;    // $A05D
+        if (!(sub_95FF(melee_target_col, melee_target_row, *(byte*)(fp - 1)))) goto L_A062;    // $A031
+        if (!((*(byte*)((((melee_target_row * 13) + melee_target_col) + 0x7DF4)) & 15))) goto L_A062;    // $A046
+        if (!(sub_9A1E(*(byte*)&arg1, *(byte*)&arg2, melee_target_col, melee_target_row))) return 1;    // $A05D
         *(byte*)&local11 = (*(byte*)&local11 + 1);    // $A066
     }
     return 0;    // $A072
@@ -111,11 +111,11 @@ word ai_handle_duel_or_move(word arg1, word arg2, word arg3) {
     if ((mem_7D07 != 1)) goto L_A29E;    // $A23F
     if (!(ai_should_flee_cell(arg1, *(byte*)&arg2, *(byte*)&arg3))) goto L_A268;    // $A24F
     if (!(*(byte*)((((ai_move_row * 13) + ai_move_col) + 0x7DF4)) & 15)) return (*(byte*)((((ai_move_row * 13) + ai_move_col) + 0x7DF4)) & 15);    // $A264
-    *(byte*)(fp - 1) = *(byte*)((mem_7C0B + 18));    // $A26E
+    *(byte*)(fp - 1) = *(byte*)((ai_path_cursor + 18));    // $A26E
     set_target_cell(((unsigned)*(byte*)(fp - 1) >> 4), (*(byte*)(fp - 1) & 15));    // $A27D
-    phi_ret_a29d = sub_97CA(mem_7D11, mem_7D12, 1);    // $A28E
+    phi_ret_a29d = sub_97CA(melee_target_col, melee_target_row, 1);    // $A28E
     if (phi_ret_a29d) {    // $A28E
-    phi_ret_a29d = has_adjacent_enemy(mem_7D11, mem_7D12);    // $A299
+    phi_ret_a29d = has_adjacent_enemy(melee_target_col, melee_target_row);    // $A299
     }
 L_A29D:
     return phi_ret_a29d;    // $A29D
@@ -150,8 +150,8 @@ L_A31D:
 
 word ai_decide_movement(word arg1, word arg2, word arg3) {
     set_target_cell(ai_move_col, ai_move_row);    // $A32B
-    *(word*)(fp - 3) = mem_7C0B;    // $A332
-    *(byte*)(fp - 1) = *(byte*)((mem_7C0B + 18));    // $A337
+    *(word*)(fp - 3) = ai_path_cursor;    // $A332
+    *(byte*)(fp - 1) = *(byte*)((ai_path_cursor + 18));    // $A337
     *(byte*)&local9 = call_in_bank(2, 238, 0xAD12, arg1);    // $A346
     if (!(*(byte*)&local9)) goto L_A381;    // $A34C
     if (!(((unsigned)arg1->troops < (unsigned)0x07D0))) goto L_A381;    // $A356
@@ -244,10 +244,10 @@ L_A618:
 L_A678:
     if (!(!(ai_move_toward_target(arg2)))) return ai_move_toward_target(arg2);    // $A67D
     while (((unsigned)*(byte*)&local10 < (unsigned)6)) {    // $A6D1
-        *(byte*)(fp - 1) = remap_dir_by_wind(mem_7C26, *(byte*)&local10);    // $A691
+        *(byte*)(fp - 1) = remap_dir_by_wind(hazard_param_b, *(byte*)&local10);    // $A691
         set_target_cell(*(byte*)&local11, *(byte*)(fp - 3));    // $A69C
-        if (!(sub_95FF(0x7D11, 0x7D12, *(byte*)(fp - 1)))) goto L_A6CD;    // $A6AE
-        if (!(call_in_bank(2, 244, 0xA8BC, mem_7D11, mem_7D12, *(byte*)((arg2 + 17))))) return call_in_bank(2, 244, 0xA8BC, mem_7D11, mem_7D12, *(byte*)((arg2 + 17)));    // $A6C9
+        if (!(sub_95FF(melee_target_col, melee_target_row, *(byte*)(fp - 1)))) goto L_A6CD;    // $A6AE
+        if (!(call_in_bank(2, 244, 0xA8BC, melee_target_col, melee_target_row, *(byte*)((arg2 + 17))))) return call_in_bank(2, 244, 0xA8BC, melee_target_col, melee_target_row, *(byte*)((arg2 + 17)));    // $A6C9
         *(byte*)&local10 = (*(byte*)&local10 + 1);    // $A6D1
     }
 L_A6DC:
@@ -257,7 +257,7 @@ L_A6DC:
     if (!(call_in_bank(2, 238, 0xAD12, arg2))) goto L_A74B;    // $A723
     if (!(*(word*)(arg2))) goto L_A74B;    // $A728
     if (((unsigned)arg2->troops < (unsigned)0x0BB8)) goto L_A754;    // $A732
-    if (!(((unsigned)mem_7D1C < (unsigned)*(byte*)&local8))) goto L_A74B;    // $A73E
+    if (!(((unsigned)ai_battle_target < (unsigned)*(byte*)&local8))) goto L_A74B;    // $A73E
     if (!(is_field16_bit4(work_record))) goto L_A754;    // $A748
 L_A74B:
     if (((unsigned)arg2->troops < (unsigned)100)) {    // $A751
@@ -375,7 +375,7 @@ L_A965:
 word exec_battle_action(word arg1, word arg2, word arg3, word arg4) {
     *(byte*)(fp - 1) = (*(byte*)&arg2 != 3);    // $A971
     call_in_bank(2, 238, 0xB229, *(byte*)&arg1, *(byte*)(fp - 1));    // $A983
-    mem_7D0C = *(byte*)&arg2;    // $A98A
+    battle_action_type = *(byte*)&arg2;    // $A98A
     return battle_dispatch_cmd(*(byte*)&arg4, *(byte*)&arg3);    // $A999
 }
 
@@ -441,8 +441,8 @@ L_AAF1:
     } else {
     if (!(((unsigned)local11 < (unsigned)0x01F4))) goto L_AB23;    // $AB18
     if ((!(((unsigned)local11 >= (unsigned)local10)))) return 0;    // $AB1E
-    mem_7D0C = 2;    // $AB24
-    mem_7D09 = 1;    // $AB28
+    battle_action_type = 2;    // $AB24
+    battle_phase = 1;    // $AB28
     }
 L_AB33:
     battle_dispatch_cmd(236, 2);    // $AB2F
@@ -451,7 +451,7 @@ L_AB33:
 L_AB39:
     if ((arg1 == mem_7BF9)) {    // $AB3E
     if (find_two_step_attack(ai_move_col, ai_move_row)) {    // $AB4D
-    *(byte*)(fp - 9) = call_in_bank(2, 238, 0xB382, *(byte*)&arg2, *(byte*)&arg3, mem_7D11, mem_7D12);    // $AB6B
+    *(byte*)(fp - 9) = call_in_bank(2, 238, 0xB382, *(byte*)&arg2, *(byte*)&arg3, melee_target_col, melee_target_row);    // $AB6B
     while (((unsigned)*(byte*)&local7 < (unsigned)3)) {    // $ABFA
         *(byte*)&local8 = remap_dir_by_wind(*(byte*)(fp - 9), *(byte*)&local7);    // $AB7E
         *(byte*)(fp - 11) = *(byte*)&arg2;    // $AB84
@@ -514,10 +514,10 @@ word run_unit_ai_turn(word arg1, word arg2) {
     if (!(!(animate_unit_move(arg1, *(byte*)&arg2)))) return animate_unit_move(arg1, *(byte*)&arg2);    // $AC9D
     if (!(!(ai_attack_or_charge(arg1, *(byte*)(fp - 1), *(byte*)&local11)))) return ai_attack_or_charge(arg1, *(byte*)(fp - 1), *(byte*)&local11);    // $ACAE
     if (*(byte*)&arg2) goto L_ACEA;    // $ACB5
-    if (((unsigned)mem_7D1C > (unsigned)5)) {    // $ACBD
+    if (((unsigned)ai_battle_target > (unsigned)5)) {    // $ACBD
     if (((unsigned)call_in_bank(2, 244, 0xA7F5, mem_7BF9, 0) < (unsigned)10)) {    // $ACD1
     if (list_has_undeployed(work_record)) {    // $ACDB
-    mem_7D09 = 2;    // $ACDF
+    battle_phase = 2;    // $ACDF
     }
     }
     }
@@ -745,7 +745,7 @@ word ai_move_toward_target(word arg1) {
     return 1;    // $B196
 L_B197:
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)6)) {    // $B20C
-        *(byte*)&local10 = remap_dir_by_wind(mem_7C26, *(byte*)(fp - 1));    // $B1A7
+        *(byte*)&local10 = remap_dir_by_wind(hazard_param_b, *(byte*)(fp - 1));    // $B1A7
         *(byte*)&local11 = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B1B0
         *(byte*)(fp - 3) = (*(byte*)((arg1 + 18)) & 15);    // $B1B9
         if (sub_95FF(&local11, (fp - 3), *(byte*)&local10)) {    // $B1CC
@@ -794,7 +794,7 @@ word classify_officer_stats(word arg1) {
 // (body @ $B2BF)
 
 word is_cell_passable(word arg1, word arg2) {
-    return !(((*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7D58)) == 4) || (mem_7C25 == 3)));    // $B2E1
+    return !(((*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7D58)) == 4) || (hazard_param_a == 3)));    // $B2E1
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $B2E2
@@ -844,8 +844,8 @@ word has_free_adjacent(word arg1, word arg2) {
 // (body @ $B3CC)
 
 word set_target_cell(word arg1, word arg2) {
-    mem_7D11 = *(byte*)&arg1;    // $B3CF
-    mem_7D12 = *(byte*)&arg2;    // $B3D5
+    melee_target_col = *(byte*)&arg1;    // $B3CF
+    melee_target_row = *(byte*)&arg2;    // $B3D5
     return *(byte*)&arg2;    // $B3D8
 }
 
@@ -1036,11 +1036,11 @@ L_B7AF:
     *(word*)(fp - 7) = 1;    // $B7AF
     local11 = unit_combat_rating(arg1);    // $B7B6
     local10 = unit_combat_rating(arg2);    // $B7BC
-    mem_7D16 = (-calc_melee_damage(local11, local10, mem_7D13, arg3, arg2));    // $B7CA
-    mem_7D18 = (-calc_melee_damage(local10, local11, mem_7D14, *(word*)(fp - 7), arg1));    // $B7DB
+    mem_7D16 = (-calc_melee_damage(local11, local10, attack_result_a, arg3, arg2));    // $B7CA
+    mem_7D18 = (-calc_melee_damage(local10, local11, attack_result_b, *(word*)(fp - 7), arg1));    // $B7DB
     reduce_unit_troops(arg1, scale_pct(min16(arg1->troops, mem_7D16), calc_loyalty_pct(arg1)));    // $B7F6
     reduce_unit_troops(arg2, scale_pct(min16(arg2->troops, mem_7D18), calc_loyalty_pct(arg2)));    // $B812
-    if ((mem_7D0C != 4)) goto L_B84C;    // $B81B
+    if ((battle_action_type != 4)) goto L_B84C;    // $B81B
 L_B836:
     if (is_unit_active(arg2)) goto L_B7AE;    // $B83B
     goto L_B7AF;    // $B841
@@ -1090,7 +1090,7 @@ L_B89C:
 
 word roll_terrain_attack(word arg1, word arg2) {
     *(byte*)(fp - 1) = terrain_attack_base(*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7D58)));    // $B8CD
-    if ((!(((mem_7C25 != 3) || !(*(byte*)(fp - 1)))))) return 0;    // $B8DB
+    if ((!(((hazard_param_a != 3) || !(*(byte*)(fp - 1)))))) return 0;    // $B8DB
     if ((*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) & 15)) {    // $B8F2
     *(byte*)(fp - 1) = calc_attack_strength(*(byte*)(fp - 1), *(byte*)&arg1, *(byte*)&arg2);    // $B905
     }

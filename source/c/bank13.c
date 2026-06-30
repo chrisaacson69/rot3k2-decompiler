@@ -90,7 +90,7 @@ word run_seasonal_event(word arg1) {
         memset(0x783B, 9, 255);    // $8160
     default:
 L_816F:
-        memset(0x7832, 9, 255);    // $816B
+        memset(event_province, 9, 255);    // $816B
         if (((unsigned)*(byte*)&arg1 < (unsigned)2)) {    // $8174
         }
 L_817F:
@@ -104,7 +104,7 @@ L_818A:
         event_flood();    // $8198
         goto L_816F;    // $819B
 L_819E:
-        if ((mem_7832 == 255)) goto L_816F;    // $81A5
+        if ((event_province == 255)) goto L_816F;    // $81A5
     case 3:
 L_81A8:
         event_plague();    // $81A8
@@ -551,7 +551,7 @@ L_89B1:
 L_89B8:
     local10 = *(word*)(phi_val_89b8);    // $89B9
     if (local10) goto L_89B1;    // $89BB
-    if (((unsigned)mem_6009 >= (unsigned)16)) goto L_8A58;    // $89C4
+    if (((unsigned)active_officer_count >= (unsigned)16)) goto L_8A58;    // $89C4
     if ((get_province_owner(local11) ? 0 : 1)) goto L_8A58;    // $89D4
     if (((*(byte*)((local11 + 15)) != 255) ? 1 : 0)) goto L_8A58;    // $89E6
     local10 = *(word*)((local11 + 2));    // $89EC
@@ -564,7 +564,7 @@ L_89B8:
 L_8A43:
     officer_declares_independence(local11, local10, *(byte*)&local8);    // $8A49
     *(byte*)&local8 = 1;    // $8A4E
-    mem_6009 = (mem_6009 + 1);    // $8A55
+    active_officer_count = (active_officer_count + 1);    // $8A55
 L_8A58:
     local11 = (local11 + 25);    // $8A5B
     *(byte*)(fp - 5) = (*(byte*)(fp - 5) + 1);    // $8A62
@@ -843,7 +843,7 @@ word run_spreading_event(word arg1, word arg2, word arg3) {
 // (body @ $90BC)
 
 word event_plague(void) {
-    return run_spreading_event(1, 0x7832, 0xA8DD);    // $90C7
+    return run_spreading_event(1, event_province, 0xA8DD);    // $90C7
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank13.asm sub $90C8
@@ -953,7 +953,7 @@ L_92A9:
     }
 L_92E0:
     *(byte*)(fp - 3) = vm_rng_mod(41);    // $92E0
-    mem_7832 = *(byte*)(fp - 3);    // $92E6
+    event_province = *(byte*)(fp - 3);    // $92E6
     draw_map_popup(3);    // $92F1
     highlight_event_provinces(1);    // $92F6
     apply_event_to_province(1, *(byte*)(fp - 3));    // $92FF
@@ -978,7 +978,7 @@ L_9363:
     if ((mem_783B == 255)) goto L_9371;    // $936A
     goto L_9382;    // $936E
 L_9371:
-    if ((mem_7832 == 255)) goto L_937F;    // $9378
+    if ((event_province == 255)) goto L_937F;    // $9378
     goto L_9382;    // $937C
 L_937F:
 L_9382:
