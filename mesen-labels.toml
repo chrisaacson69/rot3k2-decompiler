@@ -849,3 +849,77 @@
 "0x9C0F" = { name = "find_officer_province", comment = "find which province (lists town/rice/+6) officer arg1 is in" }
 "0x9C89" = { name = "process_officer_appearance", comment = "process a pending wandering-officer appearance (mem_7848)" }
 "0x9D95" = { name = "spawn_free_officer", comment = "spawn a new wandering officer from the free-record pool" }
+
+[prg.bank15]
+# --- Bank 15 = CONQUEST / province-absorption + captured-officer handling + reward/special events ($8000 lib; process_conquest $88DB) ---
+"0x8003" = { name = "conquest_entry", comment = "conquest entry: if mode4 process_conquest, then sub_A2B8 (co-resident)" }
+"0x8036" = { name = "merge_officer_list", comment = "merge officer list arg2 into officer arg1's roster (post-conquest)" }
+"0x80DC" = { name = "move_captives_to_province", comment = "move captured-officer pool ($7E08+4) to conquered province" }
+"0x8125" = { name = "prepend_officer", comment = "prepend officer arg1 to the province's officer list" }
+"0x815B" = { name = "return_grid_units", comment = "return all 6 grid-cell unit lists ($7C45) to the province roster" }
+"0x819E" = { name = "consolidate_province_officers", comment = "consolidate conquered province officers + descale troops /100" }
+"0x81C1" = { name = "relink_rice_record_15", comment = "relink record into arg2->rice (food) list" }
+"0x81E8" = { name = "bucket_officer", comment = "sort officer arg1 into attacker/defender bucket (mem_7E08 +4/+6)" }
+"0x824D" = { name = "distribute_officers", comment = "distribute a province's officer list into buckets (bucket_officer)" }
+"0x8272" = { name = "extract_faction_officers", comment = "move faction arg1's officers from arg2's list to arg1->town" }
+"0x82D3" = { name = "compute_conquest_mode", comment = "compute conquest mode 0-3 from coop flags mem_7C5F" }
+"0x8325" = { name = "merge_officers_by_mode", comment = "MERGE officers by conquest mode (the post-conquest redistribution)" }
+"0x84EE" = { name = "format_officer_name1", comment = "format '<officer>' name string into $7E0E ($A544 template)" }
+"0x8516" = { name = "format_officer_name2", comment = "format officer name variant ($A54A template)" }
+"0x853E" = { name = "draw_conquest_window", comment = "draw conquest window (syscall7) + prompt $A54D" }
+"0x8558" = { name = "draw_commander_name", comment = "draw a side's commander name in the conquest cutscene" }
+"0x866C" = { name = "draw_conquest_result", comment = "draw conquest result message by mem_7BF4 outcome" }
+"0x87D4" = { name = "setup_conquest_sides", comment = "setup attacker/defender sides (mem_7E02/04/06/08/0A), merge, music" }
+"0x88C1" = { name = "clear_conquest_state", comment = "clear conquest state vars mem_7E02..mem_7E0A" }
+"0x88DB" = { name = "process_conquest", comment = "PROCESS CONQUEST: setup sides, merge officers, spoils, captives, announce" }
+"0x8960" = { name = "set_province_governor", comment = "make officer arg1 the new province governor (affinity, +9)" }
+"0x89AE" = { name = "draw_conquest_summary", comment = "draw conquest summary (province icon, ruler portrait)" }
+"0x8A36" = { name = "draw_officer_card", comment = "draw an officer detail card (portrait, name, age/loyalty/stats, liege)" }
+"0x8B0A" = { name = "append_to_defender_bucket", comment = "append officer arg1 to defender bucket ($7E08+6)" }
+"0x8B35" = { name = "move_loser_grid_units", comment = "move loser side's grid-cell units ($7C45) to bucket" }
+"0x8B7C" = { name = "detach_conquered_officer", comment = "unlink+clear the conquered province's lead officer (if invader)" }
+"0x8BF3" = { name = "transfer_spoils", comment = "transfer troops/gold from conquered province to victor + announce" }
+"0x8CDB" = { name = "reset_province_postbattle", comment = "reset conquered province combat fields; set gold/troops (+8/+10)" }
+"0x8D60" = { name = "redistribute_captured_units", comment = "redistribute leftover captured units ($7C27) to officers" }
+"0x8DCE" = { name = "clear_unit_aftermath_cell", comment = "clear unit arg1's aftermath grid cell ($7863); +18=255" }
+"0x8E0A" = { name = "build_aftermath_grid", comment = "build aftermath grid occupancy flags ($7863)" }
+"0x8EB8" = { name = "load_province_aftermath", comment = "load province arg1's officers/grid to aftermath buffers ($7E4A/$7863)" }
+"0x8F10" = { name = "aftermath_cell_addr", comment = "aftermath grid cell address ((arg1,arg2)->$7863)" }
+"0x8F25" = { name = "build_aftermath_passability", comment = "build aftermath grid passability from terrain" }
+"0x8FCE" = { name = "save_province_aftermath", comment = "save aftermath buffers back to province SRAM ($A004)" }
+"0x902A" = { name = "clear_eliminated_ruler", comment = "clear a defeated ruler arg1's officers/relations on elimination" }
+"0x9163" = { name = "transfer_eliminated_holdings", comment = "scan provinces, transfer the eliminated ruler's holdings to victor" }
+"0x91FF" = { name = "ruler_has_province", comment = "does ruler mem_7E04 still hold any province?" }
+"0x9274" = { name = "set_affinity", comment = "set affinity matrix entry (province arg1, ruler offset arg2) = arg3" }
+"0x9290" = { name = "reward_coop_allies", comment = "boost coop-ally affinity/loyalty after a joint conquest (by mem_7C5F)" }
+"0x92F7" = { name = "transfer_captured_commander", comment = "transfer the captured enemy commander (mem_7C5D) to victor" }
+"0x935B" = { name = "clear_ruler_refs", comment = "clear references to the eliminated ruler in officer +30 fields" }
+"0x93AD" = { name = "dismiss_province_officers", comment = "dismiss all of a province's officers (razed/lost)" }
+"0x93F2" = { name = "relink_rescale_loyalty", comment = "relink officer arg2 to arg1, rescale loyalty x100" }
+"0x9420" = { name = "find_loyal_officer", comment = "find an officer in the province loyal to ruler arg1" }
+"0x94B9" = { name = "find_officer_liege", comment = "find the appropriate liege/governor for captured officer arg2" }
+"0x94E9" = { name = "handle_released_officer", comment = "handle a freed/released officer (announce, relink)" }
+"0x952A" = { name = "reassign_captured_officer", comment = "reassign captured officer arg1 to its liege/governor" }
+"0x9599" = { name = "is_rebel_province_officer", comment = "officer's province flagged (independent/rebel) and undeployed?" }
+"0x95BD" = { name = "relink_under_faction", comment = "relink officer arg1 under arg2's faction/governor" }
+"0x9639" = { name = "roll_officer_recruit", comment = "roll whether captured officer joins the victor (affinity-based)" }
+"0x96A4" = { name = "handle_captured_officer", comment = "CAPTURED OFFICER: execute/release/recruit decision (player UI / AI roll)" }
+"0x97B9" = { name = "is_officer_weak", comment = "officer weak: (war+lead) < 70" }
+"0x97CB" = { name = "process_captives", comment = "process all captured officers post-conquest (the captive-handling sweep)" }
+"0x9D58" = { name = "count_province_officers", comment = "count officers in a province's list" }
+"0x9D7B" = { name = "maybe_surrender_event", comment = "maybe trigger a surrender/special unification event (mem_7850 progress)" }
+"0x9DE8" = { name = "clear_ruler_officer_assignments", comment = "clear eliminated ruler's officer assignments in master list ($6031)" }
+"0x9E4D" = { name = "abandon_province_officers", comment = "ABANDON province: drop officer loyalty, dismiss low-loyalty officers" }
+"0x9F24" = { name = "pick_recruit_target", comment = "pick best officer to recruit/lead from list $7A0F" }
+"0x9FC7" = { name = "clear_freed_province_flags", comment = "clear a freed province's captive/affinity flags ($7EB5 -> +16)" }
+"0x99A7" = { name = "clear_ruler_highlights", comment = "clear all provinces' event-highlight flags for ruler arg1" }
+"0x99F6" = { name = "pick_province_for_officer", comment = "map-pick a province for officer relocation (clear highlights first)" }
+"0x9A2A" = { name = "confirm_or_blink", comment = "play confirm sfx (if mem_7845&1) else wait_blink" }
+"0x9A43" = { name = "draw_reward_msg", comment = "draw a reward/gift announcement (officer arg1, type arg2, amount arg3)" }
+"0x9A89" = { name = "add_stat_bonus", comment = "add bonus arg2 to officer field (+4+arg3), cap 100" }
+"0x9AB4" = { name = "run_reward_ceremony", comment = "REWARD ceremony: map-pick + select officer, grant stat/title reward" }
+"0x9B83" = { name = "grant_special_status", comment = "grant officer special status (+7 bit6)" }
+"0x9B9F" = { name = "maximize_officer_support", comment = "max out an officer + liege support stat (+6=100)" }
+"0x9BBF" = { name = "pick_random_unrevealed_event", comment = "pick a random not-yet-seen event (mem_784E bitmask)" }
+"0x9BDF" = { name = "draw_event_illustration", comment = "draw an event illustration (banked $BDBE/$BE6D image rows)" }
+"0x9CA8" = { name = "run_special_event", comment = "run a random reward/special unification event (pick, illustrate, reward)" }
