@@ -1,11 +1,12 @@
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A003
+// $A003 relink_conquered_units
 // (body @ $A008)
 
-word sub_A003(word arg1) {
+word relink_conquered_units(word arg1) {
     if (arg1->town) goto L_A031;    // $A00B
     arg1->town = *(word*)((arg1->debt + 2));    // $A016
     *(word*)(fp - 5) = *(word*)((arg1->debt + 2));    // $A017
-    call_in_bank(2, 233, 0xB91D, arg1->debt, *(word*)((arg1->debt + 2)));    // $A02A
+    relink_unit_list(arg1->debt, *(word*)((arg1->debt + 2)));    // $A02A
     goto L_A042;    // $A02E
 L_A031:
     *(word*)(fp - 5) = call_in_bank(2, 224, 0xBA89, arg1->town);    // $A040
@@ -15,7 +16,7 @@ L_A042:
     goto L_A0A3;    // $A04B
 L_A04E:
     if (!(*(byte*)((*(byte*)(fp - 1) + 0x7926)))) goto L_A094;    // $A056
-    call_in_bank(2, 233, 0xB91D, arg1->debt, *(word*)(*(word*)(fp - 3)));    // $A068
+    relink_unit_list(arg1->debt, *(word*)(*(word*)(fp - 3)));    // $A068
     if (!(is_list_head(*(word*)(*(word*)(fp - 3))))) goto L_A089;    // $A074
     *(word*)(*(word*)(*(word*)(fp - 3))) = arg1->town;    // $A07E
     arg1->town = *(word*)(*(word*)(fp - 3));    // $A085
@@ -33,9 +34,10 @@ L_A0A3:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A0AE
+// $A0AE ai_pick_deploy_cell
 // (body @ $A0B3)
 
-word sub_A0AE(word arg1, word arg2) {
+word ai_pick_deploy_cell(word arg1, word arg2) {
     *(byte*)(fp - 1) = 0;    // $A0B4
     *(byte*)&local9 = 255;    // $A0BA
     *(byte*)&local8 = 0;    // $A0BE
@@ -72,9 +74,10 @@ L_A1DC:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A1DE
+// $A1DE ai_pick_approach_cell
 // (body @ $A1E3)
 
-word sub_A1DE(word arg1, word arg2) {
+word ai_pick_approach_cell(word arg1, word arg2) {
     *(byte*)(fp - 7) = call_in_bank(2, 244, 0xA7F5, mem_7C0B, 0);    // $A1F2
     *(byte*)(fp - 9) = call_in_bank(2, 244, 0xA7F5, mem_7BF9, 0);    // $A204
     *(byte*)&local8 = (80 - (*(byte*)(fp - 7) * 10));    // $A211
@@ -92,7 +95,7 @@ L_A26F:
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $A273
     }
     while (((unsigned)*(byte*)&local11 < (unsigned)6)) {    // $A347
-        *(byte*)(fp - 1) = call_in_bank(2, 233, 0xB678, *(byte*)(fp - 5), *(byte*)&local11);    // $A295
+        *(byte*)(fp - 1) = remap_dir_by_wind(*(byte*)(fp - 5), *(byte*)&local11);    // $A295
         *(byte*)(fp - 3) = mem_7D0D;    // $A29B
         *(byte*)&local10 = mem_7D0E;    // $A2A1
         if (sub_95FF((fp - 3), &local10, *(byte*)(fp - 1))) {    // $A2B4
@@ -120,9 +123,10 @@ L_A343:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A354
+// $A354 place_unit_redraw
 // (body @ $A359)
 
-word sub_A354(word arg1, word arg2, word arg3) {
+word place_unit_redraw(word arg1, word arg2, word arg3) {
     *(byte*)((arg2 + 2)) = (*(byte*)((arg2 + 2)) & 127);    // $A361
     sub_BAF6(*(byte*)&arg1, arg2, *(byte*)&arg3);    // $A36B
     call_in_bank(2, 238, 0xADB2, arg2);    // $A377
@@ -131,9 +135,10 @@ word sub_A354(word arg1, word arg2, word arg3) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A384
+// $A384 place_unit_chain
 // (body @ $A389)
 
-word sub_A384(word arg1, word arg2, word arg3) {
+word place_unit_chain(word arg1, word arg2, word arg3) {
     mem_7D11 = mem_7D0F;    // $A38C
     mem_7D12 = mem_7D10;    // $A392
     call_in_bank(2, 243, 0xABC3, mem_7D0D, mem_7D0E, 0);    // $A3A5
@@ -142,7 +147,7 @@ word sub_A384(word arg1, word arg2, word arg3) {
         *(byte*)((arg2 + 18)) = 255;    // $A3BB
         *(byte*)((arg2 + 17)) = 0;    // $A3C1
         if (!(*(byte*)&local10)) break;    // $A3C5
-        sub_A354(*(byte*)&arg1, arg2, *(byte*)&local10);    // $A3D1
+        place_unit_redraw(*(byte*)&arg1, arg2, *(byte*)&local10);    // $A3D1
         *(byte*)&local10 = (*(byte*)&local10 - 1);    // $A3D9
         arg2 = *(word*)(arg2);    // $A3DE
     }
@@ -151,18 +156,20 @@ L_A3E3:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A3E4
+// $A3E4 draw_deploy_prompt
 // (body @ $A3E9)
 
-word sub_A3E4(word arg1) {
+word draw_deploy_prompt(word arg1) {
     call_in_bank(2, 244, 0xA5AA);    // $A3F0
     draw_fmt(0xBD40, draw_entity_name(arg1, 1));    // $A3FE
     return read_button_p0(0xBD45);    // $A409
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A40A
+// $A40A set_side_start_cursor
 // (body @ $A40F)
 
-word sub_A40A(word arg1) {
+word set_side_start_cursor(word arg1) {
     if (*(byte*)&arg1) goto L_A41B;    // $A412
     phi_val_a41e = mem_7D0D;    // $A418
     goto L_A41E;    // $A418
@@ -181,17 +188,18 @@ L_A430:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A434
+// $A434 deploy_group_input
 // (body @ $A439)
 
-word sub_A434(word arg1, word arg2, word arg3, word arg4) {
-    sub_A40A(*(byte*)&arg2);    // $A43D
+word deploy_group_input(word arg1, word arg2, word arg3, word arg4) {
+    set_side_start_cursor(*(byte*)&arg2);    // $A43D
     local11 = arg1;    // $A442
-    sub_A3E4(local11);    // $A444
+    draw_deploy_prompt(local11);    // $A444
     *(byte*)&local10 = 0;    // $A449
     while (local11) {    // $A4B6
         *(byte*)((local11 + 18)) = 255;    // $A456
         if ((!((*(byte*)&local10 != *(byte*)&arg3)))) return (*(byte*)&local10 == *(byte*)&arg3);    // $A460
-        if (!(call_in_bank(2, 233, 0xBBBF, local11, arg4))) continue;    // $A471
+        if (!(player_move_unit_input(local11, arg4))) continue;    // $A471
         close_window();    // $A47B
         *(byte*)((local11 + 2)) = (*(byte*)((local11 + 2)) | 1);    // $A486
         set_cell_flag(mem_7D1A, mem_7D1B, *(byte*)&arg2);    // $A493
@@ -199,22 +207,24 @@ word sub_A434(word arg1, word arg2, word arg3, word arg4) {
         *(byte*)&local10 = (*(byte*)&local10 + 1);    // $A4A7
         local11 = *(word*)(local11);    // $A4AC
         if (!(local11)) continue;    // $A4AE
-        sub_A3E4(local11);    // $A4B2
+        draw_deploy_prompt(local11);    // $A4B2
     }
     return local11;    // $A4BA
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A4BB
+// $A4BB battle_stub_a4bb
 // (body @ $A4C0)
 
-word sub_A4BB(void) {
+word battle_stub_a4bb(void) {
     return ?;    // $A4C0
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A4C1
+// $A4C1 clear_grid_sprites
 // (body @ $A4C6)
 
-word sub_A4C1(void) {
+word clear_grid_sprites(void) {
     goto L_A4F4;    // $A4C7
 L_A4CA:
     goto L_A4E5;    // $A4CB
@@ -230,9 +240,10 @@ L_A4F4:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A500
+// $A500 find_home_cells
 // (body @ $A505)
 
-word sub_A500(void) {
+word find_home_cells(void) {
     goto L_A56E;    // $A506
 L_A509:
     goto L_A55F;    // $A50A
@@ -257,9 +268,10 @@ L_A56E:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A57A
+// $A57A map_terrain_display
 // (body @ $A57F)
 
-word sub_A57A(word arg1, word arg2, word arg3) {
+word map_terrain_display(word arg1, word arg2, word arg3) {
     if (!(*(byte*)&arg1)) return 0;    // $A582
     if ((!((*(byte*)&arg1 != 7)))) return *(byte*)&arg3;    // $A58C
     if (!((*(byte*)&arg1 > 0))) goto L_A5AB;    // $A598
@@ -270,9 +282,10 @@ word sub_A57A(word arg1, word arg2, word arg3) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A5BE
+// $A5BE load_battle_terrain
 // (body @ $A5C3)
 
-word sub_A5BE(void) {
+word load_battle_terrain(void) {
     *(byte*)(fp - 1) = ((unsigned)(mem_7BF2 - 0x73F4) / (unsigned)25);    // $A5CD
     read_banked_data(2, 243, ((*(byte*)(fp - 1) * 78) + 0xAFE8), 0x7D58, 78);    // $A5E4
     local9 = 0x7DF3;    // $A5EB
@@ -294,9 +307,9 @@ word sub_A5BE(void) {
     local9 = (local9 - 78);    // $A65C
     *(byte*)&local11 = 0;    // $A65E
     while (((unsigned)*(byte*)&local11 < (unsigned)78)) {    // $A69F
-        *(byte*)(local10) = sub_A57A((*(byte*)(local9) & 15), &local6, (*(byte*)(fp - 1) + 1));    // $A677
+        *(byte*)(local10) = map_terrain_display((*(byte*)(local9) & 15), &local6, (*(byte*)(fp - 1) + 1));    // $A677
         local10 = (local10 - 1);    // $A67A
-        *(byte*)(local10) = sub_A57A((*(byte*)(local9) >> 4), &local6, (*(byte*)(fp - 1) + 1));    // $A68E
+        *(byte*)(local10) = map_terrain_display((*(byte*)(local9) >> 4), &local6, (*(byte*)(fp - 1) + 1));    // $A68E
         *(byte*)&local11 = (*(byte*)&local11 + 1);    // $A693
         local10 = (local10 - 1);    // $A699
         local9 = (local9 - 1);    // $A69D
@@ -305,9 +318,10 @@ word sub_A5BE(void) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A6B4
+// $A6B4 build_grid_flags
 // (body @ $A6B9)
 
-word sub_A6B4(void) {
+word build_grid_flags(void) {
     sub_F3B8(0x7DF4, (fp - 78), 78);    // $A6C2
     *(word*)(fp - 80) = 0x7DF4;    // $A6C9
     goto L_A73D;    // $A6CC
@@ -353,9 +367,10 @@ L_A75C:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A762
+// $A762 load_battle_full
 // (body @ $A767)
 
-word sub_A762(word arg1, word arg2) {
+word load_battle_full(word arg1, word arg2) {
     *(byte*)(fp - 1) = vm_syscall(4, 1);    // $A76D
     vm_syscall(3, 1, 0);    // $A773
     *(word*)(fp - 3) = ((((unsigned)(mem_7BF2 - 0x73F4) / (unsigned)25) * 185) + 0x8004);    // $A789
@@ -363,7 +378,7 @@ word sub_A762(word arg1, word arg2) {
     sub_F3B8((*(word*)(fp - 3) + 36), 0x7C19, 71);    // $A7A0
     sub_F3B8((*(word*)(fp - 3) + 107), 0x7DF4, 78);    // $A7AE
     vm_syscall(3, 1, *(byte*)(fp - 1));    // $A7B8
-    sub_A6B4();    // $A7BC
+    build_grid_flags();    // $A7BC
     mem_7C19 = (mem_7C19 + *(word*)((mem_7BF2 + 8)));    // $A7C9
     // ext_op ext_op_F4EF
     // ext_op ext_op_F2C1
@@ -379,17 +394,18 @@ word sub_A762(word arg1, word arg2) {
 L_A800:
     *(word*)((mem_7BF2 + 8)) = 0;    // $A806
     *(word*)((mem_7BF2 + 10)) = 0;    // $A80D
-    mem_7F5E = call_in_bank(2, 235, 0xAB76);    // $A819
+    mem_7F5E = get_coop_ploy_state();    // $A819
     return read_banked_data(2, 244, ((mem_7F5E * 12) + 0xB9C0), 0x7D1E, 12);    // $A832
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A833
+// $A833 build_defender_roster
 // (body @ $A838)
 
-word sub_A833(void) {
+word build_defender_roster(void) {
     local11 = 0x7BF5;    // $A83B
     local10 = *(word*)((*(word*)((local11 + 2)) + 2));    // $A841
-    call_in_bank(2, 233, 0xB91D, *(word*)((local11 + 2)), local10);    // $A84E
+    relink_unit_list(*(word*)((local11 + 2)), local10);    // $A84E
     local8 = local10;    // $A856
     *(word*)((local11 + 4)) = local10;    // $A857
     local9 = *(word*)(local10);    // $A85A
@@ -399,7 +415,7 @@ L_A862:
     local9 = *(word*)(local10);    // $A864
     if (((*(byte*)((local10 + 3)) & 15) ? 0 : 1)) {    // $A872
     if (((unsigned)*(word*)((local10 + 12)) < (unsigned)1)) goto L_A89C;    // $A87A
-    call_in_bank(2, 233, 0xB91D, *(word*)((local11 + 2)), local10);    // $A889
+    relink_unit_list(*(word*)((local11 + 2)), local10);    // $A889
     *(word*)(local8) = local10;    // $A88F
     *(word*)(local10) = 0;    // $A892
     local8 = local10;    // $A894
@@ -415,9 +431,10 @@ L_A8AA:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A8AB
+// $A8AB clear_units_grid_pos
 // (body @ $A8B0)
 
-word sub_A8AB(word arg1) {
+word clear_units_grid_pos(word arg1) {
     while (arg1) {    // $A8C4
         *(byte*)((arg1 + 18)) = 255;    // $A8BA
         *(byte*)((arg1 + 17)) = 0;    // $A8C0
@@ -427,9 +444,10 @@ word sub_A8AB(word arg1) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A8C9
+// $A8C9 scale_troops_x100
 // (body @ $A8CE)
 
-word sub_A8C9(word arg1) {
+word scale_troops_x100(word arg1) {
     phi_val_a8dd = arg1;    // $A8CF
     while (local11) {    // $A8DD
         *(word*)((local11 + 12)) = (*(word*)((local11 + 12)) * 100);    // $A8DA
@@ -440,11 +458,12 @@ word sub_A8C9(word arg1) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A8E3
+// $A8E3 setup_defender_side
 // (body @ $A8E8)
 
-word sub_A8E3(void) {
+word setup_defender_side(void) {
     *(word*)(fp - 3) = 0x7BF5;    // $A8EB
-    sub_A8AB(*(word*)((*(word*)((*(word*)(fp - 3) + 2)) + 2)));    // $A8F4
+    clear_units_grid_pos(*(word*)((*(word*)((*(word*)(fp - 3) + 2)) + 2)));    // $A8F4
     if (is_province_flag_set(sub_D8A3(*(word*)((*(word*)((*(word*)(fp - 3) + 2)) + 2))))) {    // $A908
     if (*(byte*)((*(word*)(fp - 3) + 8))) goto L_A964;    // $A90F
     do {    // $A912
@@ -458,26 +477,27 @@ word sub_A8E3(void) {
     } while (!(prompt_msg_confirm()));    // $A954
 L_A957:
     mem_785E = 0;    // $A958
-    sub_A003(*(word*)(fp - 3));    // $A95D
+    relink_conquered_units(*(word*)(fp - 3));    // $A95D
     } else {
     }
 L_A967:
-    sub_A833();    // $A964
-    sub_A8C9(*(word*)((*(word*)(fp - 3) + 4)));    // $A96C
-    return sub_A8C9(*(word*)((mem_7BF2 + 2)));    // $A97A
+    build_defender_roster();    // $A964
+    scale_troops_x100(*(word*)((*(word*)(fp - 3) + 4)));    // $A96C
+    return scale_troops_x100(*(word*)((mem_7BF2 + 2)));    // $A97A
     }
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A97B
+// $A97B draw_battle_init_stats
 // (body @ $A980)
 
-word sub_A97B(void) {
+word draw_battle_init_stats(void) {
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $A9BC
         // ext_op ext_op_F569
         // TODO: trigger_syscall_EB_FE
         // TODO: op_FF
         // ext_op ext_op_F47E
-        if (call_in_bank(2, 234, 0xA5AE, (*(byte*)(fp - 1) << 1))) {    // $A9A8
+        if (calc_battle_stat_a5ae((*(byte*)(fp - 1) << 1))) {    // $A9A8
         } else {
         // ext_op ext_op_F54D
         // TODO: trigger_syscall_EB_FE
@@ -493,18 +513,19 @@ L_A9B7:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A9C8
+// $A9C8 deploy_one_group
 // (body @ $A9CD)
 
-word sub_A9C8(word arg1, word arg2, word arg3) {
+word deploy_one_group(word arg1, word arg2, word arg3) {
     if (!(arg1)) return arg1;    // $A9CE
     if (is_unit_town_active(arg1)) {    // $A9D7
     if (*(byte*)((arg1 + 8))) goto L_A9F7;    // $A9DD
-    sub_A434(arg1->town, *(byte*)&arg2, *(byte*)&arg3, arg1->debt);    // $A9F0
+    deploy_group_input(arg1->town, *(byte*)&arg2, *(byte*)&arg3, arg1->debt);    // $A9F0
     } else {
     if (*(byte*)&arg2) goto L_AA00;    // $A9FA
 L_AA00:
-    sub_A97B();    // $A9FD
-    sub_A384(*(byte*)&arg2, arg1->town, arg1->debt);    // $AA0C
+    draw_battle_init_stats();    // $A9FD
+    place_unit_chain(*(byte*)&arg2, arg1->town, arg1->debt);    // $AA0C
     phi_ret_aa27 = (*(byte*)&arg2 == 2);    // $AA15
     if (!(phi_ret_aa27)) goto L_AA27;    // $AA15
     }
@@ -516,9 +537,10 @@ L_AA27:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AA28
+// $AA28 deploy_all_sides
 // (body @ $AA2D)
 
-word sub_AA28(void) {
+word deploy_all_sides(void) {
     *(word*)(fp - 5) = 0x7BF5;    // $AA30
     if (is_field16_bit4(*(word*)((*(word*)(fp - 5) + 2)))) goto L_AAC3;    // $AA3B
     if (is_unit_town_active(*(word*)(fp - 5))) {    // $AA44
@@ -535,7 +557,7 @@ L_AA88:
     *(byte*)(fp - 1) = 0;    // $AA89
     goto L_AAB6;    // $AA8E
 L_AA91:
-    sub_A9C8(*(word*)(fp - 7), *(byte*)(fp - 1), (*(byte*)(fp - 1) ? 5 : 10));    // $AAA3
+    deploy_one_group(*(word*)(fp - 7), *(byte*)(fp - 1), (*(byte*)(fp - 1) ? 5 : 10));    // $AAA3
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 2);    // $AAAD
 L_AAB6:
     *(word*)(fp - 7) = (*(word*)(fp - 7) + 18);    // $AAB6
@@ -563,9 +585,10 @@ L_AB02:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AB03
+// $AB03 find_officer_aide
 // (body @ $AB08)
 
-word sub_AB03(word arg1) {
+word find_officer_aide(word arg1) {
     goto L_AB8F;    // $AB09
 L_AB0C:
     goto L_AB80;    // $AB0D
@@ -592,9 +615,10 @@ L_AB8F:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AB9C
+// $AB9C process_coop_links
 // (body @ $ABA1)
 
-word sub_AB9C(void) {
+word process_coop_links(void) {
     *(byte*)(fp - 1) = 1;    // $ABA2
     goto L_AC96;    // $ABA6
 L_ABA9:
@@ -613,8 +637,8 @@ L_ABA9:
     phi_ac4f_0 = local6;    // $AC2E
     goto L_AC4F;    // $AC2E
 L_AC31:
-    local5 = sub_AB03(*(word*)(local9));    // $AC38
-    if (!(sub_AB03(*(word*)(local9)))) goto L_AC41;    // $AC39
+    local5 = find_officer_aide(*(word*)(local9));    // $AC38
+    if (!(find_officer_aide(*(word*)(local9)))) goto L_AC41;    // $AC39
 L_AC3C:
     phi_val_ac4d = (local5 + 2);    // $AC3E
     goto L_AC4D;    // $AC3E
@@ -642,9 +666,10 @@ L_AC96:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $ACA2
+// $ACA2 check_commanders_alive
 // (body @ $ACA7)
 
-word sub_ACA2(word arg1) {
+word check_commanders_alive(word arg1) {
     local11 = 0x7BF5;    // $ACAA
     if (is_list_head(*(word*)((mem_7BF2 + 2)))) {    // $ACB5
     if (is_unit_active(*(word*)((mem_7BF2 + 2)))) {    // $ACC2
@@ -669,41 +694,44 @@ L_ACEC:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $ACED
+// $ACED init_battle_setup
 // (body @ $ACF2)
 
-word sub_ACED(void) {
+word init_battle_setup(void) {
     mem_7BF4 = 255;    // $ACF5
     mem_7D1C = 1;    // $ACF9
-    sub_A5BE();    // $ACFC
-    sub_ACA2(0);    // $AD00
+    load_battle_terrain();    // $ACFC
+    check_commanders_alive(0);    // $AD00
     if (is_field16_bit4(mem_7BF2)) goto L_AD14;    // $AD0B
-    sub_A8E3();    // $AD0E
+    setup_defender_side();    // $AD0E
     goto L_AD1F;    // $AD11
 L_AD14:
-    sub_A762();    // $AD14
-    sub_ACA2(1);    // $AD18
+    load_battle_full();    // $AD14
+    check_commanders_alive(1);    // $AD18
 L_AD1F:
-    sub_AB9C();    // $AD1C
+    process_coop_links();    // $AD1C
     sub_E1F2();    // $AD1F
     call_in_bank(2, 238, 0xAF7D, 1);    // $AD2A
     load_palette_set(1);    // $AD2F
-    sub_A4C1();    // $AD33
-    sub_A4BB();    // $AD36
-    sub_A500();    // $AD39
-    return sub_AA28();    // $AD3F
+    clear_grid_sprites();    // $AD33
+    battle_stub_a4bb();    // $AD36
+    find_home_cells();    // $AD39
+    return deploy_all_sides();    // $AD3F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AD40
+// $AD40 battle_setup_dispatch
 // (body @ $AD45)
 
-word sub_AD40(void) {
+word battle_setup_dispatch(void) {
     return (*(*(word*)(((mem_7D09 << 1) + 0xBD5F))))();    // $AD4F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AD50
+// $AD50 sum_list_stat
 // (body @ $AD55)
 
-word sub_AD50(word arg1, word arg2, word arg3) {
+word sum_list_stat(word arg1, word arg2, word arg3) {
     local11 = 0;    // $AD56
     while (arg1) {    // $AD89
         if ((arg1 == arg3)) goto L_AD86;    // $AD5D
@@ -720,15 +748,16 @@ L_AD86:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AD8F
+// $AD8F sum_formation_strength
 // (body @ $AD94)
 
-word sub_AD8F(word arg1, word arg2, word arg3) {
+word sum_formation_strength(word arg1, word arg2, word arg3) {
     local9 = 0;    // $AD95
     while (((unsigned)*(byte*)(fp - 3) < (unsigned)3)) {    // $ADD7
         *(byte*)&local10 = *(byte*)(((((((unsigned)*(byte*)&arg1 >> 1) << 1) * 3) + *(byte*)(fp - 3)) + 0x7D1E));    // $ADAD
         if (((unsigned)*(byte*)&local10 < (unsigned)4)) {    // $ADB5
         local11 = ((*(byte*)&local10 * 9) + 0x7BF5);    // $ADC1
-        local9 = (local9 + sub_AD50(*(word*)((local11 + 4)), *(byte*)&arg2, arg3));    // $ADD2
+        local9 = (local9 + sum_list_stat(*(word*)((local11 + 4)), *(byte*)&arg2, arg3));    // $ADD2
         }
 L_ADD3:
         *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $ADD7
@@ -737,9 +766,10 @@ L_ADD3:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $ADE4
+// $ADE4 enemy_within_2steps
 // (body @ $ADE9)
 
-word sub_ADE4(word arg1, word arg2) {
+word enemy_within_2steps(word arg1, word arg2) {
     goto L_AEAE;    // $ADEA
 L_ADED:
     *(byte*)(fp - 3) = *(byte*)&arg1;    // $ADF0
@@ -771,9 +801,10 @@ L_AEAE:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AEBB
+// $AEBB ai_should_coordinate_attack
 // (body @ $AEC0)
 
-word sub_AEBB(word arg1, word arg2) {
+word ai_should_coordinate_attack(word arg1, word arg2) {
     *(byte*)(fp - 11) = *(byte*)((((unsigned)*(byte*)&arg2 >> 1) + 0x7D00));    // $AECA
     *(byte*)&local6 = *(byte*)(((*(byte*)&arg2 ? 0 : 1) + 0x7D00));    // $AEDD
     *(byte*)(fp - 9) = ((30 - mem_7D1C) + 1);    // $AEE9
@@ -801,7 +832,7 @@ word sub_AEBB(word arg1, word arg2) {
     // ext_op ext_op_F4AC
     if (((unsigned)*(byte*)&local6 > (unsigned)*(byte*)(fp - 9))) {    // $AF71
     if (*(byte*)&arg2) goto L_AF8D;    // $AF77
-    phi_ret_af8e = sub_ADE4(((unsigned)*(byte*)&local7 >> 4), (*(byte*)&local7 & 15));    // $AF8A
+    phi_ret_af8e = enemy_within_2steps(((unsigned)*(byte*)&local7 >> 4), (*(byte*)&local7 & 15));    // $AF8A
     goto L_AF8E;    // $AF8A
 L_AF8D:
     phi_ret_af8e = 1;    // $AF8D
@@ -815,28 +846,30 @@ L_AF8F:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AF91
+// $AF91 withdraw_unit_list
 // (body @ $AF96)
 
-word sub_AF91(word arg1, word arg2, word arg3) {
+word withdraw_unit_list(word arg1, word arg2, word arg3) {
     while (arg1) {    // $AFB2
         local11 = *(word*)(arg1);    // $AF9B
-        call_in_bank(2, 235, 0xB54B, arg1, *(byte*)&arg2, *(byte*)&arg3);    // $AFAC
+        resolve_unit_fate(arg1, *(byte*)&arg2, *(byte*)&arg3);    // $AFAC
         arg1 = local11;    // $AFB1
     }
     return arg1;    // $AFB6
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $AFB7
+// $AFB7 resolve_side_battle_end
 // (body @ $AFBC)
 
-word sub_AFB7(void) {
+word resolve_side_battle_end(void) {
     *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, mem_7D2C);    // $AFCA
-    *(byte*)&local11 = call_in_bank(2, 235, 0xB605, mem_7D2C);    // $AFDB
+    *(byte*)&local11 = pick_retreat_province(mem_7D2C);    // $AFDB
     if (call_in_bank(2, 238, 0xAD12, mem_7D2C)) {    // $AFEC
-    sub_AF91(mem_7D2C, *(byte*)&local11, *(byte*)(fp - 1));    // $AFFA
+    withdraw_unit_list(mem_7D2C, *(byte*)&local11, *(byte*)(fp - 1));    // $AFFA
     phi_ret_b037 = set_battle_result(((*(byte*)(fp - 1) == 1) ? 1 : 0), ((*(byte*)(fp - 1) == 1) ? 2 : 6));    // $B01E
     } else {
-    phi_ret_b037 = call_in_bank(2, 235, 0xB54B, mem_7D2C, *(byte*)&local11, *(byte*)(fp - 1));    // $B033
+    phi_ret_b037 = resolve_unit_fate(mem_7D2C, *(byte*)&local11, *(byte*)(fp - 1));    // $B033
     }
 L_B037:
     return phi_ret_b037;    // $B037
@@ -844,9 +877,10 @@ L_B037:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B038
+// $B038 mark_attack_cell
 // (body @ $B03D)
 
-word sub_B038(word arg1, word arg2, word arg3) {
+word mark_attack_cell(word arg1, word arg2, word arg3) {
     *(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) = (*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) | 32);    // $B052
     call_in_bank(2, 238, 0xAED5, *(byte*)&arg1, *(byte*)&arg2);    // $B062
     phi_ret_b08f = mem_7D2A;    // $B069
@@ -863,20 +897,22 @@ L_B08F:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B090
+// $B090 draw_battle_msg_b090
 // (body @ $B095)
 
-word sub_B090(word arg1) {
+word draw_battle_msg_b090(word arg1) {
     return call_in_bank(2, 244, 0xA404, (*(byte*)&arg1 ? 2 : 3));    // $B0AC
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B0AD
+// $B0AD resolve_coop_attack
 // (body @ $B0B2)
 
-word sub_B0AD(void) {
+word resolve_coop_attack(void) {
     *(byte*)(fp - 3) = 0;    // $B0B3
     mem_7F63 = 1;    // $B0B7
     if (!(mem_7D2A)) goto L_B130;    // $B0BD
-    call_in_bank(2, 233, 0xB45A, mem_7D2C);    // $B0CA
+    ai_pick_move_target(mem_7D2C);    // $B0CA
     mem_7D11 = ((unsigned)*(byte*)((mem_7D2A + 18)) >> 4);    // $B0D6
     mem_7D12 = (*(byte*)((mem_7D2A + 18)) & 15);    // $B0E1
     *(word*)(fp - 5) = mem_7D2A;    // $B0E7
@@ -886,15 +922,15 @@ word sub_B0AD(void) {
 L_B101:
 L_B102:
     *(byte*)(fp - 3) = 0;    // $B102
-    call_in_bank(2, 235, 0xABAF, sub_996C(mem_7D2C), *(byte*)(fp - 3));    // $B118
+    set_coop_formation(sub_996C(mem_7D2C), *(byte*)(fp - 3));    // $B118
     *(byte*)(fp - 1) = sub_996C(sub_9857(mem_7D11, mem_7D12));    // $B12D
 L_B130:
-    *(byte*)&local11 = call_in_bank(2, 233, 0xB8B3, mem_7D11, mem_7D12);    // $B143
-    if (!(call_in_bank(2, 233, 0xB8B3, mem_7D11, mem_7D12))) goto L_B158;    // $B146
+    *(byte*)&local11 = roll_terrain_attack(mem_7D11, mem_7D12);    // $B143
+    if (!(roll_terrain_attack(mem_7D11, mem_7D12))) goto L_B158;    // $B146
 L_B158:
-    sub_B038(mem_7D11, mem_7D12, mem_7D2A);    // $B154
+    mark_attack_cell(mem_7D11, mem_7D12, mem_7D2A);    // $B154
     if (mem_7F62) goto L_B169;    // $B15B
-    sub_B090(*(byte*)&local11);    // $B162
+    draw_battle_msg_b090(*(byte*)&local11);    // $B162
     goto L_B16D;    // $B166
 L_B169:
     mem_7F62 = 0;    // $B16A
@@ -905,18 +941,20 @@ L_B16D:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B1A6
+// $B1A6 ai_target_worth_coordinated
 // (body @ $B1AB)
 
-word sub_B1A6(word arg1) {
+word ai_target_worth_coordinated(word arg1) {
     *(word*)(fp - 3) = *(word*)(((*(byte*)&arg1 * 9) + 0x7BF9));    // $B1B5
     *(byte*)(fp - 1) = *(byte*)((mem_7D2A + 18));    // $B1BD
-    return (call_in_bank(2, 233, 0xADD0, ((unsigned)*(byte*)(fp - 1) >> 4), (*(byte*)(fp - 1) & 15), *(byte*)&arg1) && ((mem_7D2C != *(word*)(fp - 3)) && (((unsigned)*(word*)((*(word*)(fp - 3) + 12)) < (unsigned)0x0BB8) && (unit_combat_rating(mem_7D2A) > unit_combat_rating(*(word*)(fp - 3))))));    // $B20A
+    return (has_adjacent_ally(((unsigned)*(byte*)(fp - 1) >> 4), (*(byte*)(fp - 1) & 15), *(byte*)&arg1) && ((mem_7D2C != *(word*)(fp - 3)) && (((unsigned)*(word*)((*(word*)(fp - 3) + 12)) < (unsigned)0x0BB8) && (unit_combat_rating(mem_7D2A) > unit_combat_rating(*(word*)(fp - 3))))));    // $B20A
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B20B
+// $B20B resolve_coordinated_attack
 // (body @ $B210)
 
-word sub_B20B(word arg1, word arg2, word arg3) {
+word resolve_coordinated_attack(word arg1, word arg2, word arg3) {
     mem_7D1D = 1;    // $B211
     mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $B224
     if (are_units_allied(mem_7D2C, arg1)) {    // $B22F
@@ -926,7 +964,7 @@ word sub_B20B(word arg1, word arg2, word arg3) {
 L_B23E:
     *(byte*)&local3 = 0;    // $B23E
     *(byte*)&local6 = sub_996C(mem_7D2C);    // $B248
-    call_in_bank(2, 235, 0xABAF, *(byte*)&local6, *(byte*)&local3);    // $B25A
+    set_coop_formation(*(byte*)&local6, *(byte*)&local3);    // $B25A
     *(byte*)(fp - 13) = sub_996C(arg1);    // $B263
     *(byte*)(fp - 1) = 0;    // $B267
     *(word*)(fp - 17) = 0;    // $B26B
@@ -938,7 +976,7 @@ L_B270:
     if (sub_95FF((fp - 9), &local7, *(byte*)(fp - 1))) {    // $B298
     if ((*(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7DF4)) & 15)) {    // $B2AD
     if (sub_9A1E(*(byte*)&arg2, *(byte*)&arg3, *(byte*)(fp - 9), *(byte*)&local7)) goto L_B2F9;    // $B2C4
-    if (!(sub_B1A6((((unsigned)*(byte*)&local6 >> 1) << 1)))) goto L_B2E8;    // $B2D2
+    if (!(ai_target_worth_coordinated((((unsigned)*(byte*)&local6 >> 1) << 1)))) goto L_B2E8;    // $B2D2
     if ((sub_9857(*(byte*)(fp - 9), *(byte*)&local7) == mem_7D2C)) {    // $B2E5
 L_B2E8:
     *(byte*)((*(byte*)(fp - 1) + &local8)) = 1;    // $B2F3
@@ -964,8 +1002,8 @@ L_B329:
     *(byte*)((*(byte*)(fp - 1) + &local8)) = 0;    // $B37D
     mem_7D13 = *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7D58));    // $B38E
     animate_attack_focus(*(byte*)(fp - 9), *(byte*)&local7, *(byte*)&arg2, *(byte*)&arg3);    // $B3A1
-    *(byte*)(fp - 11) = call_in_bank(2, 233, 0xB78B, *(word*)(fp - 15), arg1, *(word*)(fp - 17), 1);    // $B3B6
-    call_in_bank(2, 233, 0xB69F, *(word*)(fp - 15), arg1, *(byte*)(fp - 11));    // $B3C7
+    *(byte*)(fp - 11) = resolve_duel(*(word*)(fp - 15), arg1, *(word*)(fp - 17), 1);    // $B3B6
+    redraw_units(*(word*)(fp - 15), arg1, *(byte*)(fp - 11));    // $B3C7
     *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7DF4)) = (*(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7DF4)) & 127);    // $B3E0
     if ((!((!(*(byte*)(fp - 11)) || ((*(byte*)(fp - 11) != 2) || (mem_7D0B != 255)))))) return merge_defeated_side(*(byte*)&local6, *(byte*)(fp - 13), *(byte*)&local3);    // $B3F6
 L_B40E:
@@ -980,18 +1018,20 @@ L_B41D:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B44F
+// $B44F resolve_coordinated_at_target
 // (body @ $B454)
 
-word sub_B44F(void) {
+word resolve_coordinated_at_target(void) {
     *(byte*)(fp - 1) = ((unsigned)*(byte*)((mem_7D2A + 18)) >> 4);    // $B45C
     *(byte*)&local11 = (*(byte*)((mem_7D2A + 18)) & 15);    // $B467
-    return sub_B20B(mem_7D2A, *(byte*)(fp - 1), *(byte*)&local11);    // $B479
+    return resolve_coordinated_attack(mem_7D2A, *(byte*)(fp - 1), *(byte*)&local11);    // $B479
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B47A
+// $B47A resolve_surprise_attack
 // (body @ $B47F)
 
-word sub_B47A(void) {
+word resolve_surprise_attack(void) {
     *(byte*)&local5 = 0;    // $B480
     mem_7D1D = 1;    // $B484
     local4 = mem_7D2C;    // $B48A
@@ -1002,7 +1042,7 @@ L_B4A1:
 L_B4A2:
     *(byte*)(fp - 13) = 0;    // $B4A2
     *(byte*)(fp - 11) = sub_996C(local4);    // $B4AA
-    call_in_bank(2, 235, 0xABAF, *(byte*)(fp - 11), *(byte*)(fp - 13));    // $B4BC
+    set_coop_formation(*(byte*)(fp - 11), *(byte*)(fp - 13));    // $B4BC
     *(byte*)&local6 = sub_996C(mem_7D2A);    // $B4C7
     *(byte*)(fp - 1) = ((unsigned)*(byte*)((mem_7D2A + 18)) >> 4);    // $B4D2
     *(byte*)&local11 = (*(byte*)((mem_7D2A + 18)) & 15);    // $B4DD
@@ -1017,11 +1057,11 @@ L_B4A2:
     *(byte*)(fp - 5) = (sub_D7C5(10) + 1);    // $B552
     call_in_bank(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $B564
     call_in_bank(2, 244, 0xA5AA);    // $B56F
-    call_in_bank(2, 235, 0xABF2, local4, mem_7D2A);    // $B57E
+    draw_combat_matchup(local4, mem_7D2A);    // $B57E
     goto L_B685;    // $B583
 L_B586:
     animate_attack_focus(*(byte*)(fp - 1), *(byte*)&local11, *(byte*)(fp - 1), *(byte*)&local11);    // $B596
-    *(byte*)&local9 = call_in_bank(2, 233, 0xB78B, local4, mem_7D2A, 1, 1);    // $B5AB
+    *(byte*)&local9 = resolve_duel(local4, mem_7D2A, 1, 1);    // $B5AB
     if (!((*(byte*)&local9 != 255))) goto L_B64E;    // $B5B5
     if (!((*(byte*)&local9 == 1))) goto L_B5D1;    // $B5BD
     call_in_bank(2, 238, 0xADB2, mem_7D2A);    // $B5CA
@@ -1037,7 +1077,7 @@ L_B61C:
     merge_defeated_side(*(byte*)(fp - 11), *(byte*)&local6, *(byte*)(fp - 13));    // $B63E
     return close_window();    // $B64D
 L_B64E:
-    call_in_bank(2, 235, 0xABF2, local4, mem_7D2A);    // $B659
+    draw_combat_matchup(local4, mem_7D2A);    // $B659
     call_in_bank(2, 238, 0xADB2, mem_7D2A);    // $B667
     *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) = (*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 127);    // $B680
 L_B685:
@@ -1064,16 +1104,18 @@ L_B77D:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B77E
+// $B77E ge_unsigned
 // (body @ $B783)
 
-word sub_B77E(word arg1, word arg2) {
+word ge_unsigned(word arg1, word arg2) {
     return ((unsigned)arg1 >= (unsigned)arg2);    // $B786
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B787
+// $B787 build_ally_general_list
 // (body @ $B78C)
 
-word sub_B787(word arg1) {
+word build_ally_general_list(word arg1) {
     *(byte*)(fp - 3) = 0;    // $B78D
     local9 = ((*(byte*)&arg1 * 9) + 0x7BF5);    // $B799
     *(byte*)&local10 = 0;    // $B79B
@@ -1093,9 +1135,10 @@ L_B7D2:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B7E9
+// $B7E9 calc_stat_b7e9
 // (body @ $B7EE)
 
-word sub_B7E9(word arg1, word arg2, word arg3) {
+word calc_stat_b7e9(word arg1, word arg2, word arg3) {
     // ext_op ext_op_F4EF
     // ext_op ext_op_F5A3
     // ext_op ext_op_F54D
@@ -1106,9 +1149,10 @@ word sub_B7E9(word arg1, word arg2, word arg3) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B800
+// $B800 ai_should_flee_b800
 // (body @ $B805)
 
-word sub_B800(word arg1) {
+word ai_should_flee_b800(word arg1) {
     if (!(arg1->debt)) return 0;    // $B808
     *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA7F5, arg1->debt, 0);    // $B81D
     // ext_op ext_op_F569
@@ -1118,7 +1162,7 @@ word sub_B800(word arg1) {
     // ext_op ext_op_F577
     // TODO: trigger_syscall_EB_FE
     // TODO: op_FF
-    *(word*)(fp - 3) = sub_B7E9(*(byte*)(fp - 1), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B840
+    *(word*)(fp - 3) = calc_stat_b7e9(*(byte*)(fp - 1), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B840
     if (!(((unsigned)*(byte*)(fp - 1) > (unsigned)2))) goto L_B862;    // $B847
     // ext_op ext_op_F54D
     // TODO: trigger_syscall_EB_FE
@@ -1136,12 +1180,13 @@ L_B867:
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B868
+// $B868 any_ally_wants_flee
 // (body @ $B86D)
 
-word sub_B868(void) {
+word any_ally_wants_flee(void) {
     phi_val_b881 = 0x7D30;    // $B870
     while (*(word*)(local11)) {    // $B881
-        if (!(!(sub_B800(*(word*)(local11))))) return 1;    // $B87A
+        if (!(!(ai_should_flee_b800(*(word*)(local11))))) return 1;    // $B87A
         phi_val_b881 = (local11 + 2);    // $B880
         local11 = phi_val_b881;    // $B881
     }
@@ -1149,35 +1194,37 @@ word sub_B868(void) {
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B889
+// $B889 calc_side_battle_power
 // (body @ $B88E)
 
-word sub_B889(word arg1, word arg2) {
+word calc_side_battle_power(word arg1, word arg2) {
     // ext_op ext_op_F569
     // TODO: UNK
     // TODO: op_FF
     call_in_bank(2, 244, 0xA31A, *(byte*)&arg1, arg2);    // $B89A
-    *(word*)(fp - 9) = sub_AD8F(*(byte*)&arg1, 0, arg2);    // $B8AC
-    *(word*)(fp - 11) = sub_AD8F(*(byte*)&arg1, 1, arg2);    // $B8B8
+    *(word*)(fp - 9) = sum_formation_strength(*(byte*)&arg1, 0, arg2);    // $B8AC
+    *(word*)(fp - 11) = sum_formation_strength(*(byte*)&arg1, 1, arg2);    // $B8B8
     *(byte*)(fp - 5) = call_in_bank(2, 244, 0xA37E, *(byte*)&arg1, arg2);    // $B8CA
     // ext_op ext_op_F577
     // TODO: UNK
     // TODO: op_FF
-    *(word*)(fp - 7) = sub_B7E9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8D9
+    *(word*)(fp - 7) = calc_stat_b7e9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8D9
     // ext_op ext_op_F4EF
     // ext_op ext_op_F5A3
-    *(word*)(fp - 9) = sub_B7E9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8E9
+    *(word*)(fp - 9) = calc_stat_b7e9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8E9
     // ext_op ext_op_F4EF
     // ext_op ext_op_F5A3
-    *(word*)(fp - 11) = sub_B7E9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8F9
+    *(word*)(fp - 11) = calc_stat_b7e9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8F9
     *(word*)(fp - 13) = ((((unsigned)*(word*)(fp - 7) / (unsigned)50) + *(word*)(fp - 9)) + *(word*)(fp - 11));    // $B906
     return (*(byte*)(fp - 5) * *(word*)(fp - 13));    // $B90E
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B90F
+// $B90F ai_battle_strategy
 // (body @ $B914)
 
-word sub_B90F(void) {
-    sub_A97B();    // $B914
+word ai_battle_strategy(void) {
+    draw_battle_init_stats();    // $B914
     *(byte*)&local11 = 0;    // $B918
     *(byte*)(fp - 3) = 1;    // $B91C
     while (((unsigned)*(byte*)&local11 < (unsigned)2)) {    // $BA5A
@@ -1185,8 +1232,8 @@ word sub_B90F(void) {
         *(byte*)(fp - 1) = (30 - mem_7D1C);    // $B936
         *(byte*)&local10 = *(byte*)((*(byte*)&local11 + 0x7D00));    // $B941
         *(byte*)(fp - 5) = *(byte*)((*(byte*)(fp - 3) + 0x7D00));    // $B94C
-        *(word*)(fp - 7) = sub_B889((*(byte*)&local11 << 1), 0);    // $B959
-        *(word*)(fp - 9) = sub_B889((*(byte*)(fp - 3) << 1), 0);    // $B965
+        *(word*)(fp - 7) = calc_side_battle_power((*(byte*)&local11 << 1), 0);    // $B959
+        *(word*)(fp - 9) = calc_side_battle_power((*(byte*)(fp - 3) << 1), 0);    // $B965
         if (*(byte*)&local11) goto L_B974;    // $B96A
         phi_b97a_0 = 0;    // $B971
         phi_b97a_1 = mem_7BF9;    // $B971
@@ -1211,7 +1258,7 @@ L_B99C:
         // TODO: trigger_syscall_EB_FE
         // TODO: op_FF
         call_in_bank(2, 244, 0xA31A, phi_b99c_0, phi_b99c_1);    // $B9A3
-        if (sub_AEBB(*(word*)((((*(byte*)&local11 << 1) * 9) + 0x7BF9)), (*(byte*)&local11 << 1))) {    // $B9C0
+        if (ai_should_coordinate_attack(*(word*)((((*(byte*)&local11 << 1) * 9) + 0x7BF9)), (*(byte*)&local11 << 1))) {    // $B9C0
         } else {
         if (!(((unsigned)*(byte*)&local10 >= (unsigned)*(byte*)(fp - 1)))) goto L_BA63;    // $B9D8
         if (!(((unsigned)*(byte*)(fp - 5) < (unsigned)*(byte*)(fp - 1)))) goto L_B9F3;    // $B9E4
@@ -1219,7 +1266,7 @@ L_B9E7:
 L_B9EF:
         goto L_BA49;    // $B9F0
 L_B9F3:
-        if (!(sub_B77E(*(word*)(fp - 7), *(word*)(fp - 9)))) goto L_BA17;    // $B9FB
+        if (!(ge_unsigned(*(word*)(fp - 7), *(word*)(fp - 9)))) goto L_BA17;    // $B9FB
         // ext_op ext_op_F54D
         // TODO: UNK
         // TODO: op_FF
@@ -1231,8 +1278,8 @@ L_B9F3:
         goto L_BA49;    // $BA14
 L_BA17:
         if (!(mem_7F5F)) goto L_BA40;    // $BA1A
-        if (!(sub_B787((*(byte*)&local11 << 1)))) goto L_BAA6;    // $BA2E
-        if (!(sub_B868())) goto L_BAA6;    // $BA34
+        if (!(build_ally_general_list((*(byte*)&local11 << 1)))) goto L_BAA6;    // $BA2E
+        if (!(any_ally_wants_flee())) goto L_BAA6;    // $BA34
         if (*(byte*)&local11) goto L_BAA6;    // $BA3A
         goto L_B9EF;    // $BA3D
 L_BA40:
@@ -1247,7 +1294,7 @@ L_BA63:
         if (!(((unsigned)*(byte*)(fp - 5) < (unsigned)*(byte*)(fp - 1)))) goto L_BA7B;    // $BA6C
         if (((unsigned)*(byte*)&local10 >= (unsigned)*(byte*)(fp - 5))) goto L_B9E7;    // $BA78
 L_BA7B:
-        if (!(sub_B77E(*(word*)(fp - 7), *(word*)(fp - 9)))) goto L_BA98;    // $BA83
+        if (!(ge_unsigned(*(word*)(fp - 7), *(word*)(fp - 9)))) goto L_BA98;    // $BA83
         if (!(mem_7F5F)) goto L_BA48;    // $BA91
         goto L_BA49;    // $BA95
 L_BA98:

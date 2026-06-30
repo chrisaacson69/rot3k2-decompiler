@@ -736,3 +736,53 @@
 "0xB84E" = { name = "cmd_withdraw", comment = "PLAYER WITHDRAW: confirm + select_retreat_province + retreat_side_units; set_battle_result" }
 "0xB93F" = { name = "resolve_unit_list_fate", comment = "resolve a unit list's post-battle fate (retreat-province pick or B605, resolve_unit_fate)" }
 "0xBA21" = { name = "run_post_battle_resolution", comment = "POST-BATTLE: resolve every side/cell unit's fate (resolve_unit_list_fate over $7D1E formation)" }
+
+[prg.bank12]
+# --- Bank 12 = BATTLE SETUP/orchestration: terrain load, deployment, coop formations, AI strategic-battle decision, battle-end; co-resident w/ bank 8 ---
+"0xA003" = { name = "relink_conquered_units", comment = "relink a defeated province's units (selected $7926) to the victor" }
+"0xA0AE" = { name = "ai_pick_deploy_cell", comment = "AI: pick best free cell to place unit by terrain-threat map $7863 (lowest)" }
+"0xA1DE" = { name = "ai_pick_approach_cell", comment = "AI: pick an approach cell toward enemy commander (lowest threat $7863)" }
+"0xA354" = { name = "place_unit_redraw", comment = "clear +2 bit7, place unit on grid (sub_BAF6), redraw, set +2 bit0" }
+"0xA384" = { name = "place_unit_chain", comment = "place a chain of units (place_unit_redraw) at deploy cells" }
+"0xA3E4" = { name = "draw_deploy_prompt", comment = "draw 'deploy general X' prompt ($BD40)" }
+"0xA40A" = { name = "set_side_start_cursor", comment = "set deploy cursor to side arg1's home cell (mem_7D0D/0E or 7D0F/10)" }
+"0xA434" = { name = "deploy_group_input", comment = "deploy a unit group via player input (BBBF per unit)" }
+"0xA4BB" = { name = "battle_stub_a4bb", comment = "decompile GAP (rendered '?'); revisit" }
+"0xA4C1" = { name = "clear_grid_sprites", comment = "clear all 12x13 grid cell sprites/highlights (AED5)" }
+"0xA500" = { name = "find_home_cells", comment = "find the two home cells (terrain type6 + province owner $7E90) -> mem_7D0D/0F" }
+"0xA57A" = { name = "map_terrain_display", comment = "map terrain code arg1 -> display tile (via legend $arg2; 7=blank)" }
+"0xA5BE" = { name = "load_battle_terrain", comment = "read province terrain ($AFE8 bank243) -> $7D58 (expand nibbles), owners $7E90 (bank244)" }
+"0xA6B4" = { name = "build_grid_flags", comment = "build grid passability/occupancy flags ($7DF4) from terrain ($7D58)" }
+"0xA762" = { name = "load_battle_full", comment = "load battle: province SRAM -> officers/$7C19/grid; build terrain+flags; coop adjacency" }
+"0xA833" = { name = "build_defender_roster", comment = "build the defender unit roster, ordered (linked via B91D)" }
+"0xA8AB" = { name = "clear_units_grid_pos", comment = "clear unit list grid position (+18=255, +17=0)" }
+"0xA8C9" = { name = "scale_troops_x100", comment = "multiply each unit's troops (+12) by 100" }
+"0xA8E3" = { name = "setup_defender_side", comment = "setup defender side: commander select (officer_select_screen), build roster, scale troops" }
+"0xA97B" = { name = "draw_battle_init_stats", comment = "init/draw both sides' general+morale stats ($7D00)" }
+"0xA9C8" = { name = "deploy_one_group", comment = "deploy one unit group: player (deploy_group_input) or auto (place_unit_chain)" }
+"0xAA28" = { name = "deploy_all_sides", comment = "MAIN deploy: attacker + defender groups (deploy_one_group over slots)" }
+"0xAB03" = { name = "find_officer_aide", comment = "find an officer's aide/replacement in the province (skill list $78FF)" }
+"0xAB9C" = { name = "process_coop_links", comment = "process cooperative-attack formation links (mem_7C5F, relink allies)" }
+"0xACA2" = { name = "check_commanders_alive", comment = "clear setup flag if a commander unit is active/alive" }
+"0xACED" = { name = "init_battle_setup", comment = "MAIN BATTLE INIT: terrain, rosters, coop formations, deploy_all_sides, draw" }
+"0xAD40" = { name = "battle_setup_dispatch", comment = "BANK ENTRY: jump-table by mem_7D09 (table $BD5F) = battle setup phase" }
+"0xAD50" = { name = "sum_list_stat", comment = "sum a unit list's field (+arg2+4) contributions (+20 if name==163)" }
+"0xAD8F" = { name = "sum_formation_strength", comment = "sum a side's formation strength over its $7D1E allies (sum_list_stat)" }
+"0xADE4" = { name = "enemy_within_2steps", comment = "is an attackable enemy within 2 steps of (arg1,arg2)?" }
+"0xAEBB" = { name = "ai_should_coordinate_attack", comment = "AI: should side arg2 make a coordinated/all-out attack (strength/morale compare)" }
+"0xAF91" = { name = "withdraw_unit_list", comment = "withdraw a unit list from battle (bank11 resolve_unit_fate per unit)" }
+"0xAFB7" = { name = "resolve_side_battle_end", comment = "battle end for mem_7D2C's side: retreat (withdraw) or set_battle_result defeat" }
+"0xB038" = { name = "mark_attack_cell", comment = "mark cell (arg1,arg2) attacked (bit5) + unit_take_casualty(arg3)" }
+"0xB090" = { name = "draw_battle_msg_b090", comment = "draw battle outcome message by arg1 (A404 banked, 2=win/3=lose)" }
+"0xB0AD" = { name = "resolve_coop_attack", comment = "resolve a cooperative attack (ally mem_7D2A joins mem_7D2C); merge_defeated_side" }
+"0xB1A6" = { name = "ai_target_worth_coordinated", comment = "AI: is target adjacent + weaker -> worth a coordinated strike" }
+"0xB20B" = { name = "resolve_coordinated_attack", comment = "COORDINATED attack: all allies in 6 dirs hit target (arg2,arg3); 2 passes" }
+"0xB44F" = { name = "resolve_coordinated_at_target", comment = "resolve_coordinated_attack at mem_7D2A's cell" }
+"0xB47A" = { name = "resolve_surprise_attack", comment = "SURPRISE/ambush attack: repeated hits + advance into vacated cell" }
+"0xB77E" = { name = "ge_unsigned", comment = "return arg1 >= arg2" }
+"0xB787" = { name = "build_ally_general_list", comment = "build list ($7D30) of allied generals sharing arg1's faction" }
+"0xB7E9" = { name = "calc_stat_b7e9", comment = "compute a derived stat (ext-op; has decompile gaps -- revisit)" }
+"0xB800" = { name = "ai_should_flee_b800", comment = "AI: should officer arg1's liege flee the field (low skill/strength)" }
+"0xB868" = { name = "any_ally_wants_flee", comment = "any ally general in $7D30 wants to flee (ai_should_flee_b800)" }
+"0xB889" = { name = "calc_side_battle_power", comment = "compute side arg1's total battle power (formation strength * leader stat)" }
+"0xB90F" = { name = "ai_battle_strategy", comment = "AI STRATEGIC BATTLE DECISION per side: attack / hold / flee (power+morale compare, $7D06 stance)" }
