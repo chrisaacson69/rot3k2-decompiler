@@ -21,7 +21,7 @@ L_A022:
 // (body @ $A035)
 
 word draw_value_cancel(word arg1) {
-    draw_fmt_mode1_c69d(0xB8D4, arg1);    // $A039
+    draw_fmt_mode1_c69d(msg_is_now, arg1);    // $A039
     return sfx_cancel();    // $A040
 }
 
@@ -30,7 +30,7 @@ word draw_value_cancel(word arg1) {
 // (body @ $A046)
 
 word draw_success_msg(void) {
-    draw_fmt_mode1(0xB8DF);    // $A049
+    draw_fmt_mode1(msg_our_efforts_failed);    // $A049
     return sfx_confirm();    // $A050
 }
 
@@ -72,7 +72,7 @@ L_A13E:
     *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - local7);    // $A14F
     draw_banner2();    // $A150
     if (((unsigned)*(byte*)((active_record + 20)) > (unsigned)*(byte*)(fp - 15))) {    // $A15F
-    draw_fmt_mode1(0xB8F2);    // $A165
+    draw_fmt_mode1(msg_the_value_of_land_is);    // $A165
     draw_value_cancel(*(byte*)((active_record + 20)));    // $A170
     } else {
     }
@@ -132,7 +132,7 @@ L_A29A:
     *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - local7);    // $A2AB
     draw_banner2();    // $A2AC
     if (((unsigned)*(byte*)((active_record + 22)) > (unsigned)*(byte*)(fp - 15))) {    // $A2BB
-    draw_fmt_mode1(0xB907);    // $A2C1
+    draw_fmt_mode1(msg_flood_control);    // $A2C1
     draw_value_cancel(*(byte*)((active_record + 22)));    // $A2CC
     } else {
     }
@@ -169,7 +169,7 @@ word officer_train_weapons(word arg1) {
     draw_banner2();    // $A362
     if (*(byte*)(fp - 1)) {    // $A368
     *(byte*)((*(word*)(fp - 3) + 4)) = (*(byte*)((*(word*)(fp - 3) + 4)) + 1);    // $A371
-    draw_fmt_mode1_c69d(0xB915, draw_entity_name(*(word*)(fp - 3), 0));    // $A37D
+    draw_fmt_mode1_c69d(msg_s_intellect_has_risen, draw_entity_name(*(word*)(fp - 3), 0));    // $A37D
     phi_ret_a38a = sfx_cancel();    // $A384
     } else {
     phi_ret_a38a = draw_success_msg();    // $A387
@@ -188,10 +188,10 @@ word apply_train_result(word arg1, word arg2) {
     draw_banner2();    // $A390
     add_byte_capped((arg1 + 8), *(byte*)&arg2, 100);    // $A39C
     if (((unsigned)*(byte*)&arg2 > (unsigned)0)) {    // $A3A5
-    draw_fmt_mode1_c69d(0xB92E, draw_entity_name(arg1, 0));    // $A3B2
+    draw_fmt_mode1_c69d(msg_s_loyalty, draw_entity_name(arg1, 0));    // $A3B2
     draw_value_cancel(*(byte*)((arg1 + 8)));    // $A3BA
     } else {
-    draw_fmt_mode1_c69d(0xB93B, draw_entity_name(arg1, 0));    // $A3CB
+    draw_fmt_mode1_c69d(msg_s_loyalty_did_not_change, draw_entity_name(arg1, 0));    // $A3CB
     }
 L_A3D2:
     sfx_confirm();    // $A3CF
@@ -229,7 +229,7 @@ word officer_train_skill_paid(word arg1) {
     phi_ret_a4c2 = local10;    // $A45F
     if (phi_ret_a4c2) {    // $A45F
     draw_banner2();    // $A462
-    local11 = set_cursor_clamped_cbe0(0xB957, 1, min16(100, *(word*)((active_record + 8))));    // $A47A
+    local11 = set_cursor_clamped_cbe0(msg_give_how_much_gold, 1, min16(100, *(word*)((active_record + 8))));    // $A47A
     phi_ret_a4c2 = (local11 != 1);    // $A47F
     if (phi_ret_a4c2) {    // $A47F
     *(byte*)(fp - 5) = calc_develop_effect(local10, local11);    // $A488
@@ -250,7 +250,7 @@ L_A4C2:
 word prompt_train_type(void) {
 L_A4C8:
     draw_banner2();    // $A4C8
-    local11 = menu_grid_select(0xB96C, 3, 7, 22, 8, 1, 2, 1);    // $A4DA
+    local11 = menu_grid_select(msg_1_gold_3_writings_2, 3, 7, 22, 8, 1, 2, 1);    // $A4DA
     switch (local11) {    // $A4DC
         case 65535: goto L_A4ED;    // $A4DC
         case 0: goto L_A52B;    // $A4DC
@@ -319,7 +319,7 @@ word execute_commerce(void) {
     if (!(local8)) return local8;    // $A5EF
     local10 = min16((local8 * 100), *(word*)((active_record + 10)));    // $A602
     draw_banner2();    // $A603
-    local9 = set_cursor_clamped_cbe0(0xB996, 1, local10);    // $A60F
+    local9 = set_cursor_clamped_cbe0(msg_give_how_much_rice, 1, local10);    // $A60F
     if (((local9 == 1))) return (local9 == 1);    // $A614
     *(byte*)(fp - 15) = *(byte*)((active_record + 21));    // $A61E
     local10 = local9;    // $A622
@@ -346,10 +346,10 @@ L_A6AA:
     *(word*)((active_record + 10)) = (*(word*)((active_record + 10)) - local6);    // $A6BB
     draw_banner2();    // $A6BC
     if (((unsigned)*(byte*)((active_record + 21)) > (unsigned)*(byte*)(fp - 15))) {    // $A6CB
-    draw_fmt_mode1(0xB9AB);    // $A6D1
+    draw_fmt_mode1(msg_people_s_loyalty);    // $A6D1
     draw_value_cancel(*(byte*)((active_record + 21)));    // $A6DC
     } else {
-    draw_fmt_mode1(0xB9BC);    // $A6E6
+    draw_fmt_mode1(msg_people_s_loyalty_did_not);    // $A6E6
     }
 L_A6ED:
     sfx_confirm();    // $A6EA
@@ -364,7 +364,7 @@ L_A6ED:
 
 word execute_build_levee(void) {
     draw_banner2();    // $A704
-    draw_fmt_mode1(0xB9DC);    // $A70A
+    draw_fmt_mode1(msg_impose_special_tax);    // $A70A
     phi_ret_a7e2 = read_button_p0_cc69();    // $A711
     if (phi_ret_a7e2) {    // $A711
     mark_acted(*(word*)((active_record + 2)));    // $A71A
@@ -380,7 +380,7 @@ L_A7A0:
     sub_byte_floored((active_record + 21), 10);    // $A7A7
     sub_byte_floored((active_ruler + 6), 5);    // $A7B1
     draw_banner2();    // $A7B5
-    draw_fmt_mode1_c69d(0xB9F0, *(word*)(fp - 3), *(word*)(fp - 5));    // $A7BF
+    draw_fmt_mode1_c69d(msg_we_collected_gold_and_rice, *(word*)(fp - 3), *(word*)(fp - 5));    // $A7BF
     sfx_cancel();    // $A7C3
     *(byte*)((active_record + 17)) = (*(byte*)((active_record + 17)) | 4);    // $A7D0
     redraw_flags = (redraw_flags | 15);    // $A7D7
@@ -409,13 +409,13 @@ word cmd_gift_gold_to_officer(word arg1) {
     if (((arg1->field_14 == 0x2710))) return draw_command_msg(29);    // $A82E
     if (!(*(word*)((active_record + 8)))) return draw_command_msg(2);    // $A83D
     draw_banner2();    // $A846
-    local11 = set_cursor_clamped_cbe0(0xBA11, 1, min16(*(word*)((active_record + 8)), (100 - ((unsigned)arg1->field_14 / (unsigned)100))));    // $A868
+    local11 = set_cursor_clamped_cbe0(msg_buy_how_many_100s_of, 1, min16(*(word*)((active_record + 8)), (100 - ((unsigned)arg1->field_14 / (unsigned)100))));    // $A868
     if (((local11 == 1))) return (local11 == 1);    // $A86D
     mark_acted(arg1);    // $A872
     *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - local11);    // $A87F
     add_word_capped((arg1 + 14), (local11 * 100), 0x2710);    // $A88B
     draw_banner2();    // $A88F
-    draw_fmt_mode1_c69d(0xBA30, draw_entity_name(arg1, 0), ((unsigned)arg1->field_14 / (unsigned)100), calc_loyalty_pct_div(arg1));    // $A8A9
+    draw_fmt_mode1_c69d(msg_s_weapons_now_and_arms, draw_entity_name(arg1, 0), ((unsigned)arg1->field_14 / (unsigned)100), calc_loyalty_pct_div(arg1));    // $A8A9
     sfx_cancel();    // $A8AD
     redraw_flags = (redraw_flags | 15);    // $A8B6
     return redraw_flags;    // $A8B9
@@ -429,14 +429,14 @@ word cmd_buy_soldier_capacity(word arg1) {
     *(byte*)(fp - 1) = min16((100 - *(byte*)((active_record + 23))), ((unsigned)*(word*)((active_record + 8)) / (unsigned)100));    // $A8D8
     if (!(*(byte*)(fp - 1))) return draw_command_msg(30);    // $A8DE
     draw_banner2();    // $A8E8
-    *(word*)(fp - 3) = set_cursor_clamped_cbe0(0xBA5A, 1, *(byte*)(fp - 1));    // $A8F7
+    *(word*)(fp - 3) = set_cursor_clamped_cbe0(msg_buy_how_many_horses, 1, *(byte*)(fp - 1));    // $A8F7
     phi_ret_a93f = (*(word*)(fp - 3) != 1);    // $A8FE
     if (phi_ret_a93f) {    // $A8FE
     mark_acted(arg1);    // $A902
     *(byte*)((active_record + 23)) = (*(byte*)((active_record + 23)) + *(word*)(fp - 3));    // $A912
     *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - (*(word*)(fp - 3) * 100));    // $A921
     draw_banner2();    // $A922
-    draw_fmt_mode1_c69d(0xBA70, *(byte*)((active_record + 23)));    // $A92F
+    draw_fmt_mode1_c69d(msg_your_horses_now_number, *(byte*)((active_record + 23)));    // $A92F
     sfx_cancel();    // $A933
     redraw_flags = (redraw_flags | 15);    // $A93C
     phi_ret_a93f = redraw_flags;    // $A93C
@@ -451,7 +451,7 @@ L_A93F:
 
 word draw_gold_food_result(void) {
     draw_banner2();    // $A945
-    draw_fmt_mode1_c69d(0xBA8A, *(word*)((active_record + 8)), *(word*)((active_record + 10)));    // $A957
+    draw_fmt_mode1_c69d(msg_gold_now_rice_now, *(word*)((active_record + 8)), *(word*)((active_record + 10)));    // $A957
     sfx_cancel();    // $A95B
     redraw_flags = (redraw_flags | 15);    // $A964
     return redraw_flags;    // $A967
@@ -470,7 +470,7 @@ word cmd_buy_food(word arg1) {
 L_A999:
     if (!(*(word*)(fp - 3))) return draw_command_msg(31);    // $A99B
     draw_banner2();    // $A9A5
-    draw_fmt_mode1(0xBAA4);    // $A9AB
+    draw_fmt_mode1(msg_buy_how_much_rice);    // $A9AB
     *(word*)(fp - 5) = prompt_number_input(1, *(word*)(fp - 3));    // $A9B6
     if ((!((*(word*)(fp - 5) != 1)))) return (*(word*)(fp - 5) == 1);    // $A9BD
     mark_acted(arg1);    // $A9C2
@@ -490,7 +490,7 @@ word cmd_sell_food(word arg1) {
 L_A9FF:
     if (!(local11)) return draw_command_msg(32);    // $AA00
     draw_banner2();    // $AA0A
-    draw_fmt_mode1(0xBAB7);    // $AA10
+    draw_fmt_mode1(msg_sell_how_much_rice);    // $AA10
     local10 = prompt_number_input(1, local11);    // $AA1A
     if (((local10 == 1))) return (local10 == 1);    // $AA1F
     mark_acted(arg1);    // $AA24
@@ -520,7 +520,7 @@ L_AA9E:
     read_button_p0(0xBB05);    // $AAD2
     switch (*(byte*)(fp - 5)) {    // $AAD9
     case 0:
-        read_button_p0(0xBB07);    // $AAE9
+        read_button_p0(msg_marriage);    // $AAE9
         set_cursor_clamped(10, 15);    // $AAEF
         if ((*(byte*)((local10 + 33)) == 255)) {    // $AAFB
         phi_push_ab16 = 0xBB14;    // $AB01
@@ -535,22 +535,22 @@ L_AB25:
         read_button_p0(phi_ab21_0);    // $AB21
         read_button_p0(0xBB43);    // $AB28
         set_cursor_clamped(9, 16);    // $AB2F
-        draw_fmt(0xBB47, calc_loyalty_pct_div(arg2), *(byte*)((arg2 + 16)), arg2->troops);    // $AB45
+        draw_fmt(msg_lylty_arms_skill_soldr, calc_loyalty_pct_div(arg2), *(byte*)((arg2 + 16)), arg2->troops);    // $AB45
         set_cursor_clamped(15, 16);    // $AB4C
         if (!((!(*(byte*)(fp - 5)) || (*(byte*)(fp - 5) == 4)))) goto L_ABA8;    // $AB5B
         read_button_p0(0xBB6C);    // $AB61
         goto L_ABB3;    // $AB65
     case 4:
         phi_ab21_0 = 0xBB28;    // $AB72
-        read_button_p0(0xBB1B);    // $AB6B
+        read_button_p0(msg_free_general);    // $AB6B
         goto L_AB21;    // $AB72
     default:
         local11 = *(word*)(local10);    // $AB77
         draw_fmt(0xBB2A, draw_entity_name(local11, 0));    // $AB82
         set_cursor_clamped(9, 15);    // $AB88
-        read_button_p0(0xBB2F);    // $AB8F
+        read_button_p0(msg_follower);    // $AB8F
         set_cursor_clamped(19, 15);    // $AB96
-        draw_fmt(0xBB39, *(byte*)((arg2 + 9)));    // $ABA1
+        draw_fmt(msg_serv, *(byte*)((arg2 + 9)));    // $ABA1
         goto L_AB25;    // $ABA5
     }
 L_ABA8:
@@ -558,7 +558,7 @@ L_ABB3:
     draw_fmt(0xBB70, *(byte*)((arg2 + 8)));    // $ABAF
     read_button_p0(0xBB74);    // $ABB6
     set_cursor_clamped(19, 16);    // $ABBE
-    draw_fmt(0xBB78, *(byte*)((arg2 + 4)), *(byte*)((arg2 + 5)), *(byte*)((arg2 + 6)), ((cur_year - get_entity_namefield_b847(arg2, 1)) + 1));    // $ABDF
+    draw_fmt(msg_intel_war_charm_age, *(byte*)((arg2 + 4)), *(byte*)((arg2 + 5)), *(byte*)((arg2 + 6)), ((cur_year - get_entity_namefield_b847(arg2, 1)) + 1));    // $ABDF
     return read_button_p0(0xBBA0);    // $ABEA
     }
 }
@@ -614,7 +614,7 @@ word draw_list_columns(word arg1) {
 
 word wait_list_input(void) {
     set_cursor_clamped(5, 26);    // $ACEB
-    read_button_p0(0xBC3B);    // $ACF2
+    read_button_p0(msg_b_end_other_more);    // $ACF2
     do {    // $ACF6
         local11 = read_button(0);    // $ACFB
     } while (!(read_button(0)));    // $ACFC
@@ -639,9 +639,9 @@ L_AD24:
     draw_fmt_mode1_c69d(0xBC4F, (record_to_province_index(local10) + 1), ((*(byte*)((local10 + 16)) & 4) ? 42 : 32));    // $AD62
     set_cursor_clamped(6, *(byte*)&local11);    // $AD6B
     if (is_field15_set(local10)) {    // $AD74
-    read_button_p0(0xBC55);    // $AD7A
+    read_button_p0(msg_now_in);    // $AD7A
     set_cursor_clamped(7, (*(byte*)&local11 + 1));    // $AD84
-    read_button_p0(0xBC5C);    // $AD8B
+    read_button_p0(msg_battle);    // $AD8B
     } else {
     draw_fmt(0xBC63, draw_entity_name(*(word*)((local10 + 2)), 2));    // $AD9F
     set_cursor_clamped(7, (*(byte*)&local11 + 1));    // $ADA9
@@ -771,10 +771,10 @@ word draw_province_info_panel(word arg1) {
     local9 = 0x7C19;    // $B024
     call_in_bank(2, 240, 0xB1F5);    // $B02C
     set_cursor_clamped(2, 9);    // $B032
-    draw_fmt(0xBCB3, draw_record_icon(arg1, 0), (record_to_province_index(arg1) + 1));    // $B047
+    draw_fmt(msg_r_5s_zhou, draw_record_icon(arg1, 0), (record_to_province_index(arg1) + 1));    // $B047
     draw_face_or_icon(9, 5, get_entity_namefield_word(*(word*)((local10 + 4)), 1));    // $B05E
     set_cursor_clamped(14, 5);    // $B064
-    draw_fmt(0xBCC4);    // $B06B
+    draw_fmt(msg_ruler);    // $B06B
     set_cursor_clamped(15, 6);    // $B071
     local11 = *(word*)(get_province_owner(arg1));    // $B07C
     draw_fmt(0xBCCA, draw_entity_name(*(word*)(get_province_owner(arg1)), 2));    // $B086
@@ -782,7 +782,7 @@ word draw_province_info_panel(word arg1) {
     local11 = *(word*)(get_province_owner(arg1));    // $B097
     draw_fmt(0xBCCF, draw_entity_name(*(word*)(get_province_owner(arg1)), 3));    // $B0A1
     set_cursor_clamped(14, 8);    // $B0A7
-    draw_fmt(0xBCD4);    // $B0AE
+    draw_fmt(msg_governor);    // $B0AE
     set_cursor_clamped(15, 9);    // $B0B4
     local11 = *(word*)(get_province_owner(arg1));    // $B0BF
     draw_fmt(0xBCDD, draw_entity_name(*(word*)(get_province_owner(arg1)), 2));    // $B0C9
@@ -795,7 +795,7 @@ word draw_province_info_panel(word arg1) {
     phi_ret_b134 = officer_in_province(local11, local10);    // $B0F9
     if (phi_ret_b134) {    // $B0F9
     set_cursor_clamped(22, 5);    // $B0FF
-    draw_fmt(0xBCE7);    // $B106
+    draw_fmt(msg_advisor);    // $B106
     set_cursor_clamped(23, 6);    // $B10D
     draw_fmt(0xBCEF, draw_entity_name(local11, 2));    // $B11B
     set_cursor_clamped(23, 7);    // $B122
@@ -866,7 +866,7 @@ L_B1FD:
     if (((unsigned)local8 < (unsigned)41)) goto L_B1E9;    // $B201
     redraw_map_w1();    // $B204
     draw_banner2();    // $B207
-    draw_fmt_mode1(0xBD4E);    // $B20D
+    draw_fmt_mode1(msg_which_province);    // $B20D
     local11 = select_province_on_map(1);    // $B21D
     if (((local11 == 1))) return (local11 == 1);    // $B222
     local11 = (local11 - 1);    // $B228
@@ -906,7 +906,7 @@ L_B2EA:
     fade_in_palette(0, 16);    // $B2FD
     if (!(*(byte*)(fp - 5))) goto L_B318;    // $B304
     draw_banner2();    // $B307
-    draw_fmt_mode1(0xBD6E);    // $B30D
+    draw_fmt_mode1(msg_view_another_province);    // $B30D
     if (read_button_p0_cc69()) goto L_B1E0;    // $B314
     return read_button_p0_cc69();    // $B317
 L_B318:
@@ -920,7 +920,7 @@ L_B326:
     draw_info_box(*(byte*)(fp - 9), *(byte*)&local7, 0);    // $B335
     set_cursor_clamped(7, 21);    // $B33C
 L_B347:
-    draw_fmt_mode1(0xBD85);    // $B343
+    draw_fmt_mode1(msg_view_what);    // $B343
     local8 = read_button(0);    // $B34C
     if (!(read_button(0))) goto L_B347;    // $B34D
 L_B350:
@@ -1053,19 +1053,19 @@ word confirm_surrender_offer(void) {
     if (is_province_flag_set(local11)) {    // $B53E
     if (is_field16_bit2(work_record)) goto L_B5FD;    // $B548
     draw_banner2();    // $B54B
-    draw_fmt_mode1_c69d(0xBDA0, draw_entity_name(*(word*)(local11), 0));    // $B55A
-    draw_fmt_mode1_c69d(0xBDAC, draw_entity_name(active_lord, 0));    // $B56A
+    draw_fmt_mode1_c69d(msg_master, draw_entity_name(*(word*)(local11), 0));    // $B55A
+    draw_fmt_mode1_c69d(msg_s_army, draw_entity_name(active_lord, 0));    // $B56A
     draw_fmt_mode1_c69d(0xBDB7, (((unsigned)(work_record - 0x73F4) / (unsigned)25) + 1));    // $B57D
     wait_n_frames(90);    // $B583
     draw_banner2();    // $B587
     set_cursor_clamped(7, 22);    // $B58D
-    draw_fmt(0xBDD0, draw_entity_name(active_lord, 0));    // $B59D
-    draw_fmt(0xBDEC, mem_7D69);    // $B5A8
-    draw_fmt(0xBE06, mem_7D6C, mem_7D70);    // $B5B5
+    draw_fmt(msg_we_estimate_that_s_army, draw_entity_name(active_lord, 0));    // $B59D
+    draw_fmt(msg_has_brought_generals, mem_7D69);    // $B5A8
+    draw_fmt(msg_soldiers_and_rice, mem_7D6C, mem_7D70);    // $B5B5
     find_free_popup_pos((fp - 5), &local9);    // $B5C8
     open_window(*(byte*)(fp - 5), *(byte*)&local9, 4);    // $B5DC
     set_cursor_in_window(0, 0);    // $B5E2
-    read_button_p0(0xBE1F);    // $B5E9
+    read_button_p0(msg_request_reinforce_ments);    // $B5E9
     if (read_button_p0_cc69()) {    // $B5F0
     close_all_windows();    // $B5F3
     return 1;    // $B5F7
@@ -1097,9 +1097,9 @@ word ai_offer_officer_to_lord(word arg1, word arg2) {
         draw_banner2();    // $B669
         if (is_province_flag_set(local10)) goto L_B6A2;    // $B671
         draw_fmt(0xBE3B, draw_entity_name(active_lord, 0));    // $B680
-        draw_fmt(0xBE3F, draw_entity_name(arg2, 0));    // $B68E
+        draw_fmt(msg_has_sent, draw_entity_name(arg2, 0));    // $B68E
 L_B6A2:
-        draw_fmt(0xBE4C, draw_entity_name(*(word*)(local10), 0));    // $B69E
+        draw_fmt(msg_to_for_reinforcements_w, draw_entity_name(*(word*)(local10), 0));    // $B69E
         cmd_type = 5;    // $B6A3
         cmd_officer = arg2;    // $B6A7
         cmd_target = *(word*)((local10 + 2));    // $B6AD
@@ -1164,11 +1164,11 @@ word ai_execute_strategy_target(void) {
     *(byte*)((active_ruler + 7)) = (*(byte*)((active_ruler + 7)) & 247);    // $B78C
     if (is_province_flag_set(local11)) {    // $B792
     draw_banner2();    // $B795
-    draw_fmt_mode1_c69d(0xBE68, draw_entity_name(*(word*)(local11), 0));    // $B7A4
-    draw_fmt_mode1_c69d(0xBE74, draw_entity_name(active_lord, 0));    // $B7B4
+    draw_fmt_mode1_c69d(msg_master_be68, draw_entity_name(*(word*)(local11), 0));    // $B7A4
+    draw_fmt_mode1_c69d(msg_our_ally, draw_entity_name(active_lord, 0));    // $B7B4
     }
 L_B7C8:
-    draw_fmt_mode1_c69d(0xBE81, (record_to_province_index(work_record) + 1));    // $B7C4
+    draw_fmt_mode1_c69d(msg_has_attacked_province_w, (record_to_province_index(work_record) + 1));    // $B7C4
     *(byte*)(fp - 3) = 0;    // $B7C9
     if (build_target_province_list(local11, 0)) goto L_B7E5;    // $B7D2
     if (is_province_flag_set(local11)) {    // $B7DA
@@ -1177,7 +1177,7 @@ L_B7C8:
 L_B7E5:
     if (!(is_province_flag_set(local11))) goto L_B804;    // $B7EA
     draw_banner2();    // $B7ED
-    draw_fmt_mode1(0xBE9C);    // $B7F3
+    draw_fmt_mode1(msg_send_troops_as_promised);    // $B7F3
     if (read_button_p0_cc69()) {    // $B7FA
     phi_b808_0 = 0xADBC;    // $B801
     phi_b808_1 = local11;    // $B801

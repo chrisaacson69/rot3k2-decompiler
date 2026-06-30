@@ -106,9 +106,9 @@ L_A307:
     clear_render_state();    // $A325
     *(byte*)(fp - 3) = 1;    // $A329
     set_cursor_clamped(6, 14);    // $A32E
-    read_button_p0(0xBD9A);    // $A335
+    read_button_p0(msg_now_resume_fighting);    // $A335
     set_cursor_clamped(8, 16);    // $A33C
-    draw_fmt(0xBDAE, local11);    // $A344
+    draw_fmt(msg_in_province, local11);    // $A344
     os_enter_mode_232();    // $A348
     goto L_A35A;    // $A34B
 L_A34E:
@@ -400,10 +400,10 @@ L_A727:
     relink_officer(local10, arg1);    // $A748
     if (is_province_flag_set(local11)) {    // $A751
     draw_window_msg_df12();    // $A754
-    draw_fmt(0xBDDC, draw_entity_name(*(word*)(local11), 0));    // $A763
-    draw_fmt(0xBDE8, draw_entity_name(arg1, 0));    // $A771
+    draw_fmt(msg_master, draw_entity_name(*(word*)(local11), 0));    // $A763
+    draw_fmt(msg_has_come_out_of_hiding, draw_entity_name(arg1, 0));    // $A771
     sfx_confirm();    // $A775
-    read_button_p0(0xBE0F);    // $A77B
+    read_button_p0(msg_enemy_may_have_known_our);    // $A77B
     }
 L_A782:
     sfx_confirm();    // $A77F
@@ -838,7 +838,7 @@ L_AE50:
 word draw_officer_roster_page(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 1) = (*(byte*)&arg1 - 1);    // $AE5F
     set_cursor_clamped(5, 5);    // $AE64
-    draw_fmt(0xBEB2, *(word*)(((*(byte*)&arg2 << 1) + 0xBE81)));    // $AE75
+    draw_fmt(msg_no_name, *(word*)(((*(byte*)&arg2 << 1) + 0xBE81)));    // $AE75
     do {    // $AE79
         draw_officer_roster_row(*(byte*)(fp - 1), *(byte*)&arg2, *(byte*)&arg3);    // $AE85
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $AE8D
@@ -879,7 +879,7 @@ word draw_info_message(word arg1, word arg2) {
         }    // $AF05
 L_AF14:
 L_AF1B:
-        read_button_p0(0xBEE6);    // $AF17
+        read_button_p0(msg_who_will);    // $AF17
         phi_af1f_0 = *(byte*)&arg2;    // $AF1E
 L_AF1F:
 L_AF23:
@@ -889,7 +889,7 @@ L_AF2A:
         return read_button_p0(0xBEF6);    // $AF2A
 L_AF2B:
         draw_banked_message(*(byte*)&arg2);    // $AF2F
-        read_button_p0(0xBEF0);    // $AF36
+        read_button_p0(msg_whom);    // $AF36
         goto L_AF23;    // $AF3A
 L_AF3D:
         phi_af1f_0 = 9;    // $AF3E
@@ -901,7 +901,7 @@ L_AF4D:
         draw_fmt(phi_af4d_0, phi_af4d_1);    // $AF4D
         goto L_AF2A;    // $AF51
     case 2:
-        draw_fmt(0xBF0E, draw_entity_name(*(word*)(get_province_owner(province_index_to_ptr(mem_7925))), 0), (mem_7925 + 1));    // $AF71
+        draw_fmt(msg_master_who_will_rule_province, draw_entity_name(*(word*)(get_province_owner(province_index_to_ptr(mem_7925))), 0), (mem_7925 + 1));    // $AF71
         goto L_AF2A;    // $AF75
     case 3:
         phi_af4d_0 = 0xBF35;    // $AF84
@@ -1001,7 +1001,7 @@ word draw_command_panel(void) {
 
 word draw_status_number(word arg1) {
     set_cursor_clamped(3, 25);    // $B115
-    return draw_fmt(0xBF4E, *(byte*)&arg1);    // $B124
+    return draw_fmt(msg_c0_generals_chosen, *(byte*)&arg1);    // $B124
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank00.asm sub $B125
@@ -1242,7 +1242,7 @@ L_B4CB:
     phi_b49f_0 = 0xBFBF;    // $B4CE
     goto L_B49F;    // $B4CE
 L_B4D1:
-    read_button_p0(0xBFC9);    // $B4D4
+    read_button_p0(msg_who_will_bfc9);    // $B4D4
     draw_fmt(*(word*)((((*(byte*)&arg3 + -4) << 1) + 0xBF65)));    // $B4E4
     goto L_B4A3;    // $B4E8
     local5 = (local5 ? draw_fmt(*(word*)((((*(byte*)&arg3 + -4) << 1) + 0xBF65))) : 8);    // $B4EC

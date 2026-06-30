@@ -476,13 +476,13 @@ VM bytecode disassembly
   $A32C  6E                         PUSH_qimm   ; inline operand = 14
   $A32D  66                         PUSH_qimm   ; inline operand = 6
   $A32E  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $A332  8E 9A BD                   PUSH_imm2              $BD9A
+  $A332  8E 9A BD                   PUSH_imm2              $BD9A (msg_now_resume_fighting)
   $A335  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $A339  8D 10                      BYTE_PUSH_imm1         +16
   $A33B  68                         PUSH_qimm   ; inline operand = 8
   $A33C  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
   $A340  3B                         PUSH_quick   ; inline operand = 11
-  $A341  8E AE BD                   PUSH_imm2              $BDAE
+  $A341  8E AE BD                   PUSH_imm2              $BDAE (msg_in_province)
   $A344  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $A348  AC B4 E0                   CALL_abs               $E0B4 (os_enter_mode_232) {bytecode}
   $A34B  D6 5A A3                   JUMP_abs               $A35A
@@ -1025,16 +1025,16 @@ VM bytecode disassembly
   $A75A  B3                         PUSHL
   $A75B  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $A75F  B3                         PUSHL
-  $A760  8E DC BD                   PUSH_imm2              $BDDC
+  $A760  8E DC BD                   PUSH_imm2              $BDDC (msg_master)
   $A763  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $A767  60                         PUSH_qimm   ; inline operand = 0
   $A768  3C                         PUSH_quick   ; inline operand = 12
   $A769  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $A76D  B3                         PUSHL
-  $A76E  8E E8 BD                   PUSH_imm2              $BDE8
+  $A76E  8E E8 BD                   PUSH_imm2              $BDE8 (msg_has_come_out_of_hiding)
   $A771  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $A775  AC 91 D1                   CALL_abs               $D191 (sfx_confirm) {bytecode}
-  $A778  8E 0F BE                   PUSH_imm2              $BE0F
+  $A778  8E 0F BE                   PUSH_imm2              $BE0F (msg_enemy_may_have_known_our)
   $A77B  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $A77F  AC 91 D1                   CALL_abs               $D191 (sfx_confirm) {bytecode}
  >$A782  41                         LOADL_qimm   ; inline operand = 1
@@ -2095,7 +2095,7 @@ VM bytecode disassembly
   $AE6F  BB                         ADD
   $AE70  B0                         DEREF
   $AE71  B3                         PUSHL
-  $AE72  8E B2 BE                   PUSH_imm2              $BEB2
+  $AE72  8E B2 BE                   PUSH_imm2              $BEB2 (msg_no_name)
   $AE75  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
  >$AE79  A0 0F 00                   BYTE_LOADL_far         $000F
   $AE7C  B3                         PUSHL
@@ -2165,7 +2165,7 @@ VM bytecode disassembly
   $AF03  2B                         STORE_quick   ; inline operand = 11
   $AF04  0B                         LOADL_quick   ; inline operand = 11
   $AF05  D5 00 00 04 00 23 AF 14 AF 2B AF 3D ... SWITCH_contig          limit=4   ; .table 4 word targets (contiguous); SWITCH 0=>$AF14 1=>$AF2B 2=>$AF3D 3=>$AF1B default=>$AF23
- >$AF14  8E E6 BE                   PUSH_imm2              $BEE6
+ >$AF14  8E E6 BE                   PUSH_imm2              $BEE6 (msg_who_will)
   $AF17  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
  >$AF1B  A0 0D 00                   BYTE_LOADL_far         $000D
   $AF1E  B3                         PUSHL
@@ -2176,7 +2176,7 @@ VM bytecode disassembly
  >$AF2B  A0 0D 00                   BYTE_LOADL_far         $000D
   $AF2E  B3                         PUSHL
   $AF2F  E9 4F D2 02                CALL_abs_imm1          $D24F (draw_banked_message) {bytecode}, $02
-  $AF33  8E F0 BE                   PUSH_imm2              $BEF0
+  $AF33  8E F0 BE                   PUSH_imm2              $BEF0 (msg_whom)
   $AF36  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $AF3A  D6 23 AF                   JUMP_abs               $AF23
  >$AF3D  69                         PUSH_qimm   ; inline operand = 9
@@ -2201,7 +2201,7 @@ VM bytecode disassembly
   $AF68  B3                         PUSHL
   $AF69  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $AF6D  B3                         PUSHL
-  $AF6E  8E 0E BF                   PUSH_imm2              $BF0E
+  $AF6E  8E 0E BF                   PUSH_imm2              $BF0E (msg_master_who_will_rule_province)
   $AF71  E9 8C C6 06                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $06
   $AF75  D6 2A AF                   JUMP_abs               $AF2A
  >$AF78  60                         PUSH_qimm   ; inline operand = 0
@@ -2436,7 +2436,7 @@ VM bytecode disassembly
   $B115  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
   $B119  A0 0B 00                   BYTE_LOADL_far         $000B
   $B11C  B3                         PUSHL
-  $B11D  8E 4E BF                   PUSH_imm2              $BF4E
+  $B11D  8E 4E BF                   PUSH_imm2              $BF4E (msg_c0_generals_chosen)
   $B120  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $B124  CF                         RETURN
 
@@ -2906,7 +2906,7 @@ VM bytecode disassembly
   $B4C8  D6 EC B4                   JUMP_abs               $B4EC
  >$B4CB  8E BF BF                   PUSH_imm2              $BFBF
   $B4CE  D6 9F B4                   JUMP_abs               $B49F
- >$B4D1  8E C9 BF                   PUSH_imm2              $BFC9
+ >$B4D1  8E C9 BF                   PUSH_imm2              $BFC9 (msg_who_will_bfc9)
   $B4D4  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $B4D8  A0 0F 00                   BYTE_LOADL_far         $000F
   $B4DB  8F FC                      BYTE_ADD_imm1          -4

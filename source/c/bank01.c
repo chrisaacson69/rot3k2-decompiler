@@ -44,7 +44,7 @@ L_808A:
     }
 L_80A4:
     draw_banner2();    // $80A4
-    draw_fmt_mode1_c69d(0x9E58, draw_entity_name(active_lord, 0), (((unsigned)(active_record - 0x73F4) / (unsigned)25) + 1));    // $80BF
+    draw_fmt_mode1_c69d(msg_master_your_orders_for_province, draw_entity_name(active_lord, 0), (((unsigned)(active_record - 0x73F4) / (unsigned)25) + 1));    // $80BF
     strategic_command_menu();    // $80C3
     switch (cur_command) {    // $80C9
     case 255:
@@ -106,7 +106,7 @@ L_81C3:
     *(byte*)((active_ruler + 7)) = (*(byte*)((active_ruler + 7)) & 254);    // $81DB
 L_81DC:
     draw_season_banner(4);    // $81E4
-    draw_fmt_mode1_c69d(0x9E82, (mem_7829 + 1), draw_entity_name(*(word*)(active_ruler), 0));    // $81FB
+    draw_fmt_mode1_c69d(msg_no_17s_now_plotting_strategy, (mem_7829 + 1), draw_entity_name(*(word*)(active_ruler), 0));    // $81FB
     if (!(is_province_flag_set(active_ruler))) goto L_820C;    // $8206
 L_820C:
     reset_turn_counters();    // $8209
@@ -594,17 +594,17 @@ word invoke_command_on_province(word arg1) {
 word draw_province_panel(word arg1) {
     call_in_bank(2, 240, 0xB1F5);    // $8B16
     set_cursor_clamped(2, 9);    // $8B1C
-    draw_fmt(0x9EA8, draw_record_icon(arg1, 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $8B34
+    draw_fmt(msg_r_5s_zhou, draw_record_icon(arg1, 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $8B34
     if ((get_province_owner(arg1) ? 0 : 1)) {    // $8B45
     vm_syscall(7, 9, 5, 22, 6, 0, 0);    // $8B50
     set_cursor_clamped(14, 6);    // $8B56
-    read_button_p0(0x9EB9);    // $8B5D
+    read_button_p0(msg_open);    // $8B5D
     set_cursor_clamped(14, 7);    // $8B63
-    read_button_p0(0x9EBE);    // $8B6A
+    read_button_p0(msg_territory);    // $8B6A
     } else {
     draw_face_or_icon(9, 5, get_entity_namefield_word(arg1->list_next, 1));    // $8B84
     set_cursor_clamped(14, 5);    // $8B8A
-    draw_fmt(0x9EC8);    // $8B91
+    draw_fmt(msg_ruler);    // $8B91
     set_cursor_clamped(15, 6);    // $8B97
     local11 = *(word*)(get_province_owner(arg1));    // $8BA2
     draw_fmt(0x9ECE, draw_entity_name(*(word*)(get_province_owner(arg1)), 2));    // $8BAC
@@ -612,7 +612,7 @@ word draw_province_panel(word arg1) {
     local11 = *(word*)(get_province_owner(arg1));    // $8BBD
     draw_fmt(0x9ED3, draw_entity_name(*(word*)(get_province_owner(arg1)), 3));    // $8BC7
     set_cursor_clamped(14, 8);    // $8BCD
-    draw_fmt(0x9ED8);    // $8BD4
+    draw_fmt(msg_governor);    // $8BD4
     set_cursor_clamped(15, 9);    // $8BDA
     local11 = arg1->list_next;    // $8BE2
     draw_fmt(0x9EE1, draw_entity_name(arg1->list_next, 2));    // $8BEC
@@ -623,7 +623,7 @@ word draw_province_panel(word arg1) {
     if (!(*(word*)((get_province_owner(arg1) + 4)))) goto L_8C57;    // $8C10
     if (!(list_contains(local11, arg1))) goto L_8C57;    // $8C19
     set_cursor_clamped(22, 5);    // $8C1F
-    draw_fmt(0x9EEB);    // $8C26
+    draw_fmt(msg_advisor);    // $8C26
     set_cursor_clamped(23, 6);    // $8C2D
     draw_fmt(0x9EF3, draw_entity_name(local11, 2));    // $8C3B
     set_cursor_clamped(23, 7);    // $8C42
@@ -931,8 +931,8 @@ L_9138:
     phi_ret_917c = is_province_flag_set(arg2);    // $9153
     if (phi_ret_917c) {    // $9153
     draw_banner2();    // $9156
-    draw_fmt_mode1_c69d(0x9F1A, draw_entity_name(*(word*)(arg2), 0));    // $9165
-    draw_fmt_mode1_c69d(0x9F26, draw_entity_name(*(word*)(arg1), 0));    // $9175
+    draw_fmt_mode1_c69d(msg_master, draw_entity_name(*(word*)(arg2), 0));    // $9165
+    draw_fmt_mode1_c69d(msg_has_broken_your_alliance, draw_entity_name(*(word*)(arg1), 0));    // $9175
     phi_ret_917c = sfx_confirm();    // $9179
     }
     }
@@ -1324,7 +1324,7 @@ word close_all_windows(void) {
 
 word cmd_conscript(void) {
     set_cursor_clamped(3, 24);    // $97C5
-    read_button_p0(0x9F42);    // $97CC
+    read_button_p0(msg_reduce_soldiers_to_0);    // $97CC
     set_cursor_clamped(3, 25);    // $97D3
     if (!(prompt_confirm())) return 1;    // $97DA
     phi_val_983e = (active_record + 2);    // $97E3

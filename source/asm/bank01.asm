@@ -90,7 +90,7 @@ VM bytecode disassembly
   $80B4  AA 2C 78                   PUSH_abs               $782C (active_lord)
   $80B7  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $80BB  B3                         PUSHL
-  $80BC  8E 58 9E                   PUSH_imm2              $9E58
+  $80BC  8E 58 9E                   PUSH_imm2              $9E58 (msg_master_your_orders_for_province)
   $80BF  E9 9D C6 06                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $06
   $80C3  AC 8E 99                   CALL_abs               $998E (strategic_command_menu) {bytecode}
   $80C6  A5 2E 78                   BYTE_LOADL_abs         $782E (cur_command)
@@ -223,7 +223,7 @@ VM bytecode disassembly
   $81F3  A5 29 78                   BYTE_LOADL_abs         $7829
   $81F6  D0                         INC
   $81F7  B3                         PUSHL
-  $81F8  8E 82 9E                   PUSH_imm2              $9E82
+  $81F8  8E 82 9E                   PUSH_imm2              $9E82 (msg_no_17s_now_plotting_strategy)
   $81FB  E9 9D C6 06                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $06
   $81FF  AA 2A 78                   PUSH_abs               $782A (active_ruler)
   $8202  E9 E2 D4 02                CALL_abs_imm1          $D4E2 (is_province_flag_set) {bytecode}, $02
@@ -1550,7 +1550,7 @@ VM bytecode disassembly
   $8B2B  3C                         PUSH_quick   ; inline operand = 12
   $8B2C  E9 CC C2 04                CALL_abs_imm1          $C2CC (draw_record_icon) {bytecode}, $04
   $8B30  B3                         PUSHL
-  $8B31  8E A8 9E                   PUSH_imm2              $9EA8
+  $8B31  8E A8 9E                   PUSH_imm2              $9EA8 (msg_r_5s_zhou)
   $8B34  E9 8C C6 06                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $06
   $8B38  3C                         PUSH_quick   ; inline operand = 12
   $8B39  E9 BA D8 02                CALL_abs_imm1          $D8BA (get_province_owner) {native}, $02
@@ -1570,12 +1570,12 @@ VM bytecode disassembly
   $8B54  66                         PUSH_qimm   ; inline operand = 6
   $8B55  6E                         PUSH_qimm   ; inline operand = 14
   $8B56  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $8B5A  8E B9 9E                   PUSH_imm2              $9EB9
+  $8B5A  8E B9 9E                   PUSH_imm2              $9EB9 (msg_open)
   $8B5D  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $8B61  67                         PUSH_qimm   ; inline operand = 7
   $8B62  6E                         PUSH_qimm   ; inline operand = 14
   $8B63  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $8B67  8E BE 9E                   PUSH_imm2              $9EBE
+  $8B67  8E BE 9E                   PUSH_imm2              $9EBE (msg_territory)
   $8B6A  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $8B6E  D6 5A 8C                   JUMP_abs               $8C5A
  >$8B71  61                         PUSH_qimm   ; inline operand = 1
@@ -1594,7 +1594,7 @@ VM bytecode disassembly
   $8B88  65                         PUSH_qimm   ; inline operand = 5
   $8B89  6E                         PUSH_qimm   ; inline operand = 14
   $8B8A  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $8B8E  8E C8 9E                   PUSH_imm2              $9EC8
+  $8B8E  8E C8 9E                   PUSH_imm2              $9EC8 (msg_ruler)
   $8B91  E9 8C C6 02                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $02
   $8B95  66                         PUSH_qimm   ; inline operand = 6
   $8B96  6F                         PUSH_qimm   ; inline operand = 15
@@ -1625,7 +1625,7 @@ VM bytecode disassembly
   $8BCB  68                         PUSH_qimm   ; inline operand = 8
   $8BCC  6E                         PUSH_qimm   ; inline operand = 14
   $8BCD  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $8BD1  8E D8 9E                   PUSH_imm2              $9ED8
+  $8BD1  8E D8 9E                   PUSH_imm2              $9ED8 (msg_governor)
   $8BD4  E9 8C C6 02                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $02
   $8BD8  69                         PUSH_qimm   ; inline operand = 9
   $8BD9  6F                         PUSH_qimm   ; inline operand = 15
@@ -1666,7 +1666,7 @@ VM bytecode disassembly
   $8C1C  65                         PUSH_qimm   ; inline operand = 5
   $8C1D  8D 16                      BYTE_PUSH_imm1         +22
   $8C1F  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $8C23  8E EB 9E                   PUSH_imm2              $9EEB
+  $8C23  8E EB 9E                   PUSH_imm2              $9EEB (msg_advisor)
   $8C26  E9 8C C6 02                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $02
   $8C2A  66                         PUSH_qimm   ; inline operand = 6
   $8C2B  8D 17                      BYTE_PUSH_imm1         +23
@@ -2413,7 +2413,7 @@ VM bytecode disassembly
   $915C  B3                         PUSHL
   $915D  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $9161  B3                         PUSHL
-  $9162  8E 1A 9F                   PUSH_imm2              $9F1A
+  $9162  8E 1A 9F                   PUSH_imm2              $9F1A (msg_master)
   $9165  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $9169  60                         PUSH_qimm   ; inline operand = 0
   $916A  0C                         LOADL_quick   ; inline operand = 12
@@ -2421,7 +2421,7 @@ VM bytecode disassembly
   $916C  B3                         PUSHL
   $916D  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $9171  B3                         PUSHL
-  $9172  8E 26 9F                   PUSH_imm2              $9F26
+  $9172  8E 26 9F                   PUSH_imm2              $9F26 (msg_has_broken_your_alliance)
   $9175  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $9179  AC 91 D1                   CALL_abs               $D191 (sfx_confirm) {bytecode}
  >$917C  CF                         RETURN
@@ -3329,7 +3329,7 @@ VM bytecode disassembly
   $97C2  8D 18                      BYTE_PUSH_imm1         +24
   $97C4  63                         PUSH_qimm   ; inline operand = 3
   $97C5  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $97C9  8E 42 9F                   PUSH_imm2              $9F42
+  $97C9  8E 42 9F                   PUSH_imm2              $9F42 (msg_reduce_soldiers_to_0)
   $97CC  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $97D0  8D 19                      BYTE_PUSH_imm1         +25
   $97D2  63                         PUSH_qimm   ; inline operand = 3

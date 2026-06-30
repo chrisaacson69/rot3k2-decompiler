@@ -161,7 +161,7 @@ word draw_player_slot(word arg1, word arg2, word arg3) {
     set_text_color_clamp3(((*(byte*)((*(byte*)&arg1 + 0x7D10)) == 1) ? 1 : 0));    // $826E
     if ((*(word*)((local9 + 19)) == 2)) {    // $8279
     set_cursor_clamped(arg2, arg3);    // $827E
-    read_button_p0(0x9C34);    // $8285
+    read_button_p0(msg_new);    // $8285
     phi_82b7_0 = 0x9C38;    // $8294
     set_cursor_clamped(arg2, (arg3 + 1));    // $828D
     } else {
@@ -211,10 +211,10 @@ word confirm_scenario_menu(void) {
         draw_setup_banner();    // $835B
         mem_7C90 = 4;    // $835F
         set_cursor_clamped(4, 23);    // $8365
-        read_button_p0(0x9C3E);    // $836C
+        read_button_p0(msg_1_scenario_4_wars_2);    // $836C
         mem_7C90 = 2;    // $8371
         set_cursor_clamped(3, 22);    // $8377
-        local11 = menu_grid_select(0x9C62, 4, 3, 23, 13, 1, 3, 1);    // $838A
+        local11 = menu_grid_select(msg_change_what, 4, 3, 23, 13, 1, 3, 1);    // $838A
     } while ((local11 == 1));    // $838F
     return local11;    // $8393
 }
@@ -227,7 +227,7 @@ word prompt_player_count(void) {
     init_player_slots();    // $8399
     redraw_map_w();    // $839C
     draw_setup_banner();    // $839F
-    read_button_p0(0x9C6F);    // $83A5
+    read_button_p0(msg_how_many_players);    // $83A5
     local10 = mem_7C8C;    // $83AC
     do {    // $83AD
         mem_7C8C = local10;    // $83AE
@@ -265,7 +265,7 @@ word draw_ruler_select(word arg1) {
     close_window();    // $8482
     } else {
     draw_setup_banner();    // $8489
-    draw_fmt_mode1(0x9CA9);    // $848F
+    draw_fmt_mode1(msg_new_ruler_ok);    // $848F
     *(byte*)(fp - 5) = read_button_p0_cc69();    // $8496
     }
 L_8499:
@@ -356,9 +356,9 @@ L_85E4:
     *(byte*)(fp - 3) = draw_player_grid(*(byte*)(fp - 5), *(byte*)&local10);    // $85F0
 L_85F3:
     set_cursor_clamped(2, 21);    // $85F6
-    draw_fmt(0x9CB7, *(byte*)&local11);    // $8601
+    draw_fmt(msg_player_rule_which_province, *(byte*)&local11);    // $8601
     set_cursor_clamped(2, 22);    // $8608
-    read_button_p0(0x9CD5);    // $860F
+    read_button_p0(msg_b_change);    // $860F
     finalize_province_owners((*(byte*)&local11 - 1));    // $8618
     *(word*)(fp - 9) = select_province_on_map(1);    // $8628
     *(word*)(fp - 11) = select_province_on_map(1);    // $862A
@@ -464,11 +464,11 @@ word scenario_select(void) {
     } while (((unsigned)local10 < (unsigned)6));    // $87D4
     set_cursor_clamped(5, 22);    // $87DA
     set_text_color_clamp3(0);    // $87DF
-    read_button_p0(0x9CE0);    // $87E6
+    read_button_p0(msg_7_load_saved_game);    // $87E6
     do {    // $87EA
         vm_syscall(7, 6, 24, 20, 3, 0, 0);    // $87F3
         set_cursor_clamped(7, 25);    // $87FA
-        local11 = menu_grid_select(0x9CF2, 7, 3, 4, 0, 3, 7, 0);    // $880C
+        local11 = menu_grid_select(msg_select_which, 7, 3, 4, 0, 3, 7, 0);    // $880C
         if (((unsigned)local11 > (unsigned)0)) {    // $8810
         if (((unsigned)local11 < (unsigned)7)) {    // $8816
         scenario = (local11 - 1);    // $881B
@@ -569,7 +569,7 @@ L_8973:
 L_897F:
     maybe_reset_audio();    // $897F
     draw_setup_banner();    // $8982
-    read_button_p0(0x9D09);    // $8988
+    read_button_p0(msg_now_let_s_start_a);    // $8988
     vm_syscall(8, 2, 3, 28, 18, 0xB404, 0xB5FC, 245);    // $899C
     draw_setup_banner();    // $89A0
     play_music_track(2);    // $89A4
@@ -597,7 +597,7 @@ word draw_setup_window(void) {
 
 word prompt_birth_month(void) {
     draw_setup_banner();    // $89EF
-    read_button_p0(0x9D38);    // $89F5
+    read_button_p0(msg_enter_month_born);    // $89F5
     local10 = mem_7C8C;    // $89FC
     do {    // $89FD
         mem_7C8C = local10;    // $89FE
@@ -613,7 +613,7 @@ word prompt_birth_month(void) {
 
 word prompt_birth_day(void) {
     draw_setup_banner();    // $8A21
-    read_button_p0(0x9D49);    // $8A27
+    read_button_p0(msg_enter_day_born);    // $8A27
     local10 = mem_7C8C;    // $8A2E
     do {    // $8A2F
         mem_7C8C = local10;    // $8A30
@@ -647,7 +647,7 @@ word prompt_ruler_sex(void) {
     draw_setup_banner();    // $8A87
     draw_fmt(0x9D62, mem_9D22, mem_9D24);    // $8A93
     set_cursor_clamped(3, 23);    // $8A9A
-    local11 = menu_grid_select(0x9D6D, 2, 3, 22, 9, 0, 1, 0);    // $8AAD
+    local11 = menu_grid_select(msg_enter_gender, 2, 3, 22, 9, 0, 1, 0);    // $8AAD
     mem_7D50 = local11;    // $8AAF
     return draw_sex_label(mem_7D50);    // $8ABA
 }
@@ -701,7 +701,7 @@ L_8B81:
     draw_fmt(0x9D90, 0x7D3B, cmd_target_officer);    // $8B98
     set_cursor_clamped(6, 25);    // $8B9F
 L_8BAA:
-    read_button_p0(0x9DB0);    // $8BA6
+    read_button_p0(msg_bonus_50_key_pad);    // $8BA6
     *(byte*)(fp - 3) = read_button(0);    // $8BAF
     switch (*(byte*)(fp - 3)) {    // $8BB5
         case 1: goto L_8BD2;    // $8BB5
@@ -813,7 +813,7 @@ word pick_start_province(void) {
     set_screen_enable(0);    // $8DC8
     redraw_map_w();    // $8DCC
     draw_setup_banner();    // $8DCF
-    read_button_p0(0x9DCD);    // $8DD5
+    read_button_p0(msg_rule_which_province);    // $8DD5
     clear_province_highlights();    // $8DD9
     local11 = select_province_on_map(0);    // $8DE8
     draw_all_province_sprites();    // $8DF0
@@ -867,10 +867,10 @@ word finalize_custom_ruler(void) {
 word custom_ruler_menu(void) {
 L_8EA4:
     draw_setup_window();    // $8EA4
-    read_button_p0(0x9DE2);    // $8EAA
+    read_button_p0(msg_everything_ok);    // $8EAA
     if (!(!(prompt_confirm()))) return prompt_confirm();    // $8EB1
     draw_setup_window();    // $8EB5
-    local11 = menu_grid_select(0x9DF1, 5, 3, 8, 0, 2, 5, 1);    // $8EC6
+    local11 = menu_grid_select(msg_change_what_9df1, 5, 3, 8, 0, 2, 5, 1);    // $8EC6
     switch (local11) {    // $8EC8
         case 1: goto L_8ED9;    // $8EC8
         case 2: goto L_8EDF;    // $8EC8
@@ -901,10 +901,10 @@ L_8EEB:
 word draw_custom_intro(void) {
     set_cursor_clamped(6, 5);    // $8EF8
     read_button_p0(0x9DFE);    // $8EFF
-    read_button_p0(0x9E05);    // $8F06
+    read_button_p0(msg_new_ruler_data);    // $8F06
     read_button_p0(0x9E16);    // $8F0D
     set_cursor_clamped(4, 8);    // $8F13
-    read_button_p0(0x9E1A);    // $8F1A
+    read_button_p0(msg_1_name_2_birthdate_age);    // $8F1A
     return read_button_p0(0x9E73);    // $8F25
 }
 
@@ -980,7 +980,7 @@ L_900E:
 L_9015:
     if (*(byte*)(fp - 13)) goto L_9047;    // $9018
     set_cursor_clamped(7, 22);    // $901E
-    read_button_p0(0x9E86);    // $9025
+    read_button_p0(msg_enter);    // $9025
     if (mem_7D00) goto L_9035;    // $902C
     phi_9038_0 = 0x9E8D;    // $9032
     goto L_9038;    // $9032
@@ -988,7 +988,7 @@ L_9035:
     phi_9038_0 = 0x9E93;    // $9035
 L_9038:
     read_button_p0(phi_9038_0);    // $9038
-    read_button_p0(0x9E9A);    // $903F
+    read_button_p0(msg_name);    // $903F
     *(byte*)(fp - 13) = 1;    // $9044
 L_9047:
     draw_entered_name();    // $9047
@@ -1069,7 +1069,7 @@ L_917B:
 
 word confirm_begin(void) {
     draw_setup_banner();    // $91C9
-    read_button_p0(0x9EBF);    // $91CF
+    read_button_p0(msg_everything);    // $91CF
     return prompt_msg_confirm();    // $91D6
 }
 
@@ -1079,7 +1079,7 @@ word confirm_begin(void) {
 
 word draw_difficulty(void) {
     set_cursor_clamped(20, 16);    // $91E0
-    return draw_fmt(0x9ECB, difficulty);    // $91EF
+    return draw_fmt(msg_level, difficulty);    // $91EF
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $91F0
@@ -1089,7 +1089,7 @@ word draw_difficulty(void) {
 word prompt_difficulty(void) {
     local11 = 1;    // $91F6
     draw_setup_banner();    // $91F7
-    read_button_p0(0x9ED4);    // $91FD
+    read_button_p0(msg_select_game_level);    // $91FD
     local10 = mem_7C8C;    // $9204
     do {    // $9205
         mem_7C8C = local10;    // $9206
@@ -1114,7 +1114,7 @@ word draw_event_setting(void) {
 
 word prompt_events_setting(void) {
     draw_setup_banner();    // $924D
-    read_button_p0(0x9EF1);    // $9253
+    read_button_p0(msg_view_other_wars);    // $9253
     if (prompt_confirm()) {    // $925A
     phi_val_926e = (option_flags | 8);    // $9263
     } else {
@@ -1290,16 +1290,16 @@ word load_saved_game(void) {
     vm_syscall(7, 7, 25, 15, 1, 0, 0);    // $94D7
     set_cursor_clamped(7, 25);    // $94DE
     if ((!(local11) || !(local10))) {    // $94E7
-    draw_fmt_mode1(0x9F96);    // $94ED
+    draw_fmt_mode1(msg_unable_to_load_data);    // $94ED
     return 0;    // $94F2
     }
 L_94F3:
     if (((local11 == 1) || (local10 == 1))) {    // $94FC
-    draw_fmt_mode1(0x9FAA);    // $9502
+    draw_fmt_mode1(msg_game_is_not_saved_w);    // $9502
     return 0;    // $9507
     }
 L_9508:
-    draw_fmt_mode1(0x9FBE);    // $950B
+    draw_fmt_mode1(msg_game_is_loaded);    // $950B
     return 1;    // $9510
 }
 

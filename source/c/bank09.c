@@ -291,7 +291,7 @@ word draw_duel_intro(word arg1) {
     set_cursor_in_window(1, 1);    // $A7AB
     draw_fmt(0xBC3C, draw_entity_name(arg1, 2));    // $A7B9
     draw_fmt(0xBC40, draw_entity_name(arg1, 3));    // $A7C7
-    return read_button_p0(0xBC47);    // $A7D2
+    return read_button_p0(msg_strategy);    // $A7D2
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $A7D3
@@ -1356,7 +1356,7 @@ L_BEC4:
     local10 = phi_val_bec4;    // $BEC4
     if (((unsigned)local10 < (unsigned)32)) goto L_BE89;    // $BEC9
     set_cursor_clamped(22, 17);    // $BED0
-    return read_button_p0(0xBF90);    // $BEDB
+    return read_button_p0(msg_end);    // $BEDB
 L_BEDC:
     phi_val_bec1 = 7;    // $BEDD
     goto L_BEC1;    // $BEDD

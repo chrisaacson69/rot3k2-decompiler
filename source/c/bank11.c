@@ -5,7 +5,7 @@
 word draw_general_header(word arg1) {
     local11 = *(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5)));    // $A013
     call_in_bank(2, 244, 0xA5AA);    // $A01B
-    return draw_fmt(0xBB6E, draw_entity_name(local11, 1));    // $A02D
+    return draw_fmt(msg_master, draw_entity_name(local11, 1));    // $A02D
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $A02E
@@ -115,7 +115,7 @@ word battle_stub_a169(void) {
 word draw_duel_screen(word arg1) {
     call_in_bank(2, 244, 0xA5AA);    // $A17B
     if (((unsigned)*(byte*)&arg1 > (unsigned)1)) {    // $A184
-    read_button_p0(0xBB8F);    // $A18A
+    read_button_p0(msg_it_s_a_tie);    // $A18A
     phi_ret_a21e = wait_blink(1);    // $A193
     } else {
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $A205
@@ -151,7 +151,7 @@ L_A21E:
 
 word select_duel_challenger(word arg1) {
     set_cursor_clamped(19, 4);    // $A227
-    read_button_p0(0xBBA5);    // $A22E
+    read_button_p0(msg_name_war);    // $A22E
     *(byte*)(fp - 1) = 0;    // $A233
     while (arg1) {    // $A289
         set_cursor_clamped(18, ((*(byte*)(fp - 1) << 1) + 5));    // $A241
@@ -165,7 +165,7 @@ word select_duel_challenger(word arg1) {
     }
     mem_7F2C = 1;    // $A28E
     set_cursor_clamped(18, 26);    // $A295
-    read_button_p0(0xBBBA);    // $A29C
+    read_button_p0(msg_select_whom);    // $A29C
     return menu_grid_select(0xBBC6, *(byte*)(fp - 1), 17, 6, 0, 2, *(byte*)(fp - 1), 1);    // $A2B5
 }
 
@@ -176,7 +176,7 @@ word select_duel_challenger(word arg1) {
 word show_duel_target(word arg1) {
     if (is_unit_active(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)))) {    // $A2CA
     draw_general_header(*(byte*)&arg1);    // $A2D1
-    read_button_p0(0xBBC7);    // $A2D8
+    read_button_p0(msg_the_enemy_refused_to_fight);    // $A2D8
     }
 L_A2E1:
     wait_blink(1);    // $A2DD
@@ -279,7 +279,7 @@ word setup_side_duel(word arg1, word arg2) {
     if (*(byte*)&arg2) {    // $A529
     call_in_bank(2, 244, 0xA5AA);    // $A533
     read_button_p0(draw_entity_name(*(word*)((((*(byte*)&arg1 ? 0 : 1) << 1) + 0x7D3E)), 1));    // $A54F
-    read_button_p0(0xBC5D);    // $A556
+    read_button_p0(msg_challenges_us_to_personal_combat);    // $A556
     }
 L_A55F:
     wait_blink(1);    // $A55B
@@ -306,7 +306,7 @@ L_A5EE:
     call_in_bank(2, 244, 0xA5AA);    // $A5F5
     draw_fmt(0xBC83, draw_entity_name(*(word*)(((((unsigned)*(byte*)&arg1 >> 1) << 1) + 0x7D3E)), 1));    // $A60E
     read_button_p0((*(byte*)&arg2 ? 0xBC87 : 0xBC96));    // $A622
-    read_button_p0(0xBCA1);    // $A629
+    read_button_p0(msg_personal_combat);    // $A629
     }
 L_A632:
     wait_blink(1);    // $A62E
@@ -317,7 +317,7 @@ L_A634:
     if (is_unit_town_active((((*(byte*)&arg1 ? 0 : 2) * 9) + 0x7BF5))) goto L_A68E;    // $A650
     call_in_bank(2, 244, 0xA5AA);    // $A65A
     draw_fmt(0xBCB2, draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5))), 1));    // $A673
-    read_button_p0(0xBCB8);    // $A67A
+    read_button_p0(msg_army_has_refused_personal_combat);    // $A67A
     wait_blink(1);    // $A67F
     }
 L_A68E:
@@ -341,7 +341,7 @@ word draw_duelists(void) {
         set_cursor_clamped(*(byte*)&local11, 17);    // $A6F9
         read_button_p0(draw_entity_name(local10, 3));    // $A704
         set_cursor_clamped(14, 11);    // $A70A
-        read_button_p0(0xBD30);    // $A711
+        read_button_p0(msg_power);    // $A711
         *(byte*)&local11 = ((*(byte*)(fp - 1) * 5) + 12);    // $A71B
         set_cursor_clamped(*(byte*)&local11, 12);    // $A723
         draw_fmt(0xBD36, *(byte*)((*(word*)(((*(byte*)(fp - 1) << 1) + 0x7D3E)) + 5)));    // $A736
@@ -450,7 +450,7 @@ word apply_duel_stat_gain(word arg1, word arg2) {
     *(byte*)((arg1 + 5)) = ((unsigned)((*(byte*)(fp - 3) + *(byte*)&local10) + 1) >> 1);    // $A94B
     call_in_bank(2, 244, 0xA5AA);    // $A953
     draw_fmt(0xBD4A, draw_entity_name(arg1, 1));    // $A961
-    draw_fmt(0xBD50, *(byte*)(fp - 3), *(byte*)((arg1 + 5)));    // $A970
+    draw_fmt(msg_war_ability_increased_from_to, *(byte*)(fp - 3), *(byte*)((arg1 + 5)));    // $A970
     phi_ret_a979 = wait_blink(1);    // $A975
     }
 L_A979:
@@ -531,7 +531,7 @@ word apply_postduel_losses(word arg1) {
     }
     call_in_bank(2, 244, 0xA5AA);    // $AADE
     read_button_p0(draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5))), 1));    // $AAF4
-    return read_button_p0(0xBD74);    // $AAFF
+    return read_button_p0(msg_s_soldiers_are_deserting_w);    // $AAFF
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank11.asm sub $AB00
@@ -833,7 +833,7 @@ L_B270:
 word confirm_coop_attack(word arg1) {
     local11 = *(word*)(*(word*)(((sub_996C(arg1) * 9) + 0x7BF5)));    // $B295
     call_in_bank(2, 244, 0xA5AA);    // $B29D
-    draw_fmt(0xBDB6, draw_entity_name(local11, 1));    // $B2AB
+    draw_fmt(msg_betray_the_s_army, draw_entity_name(local11, 1));    // $B2AB
     return prompt_confirm();    // $B2B2
 }
 
@@ -892,7 +892,7 @@ L_B3E2:
 word battle_action_menu(void) {
     call_in_bank(2, 244, 0xA5AA);    // $B406
     set_cursor_in_window(1, 1);    // $B40C
-    read_button_p0(0xBDCC);    // $B413
+    read_button_p0(msg_1_simult_2_normal_3);    // $B413
     *(byte*)(fp - 1) = menu_grid_select_in_window(0xBE03, 4, 0, 1, 0, 1, 4, 1);    // $B425
     switch (*(byte*)(fp - 1)) {    // $B42B
         case 65535: goto L_B43E;    // $B42B
@@ -1040,7 +1040,7 @@ word select_retreat_province(word arg1, word arg2, word arg3) {
     open_window(6, 8, 0);    // $B6BF
     *(byte*)(fp - 3) = ((unsigned)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF7)) - 0x73F4) / (unsigned)25);    // $B6D4
     read_button_p0(draw_entity_name(arg2, 0));    // $B6DE
-    read_button_p0(0xBE0C);    // $B6E5
+    read_button_p0(msg_withdraw_where);    // $B6E5
     phi_val_b73a = 0x7BE1;    // $B6EC
     while (*(word*)(local11)) {    // $B73A
         *(byte*)&local10 = ((unsigned)(*(word*)(local11) - 0x73F4) / (unsigned)25);    // $B6F8

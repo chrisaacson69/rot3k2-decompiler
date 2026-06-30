@@ -48,7 +48,7 @@ word register_unit_attack(word arg1) {
 L_80C8:
     if (*(byte*)&arg1) {    // $80CB
     open_window((*(byte*)((((open_window_count - 1) << 1) + 0x791A)) + 3), (*(byte*)((((open_window_count - 1) << 1) + 0x791B)) + 5), 2);    // $80EE
-    draw_fmt(0x9A74, *(byte*)((battle_active_unit + 17)));    // $80FC
+    draw_fmt(msg_mobili_ty_now, *(byte*)((battle_active_unit + 17)));    // $80FC
     wait_blink(1);    // $8101
     close_window();    // $810C
     }
@@ -398,7 +398,7 @@ word unit_flee_battle(word arg1) {
     mem_7C98 = *(word*)(fp - 5);    // $87A7
     call_in_bank(2, 244, 0xA5AA);    // $87B1
     draw_fmt(0x9ACC, draw_entity_name(arg1, 1));    // $87BF
-    read_button_p0(0x9AD0);    // $87C6
+    read_button_p0(msg_burned_to_death);    // $87C6
     battle_wait_blink();    // $87CA
     arg1->field_19 = -1;    // $87D3
     return close_window();    // $87DF
@@ -518,9 +518,9 @@ word merge_defeated_side(word arg1, word arg2, word arg3) {
     call_in_bank(2, 244, 0xA5AA);    // $8A6A
     *(word*)(fp - 7) = *(word*)(((*(byte*)&arg1 * 9) + 0x7BF5));    // $8A79
     draw_fmt(0x9AE0, draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF5))), 1));    // $8A85
-    read_button_p0(0x9AE6);    // $8A8C
+    read_button_p0(msg_army_has_betrayed);    // $8A8C
     *(word*)(fp - 9) = *(word*)(((*(byte*)&arg2 * 9) + 0x7BF5));    // $8A9B
-    draw_fmt(0x9AF9, draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg2 * 9) + 0x7BF5))), 1));    // $8AA7
+    draw_fmt(msg_s_army, draw_entity_name(*(word*)(*(word*)(((*(byte*)&arg2 * 9) + 0x7BF5))), 1));    // $8AA7
     battle_wait_blink();    // $8AAB
     phi_ret_8abd = call_in_bank(2, 238, 0xB43F, *(word*)(fp - 7), *(word*)(fp - 9));    // $8AB9
     }
@@ -755,7 +755,7 @@ L_8DFF:
     *(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) = (*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) | *(byte*)(fp - 3));    // $8E75
     set_cursor_in_window(0, 3);    // $8E78
     draw_fmt(0x9B04, draw_entity_name(arg1, 1));    // $8E86
-    read_button_p0(0x9B08);    // $8E8D
+    read_button_p0(msg_switched_sides_w);    // $8E8D
     close_window();    // $8E98
     call_in_bank(2, 238, 0xADB2, arg1);    // $8EA4
     return battle_wait_blink();    // $8EAB

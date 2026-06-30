@@ -511,6 +511,11 @@
 "0xFE9C" = { name = "music_nmi_tick", comment = "== NA2 music_nmi_tick ($FE44) score 0.92 relocated-identical; 1 callers" }
 
 [prg.bank18]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0x8FAC" = { name = "msg_push_start", comment = "PUSH START" }
+"0x8FD8" = { name = "msg_in_a_d_unified_china", comment = "In %3d A.D./n %s unified/n China!" }
+"0x9087" = { name = "msg_master", comment = "Master/n%s,/n" }
+"0x9093" = { name = "msg_congratulations", comment = "/ncongratulations!" }
 # --- Bank 18 = ENDING / epilogue / victory-cutscene module ($8000 lib leaf) ---
 "0x8003" = { name = "reveal_image_palette_ramp", comment = "fade-reveal a 16-tile image over 4 brightness steps from $8CB8 (palette_write/wait_nmi)" }
 "0x809C" = { name = "wait_or_skip_frames", comment = "wait arg1 frames; return 1 early if A/B (button 8/9) pressed, else 0" }
@@ -534,6 +539,18 @@
 "0x8C92" = { name = "play_grand_ending", comment = "grand ending: show_victor_ruler -> show_ending_lord_summary -> draw_ending_mural -> draw_ending_scene -> show_final_the_end" }
 
 [prg.bank0]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBD9A" = { name = "msg_now_resume_fighting", comment = "Now resume fighting" }
+"0xBDAE" = { name = "msg_in_province", comment = "in Province %2d" }
+"0xBDDC" = { name = "msg_master", comment = "Master %s,/n" }
+"0xBDE8" = { name = "msg_has_come_out_of_hiding", comment = "%s has come/nout of hiding and/nreturned" }
+"0xBE0F" = { name = "msg_enemy_may_have_known_our", comment = "/nEnemy may have known/nour general was a spy" }
+"0xBEB2" = { name = "msg_no_name", comment = "No. Name   %5s" }
+"0xBEE6" = { name = "msg_who_will", comment = "Who will " }
+"0xBEF0" = { name = "msg_whom", comment = " whom" }
+"0xBF0E" = { name = "msg_master_who_will_rule_province", comment = "Master %s,/nwho will rule Province %2d?" }
+"0xBF4E" = { name = "msg_c0_generals_chosen", comment = ".C0%3d generals chosen" }
+"0xBFC9" = { name = "msg_who_will_bfc9", comment = "Who will " }
 # --- bank-0 in-bank 6502 natives: officer/record linked-list primitives (read-confirmed) ---
 "0xBA89" = { name = "list_tail", comment = "follow a linked list (+0/+1 next ptr) to its last node; returns tail (for append)" }
 "0xBAA6" = { name = "load_args_to_zp", comment = "internal: copy frame args into $06.. zero-page scratch" }
@@ -612,6 +629,12 @@
 "0xBA3C" = { name = "draw_map_popup", comment = "if mem_7845&4: open a popup at a free pos, blit banked message arg1" }
 
 [prg.bank8]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0x9A74" = { name = "msg_mobili_ty_now", comment = "Mobili-/nty now/n : %d" }
+"0x9AD0" = { name = "msg_burned_to_death", comment = "burned to/ndeath" }
+"0x9AE6" = { name = "msg_army_has_betrayed", comment = "army has/nbetrayed/n" }
+"0x9AF9" = { name = "msg_s_army", comment = "%s's/narmy/n" }
+"0x9B08" = { name = "msg_switched_sides_w", comment = "switched/nsides.W" }
 # --- Bank 8 = TACTICAL BATTLE command/action layer (12x13 grid $7DF4/$7D58); co-resident w/ engine banks 9/10/11/12 ---
 "0x8003" = { name = "battle_dispatch_cmd", comment = "cross-bank dispatch to battle engine bank arg1&31 (vm_syscall 2); set mem_7D09=arg2" }
 "0x8019" = { name = "cell_blocks_unit", comment = "cell (arg2,arg3) blocks unit arg1? (grid owner $7E90 != prov, or flags $7DF4&47)" }
@@ -667,6 +690,9 @@
 "0x94DC" = { name = "do_unit_move", comment = "unit move action: step toward target (arg2), spend movement (+17), attack on arrival (attack_adjacent_enemy)" }
 
 [prg.bank9]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBC47" = { name = "msg_strategy", comment = " strategy" }
+"0xBF90" = { name = "msg_end", comment = "END" }
 # --- Bank 9 = BATTLE AI (per-unit decisions) + duel resolution + player move-input + battle UI; co-resident w/ bank 8 ---
 "0xA003" = { name = "has_adjacent_enemy", comment = "any of 6 dirs from (arg1,arg2) holds an attackable enemy unit" }
 "0xA073" = { name = "find_two_step_attack", comment = "scan 2-step (6x6 dir) paths for an enemy cell to attack" }
@@ -729,6 +755,27 @@
 "0xBEF3" = { name = "shift_string_chars", comment = "add $20 to each byte of string arg1 until NUL (char re-encode)" }
 
 [prg.bank10]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBCDC" = { name = "msg_mobility", comment = "Mobility:" }
+"0xBD34" = { name = "msg_1_normal_2_move_enemy", comment = "1.Normal/n/n 2.Move/n   enemy" }
+"0xBD4F" = { name = "msg_choose_which", comment = "Choose/n  which?" }
+"0xBD71" = { name = "msg_r_to_be_continued_next", comment = ".R)To be continued/nnext month....W" }
+"0xBDA2" = { name = "msg_position_where", comment = "%s:/n/nPosition/nwhere?" }
+"0xBDC8" = { name = "msg_a_secret_pact_existed_so", comment = "A secret/npact/nexisted,/nso/n" }
+"0xBDED" = { name = "msg_select_whom", comment = "Select whom" }
+"0xBDFA" = { name = "msg_next", comment = "Next" }
+"0xBE1B" = { name = "msg_offer_how_much_gold", comment = "Offer how/nmuch gold/n/n" }
+"0xBE33" = { name = "msg_failure", comment = "Failure!/n" }
+"0xBE3D" = { name = "msg_remains_loyal", comment = "/nremains/nloyal" }
+"0xBE7B" = { name = "msg_name_soldr", comment = "Name  Soldr" }
+"0xBE8B" = { name = "msg_next_end", comment = "Next  End" }
+"0xBE9F" = { name = "msg_nxt_lst_ed", comment = "Nxt Lst Ed" }
+"0xBEB7" = { name = "msg_1_re_inforce_2_switch", comment = "1.Re-/n   inforce/n 2.Switch/n   sides/n/nChoose/nwhich?" }
+"0xBEF1" = { name = "msg_position_where_bef1", comment = "Position/nwhere?" }
+"0xBF01" = { name = "msg_reinforce_ments_have_arrived_w", comment = "Reinforce-/nments have/narrived.W" }
+"0xBF75" = { name = "msg_army_has_arrived_w", comment = "army has/narrived.W" }
+"0xBF98" = { name = "msg_ruler", comment = "Ruler:" }
+"0xBFBF" = { name = "msg_view_whom_a_view_b", comment = "View whom?/n(A:View/n B:Quit)" }
 # --- Bank 10 = BATTLE CONTROLLER: init/load, deployment, player commands (move/recruit/inspect), grid placement; co-resident w/ bank 8 ---
 "0xA003" = { name = "draw_unit_move_points", comment = "draw unit arg1 remaining movement points (+17) in the window" }
 "0xA028" = { name = "battle_action_prompt", comment = "prompt for a battle action; redraw move points; return selection+1" }
@@ -788,6 +835,21 @@
 "0xBC0A" = { name = "apply_recruit_cost", comment = "apply recruit/persuade gold cost ($7C19) + roll defect (recruit_attempt_result)" }
 
 [prg.bank11]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBB6E" = { name = "msg_master", comment = "Master/n%s./n" }
+"0xBB8F" = { name = "msg_it_s_a_tie", comment = "It's a/ntie!" }
+"0xBBA5" = { name = "msg_name_war", comment = "Name   War" }
+"0xBBBA" = { name = "msg_select_whom", comment = "Select whom" }
+"0xBBC7" = { name = "msg_the_enemy_refused_to_fight", comment = "The enemy/nrefused to/nfight" }
+"0xBC5D" = { name = "msg_challenges_us_to_personal_combat", comment = "/nchallenges/nus to/npersonal/ncombat" }
+"0xBCA1" = { name = "msg_personal_combat", comment = "personal/ncombat/n" }
+"0xBCB8" = { name = "msg_army_has_refused_personal_combat", comment = "army has/nrefused/npersonal/ncombat" }
+"0xBD30" = { name = "msg_power", comment = "Power" }
+"0xBD50" = { name = "msg_war_ability_increased_from_to", comment = "war/nability/nincreased/nfrom %d/nto %d" }
+"0xBD74" = { name = "msg_s_soldiers_are_deserting_w", comment = "'s/nsoldiers/nare/ndeserting.W" }
+"0xBDB6" = { name = "msg_betray_the_s_army", comment = "Betray the/n%s's/narmy/n" }
+"0xBDCC" = { name = "msg_1_simult_2_normal_3", comment = "1.Simult./n 2.Normal/n 3.Fire/n 4.Charge/n/n Choose/n which?" }
+"0xBE0C" = { name = "msg_withdraw_where", comment = "/n/nWithdraw where?/n" }
 # --- Bank 11 = DUEL + special-combat (multi/charge attack) + retreat/withdrawal + post-battle resolution; co-resident w/ bank 8 ---
 "0xA003" = { name = "draw_general_header", comment = "draw the general-name header for unit-slot arg1" }
 "0xA02E" = { name = "battle_stub_a02e", comment = "decompile GAP (rendered '?'); revisit" }
@@ -842,6 +904,9 @@
 "0xBA21" = { name = "run_post_battle_resolution", comment = "POST-BATTLE: resolve every side/cell unit's fate (resolve_unit_list_fate over $7D1E formation)" }
 
 [prg.bank12]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBD45" = { name = "msg_position_where", comment = "/nPosition/nwhere?" }
+"0xBD56" = { name = "msg_data_err", comment = "data err" }
 # --- Bank 12 = BATTLE SETUP/orchestration: terrain load, deployment, coop formations, AI strategic-battle decision, battle-end; co-resident w/ bank 8 ---
 "0xA003" = { name = "relink_conquered_units", comment = "relink a defeated province's units (selected $7926) to the victor" }
 "0xA0AE" = { name = "ai_pick_deploy_cell", comment = "AI: pick best free cell to place unit by terrain-threat map $7863 (lowest)" }
@@ -1029,6 +1094,35 @@
 "0x9CA8" = { name = "run_special_event", comment = "run a random reward/special unification event (pick, illustrate, reward)" }
 
 [prg.bank17]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0x9C34" = { name = "msg_new", comment = "New" }
+"0x9C3E" = { name = "msg_1_scenario_4_wars_2", comment = "1:Scenario   4:Wars/n2:Ruler/n3:Level" }
+"0x9C62" = { name = "msg_change_what", comment = "Change what?" }
+"0x9C6F" = { name = "msg_how_many_players", comment = "How many players" }
+"0x9CA9" = { name = "msg_new_ruler_ok", comment = "New Ruler OK/n" }
+"0x9CB7" = { name = "msg_player_rule_which_province", comment = "Player%2d:Rule which province" }
+"0x9CD5" = { name = "msg_b_change", comment = "(B:Change)" }
+"0x9CE0" = { name = "msg_7_load_saved_game", comment = "7.Load Saved Game" }
+"0x9CF2" = { name = "msg_select_which", comment = "Select which?" }
+"0x9D09" = { name = "msg_now_let_s_start_a", comment = "Now let's start a game.W" }
+"0x9D38" = { name = "msg_enter_month_born", comment = "Enter month born" }
+"0x9D49" = { name = "msg_enter_day_born", comment = "Enter day born" }
+"0x9D6D" = { name = "msg_enter_gender", comment = "Enter gender" }
+"0x9DB0" = { name = "msg_bonus_50_key_pad", comment = "Bonus : 50 (Key Pad)" }
+"0x9DCD" = { name = "msg_rule_which_province", comment = "Rule which province?" }
+"0x9DE2" = { name = "msg_everything_ok", comment = "Everything OK " }
+"0x9DF1" = { name = "msg_change_what_9df1", comment = "Change what?" }
+"0x9E05" = { name = "msg_new_ruler_data", comment = "<New Ruler Data>" }
+"0x9E1A" = { name = "msg_1_name_2_birthdate_age", comment = "1. Name :/n/n2. Birthdate :/n         Age :/n3. Gender :/n/n4. Abiliti" }
+"0x9E86" = { name = "msg_enter", comment = "Enter " }
+"0x9E9A" = { name = "msg_name", comment = " name " }
+"0x9EBF" = { name = "msg_everything", comment = "Everything " }
+"0x9ECB" = { name = "msg_level", comment = "Level:%d" }
+"0x9ED4" = { name = "msg_select_game_level", comment = "Select game level" }
+"0x9EF1" = { name = "msg_view_other_wars", comment = "View other wars" }
+"0x9F96" = { name = "msg_unable_to_load_data", comment = "Unable to load data" }
+"0x9FAA" = { name = "msg_game_is_not_saved_w", comment = "Game is not saved.W" }
+"0x9FBE" = { name = "msg_game_is_loaded", comment = "Game is loaded" }
 # --- Bank 17 = NEW-GAME / SCENARIO SETUP + custom-ruler creation ($8000 lib, co-resident w/ front-end bank16; run_new_game $8945) ---
 "0x8003" = { name = "draw_setup_banner", comment = "draw setup season/title banner (draw_season_banner 1)" }
 "0x8015" = { name = "draw_portrait_w", comment = "-> draw_face_or_icon(arg1,arg2,arg3)" }
@@ -1099,6 +1193,18 @@
 "0x982F" = { name = "load_scenario_data", comment = "LOAD SCENARIO DATA (top): header, custom fields, adjacency, rulers, officers" }
 
 [prg.bank1]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0x9E58" = { name = "msg_master_your_orders_for_province", comment = "Master %s,/nyour orders for/nProvince %2d ?" }
+"0x9E82" = { name = "msg_no_17s_now_plotting_strategy", comment = "No.%2d %-17s/nnow plotting strategy" }
+"0x9EA8" = { name = "msg_r_5s_zhou", comment = ".R'%-5s/nZhou#%2d" }
+"0x9EB9" = { name = "msg_open", comment = "Open" }
+"0x9EBE" = { name = "msg_territory", comment = "Territory" }
+"0x9EC8" = { name = "msg_ruler", comment = "Ruler" }
+"0x9ED8" = { name = "msg_governor", comment = "Governor" }
+"0x9EEB" = { name = "msg_advisor", comment = "Advisor" }
+"0x9F1A" = { name = "msg_master", comment = "Master %s,/n" }
+"0x9F26" = { name = "msg_has_broken_your_alliance", comment = "%s has/nbroken your alliance" }
+"0x9F42" = { name = "msg_reduce_soldiers_to_0", comment = "Reduce soldiers to 0" }
 # --- Bank 1 = STRATEGIC turn loop + command dispatch + AI command-scoring + diplomacy ($8000 lib, co-resident w/ apps 2/3/4/5/6/7/21) ---
 "0x8003" = { name = "dispatch_command", comment = "dispatch command (mem_782E hi=category) to handler bank via syscall2 (table $9E4E)" }
 "0x8058" = { name = "run_player_province_turn", comment = "run one province PLAYER turn: command screen + input loop -> dispatch" }
@@ -1188,6 +1294,46 @@
 "0x9C8B" = { name = "animate_army_march", comment = "animate an army marching between two provinces (draw_march_sprite)" }
 
 [prg.bank2]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBB80" = { name = "msg_s_army_has_invaded_send", comment = "'s/narmy has/ninvaded-/nSend men?" }
+"0xBB9F" = { name = "msg_switch_sides_when_we_invade", comment = "Switch/nsides when/nwe invade,/nyou'll be/nrewarded!" }
+"0xBBD0" = { name = "msg_a_great_hero_like_you", comment = "A great/nhero like/nyou should/nlead, not/nfollow" }
+"0xBBFE" = { name = "msg_may_attack_strike_first", comment = "/nmay attack/nStrike/nfirst!" }
+"0xBC18" = { name = "msg_as_agreed_you_ll_switch", comment = "As agreed,/nyou'll/nswitch/nsides when/nwe invade" }
+"0xBC46" = { name = "msg_surrender_now_or_bear_the", comment = "Surrender/nnow, or/nbear the/nwrath of/ninvasion!" }
+"0xBC74" = { name = "msg_please_accept_our_gift_of", comment = "Please/naccept our/ngift of/n" }
+"0xBC8F" = { name = "msg_gold", comment = "%d gold" }
+"0xBC97" = { name = "msg_please_accept_our_princess_in", comment = "Please/naccept our/nprincess/nin/nmarriage" }
+"0xBCBE" = { name = "msg_let_s_launch_a_joint", comment = "Let's/nlaunch a/njoint/nattack on/n" }
+"0xBCEA" = { name = "msg_let_s_ally_and_enjoy", comment = "Let's ally/nand enjoy/nfriendship/nand coop-/neration" }
+"0xBD3D" = { name = "msg_send_reinforcements_from_where", comment = "Send reinforcements/nfrom where?" }
+"0xBD5D" = { name = "msg_cancel", comment = "Cancel" }
+"0xBD64" = { name = "msg_was_captured", comment = "%s was/ncaptured" }
+"0xBD74" = { name = "msg_choose_which", comment = "Choose/nwhich?/n" }
+"0xBD9A" = { name = "msg_2_behead", comment = "/n/n 2.Behead" }
+"0xBDA7" = { name = "msg_choose_which_1_accept_2", comment = "Choose/nwhich?/n/n 1.Accept/n 2.Refuse/n 3.Impri-/n   son" }
+"0xBDDC" = { name = "msg_master", comment = "/nMaster %s,/n" }
+"0xBDE9" = { name = "msg_s_follower", comment = "%s's/nfollower " }
+"0xBDF8" = { name = "msg_has_brought_a_secret_letter", comment = "%s/nhas brought a secret/nletter" }
+"0xBE17" = { name = "msg_push", comment = "Push" }
+"0xBE1C" = { name = "msg_button", comment = "button" }
+"0xBE23" = { name = "msg_master_be23", comment = "/nMaster %s,/n" }
+"0xBE30" = { name = "msg_s_follower_be30", comment = "%s's/nfollower " }
+"0xBE3F" = { name = "msg_was_caught_carrying_a_secret", comment = "%s/nwas caught carrying a/nsecret letter" }
+"0xBE66" = { name = "msg_read", comment = "Read" }
+"0xBE6B" = { name = "msg_letter", comment = "letter" }
+"0xBE72" = { name = "msg_which_1_ignore_2_seize", comment = "Which?/n 1.Ignore/n/n 2.Seize/n   letter/n 3.Impri-/n   son" }
+"0xBEAA" = { name = "msg_master_we_ve_caught", comment = "Master %s,/nwe've caught/n" }
+"0xBEC3" = { name = "msg_s_follower_bec3", comment = "%s's/nfollower " }
+"0xBED2" = { name = "msg_transporting_gold_and_rice", comment = "%s/ntransporting %d gold/nand %d rice" }
+"0xBEF6" = { name = "msg_choose_which_1_seize_2", comment = "Choose/nwhich?/n/n 1.Seize/n 2.Release/n 3.Impri-/n   son" }
+"0xBF2C" = { name = "msg_has_sent", comment = "%s has sent/n" }
+"0xBF39" = { name = "msg_soldiers_w", comment = "%s/n%d soldiers.W" }
+"0xBF4A" = { name = "msg_and_have_attacked_province_w", comment = " and/n%s have/nattacked Province %2d.W" }
+"0xBF6F" = { name = "msg_launch_joint_attack_from_where", comment = "Launch joint attack/nfrom where?" }
+"0xBF8F" = { name = "msg_struggle_through_by_ourselves", comment = "Struggle through by/nourselves " }
+"0xBFC0" = { name = "msg_a_select_b_cancel", comment = "A:Select B:Cancel" }
+"0xBFD4" = { name = "msg_how_many", comment = "How many" }
 # --- Bank 2 = WAR / military-command + recruit-draft + diplomacy-action handler ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "draw_result_war", comment = "draw war/attack result msg (target ruler name + $BB80)" }
 "0xA01F" = { name = "draw_result_msg1", comment = "draw a command result msg ($BB9F)" }
@@ -1249,6 +1395,14 @@
 "0xBB06" = { name = "highlight_attack_targets", comment = "highlight valid attack-target provinces (own adjacent, by mode arg1)" }
 
 [prg.bank3]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBD1E" = { name = "msg_has_been_caught_by", comment = "%s/nhas been caught by/n" }
+"0xBD39" = { name = "msg_master", comment = "/nMaster %s,/n" }
+"0xBD46" = { name = "msg_of_province_has_brought", comment = "%s of/nProvince %2d has brought/n" }
+"0xBD7C" = { name = "msg_has_unwisely_brought_a_forged", comment = "%s has/nunwisely brought/na forged letter" }
+"0xBE24" = { name = "msg_has_joined", comment = "/nhas joined/n%s" }
+"0xBEAC" = { name = "msg_take_how_much_gold", comment = "/nTake how much gold/n" }
+"0xBEC1" = { name = "msg_take_how_much_rice", comment = "/nTake how much rice/n" }
 # --- Bank 3 = AI strategic decision-making + command-outcome resolution ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "roll_ruler_charisma_check", comment = "chance gate scaled by ruler (mem_782C) charisma" }
 "0xA030" = { name = "ai_score_search_targets", comment = "sum AI search-value over foreign officers in skill list" }
@@ -1315,6 +1469,21 @@
 "0xBB96" = { name = "setup_march_staging", comment = "setup march staging buffers (check_march_capacity or clear)" }
 
 [prg.bank21]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xA7FC" = { name = "msg_take_how_much_gold", comment = "/nTake how much gold/n" }
+"0xA811" = { name = "msg_take_how_much_rice", comment = "/nTake how much rice/n" }
+"0xA826" = { name = "msg_abandon_this_province", comment = "Abandon this province/n" }
+"0xA83D" = { name = "msg_move_where", comment = "Move where?" }
+"0xA849" = { name = "msg_send_goods", comment = "Send goods" }
+"0xA854" = { name = "msg_send_where", comment = "Send where?" }
+"0xA8D6" = { name = "msg_save_game", comment = "Save game" }
+"0xA8E4" = { name = "msg_quit_game", comment = "Quit game" }
+"0xA900" = { name = "msg_from_now_on_the_computer", comment = "From now on,/nthe computer will play/n%s.W" }
+"0xA929" = { name = "msg_hex_war", comment = "HEX war" }
+"0xA931" = { name = "msg_1_on_2_off", comment = "1.ON 2.OFF" }
+"0xA973" = { name = "msg_change_to_what", comment = "/nChange to what/n" }
+"0xA984" = { name = "msg_now_1_wait_2_hex", comment = "Now/n/n1.WAIT:/n/n2.HEX:/n/n3.SAVE" }
+"0xA9B6" = { name = "msg_select_which", comment = "Select which" }
 # --- Bank 21 = player command UI (develop/aid/audience) + OPTIONS menu + AI helpers ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "execute_develop_command", comment = "execute DEVELOP on a chosen province: officer-select, prompt amounts, march+apply" }
 "0xA0EF" = { name = "cmd_develop", comment = "DEVELOP command entry: pick an adjacent own province, execute_develop_command" }
@@ -1340,6 +1509,58 @@
 "0xAD83" = { name = "ai_try_persuade_or_appoint", comment = "AI: try persuade (mem_7D30=2) or appoint (0) an adjacent officer" }
 
 [prg.bank5]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xB814" = { name = "msg_skill_has_improved", comment = "Skill has improved" }
+"0xB827" = { name = "msg_skill_did_not_improve", comment = "Skill did not improve" }
+"0xB83D" = { name = "msg_send_home_soldiers", comment = "Send home %5d soldiers/n" }
+"0xB855" = { name = "msg_remaining_soldiers", comment = "Remaining soldiers : %5d" }
+"0xB87B" = { name = "msg_hire_how_many_100s_of", comment = "Hire how many 100s of /nsoldiers" }
+"0xB8AA" = { name = "msg_attack", comment = "Attack:" }
+"0xB8B2" = { name = "msg_prov", comment = "Prov.%2d" }
+"0xB8BB" = { name = "msg_ruler", comment = "Ruler :" }
+"0xB8CD" = { name = "msg_our", comment = "Our" }
+"0xB8D1" = { name = "msg_soldiers", comment = "Soldiers" }
+"0xB8DF" = { name = "msg_who_will_command", comment = "Who will command?" }
+"0xB8F4" = { name = "msg_bring_how_much_gold", comment = "Bring how much gold/n" }
+"0xB909" = { name = "msg_gold", comment = "Gold" }
+"0xB914" = { name = "msg_bring_how_much_rice_need", comment = "/nBring how much rice/n(Need %3d for 1 month)/n/n" }
+"0xB964" = { name = "msg_s_army_may_join_our", comment = "%s's army/nmay join our invasion" }
+"0xB984" = { name = "msg_can_t_invade_w", comment = "Can't invade.W" }
+"0xB993" = { name = "msg_invade_where", comment = "Invade where?" }
+"0xB9C0" = { name = "msg_r_intel_war_charm", comment = ".R/Intel/nWar/nCharm" }
+"0xB9D8" = { name = "msg_dismiss", comment = "Dismiss %s/n" }
+"0xB9E4" = { name = "msg_has_been_dismissed", comment = "%s has been/ndismissed" }
+"0xB9FA" = { name = "msg_remove_from_advisor_position", comment = "Remove %s/nfrom advisor position/n" }
+"0xBA1B" = { name = "msg_is_no_longer_an_advisor", comment = "%s is/nno longer an advisor" }
+"0xBA36" = { name = "msg_which_province_s_general", comment = "Which province's/ngeneral?" }
+"0xBA54" = { name = "msg_dismiss_whom", comment = "Dismiss whom?" }
+"0xBA62" = { name = "msg_1_general_2_advisor", comment = "1.General  2.Advisor" }
+"0xBA78" = { name = "msg_that_general_is_already_an", comment = "/nThat general is/nalready an advisor" }
+"0xBA9C" = { name = "msg_is_now", comment = "%s is now/n%s" }
+"0xBABA" = { name = "msg_appoint_which", comment = "Appoint which?" }
+"0xBAC9" = { name = "msg_1_governor_2_advisor", comment = "1.Governor  2.Advisor" }
+"0xBAE0" = { name = "msg_now_is_an_advisor", comment = "/nNow %s /nis an advisor/n" }
+"0xBAF8" = { name = "msg_advisor_position_is_now_vacant", comment = "/nAdvisor position is/nnow vacant/n" }
+"0xBB99" = { name = "msg_which_method", comment = "Which method?/n" }
+"0xBBA8" = { name = "msg_1_special_3_gold_attention", comment = "/n 1.Special    3.Gold/n   attention/n" }
+"0xBBCC" = { name = "msg_2_horse_4_letter", comment = " 2.Horse      4.Letter" }
+"0xBBEA" = { name = "msg_which_province_s_general_bbea", comment = "Which province's/ngeneral?" }
+"0xBC04" = { name = "msg_give_orders_to_invade", comment = "Give orders to invade/n" }
+"0xBC1B" = { name = "msg_invade_where_bc1b", comment = "Invade where?" }
+"0xBC29" = { name = "msg_none", comment = "None" }
+"0xBC32" = { name = "msg_give_orders_to_send_goods", comment = "Give orders to send/ngoods" }
+"0xBC4C" = { name = "msg_send_where", comment = "Send where?" }
+"0xBC58" = { name = "msg_none_bc58", comment = "None" }
+"0xBCA4" = { name = "msg_prov_bca4", comment = "Prov %2d/n" }
+"0xBCBA" = { name = "msg_send", comment = "Send:/n" }
+"0xBCC1" = { name = "msg_war", comment = "War :/n" }
+"0xBCC8" = { name = "msg_choose_which_policy", comment = "Choose which policy?/n" }
+"0xBCDE" = { name = "msg_1_full_3_military_command", comment = " 1.Full      3.Military/n   command     affairs/n" }
+"0xBD0E" = { name = "msg_2_internal_4_person_affairs", comment = " 2.Internal  4.Person-/n   affairs     nel" }
+"0xBD3F" = { name = "msg_select_which", comment = "Select which?" }
+"0xBD4D" = { name = "msg_1_delegate_2_cancel", comment = "1.Delegate  2.Cancel" }
+"0xBD63" = { name = "msg_send_orders_where", comment = "Send orders where?" }
+"0xBD76" = { name = "msg_province_orders_executed", comment = "Province %2d orders/nexecuted" }
 # --- Bank 5 = player domestic + officer-management commands (train/reward/market/transport/dismiss/appoint/search/orders) ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "close_and_reenter", comment = "close all windows + re-enter province screen" }
 "0xA014" = { name = "all_officers_max_support", comment = "true if all province officers are at +16 support = 100" }
@@ -1374,6 +1595,56 @@
 "0xB749" = { name = "cmd_set_orders", comment = "SET-ORDERS command menu: pick officers, set_officer_battle_orders / clear" }
 
 [prg.bank7]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xB8D4" = { name = "msg_is_now", comment = "/nis now %d" }
+"0xB8DF" = { name = "msg_our_efforts_failed", comment = "Our efforts failed" }
+"0xB8F2" = { name = "msg_the_value_of_land_is", comment = "The value of land is" }
+"0xB907" = { name = "msg_flood_control", comment = "Flood control" }
+"0xB915" = { name = "msg_s_intellect_has_risen", comment = "%s's/nintellect has risen" }
+"0xB92E" = { name = "msg_s_loyalty", comment = "%s's loyalty" }
+"0xB93B" = { name = "msg_s_loyalty_did_not_change", comment = "%s's loyalty/ndid not change" }
+"0xB957" = { name = "msg_give_how_much_gold", comment = "/nGive how much gold/n" }
+"0xB96C" = { name = "msg_1_gold_3_writings_2", comment = "/n 1.Gold  3.Writings/n 2.Horse/n/nGive what?" }
+"0xB996" = { name = "msg_give_how_much_rice", comment = "/nGive how much rice/n" }
+"0xB9AB" = { name = "msg_people_s_loyalty", comment = "People's loyalty" }
+"0xB9BC" = { name = "msg_people_s_loyalty_did_not", comment = "People's loyalty/ndid not change" }
+"0xB9DC" = { name = "msg_impose_special_tax", comment = "Impose special tax/n" }
+"0xB9F0" = { name = "msg_we_collected_gold_and_rice", comment = "We collected/n%d gold and/n%d rice" }
+"0xBA11" = { name = "msg_buy_how_many_100s_of", comment = "/nBuy how many 100s of/nweapons " }
+"0xBA30" = { name = "msg_s_weapons_now_and_arms", comment = "%s's/nweapons now %d and/narms level now %d" }
+"0xBA5A" = { name = "msg_buy_how_many_horses", comment = "/nBuy how many horses/n" }
+"0xBA70" = { name = "msg_your_horses_now_number", comment = "Your horses/nnow number %d" }
+"0xBA8A" = { name = "msg_gold_now_rice_now", comment = "Gold now:%5d/nRice now:%5d" }
+"0xBAA4" = { name = "msg_buy_how_much_rice", comment = "Buy how much rice/n" }
+"0xBAB7" = { name = "msg_sell_how_much_rice", comment = "Sell how much rice/n" }
+"0xBB07" = { name = "msg_marriage", comment = "Marriage:" }
+"0xBB1B" = { name = "msg_free_general", comment = "Free general" }
+"0xBB2F" = { name = "msg_follower", comment = "follower)" }
+"0xBB39" = { name = "msg_serv", comment = "Serv :%3d" }
+"0xBB47" = { name = "msg_lylty_arms_skill_soldr", comment = "Lylty:/nArms :%3d/nSkill:%3d/nSoldr:%3d" }
+"0xBB78" = { name = "msg_intel_war_charm_age", comment = "Intel:%3d/nWar  :%3d/nCharm:%3d/nAge  :%3d" }
+"0xBC3B" = { name = "msg_b_end_other_more", comment = "(B:End  Other:More)" }
+"0xBC55" = { name = "msg_now_in", comment = "Now in" }
+"0xBC5C" = { name = "msg_battle", comment = "Battle" }
+"0xBCB3" = { name = "msg_r_5s_zhou", comment = ".R'%-5s/nZhou-%2d" }
+"0xBCC4" = { name = "msg_ruler", comment = "Ruler" }
+"0xBCD4" = { name = "msg_governor", comment = "Governor" }
+"0xBCE7" = { name = "msg_advisor", comment = "Advisor" }
+"0xBD4E" = { name = "msg_which_province", comment = "Which province?" }
+"0xBD6E" = { name = "msg_view_another_province", comment = "View another province/n" }
+"0xBD85" = { name = "msg_view_what", comment = "View what?" }
+"0xBDA0" = { name = "msg_master", comment = "Master %s,/n" }
+"0xBDAC" = { name = "msg_s_army", comment = "%s's army/n" }
+"0xBDD0" = { name = "msg_we_estimate_that_s_army", comment = "We estimate that/n%s's army/n" }
+"0xBDEC" = { name = "msg_has_brought_generals", comment = "has brought %d generals,/n" }
+"0xBE06" = { name = "msg_soldiers_and_rice", comment = "%d soldiers,/nand %d rice" }
+"0xBE1F" = { name = "msg_request_reinforce_ments", comment = "/nRequest/nreinforce/n-ments/n/n" }
+"0xBE3F" = { name = "msg_has_sent", comment = " has sent/n%s" }
+"0xBE4C" = { name = "msg_to_for_reinforcements_w", comment = "/nto %s/nfor reinforcements.W" }
+"0xBE68" = { name = "msg_master_be68", comment = "Master %s,/n" }
+"0xBE74" = { name = "msg_our_ally", comment = "our ally %s/n" }
+"0xBE81" = { name = "msg_has_attacked_province_w", comment = "has attacked Province%2d.W" }
+"0xBE9C" = { name = "msg_send_troops_as_promised", comment = "Send troops as promised/n" }
 # --- Bank 7 = domestic-investment commands (support/flood/commerce/levee/food/gift) + info screens + AI governor/subject turns ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "mark_selected_acted", comment = "mark all selection-flagged officers ($7926/$7A0F) as acted" }
 "0xA030" = { name = "draw_value_cancel", comment = "draw result msg with value arg1 ($B8D4) + sfx_cancel" }
@@ -1418,6 +1689,21 @@
 "0xB873" = { name = "ai_run_subject_province", comment = "AI: run a non-capital province's AI turn (strategy target, surrender, governor)" }
 
 [prg.bank6]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xB91C" = { name = "msg_your_alliance_with_has_been", comment = "Your alliance with/n%s/nhas been broken" }
+"0xB942" = { name = "msg_offer_how_much_gold", comment = "/nOffer how much gold/n/n" }
+"0xBA39" = { name = "msg_invade_which_province", comment = "Invade which province?" }
+"0xBA50" = { name = "msg_we_ve_already_promised_to", comment = "/nWe've already promised/nto invade Province %2d/nwith %s/nShould we c" }
+"0xBBFB" = { name = "msg_approach_which_province_s_governor", comment = "Approach which/nprovince's governor?" }
+"0xBC1F" = { name = "msg_ok", comment = "/n%s/n/nOK" }
+"0xBD1B" = { name = "msg_we_called_back", comment = "We called back/n%s" }
+"0xBD79" = { name = "msg_hide_this_general", comment = "Hide this general/n" }
+"0xBD8C" = { name = "msg_deserted_and_fled", comment = "/n%s/ndeserted and fled/n/n" }
+"0xBDA4" = { name = "msg_must_have_been_a_hidden", comment = "Must have been a/nhidden enemy general" }
+"0xBDCA" = { name = "msg_well_hidden", comment = "Well hidden" }
+"0xBDE8" = { name = "msg_select_which", comment = "Select which?" }
+"0xBDF6" = { name = "msg_1_hide_3_withdraw_2", comment = "1.Hide  3.Withdraw/n 2.Verify" }
+"0xBEB3" = { name = "msg_summon_your_advisor", comment = "Summon your advisor/n" }
 # --- Bank 6 = diplomacy/intrigue command handlers (break/gift/threaten/ally/incite/lure/spy/marriage/release/return) + advisor-audience + province-detail screen ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "finish_diplomacy_command", comment = "finish: if province now independent return, else re-enter province screen" }
 "0xA021" = { name = "select_envoy_b6", comment = "select an envoy officer for a diplomacy command (officer-select)" }
@@ -1474,6 +1760,11 @@
 "0xB83F" = { name = "draw_province_detail", comment = "draw the province-detail screen (stats, gauges, governor) for mem_782E province" }
 
 [prg.bank4]
+# --- strings (data-walk: provenance=text-fn ref, oracle=decoded ASCII) ---
+"0xBDC8" = { name = "msg_of_province_has_invaded_province", comment = "%s of/nProvince %2d has invaded/nProvince %2d !.W" }
+"0xBDFF" = { name = "msg_s_army_was_a_hidden", comment = "%s's army/nwas a hidden general!.W" }
+"0xBE29" = { name = "msg_s_army_had_a_secret", comment = "%s's army/nhad a secret pact to/nswitch sides!.W" }
+"0xBE58" = { name = "msg_the_governor_of_s_army", comment = "The governor of/n%s's army/n was a hidden general!.W" }
 # --- Bank 4 = AI capital-turn brain + auto-resolved field-battle sim + post-battle officer redistribution + AI domestic-action suite ($A000 app, coresident bank 1) ---
 "0xA003" = { name = "ai_act_through_officer", comment = "AI: act through a province officer (recruit/attack/search vs the rival faction)" }
 "0xA11F" = { name = "ai_target_rival_neighbor", comment = "AI: target the rival ruler (+9) - find an officer to recruit/attack" }

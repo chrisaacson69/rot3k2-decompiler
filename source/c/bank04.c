@@ -489,7 +489,7 @@ L_AAB1:
     if (mem_7D50) goto L_AB36;    // $AB03
     turn_phase_flags = (turn_phase_flags | 1);    // $AB0C
     draw_banner2();    // $AB0F
-    draw_fmt_mode1_c69d(0xBDC8, draw_entity_name(active_lord, 0), (record_to_province_index(active_record) + 1), (record_to_province_index(work_record) + 1));    // $AB30
+    draw_fmt_mode1_c69d(msg_of_province_has_invaded_province, draw_entity_name(active_lord, 0), (record_to_province_index(active_record) + 1), (record_to_province_index(work_record) + 1));    // $AB30
     return 1;    // $AB35
 L_AB36:
     return sub_9E14();    // $AB39
@@ -703,7 +703,7 @@ word try_recapture_officer(word arg1) {
     assign_captured_officer(arg1, *(byte*)((arg1 + 10)), 100);    // $AED8
     draw_banner2();    // $AEDC
     draw_fmt_mode1_c69d(0xBDF8, draw_entity_name(*(word*)(mem_7BF5), 0));    // $AEED
-    draw_fmt_mode1_c69d(0xBDFF, draw_entity_name(arg1, 0));    // $AEFB
+    draw_fmt_mode1_c69d(msg_s_army_was_a_hidden, draw_entity_name(arg1, 0));    // $AEFB
     return 1;    // $AF00
     }
     }
@@ -713,7 +713,7 @@ L_AF01:
     assign_captured_officer(arg1, *(byte*)((local11 + 7)), 100);    // $AF17
     draw_banner2();    // $AF1B
     draw_fmt(0xBE21, draw_entity_name(arg1, 0));    // $AF28
-    draw_fmt(0xBE29, draw_entity_name(*(word*)(mem_7BF5), 0));    // $AF3A
+    draw_fmt(msg_s_army_had_a_secret, draw_entity_name(*(word*)(mem_7BF5), 0));    // $AF3A
     return 1;    // $AF3F
     }
 L_AF40:
@@ -758,7 +758,7 @@ word resolve_battle_officers(void) {
     process_captured_officers(local9);    // $AFB9
     mem_7BF4 = 2;    // $AFBE
     draw_banner2();    // $AFC1
-    draw_fmt_mode1_c69d(0xBE58, *(word*)(fp - 11));    // $AFC9
+    draw_fmt_mode1_c69d(msg_the_governor_of_s_army, *(word*)(fp - 11));    // $AFC9
     return 0;    // $AFCE
     }
 L_AFCF:

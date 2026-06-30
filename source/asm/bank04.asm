@@ -1444,7 +1444,7 @@ VM bytecode disassembly
   $AB25  AA 2C 78                   PUSH_abs               $782C (active_lord)
   $AB28  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $AB2C  B3                         PUSHL
-  $AB2D  8E C8 BD                   PUSH_imm2              $BDC8
+  $AB2D  8E C8 BD                   PUSH_imm2              $BDC8 (msg_of_province_has_invaded_province)
   $AB30  E9 9D C6 08                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $08
   $AB34  41                         LOADL_qimm   ; inline operand = 1
   $AB35  CF                         RETURN
@@ -2011,7 +2011,7 @@ VM bytecode disassembly
   $AEF2  3C                         PUSH_quick   ; inline operand = 12
   $AEF3  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $AEF7  B3                         PUSHL
-  $AEF8  8E FF BD                   PUSH_imm2              $BDFF
+  $AEF8  8E FF BD                   PUSH_imm2              $BDFF (msg_s_army_was_a_hidden)
   $AEFB  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $AEFF  41                         LOADL_qimm   ; inline operand = 1
   $AF00  CF                         RETURN
@@ -2043,7 +2043,7 @@ VM bytecode disassembly
   $AF31  B3                         PUSHL
   $AF32  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $AF36  B3                         PUSHL
-  $AF37  8E 29 BE                   PUSH_imm2              $BE29
+  $AF37  8E 29 BE                   PUSH_imm2              $BE29 (msg_s_army_had_a_secret)
   $AF3A  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $AF3E  41                         LOADL_qimm   ; inline operand = 1
   $AF3F  CF                         RETURN
@@ -2129,7 +2129,7 @@ VM bytecode disassembly
   $AFBE  A9 F4 7B                   BYTE_STORE_abs         $7BF4
   $AFC1  AC E5 96                   CALL_abs               $96E5 (draw_banner2) {native}
   $AFC4  87 F5                      PUSH_near              $F5
-  $AFC6  8E 58 BE                   PUSH_imm2              $BE58
+  $AFC6  8E 58 BE                   PUSH_imm2              $BE58 (msg_the_governor_of_s_army)
   $AFC9  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $AFCD  40                         LOADL_qimm   ; inline operand = 0
   $AFCE  CF                         RETURN

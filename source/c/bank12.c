@@ -162,7 +162,7 @@ L_A3E3:
 word draw_deploy_prompt(word arg1) {
     call_in_bank(2, 244, 0xA5AA);    // $A3F0
     draw_fmt(0xBD40, draw_entity_name(arg1, 1));    // $A3FE
-    return read_button_p0(0xBD45);    // $A409
+    return read_button_p0(msg_position_where);    // $A409
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $A40A
@@ -277,7 +277,7 @@ word map_terrain_display(word arg1, word arg2, word arg3) {
     if (!((*(byte*)&arg1 > 0))) goto L_A5AB;    // $A598
     if ((!((*(byte*)&arg1 >= 7)))) return *(byte*)(((*(byte*)&arg1 + arg2) - 1));    // $A5A0
     set_cursor_clamped(20, 24);    // $A5AF
-    read_button_p0(0xBD56);    // $A5B6
+    read_button_p0(msg_data_err);    // $A5B6
     return wait_button_release_then_press();    // $A5BD
 }
 

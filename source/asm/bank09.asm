@@ -1015,7 +1015,7 @@ VM bytecode disassembly
   $A7C3  B3                         PUSHL
   $A7C4  8E 40 BC                   PUSH_imm2              $BC40
   $A7C7  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
-  $A7CB  8E 47 BC                   PUSH_imm2              $BC47
+  $A7CB  8E 47 BC                   PUSH_imm2              $BC47 (msg_strategy)
   $A7CE  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $A7D2  CF                         RETURN
 
@@ -3849,7 +3849,7 @@ VM bytecode disassembly
   $BECC  8D 11                      BYTE_PUSH_imm1         +17
   $BECE  8D 16                      BYTE_PUSH_imm1         +22
   $BED0  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $BED4  8E 90 BF                   PUSH_imm2              $BF90
+  $BED4  8E 90 BF                   PUSH_imm2              $BF90 (msg_end)
   $BED7  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $BEDB  CF                         RETURN
  >$BEDC  47                         LOADL_qimm   ; inline operand = 7

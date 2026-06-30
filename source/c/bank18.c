@@ -264,7 +264,7 @@ L_869D:
     *(byte*)(fp - 5) = wait_or_skip_frames(120);    // $869D
     wait_n_frames(100);    // $86A2
     set_cursor_clamped(10, 19);    // $86A9
-    read_button_p0(0x8FAC);    // $86B0
+    read_button_p0(msg_push_start);    // $86B0
 L_86B9:
     set_sound_param_wrap(0);    // $86B5
     if (!((read_button(0) != 8))) goto L_86CD;    // $86C0
@@ -346,7 +346,7 @@ word show_victor_ruler(void) {
     draw_window_msg_df12();    // $87CF
     draw_face_or_icon(2, 21, get_entity_namefield_word(mem_7D00, 1));    // $87E5
     set_cursor_clamped(8, 21);    // $87EC
-    draw_fmt_mode1_c69d(0x8FD8, cur_year, draw_entity_name(mem_7D00, 0));    // $87FF
+    draw_fmt_mode1_c69d(msg_in_a_d_unified_china, cur_year, draw_entity_name(mem_7D00, 0));    // $87FF
     wait_n_frames(0x0258);    // $8806
     return clear_render_state();    // $880D
 }
@@ -460,8 +460,8 @@ word show_ending_lord_summary(void) {
     if (local9) {    // $8998
     draw_scene_with_prompt(1);    // $899C
     draw_record_title_5_18(local9);    // $89A1
-    draw_fmt(0x9087, draw_entity_name(mem_7D00, 0));    // $89B1
-    read_button_p0(0x9093);    // $89B8
+    draw_fmt(msg_master, draw_entity_name(mem_7D00, 0));    // $89B1
+    read_button_p0(msg_congratulations);    // $89B8
     }
 L_89C3:
     wait_n_frames(0x012C);    // $89BF

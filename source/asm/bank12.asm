@@ -554,7 +554,7 @@ VM bytecode disassembly
   $A3FA  B3                         PUSHL
   $A3FB  8E 40 BD                   PUSH_imm2              $BD40
   $A3FE  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
-  $A402  8E 45 BD                   PUSH_imm2              $BD45
+  $A402  8E 45 BD                   PUSH_imm2              $BD45 (msg_position_where)
   $A405  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $A409  CF                         RETURN
 
@@ -775,7 +775,7 @@ VM bytecode disassembly
  >$A5AB  8D 18                      BYTE_PUSH_imm1         +24
   $A5AD  8D 14                      BYTE_PUSH_imm1         +20
   $A5AF  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $A5B3  8E 56 BD                   PUSH_imm2              $BD56
+  $A5B3  8E 56 BD                   PUSH_imm2              $BD56 (msg_data_err)
   $A5B6  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $A5BA  AC 05 C8                   CALL_abs               $C805 (wait_button_release_then_press) {bytecode}
   $A5BD  CF                         RETURN

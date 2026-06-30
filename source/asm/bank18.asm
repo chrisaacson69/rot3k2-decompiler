@@ -856,7 +856,7 @@ VM bytecode disassembly
   $86A6  8D 13                      BYTE_PUSH_imm1         +19
   $86A8  6A                         PUSH_qimm   ; inline operand = 10
   $86A9  E9 1D C4 04                CALL_abs_imm1          $C41D (set_cursor_clamped) {bytecode}, $04
-  $86AD  8E AC 8F                   PUSH_imm2              $8FAC
+  $86AD  8E AC 8F                   PUSH_imm2              $8FAC (msg_push_start)
   $86B0  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $86B4  60                         PUSH_qimm   ; inline operand = 0
   $86B5  E9 F4 D2 02                CALL_abs_imm1          $D2F4 (set_sound_param_wrap) {bytecode}, $02
@@ -1001,7 +1001,7 @@ VM bytecode disassembly
   $87F4  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $87F8  B3                         PUSHL
   $87F9  AA 06 60                   PUSH_abs               $6006 (cur_year)
-  $87FC  8E D8 8F                   PUSH_imm2              $8FD8
+  $87FC  8E D8 8F                   PUSH_imm2              $8FD8 (msg_in_a_d_unified_china)
   $87FF  E9 9D C6 06                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $06
   $8803  8E 58 02                   PUSH_imm2              $0258
   $8806  E9 59 C8 02                CALL_abs_imm1          $C859 (wait_n_frames) {bytecode}, $02
@@ -1240,9 +1240,9 @@ VM bytecode disassembly
   $89A6  AA 00 7D                   PUSH_abs               $7D00
   $89A9  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $89AD  B3                         PUSHL
-  $89AE  8E 87 90                   PUSH_imm2              $9087
+  $89AE  8E 87 90                   PUSH_imm2              $9087 (msg_master)
   $89B1  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
-  $89B5  8E 93 90                   PUSH_imm2              $9093
+  $89B5  8E 93 90                   PUSH_imm2              $9093 (msg_congratulations)
   $89B8  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $89BC  8E 2C 01                   PUSH_imm2              $012C
   $89BF  E9 59 C8 02                CALL_abs_imm1          $C859 (wait_n_frames) {bytecode}, $02

@@ -154,7 +154,7 @@ VM bytecode disassembly
   $80F5  8F 11                      BYTE_ADD_imm1          +17
   $80F7  D3                         BYTE_DEREF
   $80F8  B3                         PUSHL
-  $80F9  8E 74 9A                   PUSH_imm2              $9A74
+  $80F9  8E 74 9A                   PUSH_imm2              $9A74 (msg_mobili_ty_now)
   $80FC  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $8100  61                         PUSH_qimm   ; inline operand = 1
   $8101  E9 53 D1 02                CALL_abs_imm1          $D153 (wait_blink) {bytecode}, $02
@@ -1030,7 +1030,7 @@ VM bytecode disassembly
   $87BB  B3                         PUSHL
   $87BC  8E CC 9A                   PUSH_imm2              $9ACC
   $87BF  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
-  $87C3  8E D0 9A                   PUSH_imm2              $9AD0
+  $87C3  8E D0 9A                   PUSH_imm2              $9AD0 (msg_burned_to_death)
   $87C6  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $87CA  AC BE 8A                   CALL_abs               $8ABE (battle_wait_blink) {bytecode}
   $87CD  0C                         LOADL_quick   ; inline operand = 12
@@ -1403,7 +1403,7 @@ VM bytecode disassembly
   $8A81  B3                         PUSHL
   $8A82  8E E0 9A                   PUSH_imm2              $9AE0
   $8A85  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
-  $8A89  8E E6 9A                   PUSH_imm2              $9AE6
+  $8A89  8E E6 9A                   PUSH_imm2              $9AE6 (msg_army_has_betrayed)
   $8A8C  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $8A90  61                         PUSH_qimm   ; inline operand = 1
   $8A91  A0 0D 00                   BYTE_LOADL_far         $000D
@@ -1417,7 +1417,7 @@ VM bytecode disassembly
   $8A9E  B3                         PUSHL
   $8A9F  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $8AA3  B3                         PUSHL
-  $8AA4  8E F9 9A                   PUSH_imm2              $9AF9
+  $8AA4  8E F9 9A                   PUSH_imm2              $9AF9 (msg_s_army)
   $8AA7  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $8AAB  AC BE 8A                   CALL_abs               $8ABE (battle_wait_blink) {bytecode}
   $8AAE  87 F7                      PUSH_near              $F7
@@ -1949,7 +1949,7 @@ VM bytecode disassembly
   $8E82  B3                         PUSHL
   $8E83  8E 04 9B                   PUSH_imm2              $9B04
   $8E86  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
-  $8E8A  8E 08 9B                   PUSH_imm2              $9B08
+  $8E8A  8E 08 9B                   PUSH_imm2              $9B08 (msg_switched_sides_w)
   $8E8D  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $8E91  8E FD AB                   PUSH_imm2              $ABFD
   $8E94  8E E0 00                   PUSH_imm2              $00E0

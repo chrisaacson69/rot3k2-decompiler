@@ -10,16 +10,16 @@ word execute_develop_command(word arg1) {
     end_fullscreen();    // $A053
     draw_selection_cursors();    // $A057
     draw_banner2();    // $A05A
-    mem_7D44 = set_cursor_clamped_cbe0(0xA7FC, 0, calc_town_dev_cap(arg1));    // $A06B
+    mem_7D44 = set_cursor_clamped_cbe0(msg_take_how_much_gold, 0, calc_town_dev_cap(arg1));    // $A06B
     if (((mem_7D44 == 1))) return guarded_call_c958();    // $A074
     local10 = calc_flood_dev_cap(arg1);    // $A080
     draw_banner2();    // $A081
-    mem_7D46 = set_cursor_clamped_cbe0(0xA811, 0, local10);    // $A08D
+    mem_7D46 = set_cursor_clamped_cbe0(msg_take_how_much_rice, 0, local10);    // $A08D
     if (((mem_7D46 == 1))) return guarded_call_c958();    // $A096
     draw_banner2();    // $A09D
     *(byte*)&local11 = list_count(*(word*)((active_record + 2)));    // $A0AE
     if (!((list_count(*(word*)((active_record + 2))) == *(byte*)(fp - 1)))) goto L_A0C7;    // $A0B3
-    draw_fmt_mode1(0xA826);    // $A0B9
+    draw_fmt_mode1(msg_abandon_this_province);    // $A0B9
     if (!(read_button_p0_cc69())) return guarded_call_c958();    // $A0C0
     mem_7BEF = 48;    // $A0C9
     mem_7BF1 = 0;    // $A0CD
@@ -52,7 +52,7 @@ L_A143:
     }
     redraw_map_w1();    // $A155
     draw_banner2();    // $A158
-    draw_fmt_mode1(0xA83D);    // $A15E
+    draw_fmt_mode1(msg_move_where);    // $A15E
     local11 = select_province_on_map(1);    // $A16E
     if (((local11 == 1))) return enter_province_screen(active_record, 0);    // $A173
     reset_turn_counters();    // $A17F
@@ -80,7 +80,7 @@ word execute_develop_dispatch(word arg1, word arg2) {
     if (!(prompt_develop_amounts(arg1))) return 1;    // $A1C9
     if (!((((unsigned)mem_7D44 > (unsigned)0) || ((unsigned)mem_7D46 > (unsigned)0)))) goto L_A224;    // $A1DB
     draw_banner2();    // $A1DE
-    draw_fmt_mode1(0xA849);    // $A1E4
+    draw_fmt_mode1(msg_send_goods);    // $A1E4
     if (!(read_button_p0_cc69())) goto L_A224;    // $A1EB
     mark_acted(arg2);    // $A1EF
     cmd_type = 12;    // $A1F4
@@ -114,7 +114,7 @@ L_A265:
     }
     redraw_map_w1();    // $A277
     draw_banner2();    // $A27A
-    draw_fmt_mode1(0xA854);    // $A280
+    draw_fmt_mode1(msg_send_where);    // $A280
     local11 = select_province_on_map(1);    // $A290
     if (((local11 == 1))) return 1;    // $A295
     mem_7C88 = 1;    // $A29B
@@ -318,7 +318,7 @@ L_A5D5:
 
 word opt_toggle_sound(void) {
     draw_banner2();    // $A5EC
-    draw_fmt_mode1(0xA8D6);    // $A5F2
+    draw_fmt_mode1(msg_save_game);    // $A5F2
     if (read_button_p0_cc69()) {    // $A5F9
     option_flags = (option_flags | 32);    // $A603
     call_in_bank(2, 240, 0xB17A);    // $A60D
@@ -334,7 +334,7 @@ L_A61C:
 
 word opt_quit_game(void) {
     draw_banner2();    // $A625
-    draw_fmt_mode1(0xA8E4);    // $A62B
+    draw_fmt_mode1(msg_quit_game);    // $A62B
     if (!(read_button_p0_cc69())) return 0;    // $A632
     close_all_windows();    // $A637
     reset_turn_counters();    // $A63A
@@ -356,7 +356,7 @@ L_A69E:
     }
 L_A6A1:
     draw_banner2();    // $A6A1
-    draw_fmt_mode1_c69d(0xA900, draw_entity_name(active_lord, 0));    // $A6B0
+    draw_fmt_mode1_c69d(msg_from_now_on_the_computer, draw_entity_name(active_lord, 0));    // $A6B0
     set_field16_bit7(active_record);    // $A6B7
     return 1;    // $A6BC
 }
@@ -367,9 +367,9 @@ L_A6A1:
 
 word opt_toggle_events(void) {
     draw_banner2();    // $A6C2
-    draw_fmt_mode1(0xA929);    // $A6C8
+    draw_fmt_mode1(msg_hex_war);    // $A6C8
     set_cursor_clamped(8, 24);    // $A6CF
-    read_button_p0(0xA931);    // $A6D6
+    read_button_p0(msg_1_on_2_off);    // $A6D6
     local11 = menu_grid_select(0xA93C, 2, 7, 24, 5, 0, 1, 1);    // $A6E9
     switch (local11) {    // $A6EB
     case 1:
@@ -403,7 +403,7 @@ L_A729:
 
 word opt_set_speed(void) {
     draw_banner2();    // $A74C
-    local11 = set_cursor_clamped_cbe0(0xA973, 1, 10);    // $A758
+    local11 = set_cursor_clamped_cbe0(msg_change_to_what, 1, 10);    // $A758
     if ((local11 != 1)) {    // $A75D
     msg_speed = local11;    // $A761
     }
@@ -421,7 +421,7 @@ word draw_options_panel(void) {
     mem_7C90 = 12;    // $A780
     set_cursor_clamped(12, 11);    // $A785
 L_A790:
-    read_button_p0(0xA984);    // $A78C
+    read_button_p0(msg_now_1_wait_2_hex);    // $A78C
     set_cursor_clamped(19, 13);    // $A793
     draw_fmt(0xA9A1, msg_speed);    // $A79E
     set_cursor_clamped(18, 15);    // $A7A5
@@ -436,7 +436,7 @@ word options_menu(void) {
     do {    // $A7C8
         draw_options_panel();    // $A7C8
         draw_banner2();    // $A7CB
-        draw_fmt_mode1(0xA9B6);    // $A7D1
+        draw_fmt_mode1(msg_select_which);    // $A7D1
         local11 = menu_grid_select(0xA9C3, 3, 11, 13, 0, 2, 3, 1);    // $A7E3
         if ((local11 == 1)) break;    // $A7E8
     } while (!((*(*(word*)((((local11 - 1) << 1) + 0xA9B0))))()));    // $A7F4
