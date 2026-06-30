@@ -1082,3 +1082,64 @@
 "0x9C59" = { name = "lerp_march_pos", comment = "interpolate march sprite position between two provinces" }
 "0x9C70" = { name = "set_march_sound", comment = "play/stop the army-march sfx" }
 "0x9C8B" = { name = "animate_army_march", comment = "animate an army marching between two provinces (draw_march_sprite)" }
+
+[prg.bank2]
+# --- Bank 2 = WAR / military-command + recruit-draft + diplomacy-action handler ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "draw_result_war", comment = "draw war/attack result msg (target ruler name + $BB80)" }
+"0xA01F" = { name = "draw_result_msg1", comment = "draw a command result msg ($BB9F)" }
+"0xA02C" = { name = "draw_result_msg2", comment = "draw a command result msg ($BBD0)" }
+"0xA039" = { name = "draw_result_diplo", comment = "draw diplomacy result msg (mem_7D40 ruler name + $BBFE)" }
+"0xA055" = { name = "draw_result_msg3", comment = "draw a command result msg ($BC18)" }
+"0xA062" = { name = "draw_result_msg4", comment = "draw a command result msg ($BC46)" }
+"0xA06F" = { name = "draw_result_troops", comment = "draw result msg + troop count mem_7D44 ($BC74)" }
+"0xA086" = { name = "draw_result_msg5", comment = "draw a command result msg ($BC97)" }
+"0xA093" = { name = "draw_result_skill", comment = "draw result msg + skill name ($BCBE)" }
+"0xA0B0" = { name = "draw_result_msg6", comment = "draw a command result msg ($BCEA)" }
+"0xA0BD" = { name = "draw_banked_result_msg", comment = "draw banked result msg ($AC26 idx mem_7D48)" }
+"0xA0F1" = { name = "draw_random_flavor_msg", comment = "pick+draw one of 3 random flavor result msgs" }
+"0xA118" = { name = "draw_command_result_popup", comment = "open popup + dispatch per-command result-msg handler (table $BD1C by mem_7D30)" }
+"0xA1A3" = { name = "highlight_recruit_targets", comment = "highlight valid recruit-target provinces of ruler mem_7D36" }
+"0xA1EF" = { name = "cmd_incite_revolt", comment = "INCITE command: pick a province, foment revolt (loyalty/support drop)" }
+"0xA26B" = { name = "prompt_officer_action", comment = "prompt a 2-option officer-action menu (mem_7D38)" }
+"0xA2F2" = { name = "prompt_3option_action", comment = "prompt a 3-option command menu (+ ruler audio cutscene if mem_7D30==2)" }
+"0xA391" = { name = "run_diplomacy_command", comment = "run a diplomacy/incite command: popup, message, result menu" }
+"0xA4E6" = { name = "run_search_command", comment = "run the search-for-officer command (popup, scan, result menu)" }
+"0xA5EB" = { name = "run_market_command", comment = "run the market/trade command (popup, scan, result menu)" }
+"0xA69B" = { name = "launch_attack", comment = "LAUNCH ATTACK/march: deduct gold/troops, set battle params (mem_7C07/09/1B), invoke battle" }
+"0xA77F" = { name = "pull_march_officers", comment = "pull the selected officer + co-marchers from the province into the march group" }
+"0xA83A" = { name = "find_officer_skill_slot", comment = "find which skill slot of mem_7BF2 matches mem_782F's skill" }
+"0xA870" = { name = "update_diplomacy_on_attack", comment = "update diplomacy (break bonds, declare war, affinity) when attacking ruler arg1" }
+"0xA91D" = { name = "is_province_unconquerable", comment = "province is not a real conquest target (no flag / field16 bit2)" }
+"0xA93D" = { name = "execute_troop_move", comment = "execute a troop-move/garrison command between own provinces" }
+"0xAA77" = { name = "count_grid_units", comment = "count units staged across the 6 battle grid cells" }
+"0xAABB" = { name = "check_march_capacity", comment = "check whether the march group fits (officer count vs capacity)" }
+"0xAB25" = { name = "update_diplomacy_on_recruit", comment = "update diplomacy when recruiting from ruler (variant of update_diplomacy_on_attack)" }
+"0xABC8" = { name = "gather_draft_officers", comment = "gather officers for a draft/recruit march (loyalty>=30, capacity-limited)" }
+"0xAC6C" = { name = "cmd_recruit_officers", comment = "RECRUIT command: gather + recruit free officers into the province" }
+"0xACEE" = { name = "cmd_persuade_officer", comment = "PERSUADE command: roll + try to make a foreign officer defect" }
+"0xAD72" = { name = "highlight_recruit_targets2", comment = "highlight valid recruit-target provinces of ruler arg1" }
+"0xADBC" = { name = "cmd_recruit_from_province", comment = "RECRUIT-from-province: pick a province, recruit its officers" }
+"0xAE0C" = { name = "cmd_transport", comment = "TRANSPORT/dispatch command: pick a target province, send an officer/troops there" }
+"0xAEC6" = { name = "redistribute_loyalty", comment = "redistribute a leaving officer's loyalty across the remaining officers" }
+"0xAF0E" = { name = "maybe_defect_officer", comment = "maybe defect a low-rank officer to ruler mem_7D34 (capacity-gated)" }
+"0xB03C" = { name = "process_defections", comment = "process officer defections across a ruler's provinces" }
+"0xB10E" = { name = "pick_best_governor", comment = "pick the highest-support officer as province governor (+4)" }
+"0xB166" = { name = "update_province_governance", comment = "pick_best_governor + process_defections" }
+"0xB172" = { name = "install_new_lord", comment = "install a captured/relocated officer as a new province lord" }
+"0xB23D" = { name = "draw_officer_roster_page", comment = "draw a page of the officer-roster selection grid (names + stats)" }
+"0xB35C" = { name = "select_target_province", comment = "select a target province for a multi-province command -> record ptr" }
+"0xB39F" = { name = "draw_roster_header", comment = "draw officer-roster header + a roster page" }
+"0xB3D4" = { name = "highlight_valid_targets", comment = "highlight valid command-target provinces (by mode arg1/arg3)" }
+"0xB475" = { name = "multiselect_provinces", comment = "multi-province select loop (highlight, pick up to N targets, $7BBF)" }
+"0xB5D2" = { name = "apply_multiprov_recruit", comment = "apply a multi-province recruit result (relink selected officers, develop gain)" }
+"0xB70A" = { name = "stage_march_group", comment = "stage selected officers into a march/command group (slot arg2)" }
+"0xB7FD" = { name = "select_and_confirm_officers", comment = "officer-select screen + confirm, then stage_march_group" }
+"0xB868" = { name = "adjust_officer_loyalty_ui", comment = "adjust an officer's loyalty via reward UI (gold -> loyalty)" }
+"0xB94D" = { name = "calc_loyalty_gain", comment = "compute loyalty gain from a gift amount" }
+"0xB976" = { name = "calc_province_military_power", comment = "sum a province's military power (officers' troops/stats/loyalty)" }
+"0xB9C6" = { name = "sum_list_troops", comment = "sum troops over an officer list" }
+"0xB9F5" = { name = "sum_side_troops", comment = "sum troops for a ruler's two provinces ($7BF9)" }
+"0xBA2E" = { name = "sum_province_troops", comment = "sum troops for province group arg1" }
+"0xBA43" = { name = "sum_both_sides_troops", comment = "sum troops for both sides (sum_side_troops x2)" }
+"0xBA67" = { name = "animate_march_arrival", comment = "animate the marching-army arrival sprites at (arg1,arg2)" }
+"0xBB06" = { name = "highlight_attack_targets", comment = "highlight valid attack-target provinces (own adjacent, by mode arg1)" }
