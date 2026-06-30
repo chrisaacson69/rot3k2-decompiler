@@ -1268,3 +1268,47 @@
 "0xB4E4" = { name = "select_rally_province", comment = "select a rally/target province for battle orders (same-ruler)" }
 "0xB5CE" = { name = "set_officer_battle_orders", comment = "SET officer battle orders/strategy (+16 mode, +18/+19 target provinces)" }
 "0xB749" = { name = "cmd_set_orders", comment = "SET-ORDERS command menu: pick officers, set_officer_battle_orders / clear" }
+
+[prg.bank7]
+# --- Bank 7 = domestic-investment commands (support/flood/commerce/levee/food/gift) + info screens + AI governor/subject turns ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "mark_selected_acted", comment = "mark all selection-flagged officers ($7926/$7A0F) as acted" }
+"0xA030" = { name = "draw_value_cancel", comment = "draw result msg with value arg1 ($B8D4) + sfx_cancel" }
+"0xA041" = { name = "draw_success_msg", comment = "draw success msg ($B8DF) + sfx_confirm" }
+"0xA051" = { name = "execute_improve_support", comment = "execute improve-support: officer-select, spend gold, raise province +20 support" }
+"0xA184" = { name = "cmd_improve_support", comment = "SUPPORT command: validate gold, execute_improve_support" }
+"0xA1AD" = { name = "execute_flood_control", comment = "execute flood-control: officer-select, spend gold, raise province +22" }
+"0xA2E0" = { name = "cmd_flood_control", comment = "FLOOD-CONTROL command: validate gold, execute_flood_control" }
+"0xA309" = { name = "officer_train_weapons", comment = "train an officer's weapon/arms rating (+4) via persuade roll" }
+"0xA38B" = { name = "apply_train_result", comment = "apply an officer-train result (+8 loyalty) + message" }
+"0xA3DC" = { name = "officer_train_skill_free", comment = "train an officer skill for free (calc_develop_effect, uses +23 reserve)" }
+"0xA43F" = { name = "officer_train_skill_paid", comment = "train an officer skill for gold (calc_develop_effect)" }
+"0xA4C3" = { name = "prompt_train_type", comment = "prompt the train-martial type menu (free/paid/weapon; validates)" }
+"0xA52D" = { name = "cmd_train_martial", comment = "TRAIN-martial command: pick type, train officer skill/weapons" }
+"0xA5A0" = { name = "execute_commerce", comment = "execute COMMERCE: officer-select, spend food, raise province +21 commerce" }
+"0xA6FF" = { name = "execute_build_levee", comment = "execute LEVEE/land-reclamation: roll, add output/land (+17 bit2, once/year)" }
+"0xA7E3" = { name = "cmd_build_levee", comment = "LEVEE command: season + once-per-game checks, execute_build_levee" }
+"0xA822" = { name = "cmd_gift_gold_to_officer", comment = "GIFT command: give an officer gold (+14 wealth, cap 10000)" }
+"0xA8BA" = { name = "cmd_buy_soldier_capacity", comment = "BUY-CAPACITY command: raise soldier-rations cap (+23) with gold" }
+"0xA940" = { name = "draw_gold_food_result", comment = "draw province gold/food totals + sfx_cancel" }
+"0xA968" = { name = "cmd_buy_food", comment = "BUY-FOOD command: convert gold to food (+10) via merchant rate (+24)" }
+"0xA9D0" = { name = "cmd_sell_food", comment = "SELL-FOOD command: convert food to gold (+8) via merchant rate" }
+"0xAA4E" = { name = "draw_officer_detail", comment = "draw a full officer-detail card (portrait, post, liege, stats, loyalty, age)" }
+"0xABEB" = { name = "cmd_view_officer", comment = "VIEW-OFFICER command: select officer, draw_officer_detail (fullscreen loop)" }
+"0xAC7A" = { name = "draw_list_columns", comment = "draw fullscreen list column-header labels (table $BBA4, mode arg1)" }
+"0xACE3" = { name = "wait_list_input", comment = "prompt + wait for a button on a list screen" }
+"0xAD01" = { name = "list_ruler_provinces", comment = "fullscreen scrollable list of the ruler's provinces" }
+"0xAE55" = { name = "list_province_officers", comment = "fullscreen scrollable officer list of a province (mode arg2: stats/status)" }
+"0xAFE8" = { name = "officer_in_province", comment = "is officer arg1 in province arg2's officer (+4) or rice lists" }
+"0xB018" = { name = "draw_province_info_panel", comment = "draw a province info panel (icon, governor, advisor, adjacents)" }
+"0xB135" = { name = "show_province_info", comment = "load province to workbuf + draw_province_info_panel" }
+"0xB15A" = { name = "select_inspect_officer", comment = "domestic-cmd officer-select for inspection (fullscreen)" }
+"0xB1A8" = { name = "draw_info_box", comment = "draw an info box (confirm box if arg1 else labeled column box)" }
+"0xB1DB" = { name = "browse_provinces_loop", comment = "BROWSE/inspect provinces: map-pick + info panel + sub-menu loop" }
+"0xB40B" = { name = "dispatch_info_command", comment = "dispatch an info-display command by arg1 (browse/officer/officers/provinces)" }
+"0xB451" = { name = "dispatch_command_b7", comment = "dispatch player command by mem_782E hi-nibble (train/info/captive/diplomacy)" }
+"0xB52C" = { name = "confirm_surrender_offer", comment = "confirm a surrender/submission offer from a captive ruler" }
+"0xB623" = { name = "ai_offer_officer_to_lord", comment = "AI: offer a recruited officer to a province's lord (defection march)" }
+"0xB6F6" = { name = "ai_choose_transport_officer", comment = "AI: choose the lowest-loyalty officer to transport/send away" }
+"0xB764" = { name = "ai_execute_strategy_target", comment = "AI: execute the ruler's strategy target (recruit/persuade adjacent province)" }
+"0xB82D" = { name = "ai_run_governor_turn", comment = "AI: run a province governor's turn (swap context, choose+march command)" }
+"0xB873" = { name = "ai_run_subject_province", comment = "AI: run a non-capital province's AI turn (strategy target, surrender, governor)" }
