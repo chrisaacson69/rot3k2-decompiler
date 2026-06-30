@@ -993,3 +993,92 @@
 "0x9579" = { name = "init_ruler_records", comment = "init all 16 ruler records to defaults (faction id from $A0DE)" }
 "0x9627" = { name = "load_scenario_officers", comment = "load all scenario officers from banked tables (bank249/251): stats, posts, liege" }
 "0x982F" = { name = "load_scenario_data", comment = "LOAD SCENARIO DATA (top): header, custom fields, adjacency, rulers, officers" }
+
+[prg.bank1]
+# --- Bank 1 = STRATEGIC turn loop + command dispatch + AI command-scoring + diplomacy ($8000 lib, co-resident w/ apps 2/3/4/5/6/7/21) ---
+"0x8003" = { name = "dispatch_command", comment = "dispatch command (mem_782E hi=category) to handler bank via syscall2 (table $9E4E)" }
+"0x8058" = { name = "run_player_province_turn", comment = "run one province PLAYER turn: command screen + input loop -> dispatch" }
+"0x8194" = { name = "run_turn_loop", comment = "per-province TURN LOOP: iterate provinces ($7807), run player_or_ai turn" }
+"0x8397" = { name = "run_strategic_turn", comment = "draw date header + run_turn_loop" }
+"0x83A3" = { name = "adjust_stat", comment = "add/sub a stat at ptr arg1 by signed arg2" }
+"0x83C3" = { name = "adjust_province_support", comment = "adjust province (arg1+6) support by arg2" }
+"0x83D1" = { name = "adjust_affinity", comment = "adjust affinity matrix (province arg1, ruler arg2+14) by arg3" }
+"0x83E8" = { name = "count_ruler_provinces", comment = "count active provinces of mem_782F ruler" }
+"0x8416" = { name = "get_lord_lead", comment = "get a province lord leadership stat (+4)" }
+"0x8433" = { name = "score_attack", comment = "AI score for an invasion/attack command" }
+"0x8495" = { name = "officer_diff", comment = "officer attribute difference" }
+"0x84A8" = { name = "score_recruit", comment = "AI score for recruiting an officer" }
+"0x850B" = { name = "score_search", comment = "AI score for the search-for-officer command" }
+"0x855C" = { name = "score_diplomacy", comment = "AI score for a diplomacy/alliance command" }
+"0x85A1" = { name = "score_persuade", comment = "AI score for persuade/incite command" }
+"0x85F7" = { name = "score_develop", comment = "AI score for a develop command (field arg3)" }
+"0x865C" = { name = "score_develop_politics", comment = "score_develop variant (politics)" }
+"0x8671" = { name = "score_develop_arms", comment = "score_develop variant (arms/war)" }
+"0x8693" = { name = "score_appoint", comment = "AI score for appoint/transfer officer" }
+"0x86FD" = { name = "count_rice_officers", comment = "count officers in arg1->rice list" }
+"0x8720" = { name = "score_market", comment = "AI score for the market/trade command" }
+"0x8752" = { name = "calc_develop_amount", comment = "compute develop amount by command type arg3 (gold/stat-scaled, difficulty)" }
+"0x87C7" = { name = "score_officer_loyalty", comment = "score an officer loyalty/willingness for recruit/move" }
+"0x8844" = { name = "score_reward_officer", comment = "score an officer for a reward/grant command" }
+"0x8883" = { name = "draw_march_sprite", comment = "draw a 4-sprite marching-army metasprite at (arg1,arg2)" }
+"0x899F" = { name = "draw_command_msg", comment = "draw a command/event result message by id arg1 (banked text)" }
+"0x89F0" = { name = "draw_msg_banner", comment = "draw season banner(3) + read msg buffer $7D7A" }
+"0x8A09" = { name = "draw_portrait_msg", comment = "draw portrait arg1 + draw_msg_banner" }
+"0x8A21" = { name = "draw_banked_msg_string", comment = "load+append a banked message string ($AF04 idx arg1) to $7D7A" }
+"0x8A58" = { name = "draw_ruler_portrait_once", comment = "draw active ruler portrait (mem_7D38) once (mem_7D4F guard)" }
+"0x8A82" = { name = "draw_diplo_result", comment = "draw a diplomacy/event result message by type arg1" }
+"0x8AD8" = { name = "invoke_command_on_province", comment = "invoke command on target province arg1 (mem_782E|prov, syscall2 230)" }
+"0x8B0A" = { name = "draw_province_panel", comment = "draw a province info panel (icon, lord, governor, ally)" }
+"0x8C60" = { name = "enter_province_screen", comment = "enter a province command screen (palette, panel, command menu)" }
+"0x8CE8" = { name = "mark_acted", comment = "set record arg1 +2 bit0 (acted)" }
+"0x8CF6" = { name = "attempt_persuade", comment = "persuade/recruit-via-officer attempt (banked text + confirm)" }
+"0x8DE3" = { name = "set_field16_bit7", comment = "set record arg1 +16 bit7" }
+"0x8DF4" = { name = "select_command_officer", comment = "officer-select for a command (if province has >2 officers)" }
+"0x8E2A" = { name = "are_officers_bonded", comment = "two officers blood-related/bonded (+33 cross-ref)" }
+"0x8E59" = { name = "is_alliance_pending", comment = "province (mem_782A) alliance-pending flag (+7 bit0)" }
+"0x8E6E" = { name = "is_province_adjacent", comment = "province arg1 adjacent to province idx arg2 (bank244 $A004 adjacency)" }
+"0x8EBA" = { name = "is_foreign_officer", comment = "officer arg1 belongs to a different ruler (valid foreign target)" }
+"0x8F01" = { name = "is_officer_captive", comment = "current officer captive flag (+17 &3)" }
+"0x8F17" = { name = "is_province_independent", comment = "current province independent/unruled or alliance-pending" }
+"0x8F3A" = { name = "clear_stale_target", comment = "clear a stale conquest/hostage target link (+30..+32)" }
+"0x8F88" = { name = "check_all_one_ruler", comment = "game-won: all 41 provinces under one ruler (+15)" }
+"0x8FC9" = { name = "apply_develop_town", comment = "apply develop-town: deduct gold (+8), add output (+10)" }
+"0x9015" = { name = "calc_develop_effect", comment = "compute develop effectiveness from officer politics (+6)" }
+"0x9042" = { name = "calc_action_amount", comment = "compute a develop/market amount (officer-scaled, difficulty mem_7844)" }
+"0x9091" = { name = "calc_flood_amount", comment = "compute flood-control develop amount (officer +22)" }
+"0x90B2" = { name = "calc_support_amount", comment = "compute support/morale develop amount (officer +20)" }
+"0x90D3" = { name = "break_alliance", comment = "break alliance between rulers arg1/arg2 (clear dams bit, affinity)" }
+"0x917D" = { name = "calc_persuade_delta", comment = "compute persuade success delta (officer +6)" }
+"0x9191" = { name = "apply_gift_affinity", comment = "apply a gift/grant between rulers (gold + affinity)" }
+"0x91DB" = { name = "clear_officer_liege_refs", comment = "clear officer master-list assignments referencing ruler arg2" }
+"0x921C" = { name = "form_bond", comment = "form alliance/bond two rulers (+33 cross-ref, affinity)" }
+"0x9280" = { name = "set_hostage_link", comment = "set a betrothal/hostage link (+30/+31/+32)" }
+"0x92C9" = { name = "declare_war", comment = "declare war/hostility between rulers (+10 dams bit, affinity)" }
+"0x932B" = { name = "relocate_officer_same_ruler", comment = "move an officer to another province of the same ruler" }
+"0x93A3" = { name = "apply_recruit_result", comment = "process recruit/persuade/appoint result (officer joins/relinks)" }
+"0x958B" = { name = "sum_troop_deficit", comment = "sum a province officers missing-troop capacity (100 - +12)" }
+"0x95B7" = { name = "calc_conscript_amount", comment = "compute conscription amount from population/officers" }
+"0x95D1" = { name = "calc_town_dev_cap", comment = "compute town-develop cap (gold vs 30000-output)" }
+"0x95EB" = { name = "calc_flood_dev_cap", comment = "compute flood-develop cap (gold vs 30000-dams)" }
+"0x9605" = { name = "deduct_develop_spend", comment = "deduct develop spend (mem_7D44/7D46) from province output/dams" }
+"0x961F" = { name = "apply_develop_gain", comment = "apply develop gain to province (+8/+10, cap 30000)" }
+"0x963F" = { name = "is_valid_recruit_province", comment = "is province arg1 a valid recruit/search target (adjacency, free officers)" }
+"0x96A1" = { name = "build_target_province_list", comment = "build list ($7BE1) of valid command-target provinces" }
+"0x96E5" = { name = "draw_banner2", comment = "draw season banner(2)" }
+"0x96F7" = { name = "blink_wait_selection", comment = "draw+blink selection cursors, wait ~30 frames or input" }
+"0x9712" = { name = "draw_small_window", comment = "draw a small window (syscall7)" }
+"0x9724" = { name = "begin_screen_transition", comment = "reset turn counters, fade out, disable screen" }
+"0x973C" = { name = "toggle_fullscreen", comment = "enter (arg=0) or exit (arg!=0) fullscreen mode" }
+"0x9757" = { name = "run_domestic_command", comment = "run a develop/domestic command if the province has officers" }
+"0x9779" = { name = "redraw_map_w1", comment = "-> redraw_strategic_map" }
+"0x978A" = { name = "draw_confirm_box", comment = "draw the command-confirm labeled box (23,9)" }
+"0x97A3" = { name = "close_all_windows", comment = "close all open windows" }
+"0x97BD" = { name = "cmd_conscript", comment = "CONSCRIPT command: confirm, raise troops from population into officers" }
+"0x9846" = { name = "draw_gauge_segment", comment = "draw a war-preparedness gauge segment up to arg1" }
+"0x9883" = { name = "update_gauge", comment = "update the gauge display on value change" }
+"0x98C9" = { name = "subcommand_menu", comment = "sub-command option menu (category arg1; sets mem_782E)" }
+"0x998E" = { name = "strategic_command_menu", comment = "STRATEGIC COMMAND MENU: navigate categories + pick command -> mem_782E" }
+"0x9C38" = { name = "invoke_end_turn", comment = "invoke the end-turn banked routine (syscall2 231)" }
+"0x9C59" = { name = "lerp_march_pos", comment = "interpolate march sprite position between two provinces" }
+"0x9C70" = { name = "set_march_sound", comment = "play/stop the army-march sfx" }
+"0x9C8B" = { name = "animate_army_march", comment = "animate an army marching between two provinces (draw_march_sprite)" }
