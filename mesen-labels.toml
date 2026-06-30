@@ -11,6 +11,50 @@
 "0x00" = { name = "vm_dispatch_ptr", comment = "indirect handler addr; JMP ($00) dispatch" }
 
 [prg.bank31]
+"0xEEE6" = { name = "vm_syscall", comment = "bytecode->syscall bridge: copy VM frame arg block -> $004E+, id->$50, jmp ($FFDE)=$F91A dispatcher" }
+"0xDCFE" = { name = "read_banked_data", comment = "read N bytes from banked data (window,bank=arg&31,src) into dest via syscall; record/table fetch" }
+"0xC003" = { name = "draw_prompt_and_wait_button", comment = "cursor(10,10), draw prompt string $DDBE, wait button release+press" }
+"0xC40D" = { name = "set_text_color_clamp3", comment = "set mem_7C94 (text color/attr 0-3) if arg<=3" }
+"0xC896" = { name = "guarded_call_c958", comment = "reentrancy-guarded (mem_7C89) one-shot call to sub_C958" }
+"0xCFE3" = { name = "clear_screen_and_wait", comment = "clear 32x30 VRAM region + wait for button" }
+"0xD169" = { name = "roll_percent", comment = "return (rng_mod100 < arg) ? 1 : 0 -- percent-chance roll" }
+"0xD30C" = { name = "maybe_reset_audio", comment = "if mem_7845&2: syscall audio_reset + wait_nmi" }
+"0xD33B" = { name = "reset_turn_counters", comment = "mem_7C81/7C82 = 255, mem_785B = $785A (selection/turn state reset)" }
+# --- Bank 30 bytecode shared-lib (CALL_abs $C000+ targets; resolve in every bank) ---
+"0xC390" = { name = "clamp_cursor", comment = "== NA2 clamp_cursor ($CD1E) bc-sig 0.83; bank30 shared-lib" }
+"0xC3F3" = { name = "set_cursor_col_clamped", comment = "== NA2 set_cursor_col_clamped ($CD73) bc-sig 0.75; bank30 shared-lib" }
+"0xC400" = { name = "set_cursor_col_clamped_c400", comment = "== NA2 set_cursor_col_clamped ($CD73) bc-sig 0.75; bank30 shared-lib" }
+"0xC41D" = { name = "set_cursor_clamped", comment = "== NA2 set_cursor_clamped ($CD64) bc-sig 0.89; bank30 shared-lib" }
+"0xC429" = { name = "set_cursor_clamped_c429", comment = "== NA2 set_cursor_clamped ($CD64) bc-sig 0.75; bank30 shared-lib" }
+"0xC434" = { name = "set_cursor_clamped_c434", comment = "== NA2 set_cursor_clamped ($CD64) bc-sig 0.75; bank30 shared-lib" }
+"0xC43F" = { name = "set_cursor_clamped_c43f", comment = "== NA2 set_cursor_clamped ($CD64) bc-sig 0.75; bank30 shared-lib" }
+"0xC44A" = { name = "read_button_p0", comment = "== NA2 read_button_p0 ($C8B5) bc-sig 0.86; bank30 shared-lib" }
+"0xC456" = { name = "draw_fmt_mode1", comment = "== NA2 draw_fmt_mode1 ($CD8D) bc-sig 0.73; bank30 shared-lib" }
+"0xC462" = { name = "parse_uint_at_ptr", comment = "== NA2 parse_uint_at_ptr ($C624) bc-sig 1.00; bank30 shared-lib" }
+"0xC484" = { name = "itoa_recursive", comment = "== NA2 itoa_recursive ($C646) bc-sig 1.00; bank30 shared-lib" }
+"0xC4DE" = { name = "format_string", comment = "== NA2 format_string ($C6A0) bc-sig 0.84; bank30 shared-lib" }
+"0xC68C" = { name = "draw_fmt", comment = "== NA2 draw_fmt ($C81D) bc-sig 1.00; bank30 shared-lib" }
+"0xC69D" = { name = "draw_fmt_mode1_c69d", comment = "== NA2 draw_fmt_mode1 ($CD8D) bc-sig 1.00; bank30 shared-lib" }
+"0xC805" = { name = "wait_button_release_then_press", comment = "== NA2 wait_button_release_then_press ($C5D0) bc-sig 1.00; bank30 shared-lib" }
+"0xC82F" = { name = "read_button", comment = "== NA2 read_button ($C5FA) bc-sig 1.00; bank30 shared-lib" }
+"0xC859" = { name = "wait_n_frames", comment = "== NA2 wait_n_frames ($CE5D) bc-sig 1.00; bank30 shared-lib" }
+"0xC86E" = { name = "draw_text_cursor", comment = "== NA2 draw_text_cursor ($C8C0) bc-sig 0.71; bank30 shared-lib" }
+"0xC981" = { name = "wait_frames_or_input", comment = "== NA2 wait_frames_or_input ($C8D7) bc-sig 0.86; bank30 shared-lib" }
+"0xCBE0" = { name = "set_cursor_clamped_cbe0", comment = "== NA2 set_cursor_clamped ($CD64) bc-sig 0.73; bank30 shared-lib" }
+"0xCC69" = { name = "read_button_p0_cc69", comment = "== NA2 read_button_p0 ($C8B5) bc-sig 1.00; bank30 shared-lib" }
+"0xCC84" = { name = "atoi", comment = "== NA2 atoi ($C003) bc-sig 0.98; bank30 shared-lib" }
+"0xCE8A" = { name = "vram_buffer_alloc", comment = "== NA2 vram_buffer_alloc ($D47E) bc-sig 0.91; bank30 shared-lib" }
+"0xCF2C" = { name = "vram_buffer_free", comment = "== NA2 vram_buffer_free ($D521) bc-sig 0.88; bank30 shared-lib" }
+"0xD033" = { name = "read_button_p0_d033", comment = "== NA2 read_button_p0 ($C8B5) bc-sig 0.75; bank30 shared-lib" }
+"0xD126" = { name = "wait_for_button", comment = "== NA2 wait_for_button ($CE91) bc-sig 1.00; bank30 shared-lib" }
+"0xD143" = { name = "wait_for_button_x6", comment = "== NA2 wait_for_button_x6 ($CEAE) bc-sig 1.00; bank30 shared-lib" }
+"0xD153" = { name = "wait_blink", comment = "== NA2 wait_blink ($CEBE) bc-sig 0.70; bank30 shared-lib" }
+"0xD183" = { name = "wait_for_button_x6_d183", comment = "== NA2 wait_for_button_x6 ($CEAE) bc-sig 0.80; bank30 shared-lib" }
+"0xD2F4" = { name = "set_sound_param_wrap", comment = "== NA2 set_sound_param_wrap ($CDF6) bc-sig 0.71; bank30 shared-lib" }
+"0xD325" = { name = "audio_is_playing_wrap", comment = "== NA2 audio_is_playing_wrap ($CE1E) bc-sig 0.71; bank30 shared-lib" }
+"0xD3B7" = { name = "noop_c5be", comment = "== NA2 noop_c5be ($C5BE) bc-sig 1.00; bank30 shared-lib" }
+"0xD3BD" = { name = "noop_c5be_d3bd", comment = "== NA2 noop_c5be ($C5BE) bc-sig 1.00; bank30 shared-lib" }
+"0xD3C3" = { name = "noop_c5be_d3c3", comment = "== NA2 noop_c5be ($C5BE) bc-sig 1.00; bank30 shared-lib" }
 # --- Structural / data labels (not native subs; preserved from first-contact recon) ---
 "0xE000" = { name = "cold_entry", comment = "JMP $E0EA (-> OS main)" }
 "0xE0EA" = { name = "os_main", comment = "OS main; bytecode (jsr vm_entry $E4D1 + inline operands)" }
