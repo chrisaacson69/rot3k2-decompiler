@@ -367,44 +367,44 @@ L_A651:
 word launch_attack(word arg1, word arg2) {
     *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) - mem_7D6E);    // $A6AB
     *(word*)((mem_782F + 10)) = (*(word*)((mem_782F + 10)) - mem_7D70);    // $A6B7
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F2C1
-    // ext_op ext_op_F569
+    // ext_op clear_a_high16
+    // ext_op umul32
+    // ext_op ext_store_a_at_pop
     // TODO: trigger_syscall_EB_FE
     // TODO: op_FF
     if (!(mem_7D50)) goto L_A729;    // $A6CC
     *(word*)((((mem_7D51 * 12) + (*(byte*)&arg1 << 1)) + 0x7C2D)) = mem_782F;    // $A6E3
     add_word_capped(((mem_7D51 << 1) + 0x7C19), mem_7D6E, 0x7530);    // $A6F3
     local11 = (((mem_7D51 << 1) << 1) + 0x7C1D);    // $A700
-    // ext_op ext_op_F577
+    // ext_op ext_pop_cmp
     // TODO: trigger_syscall_EB_FE
     // TODO: op_FF
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F5C2
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F531
-    // ext_op ext_op_F5C2
-    // ext_op ext_op_F47E
+    // ext_op ext_load_b_frame
+    // ext_op ext_store_a_indirect
+    // ext_op ext_add32
+    // ext_op ext_store_a_at_b
+    // ext_op ext_store_a_indirect
+    // ext_op ext_cmp_le32
     phi_ret_a77e = local11;    // $A71A
     if (phi_ret_a77e) {    // $A71A
-    // ext_op ext_op_F531
+    // ext_op ext_store_a_at_b
     phi_ret_a77e = 0x002DC6C0;    // $A726
     goto L_A77E;    // $A726
 L_A729:
     mem_7C07 = mem_782A;    // $A72C
     mem_7C09 = mem_782F;    // $A732
     mem_7C1B = mem_7D6E;    // $A738
-    // ext_op ext_op_F54D
+    // ext_op ext_pop_to_a
     // TODO: trigger_syscall_EB_FE
     // TODO: op_FF
-    // ext_op ext_op_F586
+    // ext_op ext_pop_cmp_tail
     local1 = mem_7D6E;    // $A741
     mem_7BF5 = get_province_owner(mem_7BF2);    // $A74A
     mem_7BF7 = mem_7BF2;    // $A750
     mem_7C19 = *(word*)((mem_7BF2 + 8));    // $A758
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F2C1
-    // ext_op ext_op_F586
+    // ext_op clear_a_high16
+    // ext_op umul32
+    // ext_op ext_pop_cmp_tail
     mem_7C25 = wait_for_button_x6_d183(4);    // $A773
     mem_7C26 = wait_for_button_x6_d183(7);    // $A77B
     phi_ret_a77e = wait_for_button_x6_d183(7);    // $A77B
@@ -1353,28 +1353,28 @@ word adjust_officer_loyalty_ui(word arg1, word arg2, word arg3) {
 L_B889:
     if (!(((unsigned)local11 < (unsigned)arg1->loyalty))) goto L_B90D;    // $B890
     *(byte*)(fp - 5) = (arg1->loyalty - local11);    // $B898
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F2C1
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F2C1
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F2FB
-    // ext_op ext_op_F4F3
+    // ext_op clear_a_high16
+    // ext_op ext_store_a_frame
+    // ext_op clear_a_high16
+    // ext_op ext_load_b_frame
+    // ext_op ext_add32
+    // ext_op ext_store_a_frame
+    // ext_op clear_a_high16
+    // ext_op ext_store_a_frame
+    // ext_op clear_a_high16
+    // ext_op ext_load_b_frame
+    // ext_op umul32
+    // ext_op ext_store_a_frame
+    // ext_op clear_a_high16
+    // ext_op ext_store_a_frame
+    // ext_op clear_a_high16
+    // ext_op ext_load_b_frame
+    // ext_op umul32
+    // ext_op ext_load_b_frame
+    // ext_op ext_add32
+    // ext_op ext_load_b_frame
+    // ext_op ext_mod32
+    // ext_op ext_noop
     mem_7D04 = *(byte*)((arg1 + 16));    // $B8DA
     phi_val_b939 = (mem_7D02 + *(byte*)(fp - 5));    // $B8E5
     goto L_B939;    // $B8E5
@@ -1426,22 +1426,22 @@ word calc_province_military_power(word arg1) {
 // (body @ $B9CB)
 
 word sum_list_troops(word arg1) {
-    // ext_op ext_op_F569
+    // ext_op ext_store_a_at_pop
     // TODO: UNK
     // TODO: op_FF
     while (arg1) {    // $B9EC
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F53F
-        // ext_op ext_op_F54D
+        // ext_op clear_a_high16
+        // ext_op ext_swap_ab
+        // ext_op ext_pop_to_a
         // TODO: UNK
         // TODO: op_FF
-        // ext_op ext_op_F37F
-        // ext_op ext_op_F569
+        // ext_op ext_add32
+        // ext_op ext_store_a_at_pop
         // TODO: UNK
         // TODO: op_FF
         arg1 = *(word*)(arg1);    // $B9EB
     }
-    // ext_op ext_op_F54D
+    // ext_op ext_pop_to_a
     // TODO: UNK
     // TODO: op_FF
     return arg1;    // $B9F4
@@ -1452,19 +1452,19 @@ word sum_list_troops(word arg1) {
 // (body @ $B9FA)
 
 word sum_side_troops(word arg1) {
-    // ext_op ext_op_F569
+    // ext_op ext_store_a_at_pop
     // TODO: UNK
     // TODO: op_FF
     sum_list_troops(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)));    // $BA05
-    // ext_op ext_op_F53F
-    // ext_op ext_op_F54D
+    // ext_op ext_swap_ab
+    // ext_op ext_pop_to_a
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F569
+    // ext_op ext_add32
+    // ext_op ext_store_a_at_pop
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F54D
+    // ext_op ext_pop_to_a
     // TODO: UNK
     // TODO: op_FF
     return sum_list_troops(*(word*)((((*(byte*)&arg1 + 1) * 9) + 0x7BF9)));    // $BA2D
@@ -1483,11 +1483,11 @@ word sum_province_troops(word arg1) {
 // (body @ $BA48)
 
 word sum_both_sides_troops(word arg1) {
-    // ext_op ext_op_F5A3
+    // ext_op ext_store_a_frame
     sum_side_troops(*(byte*)&arg1);    // $BA4C
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F37F
+    // ext_op sdiv32
+    // ext_op ext_load_b_frame
+    // ext_op ext_add32
     return sum_side_troops(*(byte*)&arg1);    // $BA66
 }
 

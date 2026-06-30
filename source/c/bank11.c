@@ -520,9 +520,9 @@ word apply_postduel_losses(word arg1) {
     while (local11) {    // $AAD1
         *(byte*)(fp - 3) = (vm_rng_mod(5) + 5);    // $AA97
         apply_morale_troop_loss(local11, *(byte*)(fp - 3));    // $AA9F
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5A3
-        // ext_op ext_op_F4F3
+        // ext_op clear_a_high16
+        // ext_op ext_store_a_frame
+        // ext_op ext_noop
         *(word*)(0x7BF9) = call_in_bank(2, 238, 0xB6D6, *(byte*)(fp - 3), (local11 + 12), /*stack underflow*/ regA);    // $AABE
         call_in_bank(2, 238, 0xADB2, local11);    // $AAC7
         wait_for_button(10);    // $AACC

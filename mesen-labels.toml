@@ -11,6 +11,32 @@
 "0x00" = { name = "vm_dispatch_ptr", comment = "indirect handler addr; JMP ($00) dispatch" }
 
 [prg.bank31]
+# --- ext-op ($B7) handlers from real table $EF33: 32-bit postfix stack machine (regA=$08-0B, regB=$0C-0F) ---
+"0xEF93" = { name = "ext_mul32", comment = "ext-op: regA = regA * regB (32-bit shift-add, 32 iters)" }
+"0xEFC2" = { name = "ext_div32", comment = "ext-op: regA = regA / regB (signed; sign via $EFD0)" }
+"0xEFCD" = { name = "ext_mod32", comment = "ext-op: regA = regA %% regB (signed remainder)" }
+"0xF034" = { name = "ext_neg32", comment = "ext-op: regA = -regA (two's complement)" }
+"0xF03D" = { name = "ext_abs_b_to_a", comment = "ext-op: regA = abs/copy of regB (sign-normalize)" }
+"0xF051" = { name = "ext_add32", comment = "ext-op: regA = regA + regB (32-bit)" }
+"0xF05E" = { name = "ext_sub32", comment = "ext-op: regA = regA - regB (32-bit)" }
+"0xF118" = { name = "ext_eq32", comment = "ext-op: regA = (regA == regB) ? ... (32-bit equality)" }
+"0xF139" = { name = "ext_cmp_lt32", comment = "ext-op: signed 32-bit compare -> 0/1 (less-than; $F195 core)" }
+"0xF150" = { name = "ext_cmp_le32", comment = "ext-op: signed 32-bit compare -> 0/1 (<=; $F1A8 core)" }
+"0xF17E" = { name = "ext_cmp_gt32", comment = "ext-op: signed 32-bit compare -> 0/1 (greater-than; $F195 core)" }
+"0xF1C1" = { name = "ext_zext_a", comment = "ext-op: zero regA high word (zero-extend 16->32)" }
+"0xF1C5" = { name = "ext_noop", comment = "ext-op: no-op (bare rts)" }
+"0xF203" = { name = "ext_store_a_at_b", comment = "ext-op: store regA to [regB] (4 bytes)" }
+"0xF211" = { name = "ext_swap_ab", comment = "ext-op: swap regA <-> regB" }
+"0xF21F" = { name = "ext_pop_to_a", comment = "ext-op: pop ptr off aux stack, regA = [ptr]" }
+"0xF22D" = { name = "ext_pop_to_b", comment = "ext-op: pop ptr off aux stack, regB = [ptr]" }
+"0xF23B" = { name = "ext_store_a_at_pop", comment = "ext-op: pop ptr off aux stack, [ptr] = regA" }
+"0xF249" = { name = "ext_pop_cmp", comment = "ext-op: pop operands + compare/branch helper" }
+"0xF24E" = { name = "ext_pop_cmp2", comment = "ext-op: pop+compare helper (2-operand)" }
+"0xF253" = { name = "ext_pop_cmp3", comment = "ext-op: pop+compare helper (tail)" }
+"0xF258" = { name = "ext_pop_cmp_tail", comment = "ext-op: pop+compare helper (frame-addr tail)" }
+"0xF275" = { name = "ext_store_a_frame", comment = "ext-op: store regA to a frame local (the common result-store)" }
+"0xF27E" = { name = "ext_load_b_frame", comment = "ext-op: load regB from a frame local" }
+"0xF294" = { name = "ext_store_a_indirect", comment = "ext-op: store regA to [regA.lo] (deref-store)" }
 # --- bank-31 OS-kernel BYTECODE subs ($E000-$E4D0 region, decompiled w/ $A000-base labels) ---
 "0xE003" = { name = "os_init_bridge", comment = "bank-31 boot bridge: two banked calls" }
 "0xE00F" = { name = "restore_after_battle", comment = "if mem_7BF4==255 skip; else set mem_785D=4 (screen state after battle/mode)" }

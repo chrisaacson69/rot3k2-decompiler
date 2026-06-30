@@ -263,31 +263,31 @@ word draw_battle_intro(void) {
 // (body @ $A5B3)
 
 word calc_battle_stat_a5ae(word arg1) {
-    // ext_op ext_op_F569
+    // ext_op ext_store_a_at_pop
     // TODO: UNK
     // TODO: op_FF
     call_in_bank(2, 244, 0xA31A, *(byte*)&arg1, 0);    // $A5BF
-    // ext_op ext_op_F5C2
-    // ext_op ext_op_F569
+    // ext_op ext_store_a_indirect
+    // ext_op ext_store_a_at_pop
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F54D
+    // ext_op ext_pop_to_a
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F4F3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F569
+    // ext_op sdiv32
+    // ext_op ext_noop
+    // ext_op clear_a_high16
+    // ext_op ext_store_a_at_pop
     // TODO: trigger_syscall_EB_FE
     // TODO: op_FF
-    // ext_op ext_op_F54D
+    // ext_op ext_pop_to_a
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F55B
+    // ext_op ext_pop_to_b
     // TODO: trigger_syscall_EB_FE
     // TODO: op_FF
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F37F
+    // ext_op sdiv32
+    // ext_op ext_add32
     return max16((((((unsigned)*(byte*)&arg1 >> 1) << 1) << 1) + 0x7C1D), 1);    // $A604
 }
 
@@ -298,11 +298,11 @@ word calc_battle_stat_a5ae(word arg1) {
 word setup_battle_sides(void) {
     *(byte*)(fp - 1) = 0;    // $A60B
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)3)) {    // $A6DF
-        // ext_op ext_op_F2F0
-        // ext_op ext_op_F4F3
+        // ext_op sdiv32
+        // ext_op ext_noop
         *(word*)(fp - 5) = call_in_bank(2, 244, 0xA867, *(word*)(((*(byte*)(fp - 1) * 9) + 0x7BF9)), 0);    // $A633
-        // ext_op ext_op_F2F0
-        // ext_op ext_op_F4F3
+        // ext_op sdiv32
+        // ext_op ext_noop
         *(word*)(fp - 7) = call_in_bank(2, 244, 0xA31A, *(byte*)&local11, 0);    // $A64F
         *(byte*)(fp - 3) = (*(byte*)(fp - 1) ? 64 : 32);    // $A65E
         if (((unsigned)*(word*)(fp - 5) < (unsigned)max16(150, ((unsigned)(*(word*)(fp - 7) * 3) >> 1)))) {    // $A674
@@ -312,13 +312,13 @@ word setup_battle_sides(void) {
 L_A694:
         *(byte*)((mem_7BF2 + 16)) = (*(byte*)((mem_7BF2 + 16)) & *(byte*)(fp - 3));    // $A694
         if (*(byte*)(fp - 1)) goto L_A6D0;    // $A698
-        // ext_op ext_op_F569
+        // ext_op ext_store_a_at_pop
         // TODO: UNK
         // TODO: op_FF
-        // ext_op ext_op_F54D
+        // ext_op ext_pop_to_a
         // TODO: UNK
         // TODO: op_FF
-        // ext_op ext_op_F467
+        // ext_op ext_cmp_lt32
         if (calc_battle_stat_a5ae(*(byte*)(fp - 1))) {    // $A6B3
         } else {
         }

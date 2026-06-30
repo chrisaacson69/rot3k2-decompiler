@@ -385,24 +385,24 @@ word parse_uint_at_ptr(word arg1) {
 // (body @ $C489)
 
 word itoa_recursive(word arg1, word arg2) {
-    // ext_op ext_op_F54D
-    // ext_op ext_op_F467
+    // ext_op ext_pop_to_a
+    // ext_op ext_cmp_lt32
     if (local0) {    // $C495
     *(word*)(arg1) = (*(word*)(arg1) + 1);    // $C49C
-    // ext_op ext_op_F54D
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F4F3
+    // ext_op ext_pop_to_a
+    // ext_op ext_add32
+    // ext_op ext_noop
     *(byte*)((*(word*)(arg1) - 1)) = local0;    // $C4AD
     return 1;    // $C4AF
     }
 L_C4B0:
-    // ext_op ext_op_F54D
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F5A3
+    // ext_op ext_pop_to_a
+    // ext_op sdiv32
+    // ext_op ext_store_a_frame
     *(byte*)(fp - 1) = itoa_recursive(arg1, /*stack underflow*/ regA, /*stack underflow*/ regA);    // $C4C3
-    // ext_op ext_op_F54D
-    // ext_op ext_op_F36B
-    // ext_op ext_op_F5A3
+    // ext_op ext_pop_to_a
+    // ext_op ext_abs_b_to_a
+    // ext_op ext_store_a_frame
     itoa_recursive(arg1, /*stack underflow*/ regA, /*stack underflow*/ regA);    // $C4D5
     return (*(byte*)(fp - 1) + 1);    // $C4DD
 }
@@ -469,13 +469,13 @@ L_C59E:
 L_C5BF:
     if (*(byte*)(fp - 17)) {    // $C5C2
     arg2 = (arg2 + 2);    // $C5C7
-    // ext_op ext_op_F5C2
+    // ext_op ext_store_a_indirect
 L_C5CC:
-    // ext_op ext_op_F5A3
+    // ext_op ext_store_a_frame
     local2 = (local2 - itoa_recursive((fp - 15), /*stack underflow*/ regA, /*stack underflow*/ regA));    // $C5D9
     } else {
     arg2 = (arg2 + 2);    // $C5DF
-    // ext_op ext_op_F4EF
+    // ext_op clear_a_high16
     goto L_C5CC;    // $C5E5
 L_C5E8:
     arg2 = (arg2 + 2);    // $C5EA

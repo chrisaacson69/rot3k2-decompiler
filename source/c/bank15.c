@@ -836,12 +836,12 @@ word reset_province_postbattle(word arg1, word arg2) {
     *(word*)((mem_7BF2 + 8)) = 0x7530;    // $8D2F
     }
 L_8D30:
-    // ext_op ext_op_F57C
+    // ext_op ext_pop_cmp2
     local1 = (mem_7BF2 + 10);    // $8D37
-    // ext_op ext_op_F581
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F4F3
+    // ext_op ext_pop_cmp3
+    // ext_op ext_add32
+    // ext_op sdiv32
+    // ext_op ext_noop
     *(word*)((mem_7BF2 + 10)) = (((mem_7BF2 + 10) + 12) + 12);    // $8D49
     phi_ret_8d5f = ((unsigned)*(word*)((mem_7BF2 + 10)) > (unsigned)0x7530);    // $8D53
     if (phi_ret_8d5f) {    // $8D53

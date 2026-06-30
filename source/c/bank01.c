@@ -847,23 +847,23 @@ word check_all_one_ruler(void) {
 // (body @ $8FCE)
 
 word apply_develop_town(word arg1) {
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F2C1
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F569
+    // ext_op clear_a_high16
+    // ext_op ext_store_a_frame
+    // ext_op clear_a_high16
+    // ext_op umul32
+    // ext_op ext_load_b_frame
+    // ext_op ext_add32
+    // ext_op ext_store_a_at_pop
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F4EF
-    // ext_op ext_op_F5A3
-    // ext_op ext_op_F54D
+    // ext_op clear_a_high16
+    // ext_op ext_store_a_frame
+    // ext_op ext_pop_to_a
     // TODO: UNK
     // TODO: op_FF
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F4F3
+    // ext_op ext_load_b_frame
+    // ext_op sdiv32
+    // ext_op ext_noop
     *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) - *(byte*)((mem_782F + 24)));    // $9009
     *(word*)((mem_782F + 10)) = (*(word*)((mem_782F + 10)) + arg1);    // $9013
     return *(word*)((mem_782F + 10));    // $9014
@@ -1336,28 +1336,28 @@ word cmd_conscript(void) {
     phi_val_983e = (mem_782F + 2);    // $97E3
     while (local11) {    // $983E
         local10 = *(word*)((local11 + 12));    // $97E9
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5A3
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5AC
-        // ext_op ext_op_F37F
-        // ext_op ext_op_F5A3
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5A3
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5AC
-        // ext_op ext_op_F2C1
-        // ext_op ext_op_F5A3
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5A3
-        // ext_op ext_op_F4EF
-        // ext_op ext_op_F5AC
-        // ext_op ext_op_F2C1
-        // ext_op ext_op_F5AC
-        // ext_op ext_op_F37F
-        // ext_op ext_op_F5AC
-        // ext_op ext_op_F2FB
-        // ext_op ext_op_F4F3
+        // ext_op clear_a_high16
+        // ext_op ext_store_a_frame
+        // ext_op clear_a_high16
+        // ext_op ext_load_b_frame
+        // ext_op ext_add32
+        // ext_op ext_store_a_frame
+        // ext_op clear_a_high16
+        // ext_op ext_store_a_frame
+        // ext_op clear_a_high16
+        // ext_op ext_load_b_frame
+        // ext_op umul32
+        // ext_op ext_store_a_frame
+        // ext_op clear_a_high16
+        // ext_op ext_store_a_frame
+        // ext_op clear_a_high16
+        // ext_op ext_load_b_frame
+        // ext_op umul32
+        // ext_op ext_load_b_frame
+        // ext_op ext_add32
+        // ext_op ext_load_b_frame
+        // ext_op ext_mod32
+        // ext_op ext_noop
         mem_7D04 = *(byte*)((local11 + 16));    // $9825
         mem_7D02 = (mem_7D02 + local10);    // $982E
         *(byte*)((local11 + 16)) = 100;    // $9837

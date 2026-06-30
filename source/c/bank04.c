@@ -844,22 +844,22 @@ word simulate_field_battle(void) {
     local6 = (100 - local7);    // $B120
     apply_battle_casualties_all(local7, local6);    // $B12A
     animate_march_arrival((local5 << 3), (local4 << 3));    // $B13D
-    // ext_op ext_op_F43B
+    // ext_op test_nonzero32
     if (sum_province_troops(0)) goto L_B157;    // $B14F
     mem_7BF4 = 2;    // $B153
     return 2;    // $B156
 L_B157:
-    // ext_op ext_op_F43B
+    // ext_op test_nonzero32
     if (sum_province_troops(2)) goto L_B16D;    // $B165
     mem_7BF4 = 6;    // $B169
     return 6;    // $B16C
 L_B16D:
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F5A3
+    // ext_op ext_add32
+    // ext_op ext_store_a_frame
     sum_both_sides_troops(0);    // $B175
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F4AC
+    // ext_op ext_load_b_frame
+    // ext_op sdiv32
+    // ext_op ext_cmp_gt32
     if (sum_both_sides_troops(2)) {    // $B19B
     if (find_skilled_officer_elsewhere(mem_7BF5)) {    // $B1A5
     mem_7D00 = 1;    // $B1A9
@@ -889,22 +889,22 @@ L_B1F8:
         local7 = calc_loyalty_gain(local7, local6);    // $B267
         local6 = (100 - local7);    // $B26C
         apply_battle_casualties_all(local7, local6);    // $B276
-        // ext_op ext_op_F43B
+        // ext_op test_nonzero32
         if (sum_side_troops(0)) goto L_B290;    // $B288
         mem_7BF4 = 2;    // $B28C
         return 2;    // $B28F
 L_B290:
-        // ext_op ext_op_F43B
+        // ext_op test_nonzero32
         if (sum_side_troops(2)) goto L_B2A6;    // $B29E
         mem_7BF4 = 6;    // $B2A2
         return 6;    // $B2A5
 L_B2A6:
-        // ext_op ext_op_F37F
-        // ext_op ext_op_F5A3
+        // ext_op ext_add32
+        // ext_op ext_store_a_frame
         sum_both_sides_troops(0);    // $B2AE
-        // ext_op ext_op_F5AC
-        // ext_op ext_op_F2F0
-        // ext_op ext_op_F4AC
+        // ext_op ext_load_b_frame
+        // ext_op sdiv32
+        // ext_op ext_cmp_gt32
         if (sum_both_sides_troops(2)) {    // $B2D4
         if (find_skilled_officer_elsewhere(mem_7BF5)) {    // $B2DE
         mem_7BF4 = 3;    // $B2E2
@@ -914,12 +914,12 @@ L_B2A6:
 L_B2E6:
         *(byte*)&local8 = (*(byte*)&local8 + 1);    // $B2EA
     }
-    // ext_op ext_op_F37F
-    // ext_op ext_op_F5A3
+    // ext_op ext_add32
+    // ext_op ext_store_a_frame
     sum_both_sides_troops(0);    // $B2FD
-    // ext_op ext_op_F5AC
-    // ext_op ext_op_F2F0
-    // ext_op ext_op_F4AC
+    // ext_op ext_load_b_frame
+    // ext_op sdiv32
+    // ext_op ext_cmp_gt32
     mem_7BF4 = (sum_both_sides_troops(2) ? 3 : 6);    // $B32B
     return (sum_both_sides_troops(2) ? 3 : 6);    // $B32E
 }
