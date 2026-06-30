@@ -682,3 +682,57 @@
 "0xBABF" = { name = "battle_inspect_loop", comment = "battle INSPECT: cursor select a unit -> draw_unit_detail" }
 "0xBB1C" = { name = "ai_deploy_units", comment = "AI deployment: place all eligible units on the grid (place_unit_on_grid)" }
 "0xBC0A" = { name = "apply_recruit_cost", comment = "apply recruit/persuade gold cost ($7C19) + roll defect (recruit_attempt_result)" }
+
+[prg.bank11]
+# --- Bank 11 = DUEL + special-combat (multi/charge attack) + retreat/withdrawal + post-battle resolution; co-resident w/ bank 8 ---
+"0xA003" = { name = "draw_general_header", comment = "draw the general-name header for unit-slot arg1" }
+"0xA02E" = { name = "battle_stub_a02e", comment = "decompile GAP (rendered '?'); revisit" }
+"0xA034" = { name = "battle_stub_a034", comment = "decompile GAP (rendered '?'); revisit" }
+"0xA03A" = { name = "list_advance_n", comment = "advance list ptr arg1 by arg2 nodes (skip head if arg3)" }
+"0xA06C" = { name = "check_duel_eligible", comment = "either side's lead pair captured (AFD2) or recruitable (A7E9)?" }
+"0xA0CB" = { name = "pick_duel_champion", comment = "pick a side's strongest-war officer as duel champion -> mem_7D3E/$7D02" }
+"0xA169" = { name = "battle_stub_a169", comment = "decompile GAP (rendered '?'); revisit" }
+"0xA16F" = { name = "draw_duel_screen", comment = "draw duel intro/result screen (names, side labels)" }
+"0xA21F" = { name = "select_duel_challenger", comment = "officer-list menu to pick the duel challenger (war stat shown)" }
+"0xA2B6" = { name = "show_duel_target", comment = "show challenged officer name + confirm" }
+"0xA2ED" = { name = "draw_duel_arena", comment = "draw the duel arena window (banked tiles $B742)" }
+"0xA36B" = { name = "choose_duel_opponent", comment = "player chooses a duel opponent from enemy officer list" }
+"0xA429" = { name = "ai_pick_duel_champion", comment = "AI auto-pick a duel champion (war>79, 50% roll) -> $7D3E" }
+"0xA4A8" = { name = "draw_duel_matchup", comment = "draw the duel matchup message (challenger vs target)" }
+"0xA4F7" = { name = "setup_side_duel", comment = "duel setup for side arg1: pick champion (auto/select), confirm" }
+"0xA690" = { name = "draw_duelists", comment = "draw both duelists' portraits + war/int stats" }
+"0xA74A" = { name = "run_duel_round", comment = "one duel round: rng vs war stat, deduct HP ($7D02); return loser side or 255" }
+"0xA7F6" = { name = "run_duel", comment = "DUEL EXECUTION: up to 10 rounds (run_duel_round), animate; return loser side" }
+"0xA90D" = { name = "apply_duel_stat_gain", comment = "winner learns: raise +5 war toward loser's value" }
+"0xA97A" = { name = "clear_duel_slot", comment = "clear a side's duel champion slot ($7D3E); apply_duel_stat_gain if win" }
+"0xA9A4" = { name = "remove_duel_loser", comment = "remove the duel-loser unit from battle (clear grid cell, remove_unit_from_battle)" }
+"0xAA32" = { name = "resolve_duel_aftermath", comment = "duel aftermath: draw_duel_screen, clear slots, remove_duel_loser" }
+"0xAA80" = { name = "apply_postduel_losses", comment = "apply post-duel morale/troop loss to a side's units" }
+"0xAB00" = { name = "run_duel_phase", comment = "DUEL PHASE: per side pair, setup_side_duel -> run_duel -> resolve_duel_aftermath" }
+"0xAB6D" = { name = "duel_phase_thunk", comment = "-> run_duel_phase" }
+"0xAB76" = { name = "get_coop_ploy_state", comment = "cooperative-attack ploy state from mem_7C5F bits" }
+"0xABAF" = { name = "set_coop_formation", comment = "set coop-attack flag (mem_7C5F) + load formation adjacency ($B9C0 -> $7D1E)" }
+"0xABF2" = { name = "draw_combat_matchup", comment = "draw attacker vs defender names + troops for a combat" }
+"0xAC49" = { name = "attack_all_adjacent", comment = "resolve attack vs ALL adjacent enemies (multi-target); animate + resolve_duel each" }
+"0xADC8" = { name = "resolve_single_attack", comment = "resolve a single attack: attacker mem_7D2C vs target (arg2,arg3) (B78B duel calc)" }
+"0xAE49" = { name = "animate_attack_step", comment = "animate an attack step (focus + redraw)" }
+"0xAEA7" = { name = "resolve_charge_attack", comment = "CHARGE: repeated hits (1-10) + advance into vacated cell; resolve each" }
+"0xB0F8" = { name = "resolve_attack_by_type", comment = "dispatch attack by mem_7D0C: 1=single, 2=multi(AC49), 4=charge(AEA7); then merge_defeated_side" }
+"0xB1BF" = { name = "apply_cell_fire_damage", comment = "set fire flag (bit5) on cell + unit_take_casualty" }
+"0xB22D" = { name = "defender_response", comment = "post-attack: defender counter/response (A404 banked)" }
+"0xB283" = { name = "confirm_coop_attack", comment = "confirm a cooperative attack with the allied unit" }
+"0xB2B3" = { name = "cmd_attack", comment = "PLAYER ATTACK command: select target dir, coop check, resolve_attack_by_type" }
+"0xB3FA" = { name = "battle_action_menu", comment = "player battle action menu (normal/charge/multi attack) -> cmd_attack" }
+"0xB465" = { name = "withdraw_thunk", comment = "-> run_post_battle_resolution ($BA21)" }
+"0xB46E" = { name = "duel_phase_dispatch", comment = "BANK ENTRY: jump-table by mem_7D09 (table $BE04) = duel/special phase" }
+"0xB47E" = { name = "roll_unit_escape", comment = "roll whether routed unit arg1 escapes (combat rating + bonuses vs rng)" }
+"0xB52A" = { name = "disband_unit_to_province", comment = "clear unit arg1, relink to victor side; mark province (B4A5)" }
+"0xB54B" = { name = "resolve_unit_fate", comment = "routed unit arg1: escape -> retreat province (relink), else eliminate/announce" }
+"0xB605" = { name = "pick_retreat_province", comment = "pick a retreat province for unit arg1 (own/adjacent in $7BE1; random fallback)" }
+"0xB6A4" = { name = "battle_stub_b6a4", comment = "decompile GAP (rendered '?'); revisit" }
+"0xB6AA" = { name = "select_retreat_province", comment = "RETREAT province menu: player picks where to flee (own provinces $7BE1)" }
+"0xB796" = { name = "is_province_not_in_retreatlist", comment = "province arg1 NOT present in the retreat list $7BE1" }
+"0xB7BC" = { name = "retreat_side_units", comment = "retreat all of a side's units (B7BC loop) to chosen provinces (resolve_unit_fate)" }
+"0xB84E" = { name = "cmd_withdraw", comment = "PLAYER WITHDRAW: confirm + select_retreat_province + retreat_side_units; set_battle_result" }
+"0xB93F" = { name = "resolve_unit_list_fate", comment = "resolve a unit list's post-battle fate (retreat-province pick or B605, resolve_unit_fate)" }
+"0xBA21" = { name = "run_post_battle_resolution", comment = "POST-BATTLE: resolve every side/cell unit's fate (resolve_unit_list_fate over $7D1E formation)" }
