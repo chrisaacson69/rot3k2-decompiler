@@ -413,3 +413,26 @@
 "0xFE53" = { name = "syscall_audio_reset", comment = "syscall id28 (table $F944); silence: $4015=0, clear sound state (was sound_reset_silence)" }
 "0xFE86" = { name = "syscall_audio_is_playing", comment = "syscall id29 (table $F944); OR sound-active flags -> $66 (was any_sound_active)" }
 "0xFE9C" = { name = "music_nmi_tick", comment = "== NA2 music_nmi_tick ($FE44) score 0.92 relocated-identical; 1 callers" }
+
+[prg.bank18]
+# --- Bank 18 = ENDING / epilogue / victory-cutscene module ($8000 lib leaf) ---
+"0x8003" = { name = "reveal_image_palette_ramp", comment = "fade-reveal a 16-tile image over 4 brightness steps from $8CB8 (palette_write/wait_nmi)" }
+"0x809C" = { name = "wait_or_skip_frames", comment = "wait arg1 frames; return 1 early if A/B (button 8/9) pressed, else 0" }
+"0x80C8" = { name = "fill_palette_color", comment = "set all 20 palette entries to arg, wait 5 frames" }
+"0x80F5" = { name = "draw_sprite_grid", comment = "draw arg4 x arg5 metasprite grid from data arg1 at (arg2,arg3) via syscall set_sprite" }
+"0x8139" = { name = "play_ending_cutscene", comment = "main ending: image blits/fades/scroll, music 17->0, text tables $8D58/$8D88; skippable" }
+"0x86FA" = { name = "ending_entry_dispatch", comment = "bank18 entry: set mem_7845/46; mem_7C60==255 -> play_ending_cutscene, ==254 -> play_grand_ending" }
+"0x8775" = { name = "flash_screen_loop", comment = "500-frame flash loop (alt load_palette_set(0) + draw $8FB8)" }
+"0x87A3" = { name = "show_victor_ruler", comment = "display winning ruler: mem_7D02=record(mem_7402*34+$71D4), flash, music 12, draw name + year mem_6006" }
+"0x880E" = { name = "draw_ending_frames_880e", comment = "draw 2 image blocks (syscall ppu_transfer)" }
+"0x8830" = { name = "draw_record_title_5_18", comment = "draw record arg name/title at (5,18) via banked draw_fmt (sub_F412), namefield word" }
+"0x884B" = { name = "draw_scene_with_prompt", comment = "draw image (syscall7) + read_button_p0 prompt $8FF8/$9000 by arg" }
+"0x8871" = { name = "collect_allied_provinces", comment = "scan 41 provinces ($73F4 stride25); list($7A0F) those with same lord(+2) as arg1, excl arg1->town; return count" }
+"0x88CF" = { name = "sort_province_list", comment = "bubble-sort the $7A0F province list by ranking value (banked $B67B)" }
+"0x896B" = { name = "show_ending_lord_summary", comment = "ending recap: portraits + collect_allied_provinces + sort_province_list + display each" }
+"0x8A14" = { name = "draw_ending_column", comment = "draw 4 image blocks for column arg ($9716/$9806 data)" }
+"0x8A76" = { name = "draw_ending_mural", comment = "compose a multi-block mural scene (draw_ending_column over rows)" }
+"0x8B1D" = { name = "draw_ending_blocks", comment = "draw a row of image blocks (tile arg1, attr arg2, conditioned on arg3/arg4)" }
+"0x8BA3" = { name = "draw_ending_scene", comment = "compose an ending scene via draw_ending_blocks loops" }
+"0x8C4C" = { name = "show_final_the_end", comment = "final screen: draw $90C5, blit $BD04, then infinite-loop blit $A8BA (THE END / halt)" }
+"0x8C92" = { name = "play_grand_ending", comment = "grand ending: show_victor_ruler -> show_ending_lord_summary -> draw_ending_mural -> draw_ending_scene -> show_final_the_end" }
