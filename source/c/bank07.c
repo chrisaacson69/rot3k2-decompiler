@@ -35,9 +35,9 @@ word sub_A041(void) {
 // (body @ $A056)
 
 word sub_A051(void) {
-    *(byte*)&local5 = sub_F412(2, 224, 0xBB75, mem_782F, 1);    // $A065
+    *(byte*)&local5 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A065
     mem_7916 = 1;    // $A069
-    local9 = sub_F412(2, 224, 0xB3B0, 0, *(byte*)&local5, 4, 1, 0, *(byte*)&local5, 255);    // $A086
+    local9 = officer_select_screen(0, *(byte*)&local5, 4, 1, 0, *(byte*)&local5, 255);    // $A086
     if (!(local9)) return local9;    // $A088
     local11 = sub_F34C((local9 * 100), *(word*)((mem_782F + 8)));    // $A09B
     sub_96E5();    // $A09C
@@ -93,9 +93,9 @@ word sub_A184(void) {
 // (body @ $A1B2)
 
 word sub_A1AD(void) {
-    *(byte*)&local5 = sub_F412(2, 224, 0xBB75, mem_782F, 1);    // $A1C1
+    *(byte*)&local5 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A1C1
     mem_7916 = 1;    // $A1C5
-    local9 = sub_F412(2, 224, 0xB3B0, 0, *(byte*)&local5, 5, 1, 0, *(byte*)&local5, 255);    // $A1E2
+    local9 = officer_select_screen(0, *(byte*)&local5, 5, 1, 0, *(byte*)&local5, 255);    // $A1E2
     if (!(local9)) return local9;    // $A1E4
     local11 = sub_F34C((local9 * 100), *(word*)((mem_782F + 8)));    // $A1F7
     sub_96E5();    // $A1F8
@@ -152,7 +152,7 @@ word sub_A2E0(void) {
 
 word sub_A309(word arg1) {
     mem_7916 = -128;    // $A310
-    *(word*)(fp - 3) = sub_F412(2, 224, 0xB356, 1, *(byte*)&arg1, 0, 0, 22);    // $A327
+    *(word*)(fp - 3) = select_one_officer(1, *(byte*)&arg1, 0, 0, 22);    // $A327
     phi_ret_a38a = *(word*)(fp - 3);    // $A32B
     if (phi_ret_a38a) {    // $A32B
     *(byte*)(fp - 1) = ((unsigned)*(byte*)((*(word*)((mem_782A + 4)) + 4)) > (unsigned)(*(byte*)((*(word*)(fp - 3) + 4)) + 1));    // $A33D
@@ -196,7 +196,7 @@ L_A3D2:
 
 word sub_A3DC(word arg1) {
     mem_7916 = -128;    // $A3E3
-    local11 = sub_F412(2, 224, 0xB356, 5, *(byte*)&arg1, 0, 0, 23);    // $A3FA
+    local11 = select_one_officer(5, *(byte*)&arg1, 0, 0, 23);    // $A3FA
     phi_ret_a43e = local11;    // $A3FC
     if (phi_ret_a43e) {    // $A3FC
     *(byte*)(fp - 3) = sub_9015(local11, 0);    // $A405
@@ -214,7 +214,7 @@ L_A43E:
 
 word sub_A43F(word arg1) {
     mem_7916 = -128;    // $A446
-    local10 = sub_F412(2, 224, 0xB356, 5, *(byte*)&arg1, 0, 0, 24);    // $A45D
+    local10 = select_one_officer(5, *(byte*)&arg1, 0, 0, 24);    // $A45D
     phi_ret_a4c2 = local10;    // $A45F
     if (phi_ret_a4c2) {    // $A45F
     sub_96E5();    // $A462
@@ -275,8 +275,8 @@ L_A52B:
 
 word sub_A52D(void) {
     if (!(pred_active_undammed(*(word*)((mem_782F + 2))))) return sub_899F(1);    // $A53C
-    *(byte*)(fp - 3) = sub_F412(2, 224, 0xBB75, mem_782F, 5);    // $A554
-    if (!(sub_F412(2, 224, 0xBB75, mem_782F, 5))) return sub_899F(22);    // $A557
+    *(byte*)(fp - 3) = call_in_bank(2, 224, 0xBB75, mem_782F, 5);    // $A554
+    if (!(call_in_bank(2, 224, 0xBB75, mem_782F, 5))) return sub_899F(22);    // $A557
     switch (sub_A4C3()) {    // $A564
     case 1:
     case 255:
@@ -299,9 +299,9 @@ L_A581:
 word sub_A5A0(void) {
     if (!(*(word*)((mem_782F + 10)))) return sub_899F(26);    // $A5AA
     if (!(!(sub_9757(0)))) return sub_9757(0);    // $A5B9
-    *(byte*)&local5 = sub_F412(2, 224, 0xBB75, mem_782F, 1);    // $A5CC
+    *(byte*)&local5 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A5CC
     mem_7916 = 1;    // $A5D0
-    local8 = sub_F412(2, 224, 0xB3B0, 0, *(byte*)&local5, 6, 3, 0, *(byte*)&local5, 255);    // $A5ED
+    local8 = officer_select_screen(0, *(byte*)&local5, 6, 3, 0, *(byte*)&local5, 255);    // $A5ED
     if (!(local8)) return local8;    // $A5EF
     local10 = sub_F34C((local8 * 100), *(word*)((mem_782F + 10)));    // $A602
     sub_96E5();    // $A603
@@ -316,7 +316,7 @@ word sub_A5A0(void) {
         if (*(byte*)((local7 + 0x7926))) {    // $A633
         local11 = *(word*)(((local7 << 1) + 0x7A0F));    // $A63D
         local9 = (((unsigned)local10 < (unsigned)(local9 << 1)) ? local10 : local9);    // $A64C
-        *(byte*)(fp - 13) = sub_F412(2, 227, 0xB46E, local11, local9);    // $A65A
+        *(byte*)(fp - 13) = call_in_bank(2, 227, 0xB46E, local11, local9);    // $A65A
         local10 = (local10 - local9);    // $A661
         }
 L_A672:
@@ -482,14 +482,14 @@ L_A9FF:
 // (body @ $AA53)
 
 word sub_AA4E(word arg1, word arg2) {
-    sub_F412(2, 240, 0xAF60);    // $AA5A
+    call_in_bank(2, 240, 0xAF60);    // $AA5A
     local10 = sub_D8BA(arg1);    // $AA63
     *(byte*)(fp - 5) = list_position_status(arg2);    // $AA69
-    sub_F412(2, 224, 0xA24E, 3, 13, get_entity_namefield_word(arg2, 1));    // $AA7C
+    draw_face_or_icon(3, 13, get_entity_namefield_word(arg2, 1));    // $AA7C
     if ((*(byte*)(fp - 5) != 3)) {    // $AA85
     }
 L_AA9E:
-    sub_F412(2, 224, 0xAFF0, 8, 12, *(byte*)((*(byte*)(fp - 5) + 0xBACB)));    // $AA9A
+    draw_icon_2x2(8, 12, *(byte*)((*(byte*)(fp - 5) + 0xBACB)));    // $AA9A
     set_cursor_clamped(11, 12);    // $AAA0
     draw_fmt(0xBAFF, *(word*)(((*(byte*)(fp - 5) << 1) + 0xBAD0)));    // $AAB1
     set_cursor_clamped(11, 13);    // $AAB7
@@ -545,13 +545,13 @@ L_ABB3:
 // (body @ $ABF0)
 
 word sub_ABEB(word arg1) {
-    *(byte*)(fp - 1) = sub_F412(2, 224, 0xBB75, arg1, 3);    // $ABFD
+    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, arg1, 3);    // $ABFD
     if (!(*(byte*)(fp - 1))) return *(byte*)(fp - 1);    // $AC03
 L_AC10:
     vram_buffer_alloc(2, 11, 28, 10);    // $AC0C
     mem_7C88 = 1;    // $AC11
     mem_7916 = 0;    // $AC15
-    *(word*)(fp - 3) = sub_F412(2, 224, 0xB356, 0, *(byte*)(fp - 1), 0, 0, 31);    // $AC2C
+    *(word*)(fp - 3) = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 31);    // $AC2C
     fade_out_palette(0, 16);    // $AC31
     sub_E1F2();    // $AC35
     set_screen_enable(0);    // $AC39
@@ -572,7 +572,7 @@ L_AC5D:
 // (body @ $AC7F)
 
 word sub_AC7A(word arg1) {
-    sub_F412(2, 224, 0xAFA1);    // $AC86
+    begin_fullscreen();    // $AC86
     *(byte*)&local11 = ((unsigned)*(byte*)&arg1 >> 1);    // $AC8F
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)(6 - *(byte*)&local11))) {    // $ACCB
         mem_7C90 = *(byte*)((((*(byte*)&local11 * 6) + *(byte*)(fp - 1)) + 0xBBC8));    // $ACA6
@@ -640,7 +640,7 @@ L_AE37:
     if (*(byte*)(fp - 5)) goto L_AE49;    // $AE3F
     if (!((*(word*)(fp - 7) == 2))) goto L_AD24;    // $AE46
 L_AE49:
-    return sub_F412(2, 224, 0xAFC0);    // $AE54
+    return end_fullscreen();    // $AE54
     }
 }
 
@@ -648,8 +648,8 @@ L_AE49:
 // (body @ $AE5A)
 
 word sub_AE55(word arg1, word arg2) {
-    *(byte*)&local11 = sub_F412(2, 224, 0xBB75, arg1, 3);    // $AE67
-    if (!(sub_F412(2, 224, 0xBB75, arg1, 3))) return sub_F412(2, 224, 0xBB75, arg1, 3);    // $AE6A
+    *(byte*)&local11 = call_in_bank(2, 224, 0xBB75, arg1, 3);    // $AE67
+    if (!(call_in_bank(2, 224, 0xBB75, arg1, 3))) return call_in_bank(2, 224, 0xBB75, arg1, 3);    // $AE6A
     sub_AC7A(*(byte*)&arg2);    // $AE72
     fade_in_palette(0, 16);    // $AE79
     local5 = sub_D8BA(arg1);    // $AE82
@@ -662,7 +662,7 @@ L_AE9D:
     *(byte*)(fp - 3) = ((((unsigned)*(byte*)(fp - 1) % (unsigned)10) << 1) + 5);    // $AEA4
     *(byte*)&local10 = list_position_status(local8);    // $AEAC
     if ((*(byte*)&local10 != 3)) {    // $AEB4
-    sub_F412(2, 224, 0xAFF0, 3, *(byte*)(fp - 3), *(byte*)((*(byte*)&local10 + 0xBACB)));    // $AECC
+    draw_icon_2x2(3, *(byte*)(fp - 3), *(byte*)((*(byte*)&local10 + 0xBACB)));    // $AECC
     } else {
     }
 L_AEE1:
@@ -710,7 +710,7 @@ L_AFCC:
     if (*(byte*)(fp - 15)) goto L_AFDC;    // $AFD3
     if ((local9 != 2)) goto L_AE9D;    // $AFD9
 L_AFDC:
-    return sub_F412(2, 224, 0xAFC0);    // $AFE7
+    return end_fullscreen();    // $AFE7
     }
     }
 }
@@ -740,10 +740,10 @@ word sub_AFE8(word arg1, word arg2) {
 word sub_B018(word arg1) {
     local10 = 0x7BF5;    // $B020
     local9 = 0x7C19;    // $B024
-    sub_F412(2, 240, 0xB1F5);    // $B02C
+    call_in_bank(2, 240, 0xB1F5);    // $B02C
     set_cursor_clamped(2, 9);    // $B032
     draw_fmt(0xBCB3, draw_record_icon(arg1, 0), (sub_E1D4(arg1) + 1));    // $B047
-    sub_F412(2, 224, 0xA24E, 9, 5, get_entity_namefield_word(*(word*)((local10 + 4)), 1));    // $B05E
+    draw_face_or_icon(9, 5, get_entity_namefield_word(*(word*)((local10 + 4)), 1));    // $B05E
     set_cursor_clamped(14, 5);    // $B064
     draw_fmt(0xBCC4);    // $B06B
     set_cursor_clamped(15, 6);    // $B071
@@ -781,10 +781,10 @@ L_B134:
 // (body @ $B13A)
 
 word sub_B135(word arg1) {
-    sub_F412(2, 224, 0xA690, arg1);    // $B142
+    load_officer_to_workbuf(arg1);    // $B142
     sub_E1F2();    // $B146
     sub_B018(arg1);    // $B14A
-    return sub_F412(2, 240, 0xAFE2);    // $B159
+    return call_in_bank(2, 240, 0xAFE2);    // $B159
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank07.asm sub $B15A
@@ -795,7 +795,7 @@ word sub_B15A(void) {
     reset_turn_counters();    // $B169
     mem_7C88 = 1;    // $B16D
     mem_7916 = 1;    // $B171
-    local11 = sub_F412(2, 224, 0xB356, 0, sub_F412(2, 224, 0xBB75, mem_782F, 1), 3, 0, 32);    // $B194
+    local11 = select_one_officer(0, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 0, 32);    // $B194
     sub_9724();    // $B195
     sub_E1F2();    // $B198
     if (!(local11)) return 0;    // $B19C
@@ -810,7 +810,7 @@ word sub_B1A8(word arg1, word arg2, word arg3) {
     if (*(byte*)&arg1) {    // $B1B0
     phi_ret_b1da = sub_978A(*(byte*)&arg3);    // $B1BB
     } else {
-    phi_ret_b1da = sub_F412(2, 224, 0xB015, ((*(byte*)&arg2 * 7) + 2), 3, (*(byte*)&arg2 + 7), *(byte*)&arg3);    // $B1D6
+    phi_ret_b1da = draw_labeled_box(((*(byte*)&arg2 * 7) + 2), 3, (*(byte*)&arg2 + 7), *(byte*)&arg3);    // $B1D6
     }
 L_B1DA:
     return phi_ret_b1da;    // $B1DA
@@ -834,7 +834,7 @@ L_B1FD:
     sub_9779();    // $B204
     sub_96E5();    // $B207
     draw_fmt_mode1(0xBD4E);    // $B20D
-    local11 = sub_F412(2, 224, 0xB8A5, 1);    // $B21D
+    local11 = select_province_on_map(1);    // $B21D
     if (((local11 == 1))) return (local11 == 1);    // $B222
     local11 = (local11 - 1);    // $B228
     local10 = sub_E1E2(local11);    // $B22E
@@ -852,7 +852,7 @@ L_B253:
     } else {
     mem_7C81 = 241;    // $B26C
     sub_E1F2();    // $B26F
-    sub_F412(2, 240, 0xB23B);    // $B279
+    call_in_bank(2, 240, 0xB23B);    // $B279
     sub_8C60(local10, 1);    // $B27F
     if (is_d8ba_zero(local10)) goto L_B2DF;    // $B288
     if (!(is_province_flag_set(sub_D8BA(local10)))) goto L_B2DF;    // $B295
@@ -996,7 +996,7 @@ word sub_B451(void) {
         if (!(!(sub_9757(0)))) return sub_9757(0);    // $B4CB
         if (!(sub_8F01())) return sub_899F(33);    // $B4D2
         mem_7916 = 1;    // $B4DD
-        local9 = sub_F412(2, 224, 0xB356, ((*(byte*)(fp - 1) == 3) ? 6 : 0), sub_F412(2, 224, 0xBB75, mem_782F, 1), 3, 0, 26);    // $B50D
+        local9 = select_one_officer(((*(byte*)(fp - 1) == 3) ? 6 : 0), call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 0, 26);    // $B50D
         if (local9) {    // $B50F
         }
 L_B51E:
@@ -1026,8 +1026,8 @@ word sub_B52C(void) {
     draw_fmt(0xBDD0, draw_entity_name(mem_782C, 0));    // $B59D
     draw_fmt(0xBDEC, mem_7D69);    // $B5A8
     draw_fmt(0xBE06, mem_7D6C, mem_7D70);    // $B5B5
-    sub_F412(2, 224, 0xB9BA, (fp - 5), &local9);    // $B5C8
-    sub_F412(2, 224, 0xAB6F, *(byte*)(fp - 5), *(byte*)&local9, 4);    // $B5DC
+    find_free_popup_pos((fp - 5), &local9);    // $B5C8
+    open_window(*(byte*)(fp - 5), *(byte*)&local9, 4);    // $B5DC
     set_cursor_in_window(0, 0);    // $B5E2
     read_button_p0(0xBE1F);    // $B5E9
     if (read_button_p0_cc69()) {    // $B5F0
@@ -1050,7 +1050,7 @@ L_B5FD:
 // (body @ $B628)
 
 word sub_B623(word arg1, word arg2) {
-    sub_F412(2, 224, 0xBAF6, 0);    // $B630
+    call_in_bank(2, 224, 0xBAF6, 0);    // $B630
     phi_val_b6ed = 0x7BBF;    // $B637
     while (*(word*)(local11)) {    // $B6ED
         if (is_province_bit_set(mem_782A, local10)) {    // $B642
@@ -1067,7 +1067,7 @@ L_B6A2:
         mem_7D38 = arg2;    // $B6A7
         mem_7D34 = *(word*)((local10 + 2));    // $B6AD
         mem_7D32 = (roll_percent(sub_8671(local10, arg2)) ? 0 : 1);    // $B6C3
-        sub_F412(2, 224, 0xAAC1, mem_782F, arg2);    // $B6D1
+        unlink_record(mem_782F, arg2);    // $B6D1
         arg2->loyalty = (arg2->loyalty * 100);    // $B6DD
         *(word*)(arg2) = 0;    // $B6E0
         mem_7C5D = arg2;    // $B6E2
@@ -1112,7 +1112,7 @@ L_B748:
     sub_899F(7);    // $B744
     return 0;    // $B749
 L_B74A:
-    if (!(mem_7BFD)) return sub_F412(2, 226, 0xAE0C, local11);    // $B74D
+    if (!(mem_7BFD)) return call_in_bank(2, 226, 0xAE0C, local11);    // $B74D
     return sub_B623(local11, local9);    // $B763
 }
 
@@ -1147,7 +1147,7 @@ L_B804:
     phi_b808_0 = 0xACEE;    // $B805
     phi_b808_1 = local11;    // $B805
 L_B808:
-    *(byte*)(fp - 3) = sub_F412(2, 226, phi_b808_0, phi_b808_1);    // $B810
+    *(byte*)(fp - 3) = call_in_bank(2, 226, phi_b808_0, phi_b808_1);    // $B810
     }
     }
 L_B813:
@@ -1172,7 +1172,7 @@ word sub_B82D(void) {
     if (sub_B6F6()) {    // $B858
     }
 L_B866:
-    sub_F412(2, 227, 0xB231);    // $B862
+    call_in_bank(2, 227, 0xB231);    // $B862
     mem_782A = local11;    // $B867
     mem_782C = local8;    // $B86B
     mem_782F = local9;    // $B86F

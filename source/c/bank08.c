@@ -47,13 +47,13 @@ word register_unit_attack(word arg1) {
     }
 L_80C8:
     if (*(byte*)&arg1) {    // $80CB
-    call_in_bank(2, 224, 0xAB6F, (*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + 3), (*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + 5), 2);    // $80EE
+    open_window((*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + 3), (*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + 5), 2);    // $80EE
     draw_fmt(0x9A74, *(byte*)((mem_7D2C + 17)));    // $80FC
     wait_blink(1);    // $8101
-    call_in_bank(2, 224, 0xABFD);    // $810C
+    close_window();    // $810C
     }
 L_811B:
-    call_in_bank(2, 224, 0xABFD);    // $8117
+    close_window();    // $8117
     mem_7D1D = 1;    // $811C
     return 1;    // $811F
 }
@@ -184,7 +184,7 @@ L_82DE:
 L_82F9:
     battle_dispatch_cmd(phi_82f9_0, phi_82f9_1);    // $82F9
     call_in_bank(2, 238, 0xB8E8);    // $8304
-    return call_in_bank(2, 224, 0xABFD);    // $8313
+    return close_window();    // $8313
     }
 }
 
@@ -216,7 +216,7 @@ L_8337:
 // (body @ $8387)
 
 word resolve_melee_attack(word arg1, word arg2, word arg3, word arg4) {
-    call_in_bank(2, 224, 0xABFD);    // $838E
+    close_window();    // $838E
     animate_attack_focus(*(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg3, *(byte*)&arg4);    // $83A2
     local11 = sub_9857(*(byte*)&arg1, *(byte*)&arg2);    // $83B2
     local10 = sub_9857(*(byte*)&arg3, *(byte*)&arg4);    // $83BF
@@ -401,7 +401,7 @@ word unit_flee_battle(word arg1) {
     read_button_p0(0x9AD0);    // $87C6
     battle_wait_blink();    // $87CA
     arg1->field_19 = -1;    // $87D3
-    return call_in_bank(2, 224, 0xABFD);    // $87DF
+    return close_window();    // $87DF
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank08.asm sub $87E0
@@ -503,7 +503,7 @@ word can_units_cooperate(word arg1, word arg2) {
 word merge_defeated_side(word arg1, word arg2, word arg3) {
     phi_ret_8abd = *(byte*)&arg3;    // $89E0
     if (phi_ret_8abd) {    // $89E0
-    call_in_bank(2, 224, 0xABFD);    // $89EA
+    close_window();    // $89EA
     *(byte*)(fp - 1) = ((*(byte*)&arg1 == 1) ? 8 : 2);    // $89FB
     phi_val_8a5b = ((*(byte*)&arg1 * 9) + 0x7BF9);    // $8A07
     while (*(word*)(fp - 5)) {    // $8A5B
@@ -699,7 +699,7 @@ L_8D2D:
     *(word*)((sub_D8A3(arg1) + 4)) = 0;    // $8D41
     }
 L_8D42:
-    call_in_bank(2, 224, 0xAAAB, arg1);    // $8D4A
+    push_free_record(arg1);    // $8D4A
     return call_in_bank(2, 238, 0xB54A, arg1);    // $8D5A
 }
 
@@ -720,7 +720,7 @@ word set_unit_target_province(word arg1, word arg2, word arg3) {
     *(byte*)((arg1 + 7)) = *(byte*)&arg2;    // $8D90
     *(byte*)((arg1 + 9)) = 1;    // $8D95
     *(byte*)((arg1 + 8)) = *(byte*)&arg3;    // $8D9C
-    return call_in_bank(2, 224, 0xA6E2, arg1);    // $8DA9
+    return clear_officer_post(arg1);    // $8DA9
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank08.asm sub $8DAA
@@ -756,7 +756,7 @@ L_8DFF:
     set_cursor_in_window(0, 3);    // $8E78
     draw_fmt(0x9B04, draw_entity_name(arg1, 1));    // $8E86
     read_button_p0(0x9B08);    // $8E8D
-    call_in_bank(2, 224, 0xABFD);    // $8E98
+    close_window();    // $8E98
     call_in_bank(2, 238, 0xADB2, arg1);    // $8EA4
     return battle_wait_blink();    // $8EAB
 }
@@ -770,8 +770,8 @@ word build_retreat_targets(word arg1) {
     call_in_bank(2, 240, 0xB32A);    // $8EBD
     *(byte*)(fp - 1) = 0;    // $8EC2
     while (((unsigned)*(byte*)(fp - 3) < (unsigned)6)) {    // $8F31
-        *(byte*)&local11 = call_in_bank(2, 224, 0xA8CD, mem_7BF2, *(byte*)((*(byte*)(fp - 3) + 0x78FF)));    // $8EE0
-        if ((call_in_bank(2, 224, 0xA8CD, mem_7BF2, *(byte*)((*(byte*)(fp - 3) + 0x78FF))) != 255)) {    // $8EE7
+        *(byte*)&local11 = get_officer_skill_244(mem_7BF2, *(byte*)((*(byte*)(fp - 3) + 0x78FF)));    // $8EE0
+        if ((get_officer_skill_244(mem_7BF2, *(byte*)((*(byte*)(fp - 3) + 0x78FF))) != 255)) {    // $8EE7
         *(word*)(fp - 5) = ((*(byte*)&local11 * 25) + 0x73F4);    // $8EF4
         if ((sub_D8BA(*(word*)(fp - 5)) ? 0 : 1)) goto L_8F1B;    // $8F04
         if ((sub_D8A3(arg1) == sub_D8A3(*(word*)((*(word*)(fp - 5) + 2))))) {    // $8F18
@@ -794,9 +794,9 @@ L_8F2D:
 // (body @ $8F51)
 
 word show_battle_number(word arg1) {
-    call_in_bank(2, 224, 0xAB6F, (*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + 3), (*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + 5), 2);    // $8F71
+    open_window((*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + 3), (*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + 5), 2);    // $8F71
     draw_fmt(0x9B19, arg1);    // $8F79
-    return call_in_bank(2, 224, 0xABFD);    // $8F88
+    return close_window();    // $8F88
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank08.asm sub $8F89

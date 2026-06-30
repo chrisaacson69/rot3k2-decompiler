@@ -344,7 +344,7 @@ word show_victor_ruler(void) {
     set_sound_param_wrap(1);    // $87C5
     wait_n_frames(60);    // $87CB
     draw_window_msg_df12();    // $87CF
-    sub_F412(2, 224, 0xA24E, 2, 21, get_entity_namefield_word(mem_7D00, 1));    // $87E5
+    draw_face_or_icon(2, 21, get_entity_namefield_word(mem_7D00, 1));    // $87E5
     set_cursor_clamped(8, 21);    // $87EC
     draw_fmt_mode1_c69d(0x8FD8, mem_6006, draw_entity_name(mem_7D00, 0));    // $87FF
     wait_n_frames(0x0258);    // $8806
@@ -365,7 +365,7 @@ word draw_ending_frames_880e(void) {
 // (body @ $8835)
 
 word draw_record_title_5_18(word arg1) {
-    return sub_F412(2, 224, 0xA24E, 5, 18, get_entity_namefield_word(arg1, 1));    // $884A
+    return draw_face_or_icon(5, 18, get_entity_namefield_word(arg1, 1));    // $884A
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank18.asm sub $884B
@@ -424,16 +424,16 @@ word sort_province_list(word arg1) {
     *(byte*)&local11 = 0;    // $88E4
     goto L_895E;    // $88E7
 L_88EA:
-    *(byte*)&local10 = sub_F412(2, 224, 0xB67B, *(word*)(local9));    // $88F8
+    *(byte*)&local10 = officer_rank_value(*(word*)(local9));    // $88F8
     local8 = (local9 + 2);    // $88FD
     *(byte*)(fp - 3) = (*(byte*)&local11 + 1);    // $8902
     goto L_8945;    // $8905
 L_8908:
-    if (((unsigned)*(byte*)&local10 < (unsigned)sub_F412(2, 224, 0xB67B, *(word*)(local8)))) {    // $891C
+    if (((unsigned)*(byte*)&local10 < (unsigned)officer_rank_value(*(word*)(local8)))) {    // $891C
     local7 = *(word*)(local8);    // $8921
     *(word*)(local8) = *(word*)(local9);    // $8925
     *(word*)(local9) = local7;    // $8928
-    *(byte*)&local10 = sub_F412(2, 224, 0xB67B, local7);    // $8935
+    *(byte*)&local10 = officer_rank_value(local7);    // $8935
     }
 L_8938:
     *(byte*)(fp - 3) = (*(byte*)(fp - 3) + 1);    // $893C

@@ -20,6 +20,12 @@ for b in CODE:
     for m in re.finditer(r'vm_syscall\(2,\s*\d+,\s*(\d+)', c):
         tgts.add(int(m.group(1))&31)
     if re.search(r'vm_syscall\(2,\s*\d+,\s*[^0-9]', c): tgts.add('var')
+    # call_in_bank(window, bankval, addr, ...) = the general cross-bank call. Only the still-RAW form
+    # survives in the C (calls to already-named banks render as the target name), so this reveals the
+    # frontier: which not-yet-named banks each bank still calls. Constant-bank static edges only.
+    for m in re.finditer(r'call_in_bank\(\s*\d+,\s*(\d+)', c):
+        tgts.add(int(m.group(1))&31)
+    if re.search(r'call_in_bank\(\s*\d+,\s*[^0-9]', c): tgts.add('var')
     if tgts: sysc_edges[b]=tgts
     # CALL_abs cross-window from asm
     a=(SRC/"asm"/f"bank{b:02d}.asm").read_text(encoding="utf-8")

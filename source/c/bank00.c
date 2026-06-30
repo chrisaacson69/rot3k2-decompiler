@@ -509,7 +509,7 @@ L_A905:
 word build_officer_skill_list(word arg1) {
     local10 = 0;    // $A90F
     *(word*)(fp - 7) = 0x7BE1;    // $A913
-    sub_F412(2, 240, 0xB32A);    // $A91C
+    call_in_bank(2, 240, 0xB32A);    // $A91C
     local11 = 0;    // $A921
     do {    // $A922
         *(byte*)(fp - 5) = get_officer_skill_244(arg1, *(byte*)((local11 + 0x78FF)));    // $A92E
@@ -1082,7 +1082,7 @@ word draw_roster_count_header(word arg1, word arg2, word arg3) {
     }
 L_B214:
     *(byte*)&arg2 = (*(byte*)&arg2 - 1);    // $B21C
-    sub_F412(2, 240, 0xB37D, *(word*)(fp - 7), *(word*)(fp - 15), *(byte*)&arg2, *(byte*)&arg1);    // $B22B
+    call_in_bank(2, 240, 0xB37D, *(word*)(fp - 7), *(word*)(fp - 15), *(byte*)&arg2, *(byte*)&arg1);    // $B22B
     phi_ret_b23c = mem_7916;    // $B232
     if (phi_ret_b23c) {    // $B232
     phi_ret_b23c = sub_BD3E(0x7A0F);    // $B238

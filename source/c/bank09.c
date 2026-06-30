@@ -54,9 +54,9 @@ L_A136:
 word sub_A143(word arg1, word arg2) {
     *(word*)(fp - 7) = *(word*)(((*(byte*)&arg1 * 9) + 0x7BF9));    // $A152
     *(byte*)(fp - 5) = *(byte*)((*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)) + 18));    // $A157
-    local11 = (sub_911E(*(word*)(fp - 7)) + ((unsigned)*(word*)((*(word*)(fp - 7) + 12)) / (unsigned)50));    // $A16A
+    local11 = (unit_combat_rating(*(word*)(fp - 7)) + ((unsigned)*(word*)((*(word*)(fp - 7) + 12)) / (unsigned)50));    // $A16A
     if (arg2) {    // $A16C
-    phi_val_a182 = (sub_911E(arg2) + ((unsigned)arg2->loyalty / (unsigned)50));    // $A17D
+    phi_val_a182 = (unit_combat_rating(arg2) + ((unsigned)arg2->loyalty / (unsigned)50));    // $A17D
     } else {
     phi_val_a182 = (local11 + 1);    // $A181
     }
@@ -145,7 +145,7 @@ word sub_A31E(word arg1, word arg2, word arg3) {
     sub_B3C7(mem_7D0D, mem_7D0E);    // $A32B
     *(word*)(fp - 3) = mem_7C0B;    // $A332
     *(byte*)(fp - 1) = *(byte*)((mem_7C0B + 18));    // $A337
-    *(byte*)&local9 = sub_F412(2, 238, 0xAD12, arg1);    // $A346
+    *(byte*)&local9 = call_in_bank(2, 238, 0xAD12, arg1);    // $A346
     if (!(*(byte*)&local9)) goto L_A381;    // $A34C
     if (!(((unsigned)arg1->loyalty < (unsigned)0x07D0))) goto L_A381;    // $A356
     if (!(sub_97CA(*(byte*)&arg2, *(byte*)&arg3, 0))) goto L_A381;    // $A366
@@ -179,11 +179,11 @@ L_A414:
 word sub_A49F(word arg1) {
     *(byte*)&local11 = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $A4AA
     *(byte*)(fp - 3) = (*(byte*)((arg1 + 18)) & 15);    // $A4B3
-    *(byte*)&local9 = sub_8FAE(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local11, *(byte*)(fp - 3));    // $A4CA
+    *(byte*)&local9 = count_attackable_adjacent(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local11, *(byte*)(fp - 3));    // $A4CA
     local7 = arg1->loyalty;    // $A4D0
-    local6 = ((sub_F412(2, 238, 0xAD12, arg1) ? 0x0320 : 0x01F4) * *(byte*)&local9);    // $A4EF
+    local6 = ((call_in_bank(2, 238, 0xAD12, arg1) ? 0x0320 : 0x01F4) * *(byte*)&local9);    // $A4EF
     if (((unsigned)local7 < (unsigned)100)) {    // $A4F4
-    if ((sub_F412(2, 244, 0xA82B, arg1) & 12)) goto L_A51C;    // $A505
+    if ((call_in_bank(2, 244, 0xA82B, arg1) & 12)) goto L_A51C;    // $A505
     if ((((unsigned)sub_D7C5(100) < (unsigned)50) ? 1 : 0)) {    // $A519
 L_A51C:
     return 1;    // $A51D
@@ -210,10 +210,10 @@ L_A585:
 word sub_A587(word arg1, word arg2) {
     *(byte*)&local11 = ((unsigned)*(byte*)((arg2 + 18)) >> 4);    // $A592
     *(byte*)(fp - 3) = (*(byte*)((arg2 + 18)) & 15);    // $A59B
-    *(byte*)(fp - 5) = sub_F412(2, 244, 0xA82B, arg2);    // $A5AA
+    *(byte*)(fp - 5) = call_in_bank(2, 244, 0xA82B, arg2);    // $A5AA
     *(byte*)(fp - 7) = ((*(byte*)(fp - 5) & 3) ? 2 : 0);    // $A5BA
     *(byte*)&local9 = ((*(byte*)&arg1 == 1) ? 4 : 16);    // $A5CB
-    *(byte*)&local8 = sub_F412(2, 244, 0xA7F5, arg2, 0);    // $A5DB
+    *(byte*)&local8 = call_in_bank(2, 244, 0xA7F5, arg2, 0);    // $A5DB
     if (!(((*(byte*)&arg1 & 1) || !((*(byte*)((((unsigned)*(byte*)&arg1 >> 1) + 0x7D06)) == 3))))) goto L_A60B;    // $A5F2
     if (((*(byte*)&arg1 & 1) == 1)) {    // $A5FC
     if ((mem_7C5F & *(byte*)&local9)) {    // $A608
@@ -238,18 +238,18 @@ L_A678:
         *(byte*)(fp - 1) = sub_B678(mem_7C26, *(byte*)&local10);    // $A691
         sub_B3C7(*(byte*)&local11, *(byte*)(fp - 3));    // $A69C
         if (!(sub_95FF(0x7D11, 0x7D12, *(byte*)(fp - 1)))) goto L_A6CD;    // $A6AE
-        if (!(sub_F412(2, 244, 0xA8BC, mem_7D11, mem_7D12, *(byte*)((arg2 + 17))))) return sub_F412(2, 244, 0xA8BC, mem_7D11, mem_7D12, *(byte*)((arg2 + 17)));    // $A6C9
+        if (!(call_in_bank(2, 244, 0xA8BC, mem_7D11, mem_7D12, *(byte*)((arg2 + 17))))) return call_in_bank(2, 244, 0xA8BC, mem_7D11, mem_7D12, *(byte*)((arg2 + 17)));    // $A6C9
         *(byte*)&local10 = (*(byte*)&local10 + 1);    // $A6D1
     }
 L_A6DC:
     if ((*(byte*)((((*(byte*)(fp - 3) * 13) + *(byte*)&local11) + 0x7D58)) == 6)) goto L_A717;    // $A6EE
     if (!(sub_AF10(arg2, *(byte*)&local11, *(byte*)(fp - 3)))) goto L_A717;    // $A6FE
     if (!(sub_A49F(arg2))) return sub_AE3C(arg2, *(byte*)&local11, *(byte*)(fp - 3));    // $A706
-    if (!(sub_F412(2, 238, 0xAD12, arg2))) goto L_A74B;    // $A723
+    if (!(call_in_bank(2, 238, 0xAD12, arg2))) goto L_A74B;    // $A723
     if (!(*(word*)(arg2))) goto L_A74B;    // $A728
     if (((unsigned)arg2->loyalty < (unsigned)0x0BB8)) goto L_A754;    // $A732
     if (!(((unsigned)mem_7D1C < (unsigned)*(byte*)&local8))) goto L_A74B;    // $A73E
-    if (!(sub_81F5(mem_7BF2))) goto L_A754;    // $A748
+    if (!(is_field16_bit4(mem_7BF2))) goto L_A754;    // $A748
 L_A74B:
     if (((unsigned)arg2->loyalty < (unsigned)100)) {    // $A751
 L_A754:
@@ -277,7 +277,7 @@ L_A788:
 // (body @ $A79E)
 
 word sub_A799(word arg1) {
-    sub_F412(2, 244, 0xA5AA);    // $A7A5
+    call_in_bank(2, 244, 0xA5AA);    // $A7A5
     set_cursor_in_window(1, 1);    // $A7AB
     draw_fmt(0xBC3C, draw_entity_name(arg1, 2));    // $A7B9
     draw_fmt(0xBC40, draw_entity_name(arg1, 3));    // $A7C7
@@ -296,7 +296,7 @@ word sub_A7D3(word arg1, word arg2) {
 L_A7FD:
     phi_a7fe_0 = 0;    // $A7FD
 L_A7FE:
-    return sub_F412(2, 238, 0xB014, phi_a7fe_0);    // $A809
+    return call_in_bank(2, 238, 0xB014, phi_a7fe_0);    // $A809
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $A80A
@@ -335,7 +335,7 @@ word sub_A8A6(word arg1, word arg2) {
     if (mem_7F5F) {    // $A8D1
     if ((*(byte*)((((unsigned)*(byte*)&arg2 >> 1) + 0x7D06)) == 3)) goto L_A963;    // $A8E0
     if (sub_A49F(arg1)) goto L_A963;    // $A8E8
-    if (sub_F412(2, 238, 0xAD12, arg1)) goto L_A91D;    // $A8F7
+    if (call_in_bank(2, 238, 0xAD12, arg1)) goto L_A91D;    // $A8F7
     if ((*(byte*)&arg2 & 1)) goto L_A91D;    // $A8FF
     if (!(sub_B219(arg1, *(byte*)&arg2))) goto L_A91D;    // $A90B
     if ((*(byte*)((((unsigned)*(byte*)&arg2 >> 1) + 0x7D06)) == 4)) goto L_A963;    // $A91A
@@ -360,9 +360,9 @@ L_A965:
 
 word sub_A967(word arg1, word arg2, word arg3, word arg4) {
     *(byte*)(fp - 1) = (*(byte*)&arg2 != 3);    // $A971
-    sub_F412(2, 238, 0xB229, *(byte*)&arg1, *(byte*)(fp - 1));    // $A983
+    call_in_bank(2, 238, 0xB229, *(byte*)&arg1, *(byte*)(fp - 1));    // $A983
     mem_7D0C = *(byte*)&arg2;    // $A98A
-    return sub_8003(*(byte*)&arg4, *(byte*)&arg3);    // $A999
+    return battle_dispatch_cmd(*(byte*)&arg4, *(byte*)&arg3);    // $A999
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $A99A
@@ -371,7 +371,7 @@ word sub_A967(word arg1, word arg2, word arg3, word arg4) {
 word sub_A99A(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 1) = sub_996C(arg1);    // $A9A4
     if (sub_A8A6(arg1, *(byte*)(fp - 1))) {    // $A9B0
-    *(byte*)&local11 = (sub_F412(2, 238, 0xAD12, arg1) ? 9 : 10);    // $A9C7
+    *(byte*)&local11 = (call_in_bank(2, 238, 0xAD12, arg1) ? 9 : 10);    // $A9C7
     sub_A967(*(byte*)&local11, 0, 1, 236);    // $A9D3
     return 1;    // $A9D8
     }
@@ -394,14 +394,14 @@ L_AA0D:
 
 word sub_AA0F(word arg1, word arg2, word arg3) {
     if (!(sub_97CA(*(byte*)&arg2, *(byte*)&arg3, 1))) goto L_AB39;    // $AA21
-    *(byte*)(fp - 7) = sub_F412(2, 244, 0xA82B, arg1);    // $AA30
+    *(byte*)(fp - 7) = call_in_bank(2, 244, 0xA82B, arg1);    // $AA30
     *(byte*)&local9 = ((*(byte*)(fp - 7) & 3) ? 0 : 2);    // $AA40
     *(byte*)(fp - 5) = ((*(byte*)(fp - 7) & 3) ? 2 : 0);    // $AA50
     local11 = arg1->loyalty;    // $AA56
     sub_B45A(arg1);    // $AA58
     if (!(mem_7D2A)) return 0;    // $AA5F
     local10 = *(word*)((mem_7D2A + 12));    // $AA69
-    if (sub_F412(2, 238, 0xAD12, arg1)) goto L_AAF1;    // $AA76
+    if (call_in_bank(2, 238, 0xAD12, arg1)) goto L_AAF1;    // $AA76
     if (((unsigned)local11 > (unsigned)0x0BB8)) {    // $AA7E
     if (sub_B624(*(byte*)&arg2, *(byte*)&arg3, 6)) goto L_AAA4;    // $AA8E
     if ((((unsigned)sub_D7C5(100) < (unsigned)5) ? 1 : 0)) goto L_AAE1;    // $AAA1
@@ -421,7 +421,7 @@ L_AAE1:
 L_AAF1:
     if (sub_B2E2(arg1, local11, local10)) {    // $AAF8
     sub_A967(4, 3, 3, 236);    // $AB01
-    sub_F412(2, 224, 0xABFD);    // $AB0C
+    close_window();    // $AB0C
     } else {
     if (!(((unsigned)local11 < (unsigned)0x01F4))) goto L_AB23;    // $AB18
     if ((!(((unsigned)local11 >= (unsigned)local10)))) return 0;    // $AB1E
@@ -429,13 +429,13 @@ L_AAF1:
     mem_7D09 = 1;    // $AB28
     }
 L_AB33:
-    sub_8003(236, 2);    // $AB2F
+    battle_dispatch_cmd(236, 2);    // $AB2F
     mem_7D2A = 0;    // $AB34
     return 1;    // $AB38
 L_AB39:
     if ((arg1 == mem_7BF9)) {    // $AB3E
     if (sub_A073(mem_7D0D, mem_7D0E)) {    // $AB4D
-    *(byte*)(fp - 9) = sub_F412(2, 238, 0xB382, *(byte*)&arg2, *(byte*)&arg3, mem_7D11, mem_7D12);    // $AB6B
+    *(byte*)(fp - 9) = call_in_bank(2, 238, 0xB382, *(byte*)&arg2, *(byte*)&arg3, mem_7D11, mem_7D12);    // $AB6B
     while (((unsigned)*(byte*)&local7 < (unsigned)3)) {    // $ABFA
         *(byte*)&local8 = sub_B678(*(byte*)(fp - 9), *(byte*)&local7);    // $AB7E
         *(byte*)(fp - 11) = *(byte*)&arg2;    // $AB84
@@ -464,7 +464,7 @@ L_AC05:
 // (body @ $AC0C)
 
 word sub_AC07(word arg1) {
-    if (sub_F412(2, 238, 0xAD12, arg1)) {    // $AC18
+    if (call_in_bank(2, 238, 0xAD12, arg1)) {    // $AC18
     if (sub_B038()) {    // $AC1E
     sub_A967(8, 0, 6, 234);    // $AC27
     mem_7D2A = 0;    // $AC2C
@@ -480,8 +480,8 @@ L_AC31:
 
 word sub_AC33(word arg1, word arg2) {
     sub_A587(*(byte*)&arg2, arg1);    // $AC3D
-    sub_F412(2, 243, 0xABC3, ((unsigned)*(byte*)((arg1 + 18)) >> 4), (*(byte*)((arg1 + 18)) & 15), 1);    // $AC57
-    return sub_F412(2, 243, 0xA003, arg1, *(byte*)&arg2);    // $AC6B
+    call_in_bank(2, 243, 0xABC3, ((unsigned)*(byte*)((arg1 + 18)) >> 4), (*(byte*)((arg1 + 18)) & 15), 1);    // $AC57
+    return call_in_bank(2, 243, 0xA003, arg1, *(byte*)&arg2);    // $AC6B
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $AC6C
@@ -496,14 +496,14 @@ word sub_AC6C(word arg1, word arg2) {
     if (!(!(sub_A99A(arg1, *(byte*)(fp - 1), *(byte*)&local11)))) return sub_A99A(arg1, *(byte*)(fp - 1), *(byte*)&local11);    // $ACAE
     if (*(byte*)&arg2) goto L_ACEA;    // $ACB5
     if (((unsigned)mem_7D1C > (unsigned)5)) {    // $ACBD
-    if (((unsigned)sub_F412(2, 244, 0xA7F5, mem_7BF9, 0) < (unsigned)10)) {    // $ACD1
-    if (sub_8F89(mem_7BF2)) {    // $ACDB
+    if (((unsigned)call_in_bank(2, 244, 0xA7F5, mem_7BF9, 0) < (unsigned)10)) {    // $ACD1
+    if (list_has_undeployed(mem_7BF2)) {    // $ACDB
     mem_7D09 = 2;    // $ACDF
     }
     }
     }
 L_ACEA:
-    sub_8003(234, 5);    // $ACE6
+    battle_dispatch_cmd(234, 5);    // $ACE6
     if (mem_7F61) {    // $ACED
     sub_A799(arg1);    // $ACF1
     mem_7F61 = 0;    // $ACF6
@@ -511,8 +511,8 @@ L_ACEA:
 L_ACF9:
     if (!(!(sub_AC07(arg1)))) return sub_AC07(arg1);    // $ACFE
     if (!(!(sub_AA0F(arg1, *(byte*)(fp - 1), *(byte*)&local11)))) return sub_AA0F(arg1, *(byte*)(fp - 1), *(byte*)&local11);    // $AD0F
-    sub_F412(2, 238, 0xB229, 6, 1);    // $AD1C
-    return sub_80AD(0);    // $AD25
+    call_in_bank(2, 238, 0xB229, 6, 1);    // $AD1C
+    return register_unit_attack(0);    // $AD25
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $AD26
@@ -524,17 +524,17 @@ word sub_AD26(void) {
     mem_7F34 = 0;    // $AD3C
     return 0;    // $AD3F
 L_AD40:
-    sub_8EAC(*(word*)((local11 + 4)));    // $AD44
-    sub_8003(236, 4);    // $AD4C
+    build_retreat_targets(*(word*)((local11 + 4)));    // $AD44
+    battle_dispatch_cmd(236, 4);    // $AD4C
     phi_val_ad90 = *(word*)((local11 + 4));    // $AD53
     while (local10) {    // $AD90
-        sub_F412(2, 240, 0xB32A);    // $AD5D
+        call_in_bank(2, 240, 0xB32A);    // $AD5D
         mem_7D2C = local10;    // $AD62
         mem_7D2E = *(word*)(local10);    // $AD67
         sub_99AF(local10);    // $AD6B
         mem_7D2A = 0;    // $AD70
         sub_AC6C(mem_7D2C, mem_7F33);    // $AD7A
-        if (sub_8504()) {    // $AD81
+        if (post_command_check()) {    // $AD81
         mem_7F34 = 1;    // $AD85
         return 1;    // $AD88
         }
@@ -578,7 +578,7 @@ word sub_AE3C(word arg1, word arg2, word arg3) {
     *(byte*)&local8 = *(byte*)&arg3;    // $AE4A
     goto L_AEF8;    // $AE4E
 L_AE51:
-    sub_F412(2, 240, 0xB32A);    // $AE58
+    call_in_bank(2, 240, 0xB32A);    // $AE58
     *(byte*)&local10 = 6;    // $AE5D
     goto L_AED9;    // $AE61
 L_AE64:
@@ -586,9 +586,9 @@ L_AE64:
     *(byte*)(fp - 5) = *(byte*)&arg2;    // $AE72
     *(byte*)&local9 = *(byte*)&arg3;    // $AE78
     if (sub_95FF((fp - 5), &local9, *(byte*)(fp - 3))) {    // $AE8B
-    if (sub_F412(2, 244, 0xA8BC, *(byte*)(fp - 5), *(byte*)&local9, *(byte*)((arg1 + 17)))) goto L_AED5;    // $AEA6
-    *(byte*)(fp - 9) = sub_8FAE(*(byte*)(fp - 7), *(byte*)&local8, *(byte*)(fp - 5), *(byte*)&local9);    // $AEC1
-    if (((unsigned)sub_8FAE(*(byte*)(fp - 7), *(byte*)&local8, *(byte*)(fp - 5), *(byte*)&local9) < (unsigned)*(byte*)&local10)) {    // $AEC6
+    if (call_in_bank(2, 244, 0xA8BC, *(byte*)(fp - 5), *(byte*)&local9, *(byte*)((arg1 + 17)))) goto L_AED5;    // $AEA6
+    *(byte*)(fp - 9) = count_attackable_adjacent(*(byte*)(fp - 7), *(byte*)&local8, *(byte*)(fp - 5), *(byte*)&local9);    // $AEC1
+    if (((unsigned)count_attackable_adjacent(*(byte*)(fp - 7), *(byte*)&local8, *(byte*)(fp - 5), *(byte*)&local9) < (unsigned)*(byte*)&local10)) {    // $AEC6
     *(byte*)&local10 = *(byte*)(fp - 9);    // $AECC
     *(byte*)&local7 = *(byte*)(fp - 3);    // $AED2
     }
@@ -609,14 +609,14 @@ L_AEF8:
 
 word sub_AF10(word arg1, word arg2, word arg3) {
     *(byte*)&local10 = sub_996C(arg1);    // $AF1B
-    *(byte*)(fp - 1) = sub_F412(2, 244, 0xA37E, sub_996C(arg1), 0);    // $AF2A
-    *(byte*)&local11 = sub_8FAE(*(byte*)&arg2, *(byte*)&arg3, *(byte*)&arg2, *(byte*)&arg3);    // $AF41
-    local8 = sub_911E(arg1);    // $AF49
+    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA37E, sub_996C(arg1), 0);    // $AF2A
+    *(byte*)&local11 = count_attackable_adjacent(*(byte*)&arg2, *(byte*)&arg3, *(byte*)&arg2, *(byte*)&arg3);    // $AF41
+    local8 = unit_combat_rating(arg1);    // $AF49
     local6 = *(word*)(((((*(byte*)&local10 == 2) ? 0 : 2) * 9) + 0x7BF9));    // $AF5E
-    local7 = sub_911E(local6);    // $AF64
+    local7 = unit_combat_rating(local6);    // $AF64
     *(byte*)(fp - 3) = (((unsigned)arg1->loyalty > (unsigned)0x0BB8) ? 2 : 0);    // $AF74
     local9 = (*(byte*)&local11 * 0x03E8);    // $AF7E
-    if (!(sub_F412(2, 238, 0xAD12, arg1))) goto L_AFCC;    // $AF8B
+    if (!(call_in_bank(2, 238, 0xAD12, arg1))) goto L_AFCC;    // $AF8B
     if (!(((unsigned)*(byte*)(fp - 1) > (unsigned)2))) goto L_AFCC;    // $AF93
     if (!(((local8 < local7) || ((unsigned)*(word*)((local6 + 12)) > (unsigned)arg1->loyalty)))) goto L_AFCC;    // $AFA5
     if (sub_B5CE(*(byte*)&arg2, *(byte*)&arg3, arg1)) goto L_AFCC;    // $AFB5
@@ -642,7 +642,7 @@ word sub_AFD2(word arg1, word arg2) {
 // (body @ $AFF6)
 
 word sub_AFF1(word arg1) {
-    *(byte*)(fp - 1) = ((((unsigned)(*(byte*)((arg1 + 8)) << 1) / (unsigned)3) + (sub_F412(2, 238, 0xAD12, arg1) ? 18 : 8)) + ((unsigned)get_entity_namefield_byte(arg1, 0) / (unsigned)3));    // $B01F
+    *(byte*)(fp - 1) = ((((unsigned)(*(byte*)((arg1 + 8)) << 1) / (unsigned)3) + (call_in_bank(2, 238, 0xAD12, arg1) ? 18 : 8)) + ((unsigned)get_entity_namefield_byte(arg1, 0) / (unsigned)3));    // $B01F
     if ((*(byte*)((arg1 + 8)) == 100)) {    // $B028
     *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 7);    // $B031
     }
@@ -655,7 +655,7 @@ L_B034:
 
 word sub_B038(void) {
     mem_7D2A = 0;    // $B03E
-    *(byte*)(fp - 1) = sub_F412(2, 244, 0xA82B, mem_7D2C);    // $B04F
+    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, mem_7D2C);    // $B04F
     *(word*)(fp - 5) = *(word*)(((((unsigned)*(byte*)(fp - 1) >> 2) << 1) + 0x7C19));    // $B05D
     if (!(((unsigned)*(word*)(((((unsigned)*(byte*)(fp - 1) >> 2) << 1) + 0x7C19)) < (unsigned)50))) goto L_B067;    // $B062
     return 0;    // $B066
@@ -711,7 +711,7 @@ L_B147:
 
 word sub_B154(word arg1) {
     if ((*(byte*)((((mem_7D0E * 13) + mem_7D0D) + 0x7DF4)) & 15)) goto L_B197;    // $B16B
-    if (sub_F412(2, 244, 0xA8BC, mem_7D0D, mem_7D0E, *(byte*)((arg1 + 17)))) goto L_B197;    // $B186
+    if (call_in_bank(2, 244, 0xA8BC, mem_7D0D, mem_7D0E, *(byte*)((arg1 + 17)))) goto L_B197;    // $B186
     sub_B3C7(mem_7D0D, mem_7D0E);    // $B191
     return 1;    // $B196
 L_B197:
@@ -721,7 +721,7 @@ L_B197:
         *(byte*)(fp - 3) = (*(byte*)((arg1 + 18)) & 15);    // $B1B9
         if (sub_95FF(&local11, (fp - 3), *(byte*)&local10)) {    // $B1CC
         if (sub_B624(*(byte*)&local11, *(byte*)(fp - 3), 6)) {    // $B1DC
-        if (sub_F412(2, 244, 0xA8BC, *(byte*)&local11, *(byte*)(fp - 3), *(byte*)((arg1 + 17)))) goto L_B208;    // $B1F7
+        if (call_in_bank(2, 244, 0xA8BC, *(byte*)&local11, *(byte*)(fp - 3), *(byte*)((arg1 + 17)))) goto L_B208;    // $B1F7
         sub_B3C7(*(byte*)&local11, *(byte*)(fp - 3));    // $B202
         return 1;    // $B207
         }
@@ -739,7 +739,7 @@ word sub_B219(word arg1, word arg2) {
     // ext_op ext_op_F569
     // TODO: UNK
     // TODO: op_FF
-    sub_F412(2, 244, 0xA31A, *(byte*)&arg2, arg1);    // $B22A
+    call_in_bank(2, 244, 0xA31A, *(byte*)&arg2, arg1);    // $B22A
     // ext_op ext_op_F569
     // TODO: UNK
     // TODO: op_FF
@@ -750,7 +750,7 @@ word sub_B219(word arg1, word arg2) {
     // TODO: UNK
     // TODO: op_FF
     // ext_op ext_op_F4AC
-    return sub_F412(2, 244, 0xA31A, (*(byte*)&arg2 ? 0 : 2), 0);    // $B258
+    return call_in_bank(2, 244, 0xA31A, (*(byte*)&arg2 ? 0 : 2), 0);    // $B258
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $B259
@@ -778,7 +778,7 @@ word sub_B2BA(word arg1, word arg2) {
 
 word sub_B2E2(word arg1, word arg2, word arg3) {
     if (!(sub_B2BA(((unsigned)*(byte*)((mem_7D2A + 18)) >> 4), (*(byte*)((mem_7D2A + 18)) & 15)))) goto L_B373;    // $B2FD
-    if ((sub_F412(2, 244, 0xA82B, arg1) & 12)) {    // $B30E
+    if ((call_in_bank(2, 244, 0xA82B, arg1) & 12)) {    // $B30E
     } else {
     }
 L_B31A:
@@ -833,7 +833,7 @@ word sub_B3D9(word arg1, word arg2, word arg3) {
         if ((*(byte*)((((*(byte*)(fp - 3) * 13) + *(byte*)&local11) + 0x7DF4)) & 15)) {    // $B413
         if (sub_9A1E(*(byte*)&arg2, *(byte*)&arg3, *(byte*)&local11, *(byte*)(fp - 3))) {    // $B42A
         local9 = sub_9857(*(byte*)&local11, *(byte*)(fp - 3));    // $B439
-        if (sub_929B(arg1, sub_9857(*(byte*)&local11, *(byte*)(fp - 3)))) {    // $B440
+        if (can_attack(arg1, sub_9857(*(byte*)&local11, *(byte*)(fp - 3)))) {    // $B440
         mem_7D2A = local9;    // $B444
         return 1;    // $B448
         }
@@ -854,7 +854,7 @@ word sub_B45A(word arg1) {
     *(byte*)(fp - 11) = sub_996C(arg1);    // $B468
     *(byte*)(fp - 1) = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $B471
     *(byte*)&local11 = (*(byte*)((arg1 + 18)) & 15);    // $B47A
-    *(byte*)&local8 = sub_F412(2, 244, 0xA82B, arg1);    // $B489
+    *(byte*)&local8 = call_in_bank(2, 244, 0xA82B, arg1);    // $B489
     *(byte*)(fp - 9) = ((*(byte*)(fp - 11) == 1) ? 2 : 8);    // $B499
     *(byte*)&local7 = ((*(byte*)(fp - 11) == 1) ? 1 : 32);    // $B4AA
     if (!((*(byte*)&local8 & 10))) goto L_B4DE;    // $B4B2
@@ -874,12 +874,12 @@ word sub_B45A(word arg1) {
         if ((((unsigned)sub_D7C5(100) < (unsigned)(mem_7844 * 20)) ? 1 : 0)) {    // $B56D
 L_B570:
         local5 = sub_9857(*(byte*)(fp - 3), *(byte*)&local10);    // $B57C
-        if (sub_F412(2, 238, 0xAD12, local5)) {    // $B589
+        if (call_in_bank(2, 238, 0xAD12, local5)) {    // $B589
         mem_7D2A = local5;    // $B58D
         return local5;    // $B590
         }
 L_B591:
-        *(byte*)&local9 = sub_8FAE(*(byte*)(fp - 3), *(byte*)&local10, *(byte*)(fp - 3), *(byte*)&local10);    // $B5A5
+        *(byte*)&local9 = count_attackable_adjacent(*(byte*)(fp - 3), *(byte*)&local10, *(byte*)(fp - 3), *(byte*)&local10);    // $B5A5
         if (((unsigned)*(byte*)(fp - 7) < (unsigned)*(byte*)&local9)) {    // $B5B1
         mem_7D2A = local5;    // $B5B5
         *(byte*)(fp - 7) = *(byte*)&local9;    // $B5BB
@@ -901,7 +901,7 @@ word sub_B5CE(word arg1, word arg2, word arg3) {
         *(byte*)&local11 = *(byte*)&arg1;    // $B5DA
         *(byte*)(fp - 3) = *(byte*)&arg2;    // $B5E0
         if (!(sub_95FF(&local11, (fp - 3), *(byte*)(fp - 1)))) goto L_B613;    // $B5F3
-        if (!(sub_F412(2, 244, 0xA8BC, *(byte*)&local11, *(byte*)(fp - 3), *(byte*)((arg3 + 17))))) return 0;    // $B60E
+        if (!(call_in_bank(2, 244, 0xA8BC, *(byte*)&local11, *(byte*)(fp - 3), *(byte*)((arg3 + 17))))) return 0;    // $B60E
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $B617
     }
     return 1;    // $B623
@@ -937,9 +937,9 @@ L_B69C:
 // (body @ $B6A4)
 
 word sub_B69F(word arg1, word arg2, word arg3) {
-    if ((!((*(byte*)&arg3 == 255)))) return sub_F412(2, 238, 0xADB2, ((*(byte*)&arg3 == 1) ? arg2 : arg1));    // $B6AB
-    sub_F412(2, 238, 0xADB2, arg1);    // $B6D0
-    return sub_F412(2, 238, 0xADB2, arg2);    // $B6E0
+    if ((!((*(byte*)&arg3 == 255)))) return call_in_bank(2, 238, 0xADB2, ((*(byte*)&arg3 == 1) ? arg2 : arg1));    // $B6AB
+    call_in_bank(2, 238, 0xADB2, arg1);    // $B6D0
+    return call_in_bank(2, 238, 0xADB2, arg2);    // $B6E0
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $B6E1
@@ -958,7 +958,7 @@ word sub_B712(word arg1, word arg2, word arg3, word arg4, word arg5) {
     *(byte*)(fp - 5) = 0;    // $B71B
     local11 = arg1->field_19;    // $B722
     local10 = arg2->field_19;    // $B727
-    sub_8CB8(arg1, arg2, *(byte*)&arg4, *(byte*)&arg5);    // $B732
+    eliminate_unit(arg1, arg2, *(byte*)&arg4, *(byte*)&arg5);    // $B732
     arg2->loyalty = (arg2->loyalty - arg3);    // $B73D
     if ((arg1->field_19 == 1)) {    // $B745
     arg1->field_19 = local11;    // $B74D
@@ -970,7 +970,7 @@ L_B752:
     *(byte*)&local9 = 1;    // $B763
     }
 L_B766:
-    sub_8D5B(arg1, arg2, *(byte*)&arg5);    // $B76C
+    announce_unit_result(arg1, arg2, *(byte*)&arg5);    // $B76C
     if (*(byte*)(fp - 5)) {    // $B773
     arg1->field_19 = -1;    // $B77C
     }
@@ -990,7 +990,7 @@ L_B78A:
 word sub_B78B(word arg1, word arg2, word arg3, word arg4) {
     *(byte*)&local8 = 0;    // $B791
     if (!(*(byte*)&arg4)) goto L_B836;    // $B797
-    if (sub_9225(arg2)) {    // $B79F
+    if (is_unit_active(arg2)) {    // $B79F
     } else {
     }
 L_B7AA:
@@ -998,15 +998,15 @@ L_B7AA:
 L_B7AE:
 L_B7AF:
     *(word*)(fp - 7) = 1;    // $B7AF
-    local11 = sub_911E(arg1);    // $B7B6
-    local10 = sub_911E(arg2);    // $B7BC
-    mem_7D16 = (-sub_9155(local11, local10, mem_7D13, arg3, arg2));    // $B7CA
-    mem_7D18 = (-sub_9155(local10, local11, mem_7D14, *(word*)(fp - 7), arg1));    // $B7DB
-    sub_9020(arg1, sub_D7A8(sub_F34C(arg1->loyalty, mem_7D16), calc_loyalty_pct(arg1)));    // $B7F6
-    sub_9020(arg2, sub_D7A8(sub_F34C(arg2->loyalty, mem_7D18), calc_loyalty_pct(arg2)));    // $B812
+    local11 = unit_combat_rating(arg1);    // $B7B6
+    local10 = unit_combat_rating(arg2);    // $B7BC
+    mem_7D16 = (-calc_melee_damage(local11, local10, mem_7D13, arg3, arg2));    // $B7CA
+    mem_7D18 = (-calc_melee_damage(local10, local11, mem_7D14, *(word*)(fp - 7), arg1));    // $B7DB
+    reduce_unit_troops(arg1, sub_D7A8(sub_F34C(arg1->loyalty, mem_7D16), calc_loyalty_pct(arg1)));    // $B7F6
+    reduce_unit_troops(arg2, sub_D7A8(sub_F34C(arg2->loyalty, mem_7D18), calc_loyalty_pct(arg2)));    // $B812
     if ((mem_7D0C != 4)) goto L_B84C;    // $B81B
 L_B836:
-    if (sub_9225(arg2)) goto L_B7AE;    // $B83B
+    if (is_unit_active(arg2)) goto L_B7AE;    // $B83B
     goto L_B7AF;    // $B841
     if ((((unsigned)sub_D7C5(100) < (unsigned)(100 - *(byte*)((arg1 + 4)))) ? mem_7844 : 0)) {    // $B845
     *(byte*)&local8 = 1;    // $B849
@@ -1052,10 +1052,10 @@ L_B89C:
 // (body @ $B8B8)
 
 word sub_B8B3(word arg1, word arg2) {
-    *(byte*)(fp - 1) = sub_9067(*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7D58)));    // $B8CD
+    *(byte*)(fp - 1) = terrain_attack_base(*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7D58)));    // $B8CD
     if ((!(((mem_7C25 != 3) || !(*(byte*)(fp - 1)))))) return 0;    // $B8DB
     if ((*(byte*)((((*(byte*)&arg2 * 13) + *(byte*)&arg1) + 0x7DF4)) & 15)) {    // $B8F2
-    *(byte*)(fp - 1) = sub_908F(*(byte*)(fp - 1), *(byte*)&arg1, *(byte*)&arg2);    // $B905
+    *(byte*)(fp - 1) = calc_attack_strength(*(byte*)(fp - 1), *(byte*)&arg1, *(byte*)&arg2);    // $B905
     }
 L_B908:
     return (((unsigned)sub_D7C5(100) < (unsigned)*(byte*)(fp - 1)) ? 1 : 0);    // $B91C
@@ -1066,7 +1066,7 @@ L_B908:
 
 word sub_B91D(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $B924
-    local10 = sub_F412(2, 224, 0xBAC7, arg1->debt, arg2);    // $B935
+    local10 = call_in_bank(2, 224, 0xBAC7, arg1->debt, arg2);    // $B935
     if (local10) goto L_B940;    // $B937
     goto L_B941;    // $B93D
 L_B940:
@@ -1087,7 +1087,7 @@ word sub_B944(word arg1, word arg2) {
 // (body @ $B979)
 
 word sub_B974(word arg1, word arg2) {
-    if (!(!(sub_8019(arg2, mem_7D1A, mem_7D1B)))) return 0;    // $B986
+    if (!(!(cell_blocks_unit(arg2, mem_7D1A, mem_7D1B)))) return 0;    // $B986
     *(byte*)((arg1 + 17)) = 0;    // $B990
     *(byte*)((arg1 + 18)) = ((mem_7D1A << 4) | mem_7D1B);    // $B9A0
     return 1;    // $B9A2
@@ -1147,8 +1147,8 @@ L_BADA:
 // (body @ $BAE1)
 
 word sub_BADC(void) {
-    sub_F412(2, 244, 0xA565, (fp - 1), &local11, 12, 10);    // $BAF2
-    return sub_F412(2, 224, 0xAC9F, *(byte*)(fp - 1), *(byte*)&local11);    // $BB09
+    call_in_bank(2, 244, 0xA565, (fp - 1), &local11, 12, 10);    // $BAF2
+    return move_window(*(byte*)(fp - 1), *(byte*)&local11);    // $BB09
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $BB0A
@@ -1221,7 +1221,7 @@ word sub_BBBF(word arg1, word arg2) {
     *(byte*)&local11 = -1;    // $BBCA
     while (1) {    // $BBCD
 L_BBCD:
-        sub_F412(2, 238, 0xB014, 1);    // $BBD5
+        call_in_bank(2, 238, 0xB014, 1);    // $BBD5
         wait_n_frames(10);    // $BBDA
         *(byte*)(fp - 1) = sub_BB55(mem_7D1A);    // $BBE6
         if (((*(byte*)&local11 % 3) != (*(byte*)(fp - 1) % 3))) {    // $BBF6
@@ -1229,7 +1229,7 @@ L_BBCD:
         }
 L_BBFD:
         *(byte*)&local11 = *(byte*)(fp - 1);    // $BC00
-        sub_F412(2, 238, 0xB014, 0);    // $BC0B
+        call_in_bank(2, 238, 0xB014, 0);    // $BC0B
         if ((!((*(byte*)(fp - 1) != 13)))) return sub_B974(arg1, arg2);    // $BC14
         sub_95FF(0x7D1A, 0x7D1B, *(byte*)(fp - 1));    // $BC28
         sub_BB0A(mem_7D1A, mem_7D1B);    // $BC34
