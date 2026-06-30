@@ -65,7 +65,9 @@ def main():
             if a in named: continue
             d=decode(bank,a)
             if not d:
-                if not (base_of(bank)<=a<base_of(bank)+0x2000): deferred+=1
+                if not (base_of(bank)<=a<base_of(bank)+0x2000):
+                    deferred+=1
+                    if "--deferred" in sys.argv: print(f"  bank{bank:>2} ${a:04X}")
                 continue
             txt_s,ln=d
             per_bank.setdefault(bank,{})[a]=(slug(txt_s),txt_s)

@@ -672,7 +672,7 @@ VM bytecode disassembly
   $8513  B3                         PUSHL
   $8514  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $8518  B3                         PUSHL
-  $8519  8E E0 A7                   PUSH_imm2              $A7E0
+  $8519  8E E0 A7                   PUSH_imm2              $A7E0 (msg_c1_master)
   $851C  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $8520  0C                         LOADL_quick   ; inline operand = 12
   $8521  8C F4 73                   LOADR_imm2             $73F4
@@ -685,7 +685,7 @@ VM bytecode disassembly
   $852B  3D                         PUSH_quick   ; inline operand = 13
   $852C  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $8530  B3                         PUSHL
-  $8531  8E F0 A7                   PUSH_imm2              $A7F0
+  $8531  8E F0 A7                   PUSH_imm2              $A7F0 (msg_of_province_has_become_a)
   $8534  E9 8C C6 06                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $06
   $8538  AC 91 D1                   CALL_abs               $D191 (sfx_confirm) {bytecode}
   $853B  6A                         PUSH_qimm   ; inline operand = 10
@@ -1218,7 +1218,7 @@ VM bytecode disassembly
   $88C7  B3                         PUSHL
   $88C8  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $88CC  B3                         PUSHL
-  $88CD  8E 23 A8                   PUSH_imm2              $A823
+  $88CD  8E 23 A8                   PUSH_imm2              $A823 (msg_c1_someone_tricked_of)
   $88D0  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $88D4  0C                         LOADL_quick   ; inline operand = 12
   $88D5  8C F4 73                   LOADR_imm2             $73F4
@@ -1235,7 +1235,7 @@ VM bytecode disassembly
   $88E8  B3                         PUSHL
   $88E9  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $88ED  B3                         PUSHL
-  $88EE  8E 56 A8                   PUSH_imm2              $A856
+  $88EE  8E 56 A8                   PUSH_imm2              $A856 (msg_against)
   $88F1  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $88F5  D6 12 89                   JUMP_abs               $8912
  >$88F8  0C                         LOADL_quick   ; inline operand = 12
@@ -1251,7 +1251,7 @@ VM bytecode disassembly
   $8905  B3                         PUSHL
   $8906  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $890A  B3                         PUSHL
-  $890B  8E 62 A8                   PUSH_imm2              $A862
+  $890B  8E 62 A8                   PUSH_imm2              $A862 (msg_c1_of_province_has_started)
   $890E  E9 8C C6 06                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $06
  >$8912  8D 19                      BYTE_PUSH_imm1         +25
   $8914  E9 43 D1 02                CALL_abs_imm1          $D143 (wait_for_button_x6) {bytecode}, $02
@@ -1263,7 +1263,7 @@ VM bytecode disassembly
   $891F  B3                         PUSHL
   $8920  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $8924  B3                         PUSHL
-  $8925  8E 93 A8                   PUSH_imm2              $A893
+  $8925  8E 93 A8                   PUSH_imm2              $A893 (msg_c1_has_overthrown_the_ruler)
   $8928  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $892C  AC A2 D1                   CALL_abs               $D1A2 (sfx_cancel) {bytecode}
   $892F  6A                         PUSH_qimm   ; inline operand = 10
@@ -1909,7 +1909,7 @@ VM bytecode disassembly
   $8DA2  D7 64 8D                   JUMPT_abs              $8D64
   $8DA5  AC 94 8A                   CALL_abs               $8A94 (redraw_province_owners) {bytecode}
   $8DA8  AC 50 D3                   CALL_abs               $D350 (draw_window_msg_df12) {bytecode}
-  $8DAB  8E C2 A8                   PUSH_imm2              $A8C2
+  $8DAB  8E C2 A8                   PUSH_imm2              $A8C2 (msg_c1the_people_are_rioting)
   $8DAE  E9 56 C4 02                CALL_abs_imm1          $C456 (draw_fmt_mode1) {bytecode}, $02
   $8DB2  63                         PUSH_qimm   ; inline operand = 3
   $8DB3  E9 53 D1 02                CALL_abs_imm1          $D153 (wait_blink) {bytecode}, $02
@@ -2456,7 +2456,7 @@ VM bytecode disassembly
   $916F  D7 38 91                   JUMPT_abs              $9138
   $9172  AC 94 8A                   CALL_abs               $8A94 (redraw_province_owners) {bytecode}
   $9175  AC 50 D3                   CALL_abs               $D350 (draw_window_msg_df12) {bytecode}
-  $9178  8E 25 A9                   PUSH_imm2              $A925
+  $9178  8E 25 A9                   PUSH_imm2              $A925 (msg_c1a_typhoon_has_caused_great)
   $917B  E9 56 C4 02                CALL_abs_imm1          $C456 (draw_fmt_mode1) {bytecode}, $02
   $917F  63                         PUSH_qimm   ; inline operand = 3
   $9180  E9 53 D1 02                CALL_abs_imm1          $D153 (wait_blink) {bytecode}, $02
@@ -2541,7 +2541,7 @@ VM bytecode disassembly
   $921C  D7 E8 91                   JUMPT_abs              $91E8
   $921F  AC 94 8A                   CALL_abs               $8A94 (redraw_province_owners) {bytecode}
   $9222  AC 50 D3                   CALL_abs               $D350 (draw_window_msg_df12) {bytecode}
-  $9225  8E 5F A9                   PUSH_imm2              $A95F
+  $9225  8E 5F A9                   PUSH_imm2              $A95F (msg_c1_a_terrible_flood_has)
   $9228  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $922C  63                         PUSH_qimm   ; inline operand = 3
   $922D  E9 53 D1 02                CALL_abs_imm1          $D153 (wait_blink) {bytecode}, $02
@@ -2570,7 +2570,7 @@ VM bytecode disassembly
   $9263  A0 FF FF                   BYTE_LOADL_far         $FFFF
   $9266  D0                         INC
   $9267  B3                         PUSHL
-  $9268  8E A5 A9                   PUSH_imm2              $A9A5
+  $9268  8E A5 A9                   PUSH_imm2              $A9A5 (msg_c1_a_terrible_locust_plague)
   $926B  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $926F  63                         PUSH_qimm   ; inline operand = 3
   $9270  E9 53 D1 02                CALL_abs_imm1          $D153 (wait_blink) {bytecode}, $02
@@ -2645,7 +2645,7 @@ VM bytecode disassembly
   $9306  A0 FD FF                   BYTE_LOADL_far         $FFFD
   $9309  D0                         INC
   $930A  B3                         PUSHL
-  $930B  8E D9 A9                   PUSH_imm2              $A9D9
+  $930B  8E D9 A9                   PUSH_imm2              $A9D9 (msg_c1_epidemic_has_broken_out)
   $930E  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $9312  63                         PUSH_qimm   ; inline operand = 3
   $9313  E9 53 D1 02                CALL_abs_imm1          $D153 (wait_blink) {bytecode}, $02
@@ -3376,7 +3376,7 @@ VM bytecode disassembly
   $9818  3D                         PUSH_quick   ; inline operand = 13
   $9819  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $981D  B3                         PUSHL
-  $981E  8E 3E AA                   PUSH_imm2              $AA3E
+  $981E  8E 3E AA                   PUSH_imm2              $AA3E (msg_has_died_c0)
   $9821  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $9825  61                         PUSH_qimm   ; inline operand = 1
   $9826  3D                         PUSH_quick   ; inline operand = 13
@@ -3482,7 +3482,7 @@ VM bytecode disassembly
   $98FA  62                         PUSH_qimm   ; inline operand = 2
   $98FB  E9 12 F4 08                CALL_abs_imm1          $F412 (call_in_bank) {native}, $08
  >$98FF  AC 50 D3                   CALL_abs               $D350 (draw_window_msg_df12) {bytecode}
-  $9902  8E 6D AA                   PUSH_imm2              $AA6D
+  $9902  8E 6D AA                   PUSH_imm2              $AA6D (msg_c1_a_star_has_fallen)
   $9905  E9 4A C4 02                CALL_abs_imm1          $C44A (read_button_p0) {bytecode}, $02
   $9909  6A                         PUSH_qimm   ; inline operand = 10
   $990A  E9 43 D1 02                CALL_abs_imm1          $D143 (wait_for_button_x6) {bytecode}, $02
@@ -3490,7 +3490,7 @@ VM bytecode disassembly
   $990F  3C                         PUSH_quick   ; inline operand = 12
   $9910  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $9914  B3                         PUSHL
-  $9915  8E 94 AA                   PUSH_imm2              $AA94
+  $9915  8E 94 AA                   PUSH_imm2              $AA94 (msg_bringing_an_evil_omen_to)
   $9918  E9 8C C6 04                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $04
   $991C  61                         PUSH_qimm   ; inline operand = 1
   $991D  3C                         PUSH_quick   ; inline operand = 12
@@ -4066,7 +4066,7 @@ VM bytecode disassembly
   $9D36  B3                         PUSHL
   $9D37  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $9D3B  B3                         PUSHL
-  $9D3C  8E C8 AA                   PUSH_imm2              $AAC8
+  $9D3C  8E C8 AA                   PUSH_imm2              $AAC8 (msg_c1master)
   $9D3F  E9 9D C6 04                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $04
   $9D43  09                         LOADL_quick   ; inline operand = 9
   $9D44  8C F4 73                   LOADR_imm2             $73F4
@@ -4079,7 +4079,7 @@ VM bytecode disassembly
   $9D4E  3C                         PUSH_quick   ; inline operand = 12
   $9D4F  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $9D53  B3                         PUSHL
-  $9D54  8E D6 AA                   PUSH_imm2              $AAD6
+  $9D54  8E D6 AA                   PUSH_imm2              $AAD6 (msg_has_joined_your_followers_in)
   $9D57  E9 8C C6 06                CALL_abs_imm1          $C68C (draw_fmt) {bytecode}, $06
   $9D5B  61                         PUSH_qimm   ; inline operand = 1
   $9D5C  3C                         PUSH_quick   ; inline operand = 12

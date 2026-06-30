@@ -327,8 +327,8 @@ word officer_departs(word arg1, word arg2) {
     local11 = get_officer_liege(arg2);    // $8504
     if (is_province_flag_set(get_officer_liege(arg2))) {    // $850A
     draw_window_msg_df12();    // $850D
-    draw_fmt(0xA7E0, draw_entity_name(*(word*)(local11), 0));    // $851C
-    draw_fmt(0xA7F0, draw_entity_name(arg2, 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $8534
+    draw_fmt(msg_c1_master, draw_entity_name(*(word*)(local11), 0));    // $851C
+    draw_fmt(msg_of_province_has_become_a, draw_entity_name(arg2, 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $8534
     sfx_confirm();    // $8538
     }
 L_8540:
@@ -508,16 +508,16 @@ L_88AF:
     draw_province_owner_sprite(arg1);    // $88B7
     draw_window_msg_df12();    // $88BB
     if (*(byte*)(fp - 5)) {    // $88C1
-    draw_fmt(0xA823, draw_entity_name(*(word*)(local11), 0));    // $88D0
+    draw_fmt(msg_c1_someone_tricked_of, draw_entity_name(*(word*)(local11), 0));    // $88D0
     draw_fmt(0xA83D, (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $88E1
-    draw_fmt(0xA856, draw_entity_name(*(word*)(local10), 0));    // $88F1
+    draw_fmt(msg_against, draw_entity_name(*(word*)(local10), 0));    // $88F1
     } else {
     }
 L_8912:
-    draw_fmt(0xA862, draw_entity_name(*(word*)(local11), 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $890E
+    draw_fmt(msg_c1_of_province_has_started, draw_entity_name(*(word*)(local11), 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $890E
     wait_for_button_x6(25);    // $8914
     draw_window_msg_df12();    // $8918
-    draw_fmt_mode1_c69d(0xA893, draw_entity_name(arg1->list_next, 0));    // $8928
+    draw_fmt_mode1_c69d(msg_c1_has_overthrown_the_ruler, draw_entity_name(arg1->list_next, 0));    // $8928
     sfx_cancel();    // $892C
     return wait_for_button_x6(10);    // $8934
     }
@@ -717,7 +717,7 @@ L_8D8E:
     }
     redraw_province_owners();    // $8DA5
     draw_window_msg_df12();    // $8DA8
-    draw_fmt_mode1(0xA8C2);    // $8DAE
+    draw_fmt_mode1(msg_c1the_people_are_rioting);    // $8DAE
     phi_ret_8db7 = wait_blink(3);    // $8DB3
 L_8DB7:
     return phi_ret_8db7;    // $8DB7
@@ -881,7 +881,7 @@ L_9159:
     }
     redraw_province_owners();    // $9172
     draw_window_msg_df12();    // $9175
-    draw_fmt_mode1(0xA925);    // $917B
+    draw_fmt_mode1(msg_c1a_typhoon_has_caused_great);    // $917B
     return wait_blink(3);    // $9184
 }
 
@@ -912,7 +912,7 @@ L_9208:
     }
     redraw_province_owners();    // $921F
     draw_window_msg_df12();    // $9222
-    read_button_p0(0xA95F);    // $9228
+    read_button_p0(msg_c1_a_terrible_flood_has);    // $9228
     return wait_blink(3);    // $9231
 }
 
@@ -927,7 +927,7 @@ word event_fire(void) {
     highlight_event_provinces(0);    // $9253
     apply_event_to_province(0, *(byte*)(fp - 1));    // $925C
     draw_window_msg_df12();    // $9260
-    draw_fmt(0xA9A5, (*(byte*)(fp - 1) + 1));    // $926B
+    draw_fmt(msg_c1_a_terrible_locust_plague, (*(byte*)(fp - 1) + 1));    // $926B
     return wait_blink(3);    // $9274
 }
 
@@ -958,7 +958,7 @@ L_92E0:
     highlight_event_provinces(1);    // $92F6
     apply_event_to_province(1, *(byte*)(fp - 3));    // $92FF
     draw_window_msg_df12();    // $9303
-    draw_fmt(0xA9D9, (*(byte*)(fp - 3) + 1));    // $930E
+    draw_fmt(msg_c1_epidemic_has_broken_out, (*(byte*)(fp - 3) + 1));    // $930E
     return wait_blink(3);    // $9317
     }
 }
@@ -1188,7 +1188,7 @@ word officer_dies(word arg1, word arg2) {
     if (is_province_flag_set(local11)) {    // $97E5
     draw_window_msg_df12();    // $97E8
     draw_fmt_mode1_c69d(0xAA0E, draw_entity_name(*(word*)(local11), 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1), ((arg1->list_next == arg2) ? 0xAA2D : 0xAA36));    // $9813
-    draw_fmt_mode1_c69d(0xAA3E, draw_entity_name(arg2, 0));    // $9821
+    draw_fmt_mode1_c69d(msg_has_died_c0, draw_entity_name(arg2, 0));    // $9821
     draw_face_or_icon(2, 21, get_entity_namefield_word(arg2, 1));    // $9836
     sfx_confirm();    // $983A
     }
@@ -1235,9 +1235,9 @@ L_98E9:
 L_98FF:
     draw_map_popup(6);    // $98FB
     draw_window_msg_df12();    // $98FF
-    read_button_p0(0xAA6D);    // $9905
+    read_button_p0(msg_c1_a_star_has_fallen);    // $9905
     wait_for_button_x6(10);    // $990A
-    draw_fmt(0xAA94, draw_entity_name(arg1, 0));    // $9918
+    draw_fmt(msg_bringing_an_evil_omen_to, draw_entity_name(arg1, 0));    // $9918
     draw_face_or_icon(2, 21, get_entity_namefield_word(arg1, 1));    // $992D
     phi_ret_9934 = play_alert_sfx();    // $9931
     }
@@ -1513,8 +1513,8 @@ L_9CD5:
     local8 = get_officer_liege(local10);    // $9D27
     if (!(is_province_flag_set(get_officer_liege(local10)))) goto L_9D78;    // $9D2D
     draw_window_msg_df12();    // $9D30
-    draw_fmt_mode1_c69d(0xAAC8, draw_entity_name(*(word*)(local8), 0));    // $9D3F
-    draw_fmt(0xAAD6, draw_entity_name(arg1, 0), (((unsigned)(local9 - 0x73F4) / (unsigned)25) + 1));    // $9D57
+    draw_fmt_mode1_c69d(msg_c1master, draw_entity_name(*(word*)(local8), 0));    // $9D3F
+    draw_fmt(msg_has_joined_your_followers_in, draw_entity_name(arg1, 0), (((unsigned)(local9 - 0x73F4) / (unsigned)25) + 1));    // $9D57
     draw_face_or_icon(2, 21, get_entity_namefield_word(arg1, 1));    // $9D6C
     sfx_cancel();    // $9D70
     }

@@ -1820,3 +1820,50 @@
 "0xBD15" = { name = "ai_improve_flood_control", comment = "AI: improve flood-control (+22) if behind" }
 "0xBD66" = { name = "ai_improve_support", comment = "AI: improve province support (+20) if behind" }
 "0xBDB7" = { name = "ai_dispatch_action", comment = "dispatch an AI domestic action by index arg1 (table $BEAA)" }
+
+[prg.bank14]
+# --- data-bank strings referenced from $8000-libs (data-walk; oracle=ASCII) ---
+"0xA7E0" = { name = "msg_c1_master", comment = ".C1/nMaster %s,/n" }
+"0xA7F0" = { name = "msg_of_province_has_become_a", comment = "%s of/nProvince %2d has become/na free general" }
+"0xA823" = { name = "msg_c1_someone_tricked_of", comment = ".C1/nSomeone tricked/n%s of" }
+"0xA856" = { name = "msg_against", comment = "against %s!" }
+"0xA862" = { name = "msg_c1_of_province_has_started", comment = ".C1/n%s of/n/nProvince %2d has started/na rebellion!" }
+"0xA893" = { name = "msg_c1_has_overthrown_the_ruler", comment = ".C1%s has/noverthrown the ruler/nand taken power" }
+"0xA8C2" = { name = "msg_c1the_people_are_rioting", comment = ".C1The people are rioting!" }
+"0xA925" = { name = "msg_c1a_typhoon_has_caused_great", comment = ".C1A typhoon has caused/ngreat destruction" }
+"0xA95F" = { name = "msg_c1_a_terrible_flood_has", comment = ".C1/nA terrible flood has/nruined homes and/nfields throughout/nthe la" }
+"0xA9A5" = { name = "msg_c1_a_terrible_locust_plague", comment = ".C1/nA terrible locust/n/nplague has hit/n/nProvince %2d" }
+"0xA9D9" = { name = "msg_c1_epidemic_has_broken_out", comment = ".C1/nEpidemic has broken out/nin Province %2d" }
+"0xA9EF" = { name = "msg_n_out_in_province", comment = "n out/nin Province %2d" }
+"0xAA3E" = { name = "msg_has_died_c0", comment = "/n%s has died.C0" }
+"0xAA6D" = { name = "msg_c1_a_star_has_fallen", comment = ".C1/nA star has fallen from/nthe sky.../n" }
+"0xAA94" = { name = "msg_bringing_an_evil_omen_to", comment = "bringing an evil omen/nto %s....C0" }
+"0xAAC8" = { name = "msg_c1master", comment = ".C1Master %s," }
+"0xAAD6" = { name = "msg_has_joined_your_followers_in", comment = "/n/n%s has/njoined your followers/nin Province %2d.C0" }
+
+[prg.bank16]
+# --- data-bank strings referenced from $8000-libs (data-walk; oracle=ASCII) ---
+"0xA698" = { name = "msg_r_age_soldr_int_war", comment = ".R-Age : %3d/nSoldr : %3d/n  Int : %3d/n  War : %3d/nCharm : %3d" }
+"0xA6E1" = { name = "msg_gold_and_rice", comment = "/n%d gold and/n%d rice/n" }
+"0xA6F7" = { name = "msg_as_thanks_for_their_cooperation", comment = "as thanks for/ntheir cooperation" }
+"0xA717" = { name = "msg_gave", comment = "/n%s gave" }
+"0xA728" = { name = "msg_gold_and_rice_as_thanks", comment = "/n%d gold and/n%d rice/nas thanks for help" }
+"0xA750" = { name = "msg_was_set_free", comment = "%s was set/nfree" }
+"0xA760" = { name = "msg_master", comment = "Master %s," }
+"0xA76B" = { name = "msg_do_what_with", comment = "/ndo what with/n%s?" }
+"0xA77D" = { name = "msg_1_release", comment = "1.Release" }
+"0xA787" = { name = "msg_2_behead", comment = "2.Behead" }
+"0xA791" = { name = "msg_master_a791", comment = "Master %s," }
+"0xA79C" = { name = "msg_do_what_with_a79c", comment = "/ndo what with/n%s?" }
+"0xA7AE" = { name = "msg_1_behead", comment = "1.Behead" }
+"0xA7B8" = { name = "msg_master_a7b8", comment = "Master %s," }
+"0xA7D5" = { name = "msg_1_recruit", comment = "1.Recruit" }
+"0xA7DF" = { name = "msg_2_release", comment = "2.Release" }
+"0xA994" = { name = "msg_send_where", comment = "Send where?" }
+"0xA9F5" = { name = "msg_increased_by", comment = " increased/nby %d" }
+"0xAA06" = { name = "msg_loyalty_has_reached_its_maximum", comment = "/nLoyalty has reached/nits maximum" }
+"0xAA2D" = { name = "msg_we_will_no_longer_fear", comment = "/nWe will no longer/nfear sickness" }
+"0xAA81" = { name = "msg_master_we_ve_taken", comment = "Master %s/nwe've taken" }
+"0xAA97" = { name = "msg_c1_c0_as_war_spoils", comment = ".C1%s.C0/nas war spoils" }
+"0xAAB2" = { name = "msg_c1_master", comment = ".C1/nMaster %s,/n" }
+"0xAAC2" = { name = "msg_of_province_has_become_a", comment = "%s of/nProvince %dhas become/na free general.C0" }
