@@ -1234,3 +1234,37 @@
 "0xAAFE" = { name = "ai_try_emergency_develop", comment = "AI: emergency develop if captive ruler with surplus (apply_develop_town)" }
 "0xAB89" = { name = "ai_check_recall_target", comment = "AI: check whether the recall-target officer (+19) is still valid" }
 "0xAD83" = { name = "ai_try_persuade_or_appoint", comment = "AI: try persuade (mem_7D30=2) or appoint (0) an adjacent officer" }
+
+[prg.bank5]
+# --- Bank 5 = player domestic + officer-management commands (train/reward/market/transport/dismiss/appoint/search/orders) ($A000 app, coresident bank 1) ---
+"0xA003" = { name = "close_and_reenter", comment = "close all windows + re-enter province screen" }
+"0xA014" = { name = "all_officers_max_support", comment = "true if all province officers are at +16 support = 100" }
+"0xA035" = { name = "cmd_train_troops", comment = "TRAIN command: officer-select, persuade roll, conscript province officers" }
+"0xA129" = { name = "prompt_distribute_gold", comment = "prompt distributing mem_7D02 gold to ruler treasury (+12)" }
+"0xA18C" = { name = "reward_officers_screen", comment = "REWARD-officers UI loop: distribute gold->loyalty across roster (list_scroll)" }
+"0xA36C" = { name = "cmd_reward", comment = "REWARD command: select officer, reward_officers_screen" }
+"0xA3E1" = { name = "restore_officers_loyalty", comment = "restore all province officers' loyalty (+12=100, fold into +16)" }
+"0xA417" = { name = "execute_sell", comment = "execute market sell: officer-select, prompt amount, apply_market_sale/conscript" }
+"0xA4B1" = { name = "cmd_market", comment = "MARKET command: validate gold/rice, execute_sell" }
+"0xA50B" = { name = "draw_march_group_panel", comment = "draw the staged march-group officer panel ($7D52)" }
+"0xA630" = { name = "setup_troop_transfer", comment = "TRANSFER setup: select officers, march-group panel, prompt gold/troops/dest" }
+"0xA802" = { name = "cmd_transport", comment = "TRANSPORT command: highlight adjacent own provinces, pick dest, setup_troop_transfer" }
+"0xA94C" = { name = "dispatch_command_b5", comment = "dispatch a player command by mem_782E hi-nibble (table $B9A1)" }
+"0xA98A" = { name = "draw_officer_stat_card", comment = "draw an officer stat-card window (portrait, name, 3 stats)" }
+"0xAA0E" = { name = "execute_dismiss", comment = "execute DISMISS officer: confirm, unlink, transfer troops, free record" }
+"0xAB04" = { name = "cmd_clear_general", comment = "clear the designated battle-general slot (mem_782A +4)" }
+"0xAB4B" = { name = "cmd_dismiss", comment = "DISMISS command: pick a province, execute_dismiss" }
+"0xABE1" = { name = "cmd_officer_menu", comment = "OFFICER command sub-menu (2 options via table $BA50)" }
+"0xAC45" = { name = "execute_appoint_general", comment = "appoint a battle-general (arg2=1) or move an officer to the front" }
+"0xAD0B" = { name = "cmd_appoint_general", comment = "APPOINT-GENERAL command menu (set/clear, pick province+officer)" }
+"0xAE5E" = { name = "draw_recruit_outcome", comment = "draw recruit/persuade outcome text (mem_7D42 + ruler portrait)" }
+"0xAEC1" = { name = "execute_search", comment = "execute SEARCH: officer-select, roll, find/recruit a free officer in province" }
+"0xAFAD" = { name = "cmd_search", comment = "SEARCH command: search for a hidden/free officer, then re-enter" }
+"0xAFD0" = { name = "prompt_reward_type", comment = "prompt the reward/persuade type menu (gold/rank/title; validates)" }
+"0xB047" = { name = "run_reward_persuade", comment = "run reward/persuade: select officer, pick type, roll, march/apply (general handler)" }
+"0xB2B6" = { name = "cmd_reward_officer", comment = "REWARD-OFFICER command: pick province + officer, run_reward_persuade" }
+"0xB3F2" = { name = "clear_field16_bit2", comment = "clear officer +16 bit2 (battle-order flag)" }
+"0xB40F" = { name = "select_retreat_province", comment = "select a retreat/fallback province for battle orders (adjacent foreign)" }
+"0xB4E4" = { name = "select_rally_province", comment = "select a rally/target province for battle orders (same-ruler)" }
+"0xB5CE" = { name = "set_officer_battle_orders", comment = "SET officer battle orders/strategy (+16 mode, +18/+19 target provinces)" }
+"0xB749" = { name = "cmd_set_orders", comment = "SET-ORDERS command menu: pick officers, set_officer_battle_orders / clear" }
