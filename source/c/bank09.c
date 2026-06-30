@@ -1112,7 +1112,7 @@ L_B908:
 
 word relink_unit_list(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $B924
-    local10 = call_in_bank(2, 224, 0xBAC7, arg1->debt, arg2);    // $B935
+    local10 = list_find(arg1->debt, arg2);    // $B935
     if (local10) goto L_B940;    // $B937
     goto L_B941;    // $B93D
 L_B940:

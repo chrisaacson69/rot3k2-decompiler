@@ -27,7 +27,7 @@ word all_officers_max_support(void) {
 
 word cmd_train_troops(void) {
     if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $A03F
-    *(byte*)(fp - 5) = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A052
+    *(byte*)(fp - 5) = collect_officers(mem_782F, 1);    // $A052
     mem_7916 = 1;    // $A056
     local11 = officer_select_screen(0, *(byte*)(fp - 5), 7, 2, 0, *(byte*)(fp - 5), 255);    // $A073
     if (!(local11)) return local11;    // $A075
@@ -106,8 +106,8 @@ L_A17D:
 word reward_officers_screen(void) {
     local4 = 0;    // $A192
     mem_7D04 = 0;    // $A194
-    *(byte*)&local11 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A1A6
-    *(byte*)(fp - 3) = (((unsigned)call_in_bank(2, 224, 0xBB75, mem_782F, 1) > (unsigned)8) ? 0 : 1);    // $A1B3
+    *(byte*)&local11 = collect_officers(mem_782F, 1);    // $A1A6
+    *(byte*)(fp - 3) = (((unsigned)collect_officers(mem_782F, 1) > (unsigned)8) ? 0 : 1);    // $A1B3
     clear_selection_flags();    // $A1BD
     mem_7922 = 0;    // $A1C2
     begin_fullscreen();    // $A1CC
@@ -733,7 +733,7 @@ word execute_search(void) {
     if (*(byte*)(fp - 7)) {    // $AF22
     local11 = pick_random_province_officer(mem_782F, mem_7D38);    // $AF36
     local10 = *(word*)(local11);    // $AF39
-    local9 = call_in_bank(2, 224, 0xBAC7, *(word*)((mem_782F + 6)), local11);    // $AF4C
+    local9 = list_find(*(word*)((mem_782F + 6)), local11);    // $AF4C
     if (local9) goto L_AF59;    // $AF4E
     goto L_AF5A;    // $AF56
 L_AF59:

@@ -393,7 +393,7 @@ word draw_officer_prompt(word arg1) {
 // (body @ $A7C3)
 
 word link_unit_to_battle(word arg1, word arg2) {
-    local11 = call_in_bank(2, 224, 0xBA89, arg1);    // $A7CF
+    local11 = list_tail(arg1);    // $A7CF
     if (is_list_head(arg2)) {    // $A7D5
     *(word*)(arg2) = arg1;    // $A7DA
     mem_7BF9 = arg2;    // $A7DC
@@ -794,7 +794,7 @@ word deploy_units(void) {
     if (phi_ret_b0e4) {    // $AFAD
     *(byte*)&local11 = (10 - *(byte*)(fp - 1));    // $AFB7
     do {    // $AFBA
-        *(byte*)&local10 = select_deploy_officers(call_in_bank(2, 224, 0xBB75, *(word*)((local9 + 2)), 1), *(byte*)&local11, 0xBEAA);    // $AFD6
+        *(byte*)&local10 = select_deploy_officers(collect_officers(*(word*)((local9 + 2)), 1), *(byte*)&local11, 0xBEAA);    // $AFD6
         if (!(*(byte*)&local10)) return *(byte*)&local10;    // $AFDC
         call_in_bank(2, 244, 0xA5AA);    // $AFE7
     } while (!(call_in_bank(2, 238, 0xB02C)));    // $AFF6
@@ -1051,7 +1051,7 @@ L_B4F1:
     *(word*)(((((unsigned)*(byte*)&arg3 >> 1) << 1) + 0x7C27)) = local10;    // $B4FF
     }
 L_B500:
-    local11 = call_in_bank(2, 224, 0xBA89, arg1->town);    // $B50F
+    local11 = list_tail(arg1->town);    // $B50F
     while (arg2) {    // $B539
         if ((!((*(byte*)((arg2 + 18)) != 255)))) return (*(byte*)((arg2 + 18)) == 255);    // $B51B
         local10 = *(word*)(arg2);    // $B521
@@ -1084,7 +1084,7 @@ L_B576:
     *(word*)((((((unsigned)*(byte*)&arg3 >> 1) * 12) + (*(byte*)&arg4 << 1)) + 0x7C45)) = local10;    // $B58C
     }
 L_B58D:
-    local11 = call_in_bank(2, 224, 0xBA89, arg1->town);    // $B59C
+    local11 = list_tail(arg1->town);    // $B59C
     while (arg2) {    // $B5CE
         if ((!((*(byte*)((arg2 + 18)) != 255)))) return (*(byte*)((arg2 + 18)) == 255);    // $B5A8
         local10 = *(word*)(arg2);    // $B5AE
@@ -1177,7 +1177,7 @@ L_B796:
     close_battle_subwindow();    // $B79A
     close_window();    // $B7A4
     deploy_or_place_unit(local8, 0, *(byte*)(fp - 9), *(word*)((local11 + 2)), 0);    // $B7B3
-    local10 = call_in_bank(2, 224, 0xBA89, mem_7BF9);    // $B7C5
+    local10 = list_tail(mem_7BF9);    // $B7C5
     *(word*)(local10) = local8;    // $B7C8
     *(word*)(local8) = 0;    // $B7CB
     mem_7C5D = 0;    // $B7CD

@@ -39,7 +39,7 @@ word draw_success_msg(void) {
 // (body @ $A056)
 
 word execute_improve_support(void) {
-    *(byte*)&local5 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A065
+    *(byte*)&local5 = collect_officers(mem_782F, 1);    // $A065
     mem_7916 = 1;    // $A069
     local9 = officer_select_screen(0, *(byte*)&local5, 4, 1, 0, *(byte*)&local5, 255);    // $A086
     if (!(local9)) return local9;    // $A088
@@ -99,7 +99,7 @@ word cmd_improve_support(void) {
 // (body @ $A1B2)
 
 word execute_flood_control(void) {
-    *(byte*)&local5 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A1C1
+    *(byte*)&local5 = collect_officers(mem_782F, 1);    // $A1C1
     mem_7916 = 1;    // $A1C5
     local9 = officer_select_screen(0, *(byte*)&local5, 5, 1, 0, *(byte*)&local5, 255);    // $A1E2
     if (!(local9)) return local9;    // $A1E4
@@ -288,8 +288,8 @@ L_A52B:
 
 word cmd_train_martial(void) {
     if (!(pred_active_undammed(*(word*)((mem_782F + 2))))) return draw_command_msg(1);    // $A53C
-    *(byte*)(fp - 3) = call_in_bank(2, 224, 0xBB75, mem_782F, 5);    // $A554
-    if (!(call_in_bank(2, 224, 0xBB75, mem_782F, 5))) return draw_command_msg(22);    // $A557
+    *(byte*)(fp - 3) = collect_officers(mem_782F, 5);    // $A554
+    if (!(collect_officers(mem_782F, 5))) return draw_command_msg(22);    // $A557
     switch (prompt_train_type()) {    // $A564
     case 1:
     case 255:
@@ -313,7 +313,7 @@ L_A581:
 word execute_commerce(void) {
     if (!(*(word*)((mem_782F + 10)))) return draw_command_msg(26);    // $A5AA
     if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $A5B9
-    *(byte*)&local5 = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $A5CC
+    *(byte*)&local5 = collect_officers(mem_782F, 1);    // $A5CC
     mem_7916 = 1;    // $A5D0
     local8 = officer_select_screen(0, *(byte*)&local5, 6, 3, 0, *(byte*)&local5, 255);    // $A5ED
     if (!(local8)) return local8;    // $A5EF
@@ -568,7 +568,7 @@ L_ABB3:
 // (body @ $ABF0)
 
 word cmd_view_officer(word arg1) {
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, arg1, 3);    // $ABFD
+    *(byte*)(fp - 1) = collect_officers(arg1, 3);    // $ABFD
     if (!(*(byte*)(fp - 1))) return *(byte*)(fp - 1);    // $AC03
 L_AC10:
     vram_buffer_alloc(2, 11, 28, 10);    // $AC0C
@@ -675,8 +675,8 @@ L_AE49:
 // (body @ $AE5A)
 
 word list_province_officers(word arg1, word arg2) {
-    *(byte*)&local11 = call_in_bank(2, 224, 0xBB75, arg1, 3);    // $AE67
-    if (!(call_in_bank(2, 224, 0xBB75, arg1, 3))) return call_in_bank(2, 224, 0xBB75, arg1, 3);    // $AE6A
+    *(byte*)&local11 = collect_officers(arg1, 3);    // $AE67
+    if (!(collect_officers(arg1, 3))) return collect_officers(arg1, 3);    // $AE6A
     draw_list_columns(*(byte*)&arg2);    // $AE72
     fade_in_palette(0, 16);    // $AE79
     local5 = get_province_owner(arg1);    // $AE82
@@ -1087,7 +1087,7 @@ L_B5FD:
 // (body @ $B628)
 
 word ai_offer_officer_to_lord(word arg1, word arg2) {
-    call_in_bank(2, 224, 0xBAF6, 0);    // $B630
+    collect_provinces(0);    // $B630
     phi_val_b6ed = 0x7BBF;    // $B637
     while (*(word*)(local11)) {    // $B6ED
         if (is_province_bit_set(mem_782A, local10)) {    // $B642

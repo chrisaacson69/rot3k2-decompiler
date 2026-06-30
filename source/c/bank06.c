@@ -259,7 +259,7 @@ L_A503:
         local10 = (local10 + 1);    // $A506
         mem_7BF2 = (mem_7BF2 + 25);    // $A50D
     }
-    call_in_bank(2, 224, 0xBC2D);    // $A520
+    native_vm_callback_bc2d();    // $A520
     draw_banner2();    // $A524
     draw_fmt_mode1(0xBA39);    // $A52A
     local11 = select_province_on_map(1);    // $A53A
@@ -451,8 +451,8 @@ L_A8C7:
 // (body @ $A8EE)
 
 word setup_incite_attack(void) {
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, mem_7D34, 5);    // $A8FD
-    if (call_in_bank(2, 224, 0xBB75, mem_7D34, 5)) goto L_A90B;    // $A900
+    *(byte*)(fp - 1) = collect_officers(mem_7D34, 5);    // $A8FD
+    if (collect_officers(mem_7D34, 5)) goto L_A90B;    // $A900
     draw_command_msg(23);    // $A905
     return 0;    // $A90A
 L_A90B:
@@ -518,8 +518,8 @@ word execute_lure_officer(void) {
 // (body @ $AA46)
 
 word setup_lure_officer(void) {
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, mem_7D34, 5);    // $AA55
-    if (call_in_bank(2, 224, 0xBB75, mem_7D34, 5)) goto L_AA63;    // $AA58
+    *(byte*)(fp - 1) = collect_officers(mem_7D34, 5);    // $AA55
+    if (collect_officers(mem_7D34, 5)) goto L_AA63;    // $AA58
     draw_command_msg(23);    // $AA5D
     return 0;    // $AA62
 L_AA63:
@@ -776,7 +776,7 @@ L_AF6B:
 
 word collect_captive_officers(word arg1) {
     *(byte*)&local8 = record_to_ruler_index(mem_782A);    // $AF84
-    call_in_bank(2, 224, 0xBB75, mem_7D34, (*(byte*)&arg1 ? 2 : 5));    // $AF9D
+    collect_officers(mem_7D34, (*(byte*)&arg1 ? 2 : 5));    // $AF9D
     *(byte*)(fp - 7) = 0;    // $AFA2
     local11 = 0x7A0F;    // $AFA8
     local10 = 0x7A0F;    // $AFA9
@@ -933,7 +933,7 @@ L_B243:
 // (body @ $B29B)
 
 word collect_loyal_officers(void) {
-    call_in_bank(2, 224, 0xBB75, mem_782F, 5);    // $B2A6
+    collect_officers(mem_782F, 5);    // $B2A6
     *(byte*)(fp - 5) = 0;    // $B2AB
     local11 = 0x7A0F;    // $B2B1
     local10 = 0x7A0F;    // $B2B2

@@ -283,7 +283,7 @@ L_A616:
 L_A63E:
     phi_push_a63f = 9;    // $A63E
 L_A63F:
-    *(byte*)(fp - 7) = call_in_bank(2, 224, 0xBB75, mem_782F, phi_push_a63f);    // $A64E
+    *(byte*)(fp - 7) = collect_officers(mem_782F, phi_push_a63f);    // $A64E
     if (!(((unsigned)*(byte*)(fp - 7) < (unsigned)((is_list_head(*(word*)((mem_782F + 2))) ? 7 : 2) + (*(byte*)&local7 ? 3 : 0))))) goto L_A67C;    // $A677
     return 0;    // $A67B
 L_A67C:
@@ -395,7 +395,7 @@ L_A8C0:
     phi_push_a8c5 = 1;    // $A8C4
     }
 L_A8C5:
-    *(byte*)&local11 = call_in_bank(2, 224, 0xBB75, mem_782F, phi_push_a8c5);    // $A8D4
+    *(byte*)&local11 = collect_officers(mem_782F, phi_push_a8c5);    // $A8D4
     mem_7D6C = 0;    // $A8D8
     mem_7D69 = 0;    // $A8DC
     local9 = 0x7D52;    // $A8E2
@@ -536,7 +536,7 @@ L_ABE0:
     return local11;    // $ABF4
     }
 L_ABF5:
-    local11 = call_in_bank(2, 224, 0xBA89, *(word*)((local9 + 6)));    // $AC04
+    local11 = list_tail(*(word*)((local9 + 6)));    // $AC04
     *(word*)(local11) = arg1;    // $AC07
     *(word*)(arg1) = 0;    // $AC0A
     return 0;    // $AC0B
@@ -670,7 +670,7 @@ word assign_captured_officer(word arg1, word arg2, word arg3) {
     *(byte*)((arg1 + 8)) = *(byte*)&arg3;    // $AE5C
     clear_officer_post(arg1);    // $AE65
     local11 = 0x7C07;    // $AE6C
-    local10 = call_in_bank(2, 224, 0xBA89, *(word*)((local11 + 4)));    // $AE7C
+    local10 = list_tail(*(word*)((local11 + 4)));    // $AE7C
     *(word*)(local10) = arg1;    // $AE7F
     *(word*)(arg1) = 0;    // $AE82
     return 0;    // $AE83
@@ -682,7 +682,7 @@ word assign_captured_officer(word arg1, word arg2, word arg3) {
 
 word unlink_battle_officer(word arg1) {
     local11 = *(word*)(arg1);    // $AE8B
-    local10 = call_in_bank(2, 224, 0xBAC7, *(word*)((mem_7BF2 + 2)), arg1);    // $AE9E
+    local10 = list_find(*(word*)((mem_7BF2 + 2)), arg1);    // $AE9E
     if (local10) goto L_AEAB;    // $AEA0
     goto L_AEAC;    // $AEA8
 L_AEAB:
@@ -734,7 +734,7 @@ word process_captured_officers(word arg1) {
         if (*(word*)((local11 + 4))) goto L_AF6E;    // $AF65
         goto L_AF7F;    // $AF6B
 L_AF6E:
-        local10 = call_in_bank(2, 224, 0xBA89, *(word*)((local11 + 4)));    // $AF7D
+        local10 = list_tail(*(word*)((local11 + 4)));    // $AF7D
 L_AF7F:
         *(word*)(local10) = arg1;    // $AF80
         *(word*)(arg1) = 0;    // $AF83
@@ -793,7 +793,7 @@ L_B027:
 
 word return_captive_to_pool(void) {
     local10 = mem_7C5D;    // $B031
-    local11 = call_in_bank(2, 224, 0xBA89, mem_7BF9);    // $B040
+    local11 = list_tail(mem_7BF9);    // $B040
     *(word*)(local11) = local10;    // $B043
     *(word*)(local10) = 0;    // $B046
     mem_7C5D = 0;    // $B048
@@ -1337,7 +1337,7 @@ word ai_recruit_free_officer(void) {
     if ((((unsigned)vm_rng_mod(100) < (unsigned)score_market(mem_782F, mem_7D72)) ? 1 : 0)) {    // $BAA5
     local11 = pick_random_province_officer(mem_782F, mem_7D72);    // $BAB9
     local10 = *(word*)(local11);    // $BABC
-    local9 = call_in_bank(2, 224, 0xBAC7, *(word*)((mem_782F + 6)), local11);    // $BACF
+    local9 = list_find(*(word*)((mem_782F + 6)), local11);    // $BACF
     if (local9) goto L_BADC;    // $BAD1
     goto L_BADD;    // $BAD9
 L_BADC:

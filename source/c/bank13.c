@@ -60,7 +60,7 @@ L_80FB:
 
 word relink_rice_record(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $8110
-    local10 = call_in_bank(2, 224, 0xBAC7, arg1->rice, arg2);    // $8121
+    local10 = list_find(arg1->rice, arg2);    // $8121
     if (local10) goto L_812C;    // $8123
     goto L_812D;    // $8129
 L_812C:
@@ -253,7 +253,7 @@ L_83C9:
     *(word*)(fp - 96) = (*(word*)(fp - 96) + 2);    // $83E0
 L_83E4:
     if (((unsigned)*(byte*)(fp - 5) < (unsigned)*(byte*)&local10)) goto L_8343;    // $83ED
-    return call_in_bank(2, 224, 0xBD3E, (fp - 94));    // $83FF
+    return list_walk_bd3e((fp - 94));    // $83FF
     }
     }
 }
@@ -1434,7 +1434,7 @@ word relink_to_rice_list(word arg1, word arg2) {
     if (arg1->rice) goto L_9BFB;    // $9BF2
     goto L_9C09;    // $9BF8
 L_9BFB:
-    local10 = call_in_bank(2, 224, 0xBA89, local11);    // $9C07
+    local10 = list_tail(local11);    // $9C07
 L_9C09:
     *(word*)(local10) = arg2;    // $9C0A
     *(word*)(arg2) = 0;    // $9C0D

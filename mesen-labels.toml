@@ -480,6 +480,15 @@
 "0x8C92" = { name = "play_grand_ending", comment = "grand ending: show_victor_ruler -> show_ending_lord_summary -> draw_ending_mural -> draw_ending_scene -> show_final_the_end" }
 
 [prg.bank0]
+# --- bank-0 in-bank 6502 natives: officer/record linked-list primitives (read-confirmed) ---
+"0xBA89" = { name = "list_tail", comment = "follow a linked list (+0/+1 next ptr) to its last node; returns tail (for append)" }
+"0xBAA6" = { name = "load_args_to_zp", comment = "internal: copy frame args into $06.. zero-page scratch" }
+"0xBAB3" = { name = "list_find_v2", comment = "walk a list comparing from node+2 (insert/locate variant of list_find)" }
+"0xBAC7" = { name = "list_find", comment = "walk list arg1 to the node whose first word == key arg2 (locate/predecessor)" }
+"0xBAF6" = { name = "collect_provinces", comment = "gather province record ptrs into $7BBF (by owner; arg=include-independent); return count" }
+"0xBB75" = { name = "collect_officers", comment = "gather a record's officers into $7A0F by filter mode arg2; return count (the officer-enumeration primitive)" }
+"0xBC2D" = { name = "native_vm_callback_bc2d", comment = "native that re-enters bytecode (call_vm_from_native) to refresh province target flags (1 caller)" }
+"0xBD3E" = { name = "list_walk_bd3e", comment = "walk a list-of-pointers from arg1, processing each (+0 word) node (1 caller)" }
 # --- Bank 0 = app-layer record/game-state API + boot dispatch + map/window UI + officer lists ---
 "0xA003" = { name = "draw_face_metasprite", comment = "compose+draw an officer face/portrait from bitfield arg3 (banked tile data $AF04/$B2C4)" }
 "0xA24E" = { name = "draw_face_or_icon", comment = "draw arg3: >0x8000=composed portrait (draw_face_metasprite); else preset icon by range (banked blit)" }

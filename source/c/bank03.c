@@ -87,8 +87,8 @@ L_A15D:
 // (body @ $A16B)
 
 word ai_find_search_target(void) {
-    *(byte*)(fp - 3) = call_in_bank(2, 224, 0xBAF6, 0);    // $A177
-    if (!(call_in_bank(2, 224, 0xBAF6, 0))) return 0;    // $A17A
+    *(byte*)(fp - 3) = collect_provinces(0);    // $A177
+    if (!(collect_provinces(0))) return 0;    // $A17A
     goto L_A1C5;    // $A180
 L_A183:
     local9 = *(word*)(((vm_rng_mod(*(byte*)(fp - 3)) << 1) + 0x7BBF));    // $A191
@@ -170,7 +170,7 @@ L_A2C1:
 
 word ai_update_threat_flags(void) {
     local11 = (mem_782A + 14);    // $A2EA
-    call_in_bank(2, 224, 0xBAF6, 0);    // $A2F3
+    collect_provinces(0);    // $A2F3
     goto L_A383;    // $A2FA
 L_A2FD:
     *(byte*)(fp - 3) = *(byte*)((((unsigned)(*(word*)(fp - 5) - 0x71D4) / (unsigned)34) + local11));    // $A309
@@ -204,7 +204,7 @@ L_A3B3:
     }
 L_A3B5:
     *(byte*)(fp - 5) = ((unsigned)(mem_782A - 0x71D4) / (unsigned)34);    // $A3BF
-    call_in_bank(2, 224, 0xBAF6, 0);    // $A3CA
+    collect_provinces(0);    // $A3CA
     phi_val_a40b = 0x7BBF;    // $A3D1
     while (*(word*)(local11)) {    // $A40B
         if (is_province_bit_set(local10, mem_782A)) {    // $A3DC

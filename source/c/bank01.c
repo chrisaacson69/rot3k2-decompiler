@@ -731,8 +731,8 @@ word set_field16_bit7(word arg1) {
 // (body @ $8DF9)
 
 word select_command_officer(word arg1) {
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, mem_782F, 1);    // $8E08
-    if ((!(((unsigned)call_in_bank(2, 224, 0xBB75, mem_782F, 1) > (unsigned)2)))) return ((unsigned)call_in_bank(2, 224, 0xBB75, mem_782F, 1) <= (unsigned)2);    // $8E0D
+    *(byte*)(fp - 1) = collect_officers(mem_782F, 1);    // $8E08
+    if ((!(((unsigned)collect_officers(mem_782F, 1) > (unsigned)2)))) return ((unsigned)collect_officers(mem_782F, 1) <= (unsigned)2);    // $8E0D
     mem_7916 = 1;    // $8E12
     return draw_roster_count_header(*(byte*)&arg1, *(byte*)(fp - 1), 1);    // $8E29
 }

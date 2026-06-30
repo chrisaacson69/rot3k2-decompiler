@@ -67,7 +67,7 @@ L_80D8:
 word move_captives_to_province(void) {
     local10 = *(word*)((mem_7E08 + 4));    // $80E6
     if (!(*(word*)((mem_7BF2 + 2)))) goto L_811D;    // $80EC
-    local11 = call_in_bank(2, 224, 0xBA89, *(word*)((mem_7BF2 + 2)));    // $8100
+    local11 = list_tail(*(word*)((mem_7BF2 + 2)));    // $8100
     if (!(is_list_head(*(word*)((mem_7BF2 + 2))))) goto L_8112;    // $810B
     goto L_8122;    // $810F
 L_8112:
@@ -84,7 +84,7 @@ L_8122:
 // (body @ $812A)
 
 word prepend_officer(word arg1) {
-    local11 = call_in_bank(2, 224, 0xBA89, *(word*)((mem_7BF2 + 2)));    // $813B
+    local11 = list_tail(*(word*)((mem_7BF2 + 2)));    // $813B
     if (is_list_head(arg1)) {    // $8141
     *(word*)(local11) = *(word*)(arg1);    // $8147
     *(word*)(arg1) = *(word*)((mem_7BF2 + 2));    // $814E
@@ -133,7 +133,7 @@ word consolidate_province_officers(void) {
 
 word relink_rice_record_15(word arg1, word arg2) {
     local11 = *(word*)(arg1);    // $81C8
-    local10 = call_in_bank(2, 224, 0xBAC7, arg2->rice, arg1);    // $81D9
+    local10 = list_find(arg2->rice, arg1);    // $81D9
     if (local10) goto L_81E4;    // $81DB
     goto L_81E5;    // $81E1
 L_81E4:
@@ -167,7 +167,7 @@ L_821E:
 L_8235:
     phi_val_8239 = (mem_7E08 + 6);    // $8238
 L_8239:
-    phi_push_8246 = call_in_bank(2, 224, 0xBA89, *(word*)(phi_val_8239));    // $8242
+    phi_push_8246 = list_tail(*(word*)(phi_val_8239));    // $8242
 L_8246:
     *(word*)(phi_push_8246) = arg1;    // $8248
     *(word*)(arg1) = 0;    // $824B
@@ -201,7 +201,7 @@ word extract_faction_officers(word arg1, word arg2) {
     phi_val_8297 = 0;    // $8285
     goto L_8297;    // $8285
 L_8288:
-    phi_val_8297 = call_in_bank(2, 224, 0xBA89, arg1->town);    // $8293
+    phi_val_8297 = list_tail(arg1->town);    // $8293
 L_8297:
     local11 = phi_val_8297;    // $8297
     phi_val_82c6 = arg2->rice;    // $829B
@@ -736,7 +736,7 @@ word append_to_defender_bucket(word arg1) {
     if (*(word*)((mem_7E08 + 6))) goto L_8B1F;    // $8B14
     goto L_8B32;    // $8B1C
 L_8B1F:
-    local11 = call_in_bank(2, 224, 0xBA89, *(word*)((mem_7E08 + 6)));    // $8B30
+    local11 = list_tail(*(word*)((mem_7E08 + 6)));    // $8B30
 L_8B32:
     *(word*)(local11) = arg1;    // $8B33
     return arg1;    // $8B34
@@ -769,7 +769,7 @@ word detach_conquered_officer(void) {
 L_8B99:
     goto L_8BCA;    // $8B9E
 L_8BA1:
-    local10 = call_in_bank(2, 224, 0xBA89, *(word*)((mem_7E08 + 6)));    // $8BB2
+    local10 = list_tail(*(word*)((mem_7E08 + 6)));    // $8BB2
     if (!(is_list_head(local11))) goto L_8BC9;    // $8BB8
     *(word*)(local10) = *(word*)(local11);    // $8BBE
     *(word*)(local11) = *(word*)((mem_7E08 + 6));    // $8BC5
@@ -1101,7 +1101,7 @@ L_9125:
     if (*(word*)((local8 + 6))) goto L_9141;    // $9138
     goto L_9152;    // $913E
 L_9141:
-    local9 = call_in_bank(2, 224, 0xBA89, *(word*)((local8 + 6)));    // $9150
+    local9 = list_tail(*(word*)((local8 + 6)));    // $9150
 L_9152:
     *(word*)(local9) = local10;    // $9153
     *(word*)(((((*(byte*)&arg1 << 1) + 1) * 9) + 0x7E50)) = 0;    // $9161
@@ -1240,7 +1240,7 @@ L_9352:
 
 word clear_ruler_refs(void) {
     *(byte*)(fp - 1) = ((unsigned)(mem_7E04 - 0x71D4) / (unsigned)34);    // $936A
-    call_in_bank(2, 224, 0xBAF6, 1);    // $9375
+    collect_provinces(1);    // $9375
     while (*(word*)(*(word*)(fp - 3))) {    // $93A2
         if ((*(word*)(fp - 5) == mem_7E04)) goto L_939F;    // $9385
         if ((*(byte*)((*(word*)(fp - 5) + 30)) == *(byte*)(fp - 1))) {    // $9393

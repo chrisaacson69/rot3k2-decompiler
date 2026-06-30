@@ -9,7 +9,7 @@ word relink_conquered_units(word arg1) {
     relink_unit_list(arg1->debt, *(word*)((arg1->debt + 2)));    // $A02A
     goto L_A042;    // $A02E
 L_A031:
-    *(word*)(fp - 5) = call_in_bank(2, 224, 0xBA89, arg1->town);    // $A040
+    *(word*)(fp - 5) = list_tail(arg1->town);    // $A040
 L_A042:
     *(word*)(fp - 3) = 0x7A0F;    // $A045
     *(byte*)(fp - 1) = 0;    // $A048
@@ -649,7 +649,7 @@ L_AC41:
 L_AC4D:
     phi_ac4f_0 = *(word*)(phi_val_ac4d);    // $AC4E
 L_AC4F:
-    local7 = call_in_bank(2, 224, 0xBA89, phi_ac4f_0);    // $AC5A
+    local7 = list_tail(phi_ac4f_0);    // $AC5A
     *(word*)(local7) = local8;    // $AC5D
     goto L_AC7A;    // $AC5E
 L_AC61:

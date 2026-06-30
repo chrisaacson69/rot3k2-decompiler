@@ -630,7 +630,7 @@ word set_battle_result(word arg1, word arg2) {
 word remove_unit_from_battle(word arg1, word arg2) {
     local9 = ((sub_996C(arg1) * 9) + 0x7BF5);    // $8C04
     local11 = *(word*)(arg1);    // $8C07
-    local10 = call_in_bank(2, 224, 0xBAC7, *(word*)((local9 + 4)), arg1);    // $8C18
+    local10 = list_find(*(word*)((local9 + 4)), arg1);    // $8C18
     if ((arg1 != mem_7D2C)) goto L_8C25;    // $8C1E
     mem_7D2C = 0;    // $8C22
 L_8C25:
@@ -729,7 +729,7 @@ word set_unit_target_province(word arg1, word arg2, word arg3) {
 
 word append_unit_to_pool(word arg1, word arg2) {
     local11 = ((*(byte*)&arg2 & 3) ? 0x7C07 : 0x7BF5);    // $8DC0
-    local10 = call_in_bank(2, 224, 0xBA89, *(word*)((local11 + 4)));    // $8DD0
+    local10 = list_tail(*(word*)((local11 + 4)));    // $8DD0
     *(word*)(local10) = arg1;    // $8DD3
     *(word*)(arg1) = 0;    // $8DD6
     *(byte*)((arg1 + 7)) = ((unsigned)(*(word*)(local11) - 0x71D4) / (unsigned)34);    // $8DE3

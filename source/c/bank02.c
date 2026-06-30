@@ -427,7 +427,7 @@ L_A7BA:
     *(word*)(local10) = local11;    // $A7BB
     goto L_A7EA;    // $A7BC
 L_A7BF:
-    local9 = call_in_bank(2, 224, 0xBA89, *(word*)(local10));    // $A7CD
+    local9 = list_tail(*(word*)(local10));    // $A7CD
     if (is_list_head(local11)) {    // $A7D3
     *(word*)(local11) = *(word*)(local10);    // $A7D9
     *(word*)(local10) = local11;    // $A7DC
@@ -650,7 +650,7 @@ L_ABB8:
 word gather_draft_officers(word arg1, word arg2) {
     local9 = min16(0x01F4, min16(((unsigned)province_total_troops(arg1) >> 1), mem_7D6C));    // $ABE4
     clear_selection_flags();    // $ABEC
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, arg1, 9);    // $ABFD
+    *(byte*)(fp - 1) = collect_officers(arg1, 9);    // $ABFD
     *(byte*)&local11 = 0;    // $AC01
     local10 = 0;    // $AC05
     phi_val_ac45 = 0;    // $AC07
@@ -1145,7 +1145,7 @@ L_B462:
 // (body @ $B47A)
 
 word multiselect_provinces(word arg1, word arg2, word arg3, word arg4) {
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBAF6, 0);    // $B486
+    *(byte*)(fp - 1) = collect_provinces(0);    // $B486
     if (((unsigned)*(byte*)(fp - 1) < (unsigned)*(byte*)&arg4)) {    // $B492
     draw_command_msg(((*(byte*)&arg4 == 1) ? 3 : 21));    // $B4A4
     return 0;    // $B4A9
@@ -1327,7 +1327,7 @@ L_B7E0:
 // (body @ $B802)
 
 word select_and_confirm_officers(word arg1, word arg2) {
-    *(byte*)(fp - 1) = call_in_bank(2, 224, 0xBB75, arg1, 9);    // $B80F
+    *(byte*)(fp - 1) = collect_officers(arg1, 9);    // $B80F
     mem_7916 = -128;    // $B814
     *(byte*)&local11 = officer_select_screen(0, *(byte*)(fp - 1), (*(byte*)&arg2 + 1), 4, 255, *(byte*)((*(byte*)&arg2 + 0xBFD2)), 255);    // $B83C
     if (((unsigned)*(byte*)&local11 > (unsigned)0)) {    // $B844

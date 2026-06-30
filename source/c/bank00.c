@@ -337,7 +337,7 @@ L_A663:
 
 word relink_town_record(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $A677
-    local10 = sub_BAC7(arg1->town, arg2);    // $A681
+    local10 = list_find(arg1->town, arg2);    // $A681
     if (local10) goto L_A68C;    // $A683
     goto L_A68D;    // $A689
 L_A68C:
@@ -540,7 +540,7 @@ L_A979:
     if (is_list_head(arg2->debt)) {    // $A981
     *(word*)(arg2) = arg1->debt;    // $A988
     } else {
-    local10 = sub_BA89(local11);    // $A995
+    local10 = list_tail(local11);    // $A995
     *(word*)(local10) = arg2;    // $A998
     }
 L_A99B:
@@ -569,7 +569,7 @@ word clear_officer_record(word arg1) {
 
 word unlink_officer_from_list(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $A9D5
-    local10 = sub_BAB3(arg1, arg2);    // $A9DC
+    local10 = list_find_v2(arg1, arg2);    // $A9DC
     if (local11) goto L_A9F3;    // $A9DE
     if ((arg1->debt == arg2)) {    // $A9E6
     } else {
@@ -599,7 +599,7 @@ word append_officer_to_pool(word arg1, word arg2) {
     if (arg1->town) goto L_AA26;    // $AA1D
     goto L_AA2D;    // $AA23
 L_AA26:
-    local10 = sub_BA89(local11);    // $AA2B
+    local10 = list_tail(local11);    // $AA2B
 L_AA2D:
     *(word*)(local10) = arg2;    // $AA2E
     *(word*)(arg2) = 0;    // $AA31
@@ -618,7 +618,7 @@ word relink_officer(word arg1, word arg2) {
     arg1->debt = arg2;    // $AA59
     } else {
     if (!(local11)) goto L_AA6D;    // $AA60
-    local10 = sub_BA89(local11);    // $AA68
+    local10 = list_tail(local11);    // $AA68
     goto L_AA70;    // $AA6A
 L_AA6D:
 L_AA70:
@@ -660,7 +660,7 @@ word push_free_record(word arg1) {
 
 word unlink_record(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $AAC8
-    local10 = sub_BAC7(arg1->debt, arg2);    // $AAD2
+    local10 = list_find(arg1->debt, arg2);    // $AAD2
     if (local10) goto L_AAEC;    // $AAD4
     if (local11) goto L_AAE6;    // $AAD8
 L_AAE6:
@@ -1085,7 +1085,7 @@ L_B214:
     call_in_bank(2, 240, 0xB37D, *(word*)(fp - 7), *(word*)(fp - 15), *(byte*)&arg2, *(byte*)&arg1);    // $B22B
     phi_ret_b23c = mem_7916;    // $B232
     if (phi_ret_b23c) {    // $B232
-    phi_ret_b23c = sub_BD3E(0x7A0F);    // $B238
+    phi_ret_b23c = list_walk_bd3e(0x7A0F);    // $B238
     }
 L_B23C:
     return phi_ret_b23c;    // $B23C
@@ -1193,7 +1193,7 @@ word officer_select_screen(word arg1, word arg2, word arg3, word arg4, word arg5
     *(byte*)(fp - 19) = ((mem_7916 & 128) ? 0 : 1);    // $B3C4
     mem_7916 = (mem_7916 & 127);    // $B3CE
     if (!((*(byte*)&arg2 == 255))) goto L_B3F1;    // $B3D8
-    *(byte*)&arg2 = sub_BB75(arg1->debt, 9);    // $B3E4
+    *(byte*)&arg2 = collect_officers(arg1->debt, 9);    // $B3E4
     if (*(byte*)&arg2) goto L_B3F1;    // $B3EA
     return 255;    // $B3F0
 L_B3F1:
@@ -1371,7 +1371,7 @@ L_B71D:
 word move_officer_to_front(word arg1, word arg2) {
     phi_ret_b757 = (arg1->debt != arg2);    // $B73D
     if (phi_ret_b757) {    // $B73D
-    *(word*)(sub_BAC7(arg1->debt, arg2)) = *(word*)(arg2);    // $B74C
+    *(word*)(list_find(arg1->debt, arg2)) = *(word*)(arg2);    // $B74C
     *(word*)(arg2) = arg1->debt;    // $B751
     arg1->debt = arg2;    // $B756
     phi_ret_b757 = arg2;    // $B756
@@ -1392,7 +1392,7 @@ L_B77B:
     return (list_count(arg1->debt) == 1);    // $B77B
     }
 L_B77C:
-    *(byte*)(fp - 3) = sub_BB75(arg1, 1);    // $B782
+    *(byte*)(fp - 3) = collect_officers(arg1, 1);    // $B782
     if (is_province_flag_set(get_province_owner(arg1))) {    // $B78F
     if (is_field16_bit2(arg1)) goto L_B7E9;    // $B797
     local9 = mem_7860;    // $B79D
@@ -1470,7 +1470,7 @@ word button_repeat_delay(word arg1, word arg2) {
 word select_province_on_map(word arg1) {
     vm_syscall(5, 0xDE4F);    // $B8AE
     local11 = (mem_782F ? mem_782F : 0x75B6);    // $B8C1
-    sub_BC2D();    // $B8C2
+    native_vm_callback_bc2d();    // $B8C2
     local10 = get_record_map_coord(local11, 0);    // $B8CB
     local9 = get_record_map_coord(local11, 1);    // $B8D2
     draw_selection_cursors();    // $B8D3
