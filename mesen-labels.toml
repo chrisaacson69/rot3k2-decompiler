@@ -561,3 +561,65 @@
 "0x9340" = { name = "move_unit_to_cell", comment = "move unit arg1 to cell (arg2,arg3): set +18 pos, move_unit_grid_flags, redraw, wait" }
 "0x93A0" = { name = "ai_pursue_enemy", comment = "AI: scan 6 dirs from (arg1,arg2) for a weaker enemy to chase + resolve_melee_attack" }
 "0x94DC" = { name = "do_unit_move", comment = "unit move action: step toward target (arg2), spend movement (+17), attack on arrival (attack_adjacent_enemy)" }
+
+[prg.bank9]
+# --- Bank 9 = BATTLE AI (per-unit decisions) + duel resolution + player move-input + battle UI; co-resident w/ bank 8 ---
+"0xA003" = { name = "has_adjacent_enemy", comment = "any of 6 dirs from (arg1,arg2) holds an attackable enemy unit" }
+"0xA073" = { name = "find_two_step_attack", comment = "scan 2-step (6x6 dir) paths for an enemy cell to attack" }
+"0xA143" = { name = "ai_attack_worthwhile", comment = "attacker(arg1 unit) combat rating vs defender arg2 -> worth attacking?" }
+"0xA1A8" = { name = "ai_should_flee_cell", comment = "unit on fire cell (bit5) + low troops(+17<=2)/health(+16>20) -> flee?" }
+"0xA1EA" = { name = "ai_any_unit_should_flee", comment = "walk unit list arg1; any with ai_should_flee_cell and loyalty<=5000?" }
+"0xA229" = { name = "ai_handle_duel_or_move", comment = "AI duel branch (mem_7D07==1) else move toward target cell" }
+"0xA31E" = { name = "ai_decide_movement", comment = "AI movement: pursue/hold/retreat decision from target cell + threats" }
+"0xA49F" = { name = "ai_should_retreat", comment = "unit should retreat? (loyalty/troops vs adjacent enemy strength)" }
+"0xA587" = { name = "ai_try_unit_actions", comment = "AI: try ploy/charge/move actions for unit arg2 (side arg1)" }
+"0xA799" = { name = "draw_duel_intro", comment = "draw duel intro: both combatants' names ($BC3C/$BC40)" }
+"0xA7D3" = { name = "set_active_unit_cell", comment = "set active unit cell mem_7D1A/7D1B; open command window (call_in_bank B014)" }
+"0xA80A" = { name = "ai_find_charge_target", comment = "find an adjacent enemy worth charging (troops compare)" }
+"0xA8A6" = { name = "ai_consider_special", comment = "AI: should attempt a special (ploy/duel) vs target arg2?" }
+"0xA967" = { name = "exec_battle_action", comment = "execute a battle action: highlight cell, set mem_7D0C, battle_dispatch_cmd" }
+"0xA99A" = { name = "ai_attack_or_charge", comment = "AI attack/charge decision + exec_battle_action" }
+"0xAA0F" = { name = "ai_resolve_melee_decision", comment = "AI melee/duel resolution: evaluate, dispatch attack or hold" }
+"0xAC07" = { name = "ai_try_fire_attack", comment = "AI: if leader & fire available, launch fire attack (dispatch bank10)" }
+"0xAC33" = { name = "animate_unit_move", comment = "play unit move animation across cells (call_in_bank bank15/243)" }
+"0xAC6C" = { name = "run_unit_ai_turn", comment = "MAIN per-unit AI turn: duel -> special -> move -> attack -> fire (dispatch)" }
+"0xAD26" = { name = "run_ai_side_units", comment = "BANK ENTRY: run battle AI for side mem_7F33 -- iterate units, run_unit_ai_turn, post_command_check" }
+"0xAD9A" = { name = "is_general_vulnerable", comment = "general arg1 weak (troops<3000) and exposed (open adjacent)" }
+"0xADD0" = { name = "has_adjacent_ally", comment = "any adjacent cell holds arg3's allied unit" }
+"0xAE3C" = { name = "ai_move_to_safest_cell", comment = "move unit toward the adjacent cell with fewest attackers (flee)" }
+"0xAF10" = { name = "ai_evaluate_attack", comment = "AI: evaluate whether to attack (combat ratings, adjacency, leader)" }
+"0xAFD2" = { name = "is_captive_of", comment = "arg1 is a captured officer (+2&4) assigned to arg2 (+10==arg2+7)" }
+"0xAFF1" = { name = "calc_recruit_score", comment = "officer recruit/persuasion score (loyalty +8, leader bonus, name)" }
+"0xB038" = { name = "ai_try_recruit_officer", comment = "AI: try to recruit/persuade a capturable enemy officer in the cell" }
+"0xB0FC" = { name = "has_nearby_ally_general", comment = "a friendly general is within attack range to support" }
+"0xB154" = { name = "ai_move_toward_target", comment = "AI: step unit arg1 toward mem_7D0D/0E target, avoiding blocked cells" }
+"0xB219" = { name = "apply_battle_ploy", comment = "apply a battle ploy effect (ext-op; has decompile gaps -- revisit)" }
+"0xB259" = { name = "classify_officer_stats", comment = "classify officer by war(+4)/int(+5): category 0-5" }
+"0xB2BA" = { name = "is_cell_passable", comment = "cell (arg1,arg2) passable? (not type4 water, not flood mem_7C25==3)" }
+"0xB2E2" = { name = "ai_should_duel", comment = "AI duel decision: stat classes + troop thresholds + rng" }
+"0xB375" = { name = "has_free_adjacent", comment = "any of 6 dirs from (arg1,arg2) is a free (non-blocked) cell" }
+"0xB3C7" = { name = "set_target_cell", comment = "set mem_7D11/mem_7D12 = current target cell (arg1,arg2)" }
+"0xB3D9" = { name = "find_attackable_adjacent", comment = "find an adjacent enemy unit that arg1 can attack (can_attack) -> mem_7D2A" }
+"0xB45A" = { name = "ai_pick_move_target", comment = "AI: pick best adjacent move target (ally support / weakest enemy) -> mem_7D2A" }
+"0xB5CE" = { name = "all_adjacent_blocked", comment = "all 6 dirs from (arg1,arg2) blocked for unit arg3 (A8BC)" }
+"0xB624" = { name = "has_adjacent_cell_type", comment = "any of 6 dirs from (arg1,arg2) has cell type ($7D58)==arg3" }
+"0xB678" = { name = "remap_dir_by_wind", comment = "direction remap: table $BC59 by wind(arg1)/dir(arg2)" }
+"0xB69F" = { name = "redraw_units", comment = "redraw unit cell(s): both, or one selected by arg3 (call_in_bank ADB2)" }
+"0xB6E1" = { name = "duel_outcome", comment = "duel result code from both units' loyalty/troops vs mem_7D16/7D18 thresholds" }
+"0xB712" = { name = "apply_duel_result", comment = "apply duel: eliminate loser, deduct troops arg3, announce, restore field_19" }
+"0xB78B" = { name = "resolve_duel", comment = "resolve a duel arg1 vs arg2: compute mutual damage (calc_melee_damage), pick winner, apply_duel_result" }
+"0xB8B3" = { name = "roll_terrain_attack", comment = "roll attack success vs terrain at (arg1,arg2) (terrain_attack_base + rng)" }
+"0xB91D" = { name = "relink_unit_list", comment = "relink unit arg2 within arg1's list (BAC7)" }
+"0xB944" = { name = "draw_unit_label", comment = "draw unit arg1 name + troops at battle roster slot arg2" }
+"0xB974" = { name = "try_move_active_unit", comment = "move active unit arg1 to cell mem_7D1A/1B if not blocked; set +18 pos" }
+"0xB9A3" = { name = "pan_battle_view", comment = "shift battle viewport quadrant mem_7F2D when cursor reaches an edge" }
+"0xBADC" = { name = "recenter_battle_window", comment = "recenter the battle info window around the cursor (move_window)" }
+"0xBB0A" = { name = "pan_and_recenter", comment = "pan_battle_view + recenter_battle_window" }
+"0xBB19" = { name = "button_to_direction", comment = "map dpad button (16/32/64/128) + wind parity -> direction index 0-5" }
+"0xBB55" = { name = "read_move_direction", comment = "read dpad -> direction (auto-repeat mem_7F32); 13=confirm, 48=cancel" }
+"0xBBBF" = { name = "player_move_unit_input", comment = "PLAYER move-input loop: read_move_direction, pan view, move cursor, confirm -> try_move_active_unit" }
+"0xBE03" = { name = "battle_setup_province_flags", comment = "battle init: roll 70% to set each of 41 provinces +17|2; draw frame" }
+"0xBE48" = { name = "inc_clamp_100", comment = "return min(arg1+1, 100)" }
+"0xBE61" = { name = "dec_clamp", comment = "return max(arg1-1, arg2)" }
+"0xBE7D" = { name = "draw_battle_legend", comment = "draw the 32-cell battle terrain/command legend; prompt" }
+"0xBEF3" = { name = "shift_string_chars", comment = "add $20 to each byte of string arg1 until NUL (char re-encode)" }
