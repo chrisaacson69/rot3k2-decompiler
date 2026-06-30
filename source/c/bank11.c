@@ -127,7 +127,7 @@ L_A1B1:
         draw_fmt(0xBB9B, draw_entity_name(*(word*)(fp - 3), 1));    // $A1C4
         draw_fmt(0xBB9F, *(word*)(((*(byte*)(fp - 1) << 1) + 0xBB7A)));    // $A1D5
         if (*(byte*)(fp - 1)) goto L_A201;    // $A1DC
-        if (!((mem_7845 & 1))) goto L_A1F5;    // $A1E4
+        if (!((option_flags & 1))) goto L_A1F5;    // $A1E4
         call_in_bank(2, 244, 0xA3D7);    // $A1EE
         goto L_A1FA;    // $A1F2
 L_A1F5:
@@ -644,7 +644,7 @@ L_ACC2:
     *(byte*)&local7 = *(byte*)&arg3;    // $ACD8
     if (!(sub_95FF((fp - 9), &local7, *(byte*)(fp - 1)))) goto L_AD93;    // $ACEB
     *(word*)(fp - 13) = sub_9857(*(byte*)(fp - 9), *(byte*)&local7);    // $ACFA
-    if (!((*(byte*)&local11 || !((*(word*)(fp - 13) != mem_7D2C))))) goto L_AD93;    // $AD08
+    if (!((*(byte*)&local11 || !((*(word*)(fp - 13) != battle_active_unit))))) goto L_AD93;    // $AD08
     *(byte*)((*(byte*)(fp - 1) + &local8)) = 0;    // $AD16
     mem_7D13 = *(byte*)((((*(byte*)&local7 * 13) + *(byte*)(fp - 9)) + 0x7D58));    // $AD27
     animate_attack_focus(*(byte*)(fp - 9), *(byte*)&local7, *(byte*)&arg2, *(byte*)&arg3);    // $AD3A
@@ -668,7 +668,7 @@ L_ADA6:
 
 word resolve_single_attack(word arg1, word arg2, word arg3) {
     mem_7D1D = 1;    // $ADCE
-    local11 = mem_7D2C;    // $ADD4
+    local11 = battle_active_unit;    // $ADD4
     mem_7D13 = *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7D58));    // $ADE5
     mem_7D14 = *(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58));    // $ADF8
     animate_attack_focus(mem_7D1A, mem_7D1B, *(byte*)&arg2, *(byte*)&arg3);    // $AE0B
@@ -686,7 +686,7 @@ word animate_attack_step(word arg1, word arg2, word arg3) {
     if ((*(byte*)&arg3 == 4)) {    // $AE53
     call_in_bank(2, 238, 0xAED5, mem_7D1A, mem_7D1B);    // $AE65
     animate_attack_focus(*(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg1, *(byte*)&arg2);    // $AE79
-    call_in_bank(2, 238, 0xADB2, mem_7D2C);    // $AE87
+    call_in_bank(2, 238, 0xADB2, battle_active_unit);    // $AE87
     } else {
     }
 L_AEA2:
@@ -703,7 +703,7 @@ L_AEA2:
 word resolve_charge_attack(word arg1, word arg2, word arg3, word arg4) {
     *(byte*)&local8 = 0;    // $AEAD
     mem_7D1D = 1;    // $AEB1
-    local7 = mem_7D2C;    // $AEB7
+    local7 = battle_active_unit;    // $AEB7
     *(byte*)&local9 = mem_7D1A;    // $AEBB
     *(byte*)(fp - 7) = mem_7D1B;    // $AEC1
     *(byte*)(fp - 1) = *(byte*)&arg2;    // $AEC7
@@ -771,8 +771,8 @@ word resolve_attack_by_type(word arg1, word arg2, word arg3, word arg4) {
     return 1;    // $B135
 L_B136:
     *(word*)(fp - 5) = sub_9857(*(byte*)&arg1, *(byte*)&arg2);    // $B142
-    if (!(can_attack(mem_7D2C, *(word*)(fp - 5)))) return 0;    // $B14D
-    *(byte*)&local11 = sub_996C(mem_7D2C);    // $B159
+    if (!(can_attack(battle_active_unit, *(word*)(fp - 5)))) return 0;    // $B14D
+    *(byte*)&local11 = sub_996C(battle_active_unit);    // $B159
     *(byte*)(fp - 3) = sub_996C(*(word*)(fp - 5));    // $B162
     switch (mem_7D0C) {    // $B168
     case 1:
@@ -814,7 +814,7 @@ L_B229:
 
 word defender_response(word arg1, word arg2, word arg3) {
     local11 = sub_9857(*(byte*)&arg1, *(byte*)&arg2);    // $B23E
-    if (is_unit_active(mem_7D2C)) {    // $B246
+    if (is_unit_active(battle_active_unit)) {    // $B246
     } else {
     if (!(is_unit_active(local11))) goto L_B26D;    // $B25C
     goto L_B270;    // $B26A
@@ -847,7 +847,7 @@ word cmd_attack(void) {
 L_B2C0:
     *(byte*)(fp - 7) = 1;    // $B2C1
 L_B2C4:
-    mem_7D2A = 0;    // $B2C5
+    battle_target_unit = 0;    // $B2C5
     *(byte*)(fp - 1) = battle_action_prompt(1, 0, *(byte*)(fp - 7), 0);    // $B2DA
     *(byte*)(fp - 7) = 0;    // $B2DE
     if ((!((*(byte*)(fp - 1) != 49)))) return (*(byte*)(fp - 1) == 49);    // $B2E7
@@ -855,14 +855,14 @@ L_B2C4:
     *(byte*)(fp - 3) = mem_7D1B;    // $B2F4
     if (!(sub_95FF(&local11, (fp - 3), (*(byte*)(fp - 1) - 1)))) goto L_B2C4;    // $B308
     *(word*)(fp - 9) = sub_9857(*(byte*)&local11, *(byte*)(fp - 3));    // $B317
-    mem_7D2A = *(word*)(fp - 9);    // $B31B
+    battle_target_unit = *(word*)(fp - 9);    // $B31B
     if (!(*(word*)(fp - 9))) goto L_B35C;    // $B320
-    if (!(are_units_allied(mem_7D2C, *(word*)(fp - 9)))) goto L_B35C;    // $B32C
-    if (!(can_units_cooperate(mem_7D2C, *(word*)(fp - 9)))) goto L_B2C4;    // $B338
+    if (!(are_units_allied(battle_active_unit, *(word*)(fp - 9)))) goto L_B35C;    // $B32C
+    if (!(can_units_cooperate(battle_active_unit, *(word*)(fp - 9)))) goto L_B2C4;    // $B338
     if (!(confirm_coop_attack(*(word*)(fp - 9)))) goto L_B2C0;    // $B341
     *(byte*)&local9 = 1;    // $B345
 L_B35C:
-    call_in_bank(2, 235, set_coop_formation, sub_996C(mem_7D2C), 1);    // $B358
+    call_in_bank(2, 235, set_coop_formation, sub_996C(battle_active_unit), 1);    // $B358
     if ((mem_7D0C == 3)) {    // $B361
     mem_7F63 = 1;    // $B365
     *(byte*)&local10 = roll_terrain_attack(*(byte*)&local11, *(byte*)(fp - 3));    // $B37B
@@ -875,7 +875,7 @@ L_B390:
 L_B3AC:
     defender_response(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local10);    // $B3A8
     mem_7F62 = 0;    // $B3AD
-    merge_defeated_side(sub_996C(mem_7D2C), sub_996C(*(word*)(fp - 9)), *(byte*)&local9);    // $B3C3
+    merge_defeated_side(sub_996C(battle_active_unit), sub_996C(*(word*)(fp - 9)), *(byte*)&local9);    // $B3C3
     *(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) = (*(byte*)((((mem_7D1B * 13) + mem_7D1A) + 0x7DF4)) & 127);    // $B3DC
     mem_7D1D = 1;    // $B3DE
     return 1;    // $B3E1
@@ -915,7 +915,7 @@ L_B454:
 L_B457:
     mem_7D0C = *(byte*)(fp - 1);    // $B45A
     cmd_attack();    // $B45D
-    mem_7D2A = 0;    // $B461
+    battle_target_unit = 0;    // $B461
 L_B464:
     return 0;    // $B464
 }
@@ -1036,7 +1036,7 @@ word battle_stub_b6a4(void) {
 // (body @ $B6AF)
 
 word select_retreat_province(word arg1, word arg2, word arg3) {
-    if (mem_7920) goto L_B740;    // $B6B2
+    if (open_window_count) goto L_B740;    // $B6B2
     open_window(6, 8, 0);    // $B6BF
     *(byte*)(fp - 3) = ((unsigned)(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF7)) - 0x73F4) / (unsigned)25);    // $B6D4
     read_button_p0(draw_entity_name(arg2, 0));    // $B6DE
@@ -1101,7 +1101,7 @@ L_B7C5:
 L_B7EE:
     call_in_bank(2, 238, 0xB014, 0);    // $B7EA
     local10 = select_retreat_province(*(byte*)&arg2, arg1, 1);    // $B7F8
-    if ((arg1 == mem_7D2C)) {    // $B7FE
+    if ((arg1 == battle_active_unit)) {    // $B7FE
     if ((local10 == 1)) {    // $B805
     call_in_bank(2, 238, 0xB014, 1);    // $B810
     return 0;    // $B815
@@ -1128,7 +1128,7 @@ L_B848:
 // (body @ $B853)
 
 word cmd_withdraw(void) {
-    local10 = mem_7D2C;    // $B856
+    local10 = battle_active_unit;    // $B856
     *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, local10);    // $B863
     *(byte*)&local11 = sub_996C(local10);    // $B86B
     if (!(!(build_retreat_targets(local10)))) return show_battle_number(0xBE55);    // $B873

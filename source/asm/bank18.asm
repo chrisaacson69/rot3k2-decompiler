@@ -893,10 +893,10 @@ VM bytecode disassembly
 ; sub $86FA   (frame_off=+0, body @ $86FF)
 ; ============================================================
   $86FF  89 4F                      BYTE_LOADL_imm1        +79
-  $8701  A9 45 78                   BYTE_STORE_abs         $7845
+  $8701  A9 45 78                   BYTE_STORE_abs         $7845 (option_flags)
   $8704  45                         LOADL_qimm   ; inline operand = 5
-  $8705  A9 46 78                   BYTE_STORE_abs         $7846
-  $8708  A5 60 7C                   BYTE_LOADL_abs         $7C60
+  $8705  A9 46 78                   BYTE_STORE_abs         $7846 (msg_speed)
+  $8708  A5 60 7C                   BYTE_LOADL_abs         $7C60 (boot_mode)
   $870B  D9 02 00 FF 00 18 87 FE 00 6F 87 6E ... SWITCH_noncontig       count=2   ; .table 2 (key,target) + default (noncontiguous); SWITCH 255=>$8718 254=>$876F default=>$876E
  >$8718  40                         LOADL_qimm   ; inline operand = 0
   $8719  A9 87 7C                   BYTE_STORE_abs         $7C87
@@ -1000,7 +1000,7 @@ VM bytecode disassembly
   $87F1  AA 00 7D                   PUSH_abs               $7D00
   $87F4  E9 2D C1 04                CALL_abs_imm1          $C12D (draw_entity_name) {bytecode}, $04
   $87F8  B3                         PUSHL
-  $87F9  AA 06 60                   PUSH_abs               $6006
+  $87F9  AA 06 60                   PUSH_abs               $6006 (cur_year)
   $87FC  8E D8 8F                   PUSH_imm2              $8FD8
   $87FF  E9 9D C6 06                CALL_abs_imm1          $C69D (draw_fmt_mode1_c69d) {bytecode}, $06
   $8803  8E 58 02                   PUSH_imm2              $0258

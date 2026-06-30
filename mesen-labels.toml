@@ -4,6 +4,34 @@
 # Format the toolchain parses:  "0xADDR" = { name = "...", comment = "..." }
 
 [ram]
+# --- ROTK2 game-state globals (data-walk: provenance via data_xref + code walk) ---
+"0x6005" = { name = "scenario", comment = "selected scenario number 0-5 (load_scenario_data)" }
+"0x6006" = { name = "cur_year", comment = "current game year (age = cur_year - birthyear; draw_date_header)" }
+"0x6008" = { name = "cur_month", comment = "current month (process_world_turn advances; draw_season_banner)" }
+"0x7831" = { name = "turn_phase_flags", comment = "turn-phase flags (bit0 = province-acted / advance)" }
+"0x7844" = { name = "difficulty", comment = "difficulty level 0-4 (scales AI scores: *3/*5/*10)" }
+"0x7845" = { name = "option_flags", comment = "game option flags (bit3 historical-events, bit5 setup mode)" }
+"0x7846" = { name = "msg_speed", comment = "message/animation speed 1-10 (opt_set_speed)" }
+"0x7850" = { name = "unify_progress", comment = "unification/surrender-event progress counter" }
+"0x7916" = { name = "select_mode", comment = "officer-select screen mode flag (officer_select_screen)" }
+"0x7920" = { name = "open_window_count", comment = "count of open windows (close_all_windows loop; window stack)" }
+"0x782A" = { name = "active_ruler", comment = "the ruler whose turn is being processed (ruler record $71D4)" }
+"0x782C" = { name = "active_lord", comment = "active_ruler's lord officer (= *(active_ruler); draw_entity_name target)" }
+"0x782E" = { name = "cur_command", comment = "current command id: hi-nibble = category, lo-nibble = sub (dispatch_command)" }
+"0x782F" = { name = "active_record", comment = "the record being processed this turn (province in strategic, officer in iteration)" }
+"0x7BF2" = { name = "work_record", comment = "selected/working record for a command or battle (officer or province)" }
+"0x7C60" = { name = "boot_mode", comment = "boot/screen mode-dispatch selector (boot_mode_dispatch by this)" }
+"0x7C81" = { name = "screen_mode", comment = "strategic screen mode/state (lo-nibble)" }
+"0x7C82" = { name = "redraw_flags", comment = "screen-redraw dirty flags (|15 forces full redraw)" }
+"0x7D30" = { name = "cmd_type", comment = "command type for run_command_march (attack/recruit/develop/diplomacy/...)" }
+"0x7D32" = { name = "cmd_result", comment = "command outcome/result code (set by resolve_command_outcome)" }
+"0x7D34" = { name = "cmd_target", comment = "command primary target (target ruler/province)" }
+"0x7D38" = { name = "cmd_officer", comment = "the officer acting/sent for the command" }
+"0x7D42" = { name = "cmd_target_officer", comment = "the command's target officer (captured/persuaded/recruited)" }
+"0x7D4C" = { name = "cmd_subtarget", comment = "command per-step / secondary target province" }
+"0x7D72" = { name = "ai_officer", comment = "the officer the AI turn loop is currently processing" }
+"0x7D2A" = { name = "battle_target_unit", comment = "the battle unit currently targeted" }
+"0x7D2C" = { name = "battle_active_unit", comment = "the battle unit currently acting" }
 # Shared KOEI VM zero-page registers (family-invariant: vm_sp=$02, vm_fp=$04, vm_ip=$06).
 "0x02" = { name = "vm_sp", comment = "VM software-stack pointer (lo); frame saved to ($02)-9" }
 "0x04" = { name = "vm_fp", comment = "VM frame pointer" }

@@ -864,7 +864,7 @@ VM bytecode disassembly
   $A66F  8C F9 7B                   LOADR_imm2             $7BF9
   $A672  BB                         ADD
   $A673  B0                         DEREF
-  $A674  A8 2A 7D                   STORE_abs              $7D2A
+  $A674  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $A677  CF                         RETURN
  >$A678  3D                         PUSH_quick   ; inline operand = 13
   $A679  E9 54 B1 02                CALL_abs_imm1          $B154 (ai_move_toward_target) {bytecode}, $02
@@ -961,7 +961,7 @@ VM bytecode disassembly
   $A73C  B4                         POPR
   $A73D  C6                         UCMPLT
   $A73E  D8 4B A7                   JUMPF_abs              $A74B
-  $A741  AA F2 7B                   PUSH_abs               $7BF2
+  $A741  AA F2 7B                   PUSH_abs               $7BF2 (work_record)
   $A744  E9 F5 81 02                CALL_abs_imm1          $81F5 (is_field16_bit4) {native}, $02
   $A748  D8 54 A7                   JUMPF_abs              $A754
  >$A74B  0D                         LOADL_quick   ; inline operand = 13
@@ -1059,7 +1059,7 @@ VM bytecode disassembly
   $A819  B0                         DEREF
   $A81A  2A                         STORE_quick   ; inline operand = 10
   $A81B  40                         LOADL_qimm   ; inline operand = 0
-  $A81C  A8 2A 7D                   STORE_abs              $7D2A
+  $A81C  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $A81F  40                         LOADL_qimm   ; inline operand = 0
   $A820  D6 99 A8                   JUMP_abs               $A899
  >$A823  A0 FB FF                   BYTE_LOADL_far         $FFFB
@@ -1122,7 +1122,7 @@ VM bytecode disassembly
   $A88B  C6                         UCMPLT
   $A88C  D8 95 A8                   JUMPF_abs              $A895
  >$A88F  0B                         LOADL_quick   ; inline operand = 11
-  $A890  A8 2A 7D                   STORE_abs              $7D2A
+  $A890  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $A893  41                         LOADL_qimm   ; inline operand = 1
   $A894  CF                         RETURN
  >$A895  A0 FB FF                   BYTE_LOADL_far         $FFFB
@@ -1305,7 +1305,7 @@ VM bytecode disassembly
   $A9E9  8B 20                      BYTE_LOADR_imm1        +32
   $A9EB  DA                         AND
   $A9EC  D8 0D AA                   JUMPF_abs              $AA0D
-  $A9EF  A4 2A 7D                   LOADL_abs              $7D2A
+  $A9EF  A4 2A 7D                   LOADL_abs              $7D2A (battle_target_unit)
   $A9F2  D7 FD A9                   JUMPT_abs              $A9FD
   $A9F5  3C                         PUSH_quick   ; inline operand = 12
   $A9F6  E9 0A A8 02                CALL_abs_imm1          $A80A (ai_find_charge_target) {bytecode}, $02
@@ -1316,7 +1316,7 @@ VM bytecode disassembly
   $AA02  65                         PUSH_qimm   ; inline operand = 5
   $AA03  E9 67 A9 08                CALL_abs_imm1          $A967 (exec_battle_action) {bytecode}, $08
   $AA07  40                         LOADL_qimm   ; inline operand = 0
-  $AA08  A8 2A 7D                   STORE_abs              $7D2A
+  $AA08  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $AA0B  41                         LOADL_qimm   ; inline operand = 1
   $AA0C  CF                         RETURN
  >$AA0D  40                         LOADL_qimm   ; inline operand = 0
@@ -1360,11 +1360,11 @@ VM bytecode disassembly
   $AA56  2B                         STORE_quick   ; inline operand = 11
   $AA57  3C                         PUSH_quick   ; inline operand = 12
   $AA58  E9 5A B4 02                CALL_abs_imm1          $B45A (ai_pick_move_target) {bytecode}, $02
-  $AA5C  A4 2A 7D                   LOADL_abs              $7D2A
+  $AA5C  A4 2A 7D                   LOADL_abs              $7D2A (battle_target_unit)
   $AA5F  D7 64 AA                   JUMPT_abs              $AA64
   $AA62  40                         LOADL_qimm   ; inline operand = 0
   $AA63  CF                         RETURN
- >$AA64  A4 2A 7D                   LOADL_abs              $7D2A
+ >$AA64  A4 2A 7D                   LOADL_abs              $7D2A (battle_target_unit)
   $AA67  7C                         ADD_qimm   ; inline operand = 12
   $AA68  B0                         DEREF
   $AA69  2A                         STORE_quick   ; inline operand = 10
@@ -1429,7 +1429,7 @@ VM bytecode disassembly
   $AAE6  65                         PUSH_qimm   ; inline operand = 5
   $AAE7  E9 67 A9 08                CALL_abs_imm1          $A967 (exec_battle_action) {bytecode}, $08
   $AAEB  40                         LOADL_qimm   ; inline operand = 0
-  $AAEC  A8 2A 7D                   STORE_abs              $7D2A
+  $AAEC  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $AAEF  41                         LOADL_qimm   ; inline operand = 1
   $AAF0  CF                         RETURN
  >$AAF1  3A                         PUSH_quick   ; inline operand = 10
@@ -1465,7 +1465,7 @@ VM bytecode disassembly
   $AB2C  8E EC 00                   PUSH_imm2              $00EC
   $AB2F  E9 03 80 04                CALL_abs_imm1          $8003 (battle_dispatch_cmd) {bytecode}, $04
  >$AB33  40                         LOADL_qimm   ; inline operand = 0
-  $AB34  A8 2A 7D                   STORE_abs              $7D2A
+  $AB34  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $AB37  41                         LOADL_qimm   ; inline operand = 1
   $AB38  CF                         RETURN
  >$AB39  0C                         LOADL_quick   ; inline operand = 12
@@ -1549,7 +1549,7 @@ VM bytecode disassembly
   $ABE1  B3                         PUSHL
   $ABE2  E9 C7 B3 04                CALL_abs_imm1          $B3C7 (set_target_cell) {bytecode}, $04
   $ABE6  40                         LOADL_qimm   ; inline operand = 0
-  $ABE7  A8 2A 7D                   STORE_abs              $7D2A
+  $ABE7  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $ABEA  8E EC 00                   PUSH_imm2              $00EC
   $ABED  63                         PUSH_qimm   ; inline operand = 3
   $ABEE  63                         PUSH_qimm   ; inline operand = 3
@@ -1584,7 +1584,7 @@ VM bytecode disassembly
   $AC26  68                         PUSH_qimm   ; inline operand = 8
   $AC27  E9 67 A9 08                CALL_abs_imm1          $A967 (exec_battle_action) {bytecode}, $08
   $AC2B  40                         LOADL_qimm   ; inline operand = 0
-  $AC2C  A8 2A 7D                   STORE_abs              $7D2A
+  $AC2C  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $AC2F  41                         LOADL_qimm   ; inline operand = 1
   $AC30  CF                         RETURN
  >$AC31  40                         LOADL_qimm   ; inline operand = 0
@@ -1674,7 +1674,7 @@ VM bytecode disassembly
   $ACCF  5A                         LOADR_qimm   ; inline operand = 10
   $ACD0  C6                         UCMPLT
   $ACD1  D8 EA AC                   JUMPF_abs              $ACEA
-  $ACD4  AA F2 7B                   PUSH_abs               $7BF2
+  $ACD4  AA F2 7B                   PUSH_abs               $7BF2 (work_record)
   $ACD7  E9 89 8F 02                CALL_abs_imm1          $8F89 (list_has_undeployed) {native}, $02
   $ACDB  D8 EA AC                   JUMPF_abs              $ACEA
   $ACDE  42                         LOADL_qimm   ; inline operand = 2
@@ -1743,17 +1743,17 @@ VM bytecode disassembly
   $AD5C  62                         PUSH_qimm   ; inline operand = 2
   $AD5D  E9 12 F4 06                CALL_abs_imm1          $F412 (call_in_bank) {native}, $06
   $AD61  0A                         LOADL_quick   ; inline operand = 10
-  $AD62  A8 2C 7D                   STORE_abs              $7D2C
+  $AD62  A8 2C 7D                   STORE_abs              $7D2C (battle_active_unit)
   $AD65  0A                         LOADL_quick   ; inline operand = 10
   $AD66  B0                         DEREF
   $AD67  A8 2E 7D                   STORE_abs              $7D2E
   $AD6A  3A                         PUSH_quick   ; inline operand = 10
   $AD6B  E9 AF 99 02                CALL_abs_imm1          $99AF {native}, $02
   $AD6F  40                         LOADL_qimm   ; inline operand = 0
-  $AD70  A8 2A 7D                   STORE_abs              $7D2A
+  $AD70  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $AD73  A5 33 7F                   BYTE_LOADL_abs         $7F33
   $AD76  B3                         PUSHL
-  $AD77  AA 2C 7D                   PUSH_abs               $7D2C
+  $AD77  AA 2C 7D                   PUSH_abs               $7D2C (battle_active_unit)
   $AD7A  E9 6C AC 04                CALL_abs_imm1          $AC6C (run_unit_ai_turn) {bytecode}, $04
   $AD7E  AC 04 85                   CALL_abs               $8504 (post_command_check) {native}
   $AD81  D8 89 AD                   JUMPF_abs              $AD89
@@ -2133,8 +2133,8 @@ VM bytecode disassembly
 ; sub $B038   (frame_off=-9, body @ $B03D)
 ; ============================================================
   $B03D  40                         LOADL_qimm   ; inline operand = 0
-  $B03E  A8 2A 7D                   STORE_abs              $7D2A
-  $B041  AA 2C 7D                   PUSH_abs               $7D2C
+  $B03E  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
+  $B041  AA 2C 7D                   PUSH_abs               $7D2C (battle_active_unit)
   $B044  8E 2B A8                   PUSH_imm2              $A82B
   $B047  8E F4 00                   PUSH_imm2              $00F4
   $B04A  62                         PUSH_qimm   ; inline operand = 2
@@ -2180,7 +2180,7 @@ VM bytecode disassembly
  >$B099  87 F9                      PUSH_near              $F9
   $B09B  E9 B3 D5 02                CALL_abs_imm1          $D5B3 (is_list_head) {bytecode}, $02
   $B09F  D7 F0 B0                   JUMPT_abs              $B0F0
-  $B0A2  AA 2C 7D                   PUSH_abs               $7D2C
+  $B0A2  AA 2C 7D                   PUSH_abs               $7D2C (battle_active_unit)
   $B0A5  87 F9                      PUSH_near              $F9
   $B0A7  E9 D2 AF 04                CALL_abs_imm1          $AFD2 (is_captive_of) {bytecode}, $04
   $B0AB  D7 E9 B0                   JUMPT_abs              $B0E9
@@ -2215,7 +2215,7 @@ VM bytecode disassembly
  >$B0E5  40                         LOADL_qimm   ; inline operand = 0
  >$B0E6  D8 F0 B0                   JUMPF_abs              $B0F0
  >$B0E9  81 F9                      LOADL_near             $F9
-  $B0EB  A8 2A 7D                   STORE_abs              $7D2A
+  $B0EB  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $B0EE  41                         LOADL_qimm   ; inline operand = 1
   $B0EF  CF                         RETURN
  >$B0F0  81 F9                      LOADL_near             $F9
@@ -2497,13 +2497,13 @@ VM bytecode disassembly
 ; ============================================================
 ; sub $B2E2   (frame_off=-2, body @ $B2E7)
 ; ============================================================
-  $B2E7  A4 2A 7D                   LOADL_abs              $7D2A
+  $B2E7  A4 2A 7D                   LOADL_abs              $7D2A (battle_target_unit)
   $B2EA  8F 12                      BYTE_ADD_imm1          +18
   $B2EC  D3                         BYTE_DEREF
   $B2ED  5F                         LOADR_qimm   ; inline operand = 15
   $B2EE  DA                         AND
   $B2EF  B3                         PUSHL
-  $B2F0  A4 2A 7D                   LOADL_abs              $7D2A
+  $B2F0  A4 2A 7D                   LOADL_abs              $7D2A (battle_target_unit)
   $B2F3  8F 12                      BYTE_ADD_imm1          +18
   $B2F5  D3                         BYTE_DEREF
   $B2F6  54                         LOADR_qimm   ; inline operand = 4
@@ -2524,7 +2524,7 @@ VM bytecode disassembly
  >$B315  3C                         PUSH_quick   ; inline operand = 12
   $B316  E9 59 B2 02                CALL_abs_imm1          $B259 (classify_officer_stats) {bytecode}, $02
  >$B31A  A2 FF FF                   BYTE_STORE_far         $FFFF
-  $B31D  AA 2A 7D                   PUSH_abs               $7D2A
+  $B31D  AA 2A 7D                   PUSH_abs               $7D2A (battle_target_unit)
   $B320  E9 59 B2 02                CALL_abs_imm1          $B259 (classify_officer_stats) {bytecode}, $02
   $B324  A2 FE FF                   BYTE_STORE_far         $FFFE
   $B327  0D                         LOADL_quick   ; inline operand = 13
@@ -2671,7 +2671,7 @@ VM bytecode disassembly
   $B43C  E9 9B 92 04                CALL_abs_imm1          $929B (can_attack) {native}, $04
   $B440  D8 49 B4                   JUMPF_abs              $B449
   $B443  09                         LOADL_quick   ; inline operand = 9
-  $B444  A8 2A 7D                   STORE_abs              $7D2A
+  $B444  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $B447  41                         LOADL_qimm   ; inline operand = 1
   $B448  CF                         RETURN
  >$B449  A0 FF FF                   BYTE_LOADL_far         $FFFF
@@ -2688,7 +2688,7 @@ VM bytecode disassembly
 ; sub $B45A   (frame_off=-14, body @ $B45F)
 ; ============================================================
   $B45F  40                         LOADL_qimm   ; inline operand = 0
-  $B460  A8 2A 7D                   STORE_abs              $7D2A
+  $B460  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $B463  3C                         PUSH_quick   ; inline operand = 12
   $B464  E9 6C 99 02                CALL_abs_imm1          $996C {native}, $02
   $B468  A2 F5 FF                   BYTE_STORE_far         $FFF5
@@ -2808,7 +2808,7 @@ VM bytecode disassembly
   $B54F  8C 80 00                   LOADR_imm2             $0080
   $B552  DA                         AND
   $B553  D8 70 B5                   JUMPF_abs              $B570
-  $B556  A5 44 78                   BYTE_LOADL_abs         $7844
+  $B556  A5 44 78                   BYTE_LOADL_abs         $7844 (difficulty)
   $B559  8B 14                      BYTE_LOADR_imm1        +20
   $B55B  B5                         MULT
   $B55C  B3                         PUSHL
@@ -2834,7 +2834,7 @@ VM bytecode disassembly
   $B585  E9 12 F4 08                CALL_abs_imm1          $F412 (call_in_bank) {native}, $08
   $B589  D8 91 B5                   JUMPF_abs              $B591
   $B58C  05                         LOADL_quick   ; inline operand = 5
-  $B58D  A8 2A 7D                   STORE_abs              $7D2A
+  $B58D  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $B590  CF                         RETURN
  >$B591  A0 FC FF                   BYTE_LOADL_far         $FFFC
   $B594  B3                         PUSHL
@@ -2853,7 +2853,7 @@ VM bytecode disassembly
   $B5B0  C6                         UCMPLT
   $B5B1  D8 BE B5                   JUMPF_abs              $B5BE
   $B5B4  05                         LOADL_quick   ; inline operand = 5
-  $B5B5  A8 2A 7D                   STORE_abs              $7D2A
+  $B5B5  A8 2A 7D                   STORE_abs              $7D2A (battle_target_unit)
   $B5B8  A0 FA FF                   BYTE_LOADL_far         $FFFA
   $B5BB  A2 F9 FF                   BYTE_STORE_far         $FFF9
  >$B5BE  A0 FB FF                   BYTE_LOADL_far         $FFFB
@@ -3121,7 +3121,7 @@ VM bytecode disassembly
   $B79A  3D                         PUSH_quick   ; inline operand = 13
   $B79B  E9 25 92 02                CALL_abs_imm1          $9225 (is_unit_active) {native}, $02
   $B79F  D8 A9 B7                   JUMPF_abs              $B7A9
-  $B7A2  A5 44 78                   BYTE_LOADL_abs         $7844
+  $B7A2  A5 44 78                   BYTE_LOADL_abs         $7844 (difficulty)
   $B7A5  D1                         DEC
   $B7A6  D6 AA B7                   JUMP_abs               $B7AA
  >$B7A9  40                         LOADL_qimm   ; inline operand = 0
@@ -3205,7 +3205,7 @@ VM bytecode disassembly
  >$B836  3D                         PUSH_quick   ; inline operand = 13
   $B837  E9 25 92 02                CALL_abs_imm1          $9225 (is_unit_active) {native}, $02
   $B83B  D7 AE B7                   JUMPT_abs              $B7AE
-  $B83E  A5 44 78                   BYTE_LOADL_abs         $7844
+  $B83E  A5 44 78                   BYTE_LOADL_abs         $7844 (difficulty)
   $B841  D6 AF B7                   JUMP_abs               $B7AF
  >$B844  40                         LOADL_qimm   ; inline operand = 0
  >$B845  D8 4C B8                   JUMPF_abs              $B84C

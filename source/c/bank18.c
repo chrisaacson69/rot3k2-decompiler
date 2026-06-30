@@ -285,9 +285,9 @@ L_86CD:
 // (body @ $86FF)
 
 word ending_entry_dispatch(void) {
-    mem_7845 = 79;    // $8701
-    mem_7846 = 5;    // $8705
-    switch (mem_7C60) {    // $870B
+    option_flags = 79;    // $8701
+    msg_speed = 5;    // $8705
+    switch (boot_mode) {    // $870B
     case 255:
         mem_7C87 = 0;    // $8719
         clear_render_state();    // $871C
@@ -346,7 +346,7 @@ word show_victor_ruler(void) {
     draw_window_msg_df12();    // $87CF
     draw_face_or_icon(2, 21, get_entity_namefield_word(mem_7D00, 1));    // $87E5
     set_cursor_clamped(8, 21);    // $87EC
-    draw_fmt_mode1_c69d(0x8FD8, mem_6006, draw_entity_name(mem_7D00, 0));    // $87FF
+    draw_fmt_mode1_c69d(0x8FD8, cur_year, draw_entity_name(mem_7D00, 0));    // $87FF
     wait_n_frames(0x0258);    // $8806
     return clear_render_state();    // $880D
 }

@@ -40,7 +40,7 @@ word init_player_slots(void) {
 // (body @ $8078)
 
 word init_skill_order(void) {
-    mem_7846 = 5;    // $8079
+    msg_speed = 5;    // $8079
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)6)) {    // $8090
         *(byte*)((*(byte*)(fp - 1) + 0x78FF)) = *(byte*)(fp - 1);    // $808B
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $8090
@@ -55,7 +55,7 @@ word init_skill_order(void) {
 word init_newgame_state(void) {
     init_skill_order();    // $80A1
     clear_render_state();    // $80A4
-    mem_6005 = 0;    // $80A8
+    scenario = 0;    // $80A8
     mem_7D02 = 0;    // $80AC
     return init_player_slots();    // $80B2
 }
@@ -74,7 +74,7 @@ word redraw_map_w(void) {
 
 word assign_players_to_rulers(void) {
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)mem_7D02)) {    // $810A
-        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((mem_6005 + 0xBF0C)))) {    // $80E0
+        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $80E0
         mem_7806 = (*(byte*)(fp - 1) + 1);    // $80E7
         mem_6009 = (mem_6009 + 1);    // $80EE
         } else {
@@ -109,7 +109,7 @@ L_8137:
     *(byte*)((local9 + 14)) = 15;    // $815C
     *(word*)((local9 + 2)) = local10;    // $8161
     strcpy(0x6023, 0x7D3B);    // $8168
-    strcpy(0x602A, 0x7D42);    // $8172
+    strcpy(0x602A, cmd_target_officer);    // $8172
     mem_601D = ((unsigned)(mem_7D4A * mem_7D49) % (unsigned)101);    // $8182
     while (((unsigned)*(byte*)(fp - 7) < (unsigned)3)) {    // $81AE
         *(byte*)((*(byte*)(fp - 7) + 0x601A)) = (wait_for_button_x6_d183(21) + 80);    // $8199
@@ -117,7 +117,7 @@ L_8137:
         *(byte*)(fp - 7) = (*(byte*)(fp - 7) + 1);    // $81AE
     }
     *(byte*)((local10 + 7)) = 15;    // $81BD
-    mem_6020 = ((mem_6006 - mem_7D4E) + 2);    // $81C8
+    mem_6020 = ((cur_year - mem_7D4E) + 2);    // $81C8
     *(word*)((local10 + 12)) = 100;    // $81D0
     mem_6021 = mem_7D4F;    // $81D4
     *(word*)((local10 + 14)) = 0x1388;    // $81DD
@@ -138,7 +138,7 @@ L_8137:
 word setup_custom_ruler(void) {
     phi_val_822d = 0;    // $820E
     while (((unsigned)local11 < (unsigned)mem_7D02)) {    // $822D
-        if ((*(byte*)((local11 + 0x7D04)) == *(byte*)((mem_6005 + 0xBF0C)))) {    // $8222
+        if ((*(byte*)((local11 + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $8222
         create_custom_ruler();    // $8225
         } else {
         phi_val_822d = (local11 + 1);    // $822C
@@ -189,7 +189,7 @@ word draw_player_grid(word arg1, word arg2) {
         *(word*)(fp - 3) = (((*(byte*)(fp - 1) % 3) * 9) + 5);    // $82DE
         *(word*)(fp - 5) = (((((unsigned)*(byte*)(fp - 1) / (unsigned)3) % 2) << 1) + 23);    // $82EA
         draw_player_slot(*(byte*)(fp - 1), *(word*)(fp - 3), *(word*)(fp - 5));    // $82F4
-        if (((unsigned)*(byte*)(fp - 1) < (unsigned)(*(byte*)((mem_6005 + 0xBF0C)) - 1))) {    // $8307
+        if (((unsigned)*(byte*)(fp - 1) < (unsigned)(*(byte*)((scenario + 0xBF0C)) - 1))) {    // $8307
         *(byte*)&local9 = (*(byte*)((*(byte*)(fp - 1) + 0x600A)) & 15);    // $8314
         }
 L_832D:
@@ -231,7 +231,7 @@ word prompt_player_count(void) {
     local10 = mem_7C8C;    // $83AC
     do {    // $83AD
         mem_7C8C = local10;    // $83AE
-        local11 = prompt_number_input(0, *(byte*)((mem_6005 + 0xBF0C)));    // $83BF
+        local11 = prompt_number_input(0, *(byte*)((scenario + 0xBF0C)));    // $83BF
     } while ((local11 == 1));    // $83C4
     mem_7D02 = local11;    // $83C8
     return local11;    // $83CB
@@ -242,7 +242,7 @@ word prompt_player_count(void) {
 // (body @ $83D1)
 
 word draw_ruler_select(word arg1) {
-    if ((*(byte*)&arg1 != *(byte*)((mem_6005 + 0xBF0C)))) {    // $83DF
+    if ((*(byte*)&arg1 != *(byte*)((scenario + 0xBF0C)))) {    // $83DF
     open_window_w(16, 11, 3);    // $83E6
     local11 = *(word*)((((*(byte*)&arg1 - 1) * 34) + 0x71D4));    // $83F6
     local10 = get_entity_namefield_word(local11, 1);    // $83FD
@@ -280,7 +280,7 @@ L_8499:
 word all_players_assigned(word arg1) {
     *(byte*)&local11 = 1;    // $84A3
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)*(byte*)&arg1)) {    // $84CB
-        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((mem_6005 + 0xBF0C)))) {    // $84BD
+        if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $84BD
         *(byte*)&local11 = 0;    // $84C1
         } else {
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $84CB
@@ -303,7 +303,7 @@ word finalize_province_owners(word arg1) {
 L_84F9:
     *(byte*)(fp - 5) = *(byte*)((local11 + 14));    // $84FC
     if (!((*(byte*)((local11 + 14)) != 255))) goto L_854C;    // $8503
-    if (((unsigned)*(byte*)(fp - 5) >= (unsigned)(*(byte*)((mem_6005 + 0xBF0C)) - 1))) {    // $8515
+    if (((unsigned)*(byte*)(fp - 5) >= (unsigned)(*(byte*)((scenario + 0xBF0C)) - 1))) {    // $8515
 L_8518:
     } else {
     *(byte*)&local9 = 1;    // $851D
@@ -340,9 +340,9 @@ L_857D:
 word assign_players_loop(void) {
     prompt_player_count();    // $858C
     if (!(mem_7D02)) return mem_7D02;    // $8592
-    *(byte*)&local10 = *(byte*)((mem_6005 + 0xBF0C));    // $859E
+    *(byte*)&local10 = *(byte*)((scenario + 0xBF0C));    // $859E
     *(byte*)&local9 = (((unsigned)*(byte*)&local10 > (unsigned)6) ? 0 : 1);    // $85AE
-    *(byte*)(fp - 3) = draw_player_grid(1, *(byte*)((mem_6005 + 0xBF0C)));    // $85BF
+    *(byte*)(fp - 3) = draw_player_grid(1, *(byte*)((scenario + 0xBF0C)));    // $85BF
     *(byte*)&local11 = 1;    // $85C3
     *(byte*)(fp - 5) = 1;    // $85C7
     goto L_86D3;    // $85CA
@@ -369,7 +369,7 @@ L_85F3:
 L_8637:
     *(word*)(fp - 9) = *(byte*)((((*(word*)(fp - 9) - 1) * 25) + 0x7402));    // $8642
     if ((*(word*)(fp - 9) == 255)) {    // $864A
-    *(word*)(fp - 9) = *(byte*)((mem_6005 + 0xBF0C));    // $8655
+    *(word*)(fp - 9) = *(byte*)((scenario + 0xBF0C));    // $8655
     mem_7D3A = (*(word*)(fp - 11) - 1);    // $865A
     } else {
     *(word*)(fp - 9) = (*(word*)(fp - 9) + 1);    // $8663
@@ -398,7 +398,7 @@ L_86D3:
     draw_all_province_sprites();    // $86E6
     goto L_870B;    // $86EB
 L_86EE:
-    if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((mem_6005 + 0xBF0C)))) {    // $8701
+    if ((*(byte*)((*(byte*)(fp - 1) + 0x7D04)) == *(byte*)((scenario + 0xBF0C)))) {    // $8701
     }
 L_8707:
     run_custom_ruler_creation();    // $8704
@@ -436,18 +436,18 @@ L_8756:
 // (body @ $8763)
 
 word apply_scenario_balance(void) {
-    if (((unsigned)mem_6005 < (unsigned)2)) {    // $8768
+    if (((unsigned)scenario < (unsigned)2)) {    // $8768
     goto L_879C;    // $8776
 L_8779:
     read_banked_data(2, 248, (((*(byte*)(fp - 5) << 1) << 1) + 0xBB36), &local10, 4);    // $878C
     apply_scenario_modifier(&local10);    // $8794
 L_879C:
-    dsel_879c = mem_6005;    // $879C
+    dsel_879c = scenario;    // $879C
     *(byte*)(fp - 5) = (dsel_879c ? (*(byte*)(fp - 5) + 1) : 0);    // $879C
-    if (((unsigned)*(byte*)(fp - 5) < (unsigned)(mem_6005 ? 14 : 10))) goto L_8779;    // $87B0
+    if (((unsigned)*(byte*)(fp - 5) < (unsigned)(scenario ? 14 : 10))) goto L_8779;    // $87B0
     }
 L_87B3:
-    return ((unsigned)*(byte*)(fp - 5) < (unsigned)(mem_6005 ? 14 : 10));    // $87B3
+    return ((unsigned)*(byte*)(fp - 5) < (unsigned)(scenario ? 14 : 10));    // $87B3
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $87B4
@@ -471,14 +471,14 @@ word scenario_select(void) {
         local11 = menu_grid_select(0x9CF2, 7, 3, 4, 0, 3, 7, 0);    // $880C
         if (((unsigned)local11 > (unsigned)0)) {    // $8810
         if (((unsigned)local11 < (unsigned)7)) {    // $8816
-        mem_6005 = (local11 - 1);    // $881B
+        scenario = (local11 - 1);    // $881B
         local10 = 0;    // $881F
         mem_7D1C = 0;    // $8820
-        while (((unsigned)local10 < (unsigned)mem_6005)) {    // $8837
+        while (((unsigned)local10 < (unsigned)scenario)) {    // $8837
             mem_7D1C = (mem_7D1C + *(byte*)((local10 + 0xBF0C)));    // $8831
             local10 = (local10 + 1);    // $8836
         }
-        call_in_bank(2, 240, 0xB26C, mem_6005, 2);    // $884D
+        call_in_bank(2, 240, 0xB26C, scenario, 2);    // $884D
         load_scenario_data();    // $8851
         apply_scenario_balance();    // $8854
         return 1;    // $8858
@@ -698,7 +698,7 @@ L_8B81:
     *(byte*)&local11 = (*(byte*)&local11 + 1);    // $8B81
     if (((unsigned)*(byte*)&local11 < (unsigned)3)) goto L_8B50;    // $8B89
     draw_setup_banner();    // $8B8C
-    draw_fmt(0x9D90, 0x7D3B, 0x7D42);    // $8B98
+    draw_fmt(0x9D90, 0x7D3B, cmd_target_officer);    // $8B98
     set_cursor_clamped(6, 25);    // $8B9F
 L_8BAA:
     read_button_p0(0x9DB0);    // $8BA6
@@ -833,7 +833,7 @@ word pick_start_province(void) {
 
 word compute_ruler_face(void) {
     mem_7D4F = ((mem_7D50 == 1) ? 0 : 6);    // $8E38
-    mem_7D4F = (mem_7D4F + (((unsigned)mem_7D4B > (unsigned)mem_7D4C) ? 3 : 0));    // $8E51
+    mem_7D4F = (mem_7D4F + (((unsigned)mem_7D4B > (unsigned)cmd_subtarget) ? 3 : 0));    // $8E51
     mem_7D4F = (mem_7D4F + ((unsigned)mem_7D51 >> 1));    // $8E5E
     mem_7D4F = (mem_7D4F + 217);    // $8E69
     draw_setup_window();    // $8E6C
@@ -940,7 +940,7 @@ word run_custom_ruler_creation(void) {
 
 word init_name_entry(void) {
     memset(0x7D3B, 7, 0);    // $8F89
-    memset(0x7D42, 7, 0);    // $8F92
+    memset(cmd_target_officer, 7, 0);    // $8F92
     memset(0x7D60, 7, 0);    // $8F9B
     mem_7D00 = 0;    // $8FA0
     return vm_syscall(7, 14, 8, 14, 1, 0, 0);    // $8FAE
@@ -1003,7 +1003,7 @@ L_906A:
     if (local11) goto L_908F;    // $9072
     if (local10) goto L_908F;    // $9076
     strcpy(0x7D3B, 0x9EA2);    // $907F
-    strcpy(0x7D42, 0x9EA6);    // $9089
+    strcpy(cmd_target_officer, 0x9EA6);    // $9089
     return 1;    // $908E
 L_908F:
     if (local11) goto L_90B5;    // $9090
@@ -1015,7 +1015,7 @@ L_908F:
     phi_val_911f = 0;    // $90B2
     goto L_911F;    // $90B2
 L_90B5:
-    strcpy(0x7D42, 0x7D60);    // $90BB
+    strcpy(cmd_target_officer, 0x7D60);    // $90BB
     return 0;    // $90C0
 L_90C1:
     local9 = (local9 - 1);    // $90C3
@@ -1054,11 +1054,11 @@ word enter_ruler_name(void) {
     if (name_entry_input()) goto L_917B;    // $916A
     sub_BEF3(0x7D3B);    // $9170
 L_917B:
-    sub_BEF3(0x7D42);    // $9177
-    local11 = ((strlen(0x7D3B) + strlen(0x7D42)) + 1);    // $918D
+    sub_BEF3(cmd_target_officer);    // $9177
+    local11 = ((strlen(0x7D3B) + strlen(cmd_target_officer)) + 1);    // $918D
     set_cursor_clamped(14, 8);    // $9190
     draw_fmt(0x9EAC, 0x7D3B);    // $919A
-    draw_fmt(0x9EAF, 0x7D42);    // $91A4
+    draw_fmt(0x9EAF, cmd_target_officer);    // $91A4
     vm_syscall(7, (local11 + 14), 8, (13 - local11), 1, 0, 0);    // $91B4
     return close_window();    // $91C3
 }
@@ -1079,7 +1079,7 @@ word confirm_begin(void) {
 
 word draw_difficulty(void) {
     set_cursor_clamped(20, 16);    // $91E0
-    return draw_fmt(0x9ECB, mem_7844);    // $91EF
+    return draw_fmt(0x9ECB, difficulty);    // $91EF
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $91F0
@@ -1095,7 +1095,7 @@ word prompt_difficulty(void) {
         mem_7C8C = local10;    // $9206
         local11 = prompt_number_input(1, 3);    // $920F
     } while ((local11 == 1));    // $9214
-    mem_7844 = local11;    // $9218
+    difficulty = local11;    // $9218
     return draw_difficulty();    // $921E
 }
 
@@ -1105,7 +1105,7 @@ word prompt_difficulty(void) {
 
 word draw_event_setting(void) {
     set_cursor_clamped(20, 18);    // $9228
-    return draw_fmt(0x9EE6, *(word*)(((((mem_7845 & 8) ? 0 : 1) << 1) + 0x9EB4)));    // $9247
+    return draw_fmt(0x9EE6, *(word*)(((((option_flags & 8) ? 0 : 1) << 1) + 0x9EB4)));    // $9247
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $9248
@@ -1116,12 +1116,12 @@ word prompt_events_setting(void) {
     draw_setup_banner();    // $924D
     read_button_p0(0x9EF1);    // $9253
     if (prompt_confirm()) {    // $925A
-    phi_val_926e = (mem_7845 | 8);    // $9263
+    phi_val_926e = (option_flags | 8);    // $9263
     } else {
-    phi_val_926e = (mem_7845 & 247);    // $926D
+    phi_val_926e = (option_flags & 247);    // $926D
     }
 L_926E:
-    mem_7845 = phi_val_926e;    // $926E
+    option_flags = phi_val_926e;    // $926E
     return draw_event_setting();    // $9274
     }
 }
@@ -1175,8 +1175,8 @@ word set_all_provinces_flag(void) {
 
 word place_scenario_rulers(void) {
     set_all_provinces_flag();    // $930C
-    *(byte*)(fp - 3) = ((mem_7844 << 1) - 1);    // $9314
-    local1 = ((mem_6005 * 9) + 0x9F01);    // $9320
+    *(byte*)(fp - 3) = ((difficulty << 1) - 1);    // $9314
+    local1 = ((scenario * 9) + 0x9F01);    // $9320
     *(byte*)&local11 = 0;    // $9322
     while (((unsigned)*(byte*)&local11 < (unsigned)*(byte*)(fp - 3))) {    // $935B
         if ((*(byte*)(local1) == 255)) break;    // $932E
@@ -1204,9 +1204,9 @@ word reset_setup_state(void) {
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 1);    // $9389
     }
     mem_7D02 = 0;    // $9395
-    mem_7844 = 2;    // $9399
-    mem_7845 = (mem_7845 | 8);    // $93A2
-    return mem_7845;    // $93A5
+    difficulty = 2;    // $9399
+    option_flags = (option_flags | 8);    // $93A2
+    return option_flags;    // $93A5
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $93A6
@@ -1309,7 +1309,7 @@ L_9508:
 
 word load_scenario_header(void) {
     mem_6004 = 0;    // $9517
-    return read_banked_data(2, 248, ((mem_6005 * 20) + 0xA004), 0x6006, 20);    // $9532
+    return read_banked_data(2, 248, ((scenario * 20) + 0xA004), cur_year, 20);    // $9532
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $9533
@@ -1352,7 +1352,7 @@ L_9589:
     *(byte*)((local10 + 6)) = 50;    // $959B
     *(byte*)((local10 + 7)) = 0;    // $95A0
     *(byte*)((local10 + 8)) = 255;    // $95A7
-    read_banked_data(2, 248, (((mem_6005 << 4) + *(byte*)(fp - 1)) + 0xA0DE), (local10 + 9), 1);    // $95C0
+    read_banked_data(2, 248, (((scenario << 4) + *(byte*)(fp - 1)) + 0xA0DE), (local10 + 9), 1);    // $95C0
     *(word*)((local10 + 10)) = 0;    // $95C8
     *(word*)((local10 + 12)) = 0;    // $95CD
     *(byte*)&local11 = 0;    // $95CF
@@ -1379,7 +1379,7 @@ L_961D:
 
 word load_scenario_officers(void) {
     sub_99EA();    // $962C
-    read_banked_data(2, 251, (((mem_6005 << 1) << 1) + 0xA004), &local11, 2);    // $9642
+    read_banked_data(2, 251, (((scenario << 1) << 1) + 0xA004), &local11, 2);    // $9642
     local10 = 0;    // $9647
     *(word*)(fp - 41) = 0x6031;    // $964B
     goto L_97CB;    // $964D
@@ -1387,9 +1387,9 @@ L_9650:
     read_banked_data(2, 249, ((local11 * 3) + 0xB4A4), (*(word*)(fp - 41) + 4), 3);    // $9661
     *(word*)((*(word*)(fp - 41) + 19)) = local11;    // $966B
     read_banked_data(2, 251, ((local11 * 22) + 0xA01C), (fp - 37), 22);    // $967F
-    read_banked_data(2, 249, ((mem_6005 + (*(word*)(fp - 29) * 6)) + 0xA004), (fp - 15), 1);    // $969B
-    local6 = *(word*)(((mem_6005 << 1) + (fp - 27)));    // $96AA
-    *(byte*)&local5 = *(byte*)((mem_6005 + (fp - 35)));    // $96B5
+    read_banked_data(2, 249, ((scenario + (*(word*)(fp - 29) * 6)) + 0xA004), (fp - 15), 1);    // $969B
+    local6 = *(word*)(((scenario << 1) + (fp - 27)));    // $96AA
+    *(byte*)&local5 = *(byte*)((scenario + (fp - 35)));    // $96B5
     *(byte*)(fp - 13) = *(byte*)(((*(byte*)&local5 * 25) + 0x7402));    // $96C3
     local10 = ((unsigned)(local6 & 0x0200) >> 9);    // $96CD
     local9 = ((unsigned)(local6 & 0x0C00) >> 10);    // $96D5
@@ -1442,14 +1442,14 @@ L_97C5:
 L_97CB:
     if (!(local10)) goto L_9650;    // $97CC
     mem_77F5 = *(word*)(fp - 41);    // $97D1
-    read_banked_data(2, 251, (((mem_6005 << 1) << 1) + 0xA006), &local11, 2);    // $97E7
+    read_banked_data(2, 251, (((scenario << 1) << 1) + 0xA006), &local11, 2);    // $97E7
     read_banked_data(2, 251, ((local11 * 22) + 0xA01C), (fp - 37), 22);    // $97FE
     mem_7847 = *(byte*)(fp - 37);    // $9805
     mem_7848 = *(byte*)(fp - 36);    // $980B
-    mem_7849 = *(byte*)((mem_6005 + (fp - 35)));    // $9818
+    mem_7849 = *(byte*)((scenario + (fp - 35)));    // $9818
     mem_784A = *(word*)(fp - 29);    // $981D
-    mem_784C = *(word*)(((mem_6005 << 1) + (fp - 27)));    // $982B
-    return *(word*)(((mem_6005 << 1) + (fp - 27)));    // $982E
+    mem_784C = *(word*)(((scenario << 1) + (fp - 27)));    // $982B
+    return *(word*)(((scenario << 1) + (fp - 27)));    // $982E
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank17.asm sub $982F

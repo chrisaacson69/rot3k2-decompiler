@@ -95,12 +95,12 @@ word intro_check_player_provinces(void) {
     mem_7860 = 0;    // $A2F2
     mem_785E = 0;    // $A2F5
     *(byte*)(fp - 3) = 0;    // $A2F9
-    mem_7BF2 = 0x73F4;    // $A2FF
+    work_record = 0x73F4;    // $A2FF
     local11 = 1;    // $A303
     goto L_A365;    // $A304
 L_A307:
-    if (!((*(byte*)((mem_7BF2 + 15)) != 255))) goto L_A35A;    // $A310
-    if (!((*(byte*)((mem_7BF2 + 16)) & 16))) goto L_A34E;    // $A31C
+    if (!((*(byte*)((work_record + 15)) != 255))) goto L_A35A;    // $A310
+    if (!((*(byte*)((work_record + 16)) & 16))) goto L_A34E;    // $A31C
     play_current_record_theme();    // $A31F
     reset_turn_counters();    // $A322
     clear_render_state();    // $A325
@@ -112,9 +112,9 @@ L_A307:
     os_enter_mode_232();    // $A348
     goto L_A35A;    // $A34B
 L_A34E:
-    *(byte*)((mem_7BF2 + 16)) = (*(byte*)((mem_7BF2 + 16)) | 16);    // $A359
+    *(byte*)((work_record + 16)) = (*(byte*)((work_record + 16)) | 16);    // $A359
 L_A35A:
-    mem_7BF2 = (mem_7BF2 + 25);    // $A35F
+    work_record = (work_record + 25);    // $A35F
     local11 = (local11 + 1);    // $A364
 L_A365:
     if (((unsigned)local11 < (unsigned)42)) goto L_A307;    // $A369
@@ -123,7 +123,7 @@ L_A365:
     maybe_reset_audio();    // $A372
     play_music_track(2);    // $A376
     set_sound_param_wrap(1);    // $A37B
-    phi_ret_a38a = (mem_7C81 & 15);    // $A384
+    phi_ret_a38a = (screen_mode & 15);    // $A384
     if (!(phi_ret_a38a)) goto L_A38A;    // $A384
     phi_ret_a38a = enter_strategic_map();    // $A387
 L_A38A:
@@ -146,14 +146,14 @@ word init_ui_and_map_state(void) {
     vm_syscall(5, 0xBDBE);    // $A3BE
     load_palette_set(0);    // $A3C3
     mem_7915 = 0;    // $A3C8
-    mem_7916 = 0;    // $A3CC
+    select_mode = 0;    // $A3CC
     mem_7921 = 1;    // $A3D0
     mem_7922 = 0;    // $A3D4
     mem_7923 = 0;    // $A3D8
     mem_7925 = 255;    // $A3DE
-    mem_7BF2 = 0;    // $A3E2
+    work_record = 0;    // $A3E2
     mem_7BF4 = 255;    // $A3E8
-    mem_7920 = 0;    // $A3EC
+    open_window_count = 0;    // $A3EC
     mem_7C8A = 0;    // $A3F0
     reset_turn_counters();    // $A3F3
     mem_7C88 = 0;    // $A3F7
@@ -166,14 +166,14 @@ word init_ui_and_map_state(void) {
 // (body @ $A406)
 
 word boot_mode_dispatch(void) {
-    if (mem_7C60) goto L_A412;    // $A409
+    if (boot_mode) goto L_A412;    // $A409
     phi_ret_a42b = enter_strategic_map();    // $A40F
     goto L_A42B;    // $A40F
 L_A412:
-    if ((mem_7C60 == 1)) {    // $A417
+    if ((boot_mode == 1)) {    // $A417
     phi_ret_a42b = intro_check_player_provinces();    // $A41D
     } else {
-    phi_ret_a42b = (mem_7C60 == 2);    // $A425
+    phi_ret_a42b = (boot_mode == 2);    // $A425
     if (!(phi_ret_a42b)) goto L_A42B;    // $A425
     phi_ret_a42b = init_ui_and_map_state();    // $A428
     }
@@ -191,7 +191,7 @@ word draw_province_owner_sprite(word arg1) {
 L_A434:
 L_A437:
     close_window();    // $A434
-    if (mem_7920) goto L_A434;    // $A43A
+    if (open_window_count) goto L_A434;    // $A43A
     local11 = get_record_map_coord(arg1, 0);    // $A443
     local10 = get_record_map_coord(arg1, 1);    // $A44A
     *(byte*)(fp - 5) = *(byte*)((arg1 + 14));    // $A44E
@@ -223,10 +223,10 @@ word draw_all_province_sprites(void) {
 // (body @ $A4AD)
 
 word redraw_strategic_map(void) {
-    while (mem_7920) {    // $A4B3
+    while (open_window_count) {    // $A4B3
         close_window();    // $A4B0
     }
-    *(byte*)(fp - 1) = (mem_7C81 & 15);    // $A4BE
+    *(byte*)(fp - 1) = (screen_mode & 15);    // $A4BE
     switch (*(byte*)(fp - 1)) {    // $A4C4
     case 0:
         *(word*)(fp - 5) = 0;    // $A4D2
@@ -242,11 +242,11 @@ L_A51F:
         draw_all_province_sprites();    // $A51F
         draw_date_header();    // $A522
         fade_in_palette(0, 16);    // $A528
-        mem_7C81 = (mem_7C81 & 240);    // $A533
-        return mem_7C81;    // $A536
+        screen_mode = (screen_mode & 240);    // $A533
+        return screen_mode;    // $A536
     case 1:
         vram_buffer_alloc(2, 3, 28, 24);    // $A53D
-        mem_7C81 = (mem_7C81 & 15);    // $A547
+        screen_mode = (screen_mode & 15);    // $A547
     default:
         fade_out_palette(0, 16);    // $A54D
         clear_render_state();    // $A551
@@ -270,7 +270,7 @@ word enter_strategic_map(void) {
 // (body @ $A57F)
 
 word draw_season_banner(word arg1) {
-    *(byte*)(fp - 1) = ((unsigned)mem_6008 / (unsigned)3);    // $A584
+    *(byte*)(fp - 1) = ((unsigned)cur_month / (unsigned)3);    // $A584
     read_button_p0(0xBDC6);    // $A58A
     switch (*(byte*)&arg1) {    // $A591
     case 2:
@@ -690,18 +690,18 @@ word set_window_origin(word arg1, word arg2, word arg3) {
     } else {
     }
 L_AB27:
-    *(byte*)((((mem_7920 - 1) << 1) + 0x791A)) = *(byte*)((((mem_7920 - 1) << 1) + 0x791A));    // $AB27
+    *(byte*)((((open_window_count - 1) << 1) + 0x791A)) = *(byte*)((((open_window_count - 1) << 1) + 0x791A));    // $AB27
     if ((*(byte*)&arg2 != 255)) {    // $AB39
     } else {
     }
 L_AB4C:
-    *(byte*)((((mem_7920 - 1) << 1) + 0x791B)) = *(byte*)((((mem_7920 - 1) << 1) + 0x791A));    // $AB4C
+    *(byte*)((((open_window_count - 1) << 1) + 0x791B)) = *(byte*)((((open_window_count - 1) << 1) + 0x791A));    // $AB4C
     if ((*(byte*)&arg3 != 255)) {    // $AB5C
     } else {
     }
 L_AB6D:
-    *(byte*)((mem_7920 + 0x7916)) = *(byte*)((mem_7920 + 0x7916));    // $AB6D
-    return *(byte*)((mem_7920 + 0x7916));    // $AB6E
+    select_mode[open_window_count] = select_mode[open_window_count];    // $AB6D
+    return select_mode[open_window_count];    // $AB6E
     }
     }
     }
@@ -714,7 +714,7 @@ L_AB6D:
 word open_window(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 1) = *(byte*)(((*(byte*)&arg3 << 1) + 0xBE47));    // $AB7D
     *(byte*)&local11 = *(byte*)(((*(byte*)&arg3 << 1) + 0xBE48));    // $AB89
-    mem_7920 = (mem_7920 + 1);    // $AB90
+    open_window_count = (open_window_count + 1);    // $AB90
     set_window_origin(*(byte*)&arg1, *(byte*)&arg2, *(byte*)&arg3);    // $AB9F
     vram_buffer_alloc(*(byte*)&arg1, *(byte*)&arg2, *(byte*)(fp - 1), *(byte*)&local11);    // $ABB3
     local10 = *(word*)((((*(byte*)&arg3 << 1) << 1) + 0xBE51));    // $ABC1
@@ -729,10 +729,10 @@ word open_window(word arg1, word arg2, word arg3) {
 // (body @ $AC02)
 
 word close_window(void) {
-    if (!(mem_7920)) return mem_7920;    // $AC05
-    mem_7920 = (mem_7920 - 1);    // $AC0D
-    *(byte*)&local11 = *(byte*)((mem_7920 + 0x7917));    // $AC18
-    return vram_buffer_free(*(byte*)(((mem_7920 << 1) + 0x791A)), *(byte*)(((mem_7920 << 1) + 0x791B)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE47)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE48)));    // $AC47
+    if (!(open_window_count)) return open_window_count;    // $AC05
+    open_window_count = (open_window_count - 1);    // $AC0D
+    *(byte*)&local11 = *(byte*)((open_window_count + 0x7917));    // $AC18
+    return vram_buffer_free(*(byte*)(((open_window_count << 1) + 0x791A)), *(byte*)(((open_window_count << 1) + 0x791B)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE47)), *(byte*)(((*(byte*)&local11 << 1) + 0xBE48)));    // $AC47
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank00.asm sub $AC48
@@ -760,9 +760,9 @@ word restore_screen_region(word arg1, word arg2, word arg3, word arg4) {
 // (body @ $ACA4)
 
 word move_window(word arg1, word arg2) {
-    *(byte*)&local11 = *(byte*)((mem_7920 + 0x7916));    // $ACAC
-    *(byte*)(fp - 3) = *(byte*)((((mem_7920 - 1) << 1) + 0x791A));    // $ACB9
-    *(byte*)&local10 = *(byte*)((((mem_7920 - 1) << 1) + 0x791B));    // $ACC6
+    *(byte*)&local11 = select_mode[open_window_count];    // $ACAC
+    *(byte*)(fp - 3) = *(byte*)((((open_window_count - 1) << 1) + 0x791A));    // $ACB9
+    *(byte*)&local10 = *(byte*)((((open_window_count - 1) << 1) + 0x791B));    // $ACC6
     *(byte*)(fp - 5) = *(byte*)(((*(byte*)&local11 << 1) + 0xBE47));    // $ACD2
     *(byte*)&local9 = *(byte*)(((*(byte*)&local11 << 1) + 0xBE48));    // $ACDE
     save_screen_region(*(byte*)(fp - 3), *(byte*)&local10, *(byte*)(fp - 5), *(byte*)&local9);    // $ACF1
@@ -1083,7 +1083,7 @@ word draw_roster_count_header(word arg1, word arg2, word arg3) {
 L_B214:
     *(byte*)&arg2 = (*(byte*)&arg2 - 1);    // $B21C
     call_in_bank(2, 240, 0xB37D, *(word*)(fp - 7), *(word*)(fp - 15), *(byte*)&arg2, *(byte*)&arg1);    // $B22B
-    phi_ret_b23c = mem_7916;    // $B232
+    phi_ret_b23c = select_mode;    // $B232
     if (phi_ret_b23c) {    // $B232
     phi_ret_b23c = list_walk_bd3e(0x7A0F);    // $B238
     }
@@ -1190,8 +1190,8 @@ L_B39B:
 // (body @ $B3B5)
 
 word officer_select_screen(word arg1, word arg2, word arg3, word arg4, word arg5, word arg6, word arg7) {
-    *(byte*)(fp - 19) = ((mem_7916 & 128) ? 0 : 1);    // $B3C4
-    mem_7916 = (mem_7916 & 127);    // $B3CE
+    *(byte*)(fp - 19) = ((select_mode & 128) ? 0 : 1);    // $B3C4
+    select_mode = (select_mode & 127);    // $B3CE
     if (!((*(byte*)&arg2 == 255))) goto L_B3F1;    // $B3D8
     *(byte*)&arg2 = collect_officers(arg1->list_next, 9);    // $B3E4
     if (*(byte*)&arg2) goto L_B3F1;    // $B3EA
@@ -1205,7 +1205,7 @@ L_B3F1:
     goto L_B427;    // $B417
 L_B41A:
 L_B427:
-    mem_7922 = ((mem_7831 & 1) ? 2 : 3);    // $B427
+    mem_7922 = ((turn_phase_flags & 1) ? 2 : 3);    // $B427
     *(byte*)&local10 = draw_officer_roster_page(1, *(byte*)&arg4, 1);    // $B434
     fade_in_palette(0, 16);    // $B43A
     *(byte*)(fp - 5) = 0;    // $B43F
@@ -1299,7 +1299,7 @@ L_B5C7:
     goto L_B44C;    // $B5D7
 L_B5DA:
     if (!(is_field3_lonib_zero(local11))) goto L_B44C;    // $B5DF
-    if ((mem_7831 & 1)) goto L_B5F2;    // $B5E7
+    if ((turn_phase_flags & 1)) goto L_B5F2;    // $B5E7
     if (is_field2_bit0(local11)) goto L_B44C;    // $B5EF
 L_B5F2:
     if (!(*(byte*)((local8 + 0x7926)))) goto L_B60C;    // $B5F8
@@ -1403,11 +1403,11 @@ L_B7B0:
     *(byte*)&local10 = record_to_province_index(arg1);    // $B7B5
     mem_7921 = 0;    // $B7B9
     mem_7925 = *(byte*)&local10;    // $B7BF
-    local8 = mem_782F;    // $B7C5
-    mem_782F = 0;    // $B7C7
-    mem_7916 = -128;    // $B7CC
+    local8 = active_record;    // $B7C5
+    active_record = 0;    // $B7C7
+    select_mode = -128;    // $B7CC
     local11 = select_one_officer(5, *(byte*)(fp - 3), 0, 2, 255);    // $B7DD
-    mem_782F = local8;    // $B7DF
+    active_record = local8;    // $B7DF
     mem_7860 = local9;    // $B7E3
     } else {
     local11 = pick_best_officer(arg1, *(byte*)(fp - 3));    // $B7F2
@@ -1469,7 +1469,7 @@ word button_repeat_delay(word arg1, word arg2) {
 
 word select_province_on_map(word arg1) {
     vm_syscall(5, 0xDE4F);    // $B8AE
-    local11 = (mem_782F ? mem_782F : 0x75B6);    // $B8C1
+    local11 = (active_record ? active_record : 0x75B6);    // $B8C1
     native_vm_callback_bc2d();    // $B8C2
     local10 = get_record_map_coord(local11, 0);    // $B8CB
     local9 = get_record_map_coord(local11, 1);    // $B8D2
@@ -1549,7 +1549,7 @@ L_B9E2:
     local10 = ((((unsigned)get_record_map_coord(mem_7860, 1) / (unsigned)12) << 1) + ((unsigned)get_record_map_coord(mem_7860, 0) >> 4));    // $BA00
     }
 L_BA01:
-    local9 = (mem_7920 ? 2 : 1);    // $BA0C
+    local9 = (open_window_count ? 2 : 1);    // $BA0C
     phi_val_ba22 = 0;    // $BA0E
     while (local9) {    // $BA22
         if ((local11 != local8)) {    // $BA14
@@ -1571,7 +1571,7 @@ L_BA20:
 // (body @ $BA41)
 
 word draw_map_popup(word arg1) {
-    phi_ret_ba88 = (mem_7845 & 4);    // $BA46
+    phi_ret_ba88 = (option_flags & 4);    // $BA46
     if (phi_ret_ba88) {    // $BA46
     find_free_popup_pos((fp - 3), &local10);    // $BA51
     open_window(*(byte*)(fp - 3), *(byte*)&local10, 4);    // $BA5E

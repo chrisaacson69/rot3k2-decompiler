@@ -1289,9 +1289,9 @@ L_D053:
     phi_val_d092 = (arg1 + arg2);    // $D056
     goto L_D092;    // $D056
 L_D059:
-    *(byte*)&local10 = ((*(byte*)(fp - 3) << 4) + (*(byte*)((local11 + 0x7C60)) & 15));    // $D069
-    if (((unsigned)*(byte*)&local10 > (unsigned)*(byte*)((local11 + 0x7C60)))) {    // $D078
-    *(byte*)&local10 = *(byte*)((local11 + 0x7C60));    // $D081
+    *(byte*)&local10 = ((*(byte*)(fp - 3) << 4) + (boot_mode[local11] & 15));    // $D069
+    if (((unsigned)*(byte*)&local10 > (unsigned)boot_mode[local11])) {    // $D078
+    *(byte*)&local10 = boot_mode[local11];    // $D081
     }
 L_D084:
     vm_syscall(10, (local11 - 1), *(byte*)&local10);    // $D08C
@@ -1318,9 +1318,9 @@ L_D0C0:
     phi_val_d100 = (arg1 + arg2);    // $D0C3
     goto L_D100;    // $D0C3
 L_D0C6:
-    *(byte*)&local10 = (((*(byte*)(fp - 3) - 1) << 4) + (*(byte*)((local11 + 0x7C60)) & 15));    // $D0D7
-    if (((unsigned)*(byte*)&local10 > (unsigned)*(byte*)((local11 + 0x7C60)))) {    // $D0E6
-    *(byte*)&local10 = *(byte*)((local11 + 0x7C60));    // $D0EF
+    *(byte*)&local10 = (((*(byte*)(fp - 3) - 1) << 4) + (boot_mode[local11] & 15));    // $D0D7
+    if (((unsigned)*(byte*)&local10 > (unsigned)boot_mode[local11])) {    // $D0E6
+    *(byte*)&local10 = boot_mode[local11];    // $D0EF
     }
 L_D0F2:
     vm_syscall(10, (local11 - 1), *(byte*)&local10);    // $D0FA
@@ -1364,7 +1364,7 @@ word wait_for_button_x6(word arg1) {
 // (body @ $D158)
 
 word wait_blink(word arg1) {
-    return wait_for_button_x6((((*(byte*)&arg1 * mem_7846) << 1) << 1));    // $D168
+    return wait_for_button_x6((((*(byte*)&arg1 * msg_speed) << 1) << 1));    // $D168
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D169
@@ -1417,7 +1417,7 @@ word play_record_theme(word arg1) {
 // (body @ $D1E9)
 
 word play_current_record_theme(void) {
-    *(byte*)&local11 = get_record_field248(mem_7BF2, 3);    // $D1F1
+    *(byte*)&local11 = get_record_field248(work_record, 3);    // $D1F1
     read_banked_data(2, 248, (*(byte*)&local11 + 0xBAD4), (fp - 1), 1);    // $D205
     play_music_track((*(byte*)(fp - 1) + 5));    // $D20E
     return set_sound_param_wrap(1);    // $D217
@@ -1451,7 +1451,7 @@ word draw_banked_message(word arg1) {
 // (body @ $D288)
 
 word play_sfx(word arg1, word arg2) {
-    if (!(mem_7845 & 2)) return wait_n_frames(5);    // $D28D
+    if (!(option_flags & 2)) return wait_n_frames(5);    // $D28D
     arg2 = (arg2 - 1);    // $D298
     if (!((arg2 + 1))) goto L_D2AA;    // $D29A
     vm_syscall(30, (arg1 + 19));    // $D2A3
@@ -1466,7 +1466,7 @@ L_D2AA:
 
 word play_music_track(word arg1) {
     if ((!(((unsigned)*(byte*)&arg1 < (unsigned)20)))) return ((unsigned)*(byte*)&arg1 >= (unsigned)20);    // $D2B6
-    phi_ret_d2f3 = (mem_7845 & 2);    // $D2BF
+    phi_ret_d2f3 = (option_flags & 2);    // $D2BF
     if (phi_ret_d2f3) {    // $D2BF
     if ((*(byte*)&arg1 != mem_7862)) goto L_D2D4;    // $D2CB
     phi_ret_d2f3 = audio_is_playing_wrap();    // $D2D1
@@ -1488,7 +1488,7 @@ L_D2F3:
 // (body @ $D2F9)
 
 word set_sound_param_wrap(word arg1) {
-    phi_ret_d30b = (mem_7845 & 2);    // $D2FE
+    phi_ret_d30b = (option_flags & 2);    // $D2FE
     if (phi_ret_d30b) {    // $D2FE
     phi_ret_d30b = vm_syscall(27, *(byte*)&arg1);    // $D307
     }
@@ -1501,7 +1501,7 @@ L_D30B:
 // (body @ $D311)
 
 word maybe_reset_audio(void) {
-    phi_ret_d324 = (mem_7845 & 2);    // $D316
+    phi_ret_d324 = (option_flags & 2);    // $D316
     if (phi_ret_d324) {    // $D316
     vm_syscall(28);    // $D31B
     phi_ret_d324 = vm_syscall(14);    // $D320
@@ -1515,7 +1515,7 @@ L_D324:
 // (body @ $D32A)
 
 word audio_is_playing_wrap(void) {
-    if (!(!((mem_7845 & 2)))) return vm_syscall(29);    // $D32F
+    if (!(!((option_flags & 2)))) return vm_syscall(29);    // $D32F
     return 0;    // $D33A
 }
 
@@ -1524,8 +1524,8 @@ word audio_is_playing_wrap(void) {
 // (body @ $D340)
 
 word reset_turn_counters(void) {
-    mem_7C82 = 255;    // $D343
-    mem_7C81 = 255;    // $D346
+    redraw_flags = 255;    // $D343
+    screen_mode = 255;    // $D346
     mem_785B = 0x785A;    // $D34C
     return 0x785A;    // $D34F
 }
@@ -1546,11 +1546,11 @@ word draw_window_msg_df12(void) {
 
 word draw_date_header(void) {
     set_cursor_clamped(2, 3);    // $D378
-    draw_fmt(0xDF80, mem_6006);    // $D382
+    draw_fmt(0xDF80, cur_year);    // $D382
     set_cursor_clamped(2, 4);    // $D388
-    draw_fmt(0xDF88, *(word*)(((((unsigned)mem_6008 / (unsigned)3) << 1) + 0xDF1C)));    // $D39B
+    draw_fmt(0xDF88, *(word*)(((((unsigned)cur_month / (unsigned)3) << 1) + 0xDF1C)));    // $D39B
     set_cursor_clamped(2, 5);    // $D3A1
-    return draw_fmt(0xDF93, *(word*)(((mem_6008 << 1) + 0xDF24)));    // $D3B6
+    return draw_fmt(0xDF93, *(word*)(((cur_month << 1) + 0xDF24)));    // $D3B6
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D3B7
@@ -1582,7 +1582,7 @@ word noop_c5be_d3c3(void) {
 // (body @ $D3CE)
 
 word set_cursor_in_window(word arg1, word arg2) {
-    return set_cursor_clamped(((*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + arg1) + 1), ((*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + arg2) + 1));    // $D3EE
+    return set_cursor_clamped(((*(byte*)((((open_window_count - 1) << 1) + 0x791A)) + arg1) + 1), ((*(byte*)((((open_window_count - 1) << 1) + 0x791B)) + arg2) + 1));    // $D3EE
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D3EF
@@ -1590,7 +1590,7 @@ word set_cursor_in_window(word arg1, word arg2) {
 // (body @ $D3F4)
 
 word set_cursor_col_in_window(word arg1) {
-    return set_cursor_col_clamped(((*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + arg1) + 1));    // $D406
+    return set_cursor_col_clamped(((*(byte*)((((open_window_count - 1) << 1) + 0x791A)) + arg1) + 1));    // $D406
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D407
@@ -1598,7 +1598,7 @@ word set_cursor_col_in_window(word arg1) {
 // (body @ $D40C)
 
 word set_cursor_row_in_window(word arg1) {
-    return set_cursor_col_clamped_c400(((*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + arg1) + 1));    // $D41E
+    return set_cursor_col_clamped_c400(((*(byte*)((((open_window_count - 1) << 1) + 0x791B)) + arg1) + 1));    // $D41E
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D41F
@@ -1606,8 +1606,8 @@ word set_cursor_row_in_window(word arg1) {
 // (body @ $D424)
 
 word menu_grid_select_in_window(word arg1, word arg2, word arg3, word arg4, word arg5, word arg6, word arg7, word arg8) {
-    arg3 = (arg3 + (*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + 1));    // $D432
-    arg4 = (arg4 + (*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + 1));    // $D441
+    arg3 = (arg3 + (*(byte*)((((open_window_count - 1) << 1) + 0x791A)) + 1));    // $D432
+    arg4 = (arg4 + (*(byte*)((((open_window_count - 1) << 1) + 0x791B)) + 1));    // $D441
     return menu_grid_select(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);    // $D452
 }
 

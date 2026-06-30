@@ -24,7 +24,7 @@ L_A05E:
     if (*(byte*)&arg4) {    // $A061
     }
 L_A06B:
-    draw_unit_move_points(mem_7D2C);    // $A067
+    draw_unit_move_points(battle_active_unit);    // $A067
     if (*(byte*)&arg2) {    // $A06E
     }
 L_A071:
@@ -36,7 +36,7 @@ L_A071:
 // (body @ $A083)
 
 word should_counterattack(word arg1, word arg2, word arg3) {
-    if ((!((((unsigned)*(byte*)((mem_7D2C + 4)) >= (unsigned)*(byte*)((arg1 + 4))) || (*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58)) == 6))))) return 0;    // $A0A3
+    if ((!((((unsigned)*(byte*)((battle_active_unit + 4)) >= (unsigned)*(byte*)((arg1 + 4))) || (*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58)) == 6))))) return 0;    // $A0A3
     return (((unsigned)vm_rng_mod(100) < (unsigned)50) ? 1 : 0);    // $A0B9
 }
 
@@ -60,7 +60,7 @@ L_A151:
     }
 L_A15D:
     call_in_bank(2, 238, 0xADB2, local11);    // $A159
-    attack_adjacent_enemy(call_in_bank(2, 238, 0xB382, *(byte*)(fp - 3), *(byte*)&local10, mem_7D1A, mem_7D1B), mem_7D1A, mem_7D1B, mem_7D2C);    // $A184
+    attack_adjacent_enemy(call_in_bank(2, 238, 0xB382, *(byte*)(fp - 3), *(byte*)&local10, mem_7D1A, mem_7D1B), mem_7D1A, mem_7D1B, battle_active_unit);    // $A184
     return 1;    // $A189
     }
 L_A18A:
@@ -72,8 +72,8 @@ L_A18A:
 // (body @ $A191)
 
 word spend_move_cost(word arg1) {
-    if ((!(((unsigned)*(byte*)((*(byte*)&arg1 + 0xBD0B)) <= (unsigned)*(byte*)((mem_7D2C + 17)))))) return 1;    // $A1A2
-    *(byte*)((mem_7D2C + 17)) = (*(byte*)((mem_7D2C + 17)) - *(byte*)((*(byte*)&arg1 + 0xBD0B)));    // $A1B9
+    if ((!(((unsigned)*(byte*)((*(byte*)&arg1 + 0xBD0B)) <= (unsigned)*(byte*)((battle_active_unit + 17)))))) return 1;    // $A1A2
+    *(byte*)((battle_active_unit + 17)) = (*(byte*)((battle_active_unit + 17)) - *(byte*)((*(byte*)&arg1 + 0xBD0B)));    // $A1B9
     return 0;    // $A1BB
 }
 
@@ -107,7 +107,7 @@ L_A266:
 // (body @ $A26D)
 
 word player_move_loop(word arg1) {
-    *(word*)(fp - 7) = mem_7D2C;    // $A270
+    *(word*)(fp - 7) = battle_active_unit;    // $A270
     mem_7F35 = -1;    // $A274
     *(byte*)(fp - 5) = 1;    // $A278
     *(byte*)&local10 = 0;    // $A27C
@@ -239,7 +239,7 @@ word load_battle_state(void) {
     compute_move_range();    // $A52E
     *(byte*)(fp - 1) = vm_syscall(4, 1);    // $A537
     vm_syscall(3, 1, 0);    // $A53D
-    *(word*)(fp - 3) = ((((unsigned)(mem_7BF2 - 0x73F4) / (unsigned)25) * 185) + 0x8004);    // $A553
+    *(word*)(fp - 3) = ((((unsigned)(work_record - 0x73F4) / (unsigned)25) * 185) + 0x8004);    // $A553
     memcpy3(0x7BF5, *(word*)(fp - 3), 36);    // $A55C
     memcpy3(0x7C19, (*(word*)(fp - 3) + 36), 71);    // $A56A
     memcpy3(0x7DF4, (*(word*)(fp - 3) + 107), 78);    // $A578
@@ -297,7 +297,7 @@ word setup_battle_sides(void) {
         } else {
         }
 L_A694:
-        *(byte*)((mem_7BF2 + 16)) = (*(byte*)((mem_7BF2 + 16)) & (~*(byte*)(fp - 3)));    // $A694
+        *(byte*)((work_record + 16)) = (*(byte*)((work_record + 16)) & (~*(byte*)(fp - 3)));    // $A694
         if (*(byte*)(fp - 1)) goto L_A6D0;    // $A698
         // ext_op ext_store_a_at_pop
         // ext_op ext_pop_to_a
@@ -306,7 +306,7 @@ L_A694:
         } else {
         }
 L_A6CF:
-        *(byte*)((mem_7BF2 + 17)) = (*(byte*)((mem_7BF2 + 17)) & 247);    // $A6CF
+        *(byte*)((work_record + 17)) = (*(byte*)((work_record + 17)) & 247);    // $A6CF
 L_A6D0:
         *(byte*)(fp - 1) = (*(byte*)(fp - 1) + 2);    // $A6D6
         *(byte*)&local11 = (*(byte*)&local11 - 2);    // $A6DF
@@ -441,7 +441,7 @@ L_A882:
 // (body @ $A892)
 
 word recruit_attempt_result(word arg1, word arg2) {
-    if (is_captive_of(arg1, mem_7D2C)) goto L_A8AC;    // $A8A1
+    if (is_captive_of(arg1, battle_active_unit)) goto L_A8AC;    // $A8A1
     if (get_field3_hinib(arg1)) {    // $A8A9
 L_A8AC:
     return 0;    // $A8AD
@@ -471,7 +471,7 @@ L_A8ED:
 
 word is_recruitable(word arg1) {
     if (!(!(is_list_head(arg1)))) return 0;    // $A8F8
-    if (!((*(byte*)((arg1 + 7)) != *(byte*)((mem_7D2C + 7))))) goto L_A933;    // $A908
+    if (!((*(byte*)((arg1 + 7)) != *(byte*)((battle_active_unit + 7))))) goto L_A933;    // $A908
     if ((!(((*(byte*)((arg1 + 7)) != ((unsigned)(mem_7BF5 - 0x71D4) / (unsigned)34)) || (*(byte*)((arg1 + 7)) == ((unsigned)(mem_7C07 - 0x71D4) / (unsigned)34)))))) return 1;    // $A92E
     return 0;    // $A934
 }
@@ -575,12 +575,12 @@ L_AB1F:
     if (!(((unsigned)recruit_attempt_result(local11, local9) < (unsigned)2))) goto L_ABC0;    // $AB7E
     draw_prompt_a8ca(*(byte*)&local5);    // $AB85
     unit_defect(local11);    // $AB8A
-    if (!(is_captive_of(local11, mem_7D2C))) goto L_ABA5;    // $AB9D
+    if (!(is_captive_of(local11, battle_active_unit))) goto L_ABA5;    // $AB9D
     goto L_ABAD;    // $ABA2
 L_ABA5:
 L_ABAD:
     *(byte*)(fp - 15) = (vm_rng_mod(20) + 80);    // $ABAD
-    return set_unit_target_province(local11, *(byte*)((mem_7D2C + 7)), *(byte*)(fp - 15));    // $ABBF
+    return set_unit_target_province(local11, *(byte*)((battle_active_unit + 7)), *(byte*)(fp - 15));    // $ABBF
 L_ABC0:
     call_in_bank(2, 244, 0xA5AA);    // $ABC7
     read_button_p0(0xBE33);    // $ABCE
@@ -594,8 +594,8 @@ L_ABC0:
 // (body @ $ABEF)
 
 word cmd_recruit(void) {
-    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, mem_7D2C);    // $ABFD
-    if (!(call_in_bank(2, 238, 0xAD12, mem_7D2C))) return show_battle_number(0xBE4C);    // $AC0E
+    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, battle_active_unit);    // $ABFD
+    if (!(call_in_bank(2, 238, 0xAD12, battle_active_unit))) return show_battle_number(0xBE4C);    // $AC0E
     *(word*)(fp - 3) = ((*(byte*)(fp - 1) & 1) ? mem_7C0B : mem_7BF9);    // $AC2A
     return do_recruit_officer(*(word*)(fp - 3), *(byte*)(fp - 1));    // $AC36
 }
@@ -790,7 +790,7 @@ word deploy_units(void) {
         if (*(byte*)((*(byte*)&local10 + 0x7926))) {    // $B025
         draw_officer_prompt(*(word*)(local8));    // $B02B
         if (!(player_move_unit_input(*(word*)(local8), *(word*)((local9 + 2))))) continue;    // $B041
-        if (*(word*)(mem_7D2C)) goto L_B05A;    // $B048
+        if (*(word*)(battle_active_unit)) goto L_B05A;    // $B048
         if (is_list_head(*(word*)(local8))) goto L_B05A;    // $B052
         mem_7D2E = *(word*)(local8);    // $B057
 L_B05A:
@@ -836,7 +836,7 @@ L_B102:
 L_B123:
     return local11;    // $B123
 L_B124:
-    phi_ret_b145 = (call_in_bank(2, 244, 0xA82B, mem_7D2C) == 1);    // $B134
+    phi_ret_b145 = (call_in_bank(2, 244, 0xA82B, battle_active_unit) == 1);    // $B134
     if (phi_ret_b145) {    // $B134
     close_window();    // $B13E
     phi_ret_b145 = deploy_units();    // $B142
@@ -1224,8 +1224,8 @@ L_B894:
 // (body @ $B8B8)
 
 word spend_battle_gold(word arg1) {
-    *(byte*)(fp - 1) = ((unsigned)*(byte*)((mem_7D2C + 18)) >> 4);    // $B8C0
-    *(byte*)&local11 = (*(byte*)((mem_7D2C + 18)) & 15);    // $B8CB
+    *(byte*)(fp - 1) = ((unsigned)*(byte*)((battle_active_unit + 18)) >> 4);    // $B8C0
+    *(byte*)&local11 = (*(byte*)((battle_active_unit + 18)) & 15);    // $B8CB
     *(byte*)(fp - 3) = ((*(byte*)&arg1 & 3) ? 0 : 1);    // $B8DB
     if (!(!(is_valid_move_cell(*(byte*)(fp - 1), *(byte*)&local11, mem_7D1A, mem_7D1B)))) return 0;    // $B8F2
     if (sub_9A1E(*(byte*)(fp - 1), *(byte*)&local11, mem_7D1A, mem_7D1B)) goto L_B933;    // $B90B
@@ -1258,8 +1258,8 @@ L_B971:
     if (is_list_head(arg1)) {    // $B98B
     read_button_p0(0xBF98);    // $B991
     } else {
-    *(word*)(fp - 5) = (*(byte*)((((mem_7920 - 1) << 1) + 0x791A)) + 1);    // $B9A3
-    *(word*)(fp - 7) = (*(byte*)((((mem_7920 - 1) << 1) + 0x791B)) + 1);    // $B9B0
+    *(word*)(fp - 5) = (*(byte*)((((open_window_count - 1) << 1) + 0x791A)) + 1);    // $B9A3
+    *(word*)(fp - 7) = (*(byte*)((((open_window_count - 1) << 1) + 0x791B)) + 1);    // $B9B0
     draw_icon_2x2(*(word*)(fp - 5), *(word*)(fp - 7), 3);    // $B9BE
     set_cursor_in_window(2, 0);    // $B9C4
     draw_fmt(0xBF9F, draw_entity_name(*(word*)(get_officer_liege(arg1)), 2));    // $B9D8
@@ -1323,7 +1323,7 @@ L_BAED:
     case 0:
         return *(byte*)(fp - 3);    // $BAF9
     default:
-        if (!(spend_battle_gold(call_in_bank(2, 244, 0xA82B, mem_7D2C), *(word*)(fp - 5)))) goto L_BACB;    // $BB0F
+        if (!(spend_battle_gold(call_in_bank(2, 244, 0xA82B, battle_active_unit), *(word*)(fp - 5)))) goto L_BACB;    // $BB0F
         draw_unit_detail(*(word*)(fp - 5));    // $BB14
         goto L_BAC5;    // $BB19
     }
@@ -1350,12 +1350,12 @@ L_BB46:
         }
 L_BB84:
         call_in_bank(2, 238, 0xB229, 7, 1);    // $BB80
-        if (*(word*)(mem_7D2C)) goto L_BB99;    // $BB88
+        if (*(word*)(battle_active_unit)) goto L_BB99;    // $BB88
         if (is_list_head(*(word*)(fp - 3))) goto L_BB99;    // $BB91
         mem_7D2E = *(word*)(fp - 3);    // $BB96
 L_BB99:
         relink_unit_list(*(word*)((*(word*)(fp - 5) + 2)), *(word*)(fp - 3));    // $BBA7
-        mem_7916 = -128;    // $BBAD
+        select_mode = -128;    // $BBAD
         link_unit_to_battle(*(word*)((*(word*)(fp - 5) + 4)), *(word*)(fp - 3));    // $BBB7
         *(byte*)((*(word*)(fp - 3) + 2)) = (*(byte*)((*(word*)(fp - 3) + 2)) & 127);    // $BBC4
         place_unit_on_grid(0, *(word*)(fp - 3), *(byte*)(fp - 1), 1);    // $BBCD
@@ -1379,10 +1379,10 @@ L_BC09:
 // (body @ $BC0F)
 
 word apply_recruit_cost(void) {
-    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, mem_7D2C);    // $BC1D
+    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, battle_active_unit);    // $BC1D
     *(word*)(fp - 7) = *(word*)(((((*(byte*)(fp - 1) & 1) ? 0 : 1) << 1) + 0x7C19));    // $BC33
-    if (is_captive_of(mem_7D2A, mem_7D2C)) goto L_BC53;    // $BC46
-    if (!(get_field3_hinib(mem_7D2A))) goto L_BC57;    // $BC50
+    if (is_captive_of(battle_target_unit, battle_active_unit)) goto L_BC53;    // $BC46
+    if (!(get_field3_hinib(battle_target_unit))) goto L_BC57;    // $BC50
 L_BC53:
     goto L_BC6A;    // $BC54
 L_BC57:
@@ -1391,17 +1391,17 @@ L_BC57:
 L_BC64:
 L_BC6A:
     *(word*)(fp - 5) = vm_rng_mod(*(word*)(fp - 7));    // $BC6A
-    *(byte*)&local11 = recruit_attempt_result(mem_7D2A, *(word*)(fp - 5));    // $BC75
-    if (!(((unsigned)recruit_attempt_result(mem_7D2A, *(word*)(fp - 5)) < (unsigned)2))) goto L_BCC1;    // $BC7A
+    *(byte*)&local11 = recruit_attempt_result(battle_target_unit, *(word*)(fp - 5));    // $BC75
+    if (!(((unsigned)recruit_attempt_result(battle_target_unit, *(word*)(fp - 5)) < (unsigned)2))) goto L_BCC1;    // $BC7A
     draw_prompt_a8ca(*(byte*)&local11);    // $BC81
-    unit_defect(mem_7D2A);    // $BC88
-    if (!(is_captive_of(mem_7D2A, mem_7D2C))) goto L_BCA5;    // $BC9D
+    unit_defect(battle_target_unit);    // $BC88
+    if (!(is_captive_of(battle_target_unit, battle_active_unit))) goto L_BCA5;    // $BC9D
     goto L_BCAD;    // $BCA2
 L_BCA5:
 L_BCAD:
     *(byte*)(fp - 3) = (vm_rng_mod(20) + 80);    // $BCAD
 L_BCC1:
-    set_unit_target_province(mem_7D2A, *(byte*)((mem_7D2C + 7)), *(byte*)(fp - 3));    // $BCBD
+    set_unit_target_province(battle_target_unit, *(byte*)((battle_active_unit + 7)), *(byte*)(fp - 3));    // $BCBD
     *(word*)(((((*(byte*)(fp - 1) & 1) ? 0 : 1) << 1) + 0x7C19)) = (*(word*)(((((*(byte*)(fp - 1) & 1) ? 0 : 1) << 1) + 0x7C19)) - *(word*)(fp - 5));    // $BCD9
     return *(word*)(((((*(byte*)(fp - 1) & 1) ? 0 : 1) << 1) + 0x7C19));    // $BCDA
 }

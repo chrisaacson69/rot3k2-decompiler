@@ -4,8 +4,8 @@
 
 word finish_diplomacy_command(void) {
     if (!(!(is_province_independent()))) return is_province_independent();    // $A00B
-    mem_7C82 = (mem_7C82 | 15);    // $A015
-    return enter_province_screen(mem_782F, 1);    // $A020
+    redraw_flags = (redraw_flags | 15);    // $A015
+    return enter_province_screen(active_record, 1);    // $A020
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank06.asm sub $A021
@@ -14,8 +14,8 @@ word finish_diplomacy_command(void) {
 
 word select_envoy_b6(void) {
     mem_7C88 = 1;    // $A027
-    mem_7916 = 1;    // $A02B
-    return select_one_officer(3, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 0, 10);    // $A04D
+    select_mode = 1;    // $A02B
+    return select_one_officer(3, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 10);    // $A04D
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank06.asm sub $A04E
@@ -30,8 +30,8 @@ word cmd_break_alliance(void) {
     sfx_cancel();    // $A079
     }
 L_A085:
-    break_alliance(mem_782A, local11, 1);    // $A081
-    return enter_province_screen(mem_782F, 1);    // $A08D
+    break_alliance(active_ruler, local11, 1);    // $A081
+    return enter_province_screen(active_record, 1);    // $A08D
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank06.asm sub $A08E
@@ -39,29 +39,29 @@ L_A085:
 // (body @ $A093)
 
 word execute_gift(word arg1) {
-    mem_7D38 = select_envoy_b6();    // $A096
+    cmd_officer = select_envoy_b6();    // $A096
     begin_screen_transition();    // $A099
-    if (!(mem_7D38)) return mem_7D38;    // $A09F
+    if (!(cmd_officer)) return cmd_officer;    // $A09F
     redraw_map_w1();    // $A0A3
     draw_selection_cursors();    // $A0A6
     draw_banner2();    // $A0A9
-    local11 = set_cursor_clamped_cbe0(0xB942, 100, min16(*(word*)((mem_782F + 8)), 0x03E8));    // $A0C3
+    local11 = set_cursor_clamped_cbe0(0xB942, 100, min16(*(word*)((active_record + 8)), 0x03E8));    // $A0C3
     guarded_call_c958();    // $A0C4
     if (((local11 == 1))) return (local11 == 1);    // $A0CB
-    mark_acted(mem_7D38);    // $A0D2
-    mem_7D30 = 3;    // $A0D7
-    mem_7D34 = arg1->list_next;    // $A0DD
+    mark_acted(cmd_officer);    // $A0D2
+    cmd_type = 3;    // $A0D7
+    cmd_target = arg1->list_next;    // $A0DD
     mem_7D44 = local11;    // $A0E1
     mem_7D46 = 0;    // $A0E5
-    *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) - local11);    // $A0F1
-    mem_7D32 = 0;    // $A0F3
+    *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) - local11);    // $A0F1
+    cmd_result = 0;    // $A0F3
     run_command_march();    // $A0FD
     if (((mem_7D31 == 2) || (mem_7D31 == 3))) {    // $A10E
-    *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) + local11);    // $A11A
+    *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) + local11);    // $A11A
     }
 L_A11B:
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A126
-    switch (mem_7D32) {    // $A12D
+    switch (cmd_result) {    // $A12D
     case 0:
         strcpy(0x7D7A, 0xB959);    // $A144
         strcat(0x7D7A, draw_entity_name(*(word*)(arg1), 0));    // $A154
@@ -75,11 +75,11 @@ L_A168:
         strcat(0x7D7A, 0xB980);    // $A17F
         draw_ruler_portrait_once();    // $A183
         sfx_confirm();    // $A186
-        *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) + local11);    // $A192
-        phi_ret_a168 = *(word*)((mem_782F + 8));    // $A193
+        *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) + local11);    // $A192
+        phi_ret_a168 = *(word*)((active_record + 8));    // $A193
         goto L_A168;    // $A193
     case 3:
-        *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) + local11);    // $A19F
+        *(word*)((active_record + 8)) = (*(word*)((active_record + 8)) + local11);    // $A19F
     default:
         phi_ret_a168 = draw_war_result();    // $A1AB
         goto L_A168;    // $A1AB
@@ -92,9 +92,9 @@ L_A168:
 
 word cmd_gift(void) {
     local11 = select_target_province(2, 3, 0);    // $A1C1
-    if (!(local11)) return enter_province_screen(mem_782F, 1);    // $A1C3
-    if (((unsigned)*(word*)((mem_782F + 8)) < (unsigned)100)) {    // $A1D7
-    enter_province_screen(mem_782F, 1);    // $A1DE
+    if (!(local11)) return enter_province_screen(active_record, 1);    // $A1C3
+    if (((unsigned)*(word*)((active_record + 8)) < (unsigned)100)) {    // $A1D7
+    enter_province_screen(active_record, 1);    // $A1DE
     return draw_command_msg(2);    // $A1E7
     }
 L_A1E8:
@@ -109,19 +109,19 @@ L_A1E8:
 // (body @ $A202)
 
 word execute_threaten(word arg1) {
-    mem_7D38 = select_envoy_b6();    // $A205
+    cmd_officer = select_envoy_b6();    // $A205
     begin_screen_transition();    // $A208
-    if (!(mem_7D38)) return mem_7D38;    // $A20E
-    mark_acted(mem_7D38);    // $A215
-    *(byte*)(fp - 1) = roll_percent(score_persuade(arg1, mem_7D38));    // $A226
+    if (!(cmd_officer)) return cmd_officer;    // $A20E
+    mark_acted(cmd_officer);    // $A215
+    *(byte*)(fp - 1) = roll_percent(score_persuade(arg1, cmd_officer));    // $A226
     redraw_map_w1();    // $A229
     if (!(attempt_persuade(*(byte*)(fp - 1), 17, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 17, 2, 0);    // $A238
-    mem_7D30 = 2;    // $A23D
-    mem_7D34 = arg1->list_next;    // $A243
-    mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A251
+    cmd_type = 2;    // $A23D
+    cmd_target = arg1->list_next;    // $A243
+    cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A251
     run_command_march();    // $A25B
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A26A
-    switch (mem_7D32) {    // $A271
+    switch (cmd_result) {    // $A271
     case 0:
         strcpy(0x7D7A, 0xB996);    // $A284
         draw_ruler_portrait_once();    // $A288
@@ -147,14 +147,14 @@ L_A28E:
 
 word cmd_threaten(void) {
     local11 = select_target_province(3, 3, 1);    // $A2DD
-    if (!(local11)) return enter_province_screen(mem_782F, 1);    // $A2DF
-    if ((*(byte*)((mem_782A + 7)) & 2)) {    // $A2F2
-    enter_province_screen(mem_782F, 1);    // $A2F9
+    if (!(local11)) return enter_province_screen(active_record, 1);    // $A2DF
+    if ((*(byte*)((active_ruler + 7)) & 2)) {    // $A2F2
+    enter_province_screen(active_record, 1);    // $A2F9
     return draw_command_msg(19);    // $A303
     }
 L_A304:
-    if ((*(byte*)((mem_782A + 33)) != 255)) {    // $A30E
-    enter_province_screen(mem_782F, 1);    // $A315
+    if ((*(byte*)((active_ruler + 33)) != 255)) {    // $A30E
+    enter_province_screen(active_record, 1);    // $A315
     return draw_command_msg(20);    // $A31F
     }
 L_A320:
@@ -169,20 +169,20 @@ L_A320:
 // (body @ $A33A)
 
 word execute_propose_alliance(word arg1) {
-    mem_7D38 = select_envoy_b6();    // $A33D
+    cmd_officer = select_envoy_b6();    // $A33D
     begin_screen_transition();    // $A340
-    if (!(mem_7D38)) return mem_7D38;    // $A346
-    mark_acted(mem_7D38);    // $A34D
-    *(byte*)(fp - 1) = roll_percent(score_develop_politics(arg1, mem_7D38));    // $A35E
+    if (!(cmd_officer)) return cmd_officer;    // $A346
+    mark_acted(cmd_officer);    // $A34D
+    *(byte*)(fp - 1) = roll_percent(score_develop_politics(arg1, cmd_officer));    // $A35E
     redraw_map_w1();    // $A361
     if (!(attempt_persuade(*(byte*)(fp - 1), 19, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 19, 2, 0);    // $A370
-    mem_7D30 = 1;    // $A375
-    mem_7D34 = arg1->list_next;    // $A37B
-    mem_7D3E = mem_7BF2;    // $A381
-    mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A38F
+    cmd_type = 1;    // $A375
+    cmd_target = arg1->list_next;    // $A37B
+    mem_7D3E = work_record;    // $A381
+    cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A38F
     run_command_march();    // $A399
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A3A8
-    switch (mem_7D32) {    // $A3AF
+    switch (cmd_result) {    // $A3AF
     case 0:
         strcpy(0x7D7A, draw_entity_name(*(word*)(arg1), 0));    // $A3C8
         strcat(0x7D7A, 0xB9E5);    // $A3D2
@@ -215,11 +215,11 @@ L_A427:
     *(byte*)(fp - 5) = 0;    // $A42B
     goto L_A482;    // $A42F
 L_A432:
-    *(byte*)&local11 = get_officer_skill_244(mem_7BF2, *(byte*)(fp - 1));    // $A444
-    if (!((get_officer_skill_244(mem_7BF2, *(byte*)(fp - 1)) != 255))) goto L_A47E;    // $A44B
+    *(byte*)&local11 = get_officer_skill_244(work_record, *(byte*)(fp - 1));    // $A444
+    if (!((get_officer_skill_244(work_record, *(byte*)(fp - 1)) != 255))) goto L_A47E;    // $A44B
     local10 = province_index_to_ptr(*(byte*)&local11);    // $A456
     if (is_d8ba_zero(local10)) goto L_A47E;    // $A45C
-    if (!(same_d8ba(mem_782F, local10))) goto L_A471;    // $A467
+    if (!(same_d8ba(active_record, local10))) goto L_A471;    // $A467
     *(byte*)(fp - 5) = 1;    // $A46B
     goto L_A47E;    // $A46E
 L_A471:
@@ -243,21 +243,21 @@ L_A49E:
 // (body @ $A4A4)
 
 word highlight_alliance_targets(word arg1) {
-    mem_7BF2 = 0x73F4;    // $A4A7
+    work_record = 0x73F4;    // $A4A7
     local10 = 0;    // $A4AB
     while (((unsigned)local10 < (unsigned)41)) {    // $A512
-        if (is_d8ba_zero(mem_7BF2)) goto L_A4E9;    // $A4B6
-        if (same_d8ba(mem_7BF2, arg1->list_next)) goto L_A4E9;    // $A4C4
-        if (is_field15_set(mem_7BF2)) goto L_A4E9;    // $A4CE
-        if (same_d8ba(mem_7BF2, mem_782F)) goto L_A4E9;    // $A4DB
+        if (is_d8ba_zero(work_record)) goto L_A4E9;    // $A4B6
+        if (same_d8ba(work_record, arg1->list_next)) goto L_A4E9;    // $A4C4
+        if (is_field15_set(work_record)) goto L_A4E9;    // $A4CE
+        if (same_d8ba(work_record, active_record)) goto L_A4E9;    // $A4DB
         if (officers_share_skill_province(arg1->list_next)) goto L_A4F8;    // $A4E6
 L_A4E9:
         goto L_A503;    // $A4F5
 L_A4F8:
 L_A503:
-        *(byte*)((mem_7BF2 + 17)) = (*(byte*)((mem_7BF2 + 17)) | 64);    // $A503
+        *(byte*)((work_record + 17)) = (*(byte*)((work_record + 17)) | 64);    // $A503
         local10 = (local10 + 1);    // $A506
-        mem_7BF2 = (mem_7BF2 + 25);    // $A50D
+        work_record = (work_record + 25);    // $A50D
     }
     native_vm_callback_bc2d();    // $A520
     draw_banner2();    // $A524
@@ -265,7 +265,7 @@ L_A503:
     local11 = select_province_on_map(1);    // $A53A
     if (((local11 == 1))) return 0;    // $A53F
     local11 = (local11 - 1);    // $A546
-    mem_7BF2 = province_index_to_ptr(local11);    // $A54C
+    work_record = province_index_to_ptr(local11);    // $A54C
     return 1;    // $A550
 }
 
@@ -275,12 +275,12 @@ L_A503:
 
 word cmd_propose_alliance(void) {
     clear_stale_target();    // $A556
-    if ((*(byte*)((mem_782A + 30)) != 255)) {    // $A563
+    if ((*(byte*)((active_ruler + 30)) != 255)) {    // $A563
     draw_banner2();    // $A566
-    draw_fmt(0xBA50, (*(byte*)((mem_782A + 31)) + 1), draw_entity_name(*(word*)(((*(byte*)((mem_782A + 30)) * 34) + 0x71D4)), 0));    // $A589
+    draw_fmt(0xBA50, (*(byte*)((active_ruler + 31)) + 1), draw_entity_name(*(word*)(((*(byte*)((active_ruler + 30)) * 34) + 0x71D4)), 0));    // $A589
     if (!(read_button_p0_cc69())) return read_button_p0_cc69();    // $A590
-    *(byte*)((mem_782A + 30)) = 255;    // $A59D
-    *(byte*)((mem_782A + 7)) = (*(byte*)((mem_782A + 7)) & 247);    // $A5A9
+    *(byte*)((active_ruler + 30)) = 255;    // $A59D
+    *(byte*)((active_ruler + 7)) = (*(byte*)((active_ruler + 7)) & 247);    // $A5A9
     }
 L_A5AA:
     *(word*)(fp - 3) = select_target_province(4, 1, 0);    // $A5B8
@@ -288,7 +288,7 @@ L_A5AA:
     if (!(*(word*)(fp - 3))) goto L_A5D1;    // $A5C5
     if (highlight_alliance_targets(*(word*)(fp - 3))) goto L_A5DA;    // $A5CE
 L_A5D1:
-    return enter_province_screen(mem_782F, 1);    // $A5D9
+    return enter_province_screen(active_record, 1);    // $A5D9
 L_A5DA:
     begin_screen_transition();    // $A5DA
     execute_propose_alliance(*(word*)(fp - 3));    // $A5DF
@@ -300,19 +300,19 @@ L_A5DA:
 // (body @ $A5EC)
 
 word execute_request_support(word arg1) {
-    mem_7D38 = select_envoy_b6();    // $A5EF
+    cmd_officer = select_envoy_b6();    // $A5EF
     begin_screen_transition();    // $A5F2
-    if (!(mem_7D38)) return mem_7D38;    // $A5F8
-    mark_acted(mem_7D38);    // $A5FF
-    *(byte*)(fp - 1) = roll_percent(score_appoint(arg1, mem_7D38));    // $A610
+    if (!(cmd_officer)) return cmd_officer;    // $A5F8
+    mark_acted(cmd_officer);    // $A5FF
+    *(byte*)(fp - 1) = roll_percent(score_appoint(arg1, cmd_officer));    // $A610
     redraw_map_w1();    // $A613
     if (!(attempt_persuade(*(byte*)(fp - 1), 21, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 21, 2, 0);    // $A622
-    mem_7D30 = 0;    // $A627
-    mem_7D34 = arg1->list_next;    // $A62D
-    mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A63B
+    cmd_type = 0;    // $A627
+    cmd_target = arg1->list_next;    // $A62D
+    cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A63B
     run_command_march();    // $A645
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A654
-    switch (mem_7D32) {    // $A65B
+    switch (cmd_result) {    // $A65B
     case 0:
         strcpy(0x7D7A, 0xBA98);    // $A66E
         draw_ruler_portrait_once();    // $A672
@@ -339,7 +339,7 @@ L_A678:
 word cmd_request_support(void) {
     if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $A6BE
     local11 = select_target_province(5, 2, 0);    // $A6D0
-    if (!(local11)) return enter_province_screen(mem_782F, 1);    // $A6D2
+    if (!(local11)) return enter_province_screen(active_record, 1);    // $A6D2
     begin_screen_transition();    // $A6DE
     execute_request_support(local11);    // $A6E2
     return finish_diplomacy_command();    // $A6E9
@@ -350,17 +350,17 @@ word cmd_request_support(void) {
 // (body @ $A6EF)
 
 word dispatch_command_b6(void) {
-    *(byte*)&local11 = ((unsigned)(mem_782E & 240) >> 4);    // $A6F8
-    *(byte*)(fp - 1) = (mem_782E & 15);    // $A700
+    *(byte*)&local11 = ((unsigned)(cur_command & 240) >> 4);    // $A6F8
+    *(byte*)(fp - 1) = (cur_command & 15);    // $A700
     switch (*(byte*)&local11) {    // $A706
     case 5:
         *(byte*)(fp - 3) = 0;    // $A718
         if (!((*(byte*)(fp - 1) != 3))) goto L_A75F;    // $A720
-        if (is_list_head(*(word*)((mem_782F + 2)))) goto L_A75F;    // $A72D
+        if (is_list_head(*(word*)((active_record + 2)))) goto L_A75F;    // $A72D
         return draw_command_msg(0);    // $A735
     case 6:
         *(byte*)(fp - 3) = 1;    // $A737
-        if (is_list_head(*(word*)((mem_782F + 2)))) goto L_A75F;    // $A744
+        if (is_list_head(*(word*)((active_record + 2)))) goto L_A75F;    // $A744
         return draw_command_msg(0);    // $A74C
     case 8:
         return run_advisor_audience();    // $A750
@@ -382,8 +382,8 @@ L_A75F:
 
 word select_target_officer(word arg1) {
     mem_7C88 = 1;    // $A778
-    mem_7916 = 1;    // $A77C
-    return select_one_officer(*(byte*)&arg1, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 0, 11);    // $A7A1
+    select_mode = 1;    // $A77C
+    return select_one_officer(*(byte*)&arg1, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 0, 11);    // $A7A1
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank06.asm sub $A7A2
@@ -408,7 +408,7 @@ L_A7D6:
     draw_fmt_mode1(arg1);    // $A7EF
     local11 = select_province_on_map(1);    // $A7FF
     if (((local11 == 1))) return 0;    // $A804
-    mem_7D34 = province_index_to_ptr((local11 - 1));    // $A810
+    cmd_target = province_index_to_ptr((local11 - 1));    // $A810
     return 1;    // $A814
         }
 }
@@ -418,19 +418,19 @@ L_A7D6:
 // (body @ $A81A)
 
 word execute_incite_attack(void) {
-    *(byte*)(fp - 1) = roll_percent(score_attack(get_province_owner(mem_7D34), mem_7D42, mem_7D38));    // $A831
-    mark_acted(mem_7D38);    // $A837
+    *(byte*)(fp - 1) = roll_percent(score_attack(get_province_owner(cmd_target), cmd_target_officer, cmd_officer));    // $A831
+    mark_acted(cmd_officer);    // $A837
     if (!(attempt_persuade(*(byte*)(fp - 1), 23, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 23, 2, 0);    // $A847
-    mem_7D30 = 11;    // $A84C
-    mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A85A
+    cmd_type = 11;    // $A84C
+    cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A85A
     run_command_march();    // $A864
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A873
-    switch (mem_7D32) {    // $A87A
+    switch (cmd_result) {    // $A87A
     case 0:
         strcpy(0x7D7A, 0xBB32);    // $A88D
-        strcat(0x7D7A, draw_entity_name(*(word*)(get_officer_liege(mem_7D42)), 0));    // $A8A3
+        strcat(0x7D7A, draw_entity_name(*(word*)(get_officer_liege(cmd_target_officer)), 0));    // $A8A3
         strcat(0x7D7A, 0xBB3C);    // $A8AD
-        strcat(0x7D7A, draw_entity_name(mem_7D42, 0));    // $A8BD
+        strcat(0x7D7A, draw_entity_name(cmd_target_officer, 0));    // $A8BD
         draw_ruler_portrait_once();    // $A8C1
         phi_ret_a8c7 = sfx_cancel();    // $A8C4
 L_A8C7:
@@ -451,20 +451,20 @@ L_A8C7:
 // (body @ $A8EE)
 
 word setup_incite_attack(void) {
-    *(byte*)(fp - 1) = collect_officers(mem_7D34, 5);    // $A8FD
-    if (collect_officers(mem_7D34, 5)) goto L_A90B;    // $A900
+    *(byte*)(fp - 1) = collect_officers(cmd_target, 5);    // $A8FD
+    if (collect_officers(cmd_target, 5)) goto L_A90B;    // $A900
     draw_command_msg(23);    // $A905
     return 0;    // $A90A
 L_A90B:
     reset_turn_counters();    // $A90B
     mem_7C88 = 1;    // $A90F
-    mem_7916 = -128;    // $A914
-    mem_7D42 = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 12);    // $A92A
+    select_mode = -128;    // $A914
+    cmd_target_officer = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 12);    // $A92A
     begin_screen_transition();    // $A92D
-    if (mem_7D42) {    // $A933
-    mem_7D38 = select_target_officer(1);    // $A93B
+    if (cmd_target_officer) {    // $A933
+    cmd_officer = select_target_officer(1);    // $A93B
     begin_screen_transition();    // $A93E
-    if (mem_7D38) {    // $A944
+    if (cmd_officer) {    // $A944
     redraw_map_w1();    // $A947
     }
     }
@@ -479,7 +479,7 @@ L_A94D:
 
 word cmd_incite_attack(void) {
     if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $A959
-    if (!(highlight_foreign_pick(mem_BB16))) return enter_province_screen(mem_782F, 1);    // $A964
+    if (!(highlight_foreign_pick(mem_BB16))) return enter_province_screen(active_record, 1);    // $A964
     setup_incite_attack();    // $A970
     return finish_diplomacy_command();    // $A976
 }
@@ -489,22 +489,22 @@ word cmd_incite_attack(void) {
 // (body @ $A97C)
 
 word execute_lure_officer(void) {
-    *(byte*)(fp - 1) = roll_percent(score_recruit(get_province_owner(mem_7D34), mem_7D42, mem_7D38));    // $A993
-    mark_acted(mem_7D38);    // $A999
+    *(byte*)(fp - 1) = roll_percent(score_recruit(get_province_owner(cmd_target), cmd_target_officer, cmd_officer));    // $A993
+    mark_acted(cmd_officer);    // $A999
     if (!(attempt_persuade(*(byte*)(fp - 1), 25, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 25, 2, 0);    // $A9A9
-    mem_7D30 = 9;    // $A9AE
-    mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A9BC
+    cmd_type = 9;    // $A9AE
+    cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $A9BC
     run_command_march();    // $A9C6
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A9D5
-    switch (mem_7D32) {    // $A9DC
+    switch (cmd_result) {    // $A9DC
     case 0:
         strcpy(0x7D7A, 0xBB7B);    // $A9EF
-        strcat(0x7D7A, draw_entity_name(mem_7D42, 0));    // $A9FF
+        strcat(0x7D7A, draw_entity_name(cmd_target_officer, 0));    // $A9FF
         strcat(0x7D7A, 0xBB86);    // $AA09
         draw_ruler_portrait_once();    // $AA0D
         return sfx_cancel();    // $AA13
     case 1:
-        strcpy(0x7D7A, draw_entity_name(mem_7D42, 0));    // $AA20
+        strcpy(0x7D7A, draw_entity_name(cmd_target_officer, 0));    // $AA20
         strcat(0x7D7A, 0xBB9F);    // $AA2A
         draw_ruler_portrait_once();    // $AA2E
         return sfx_confirm();    // $AA34
@@ -518,20 +518,20 @@ word execute_lure_officer(void) {
 // (body @ $AA46)
 
 word setup_lure_officer(void) {
-    *(byte*)(fp - 1) = collect_officers(mem_7D34, 5);    // $AA55
-    if (collect_officers(mem_7D34, 5)) goto L_AA63;    // $AA58
+    *(byte*)(fp - 1) = collect_officers(cmd_target, 5);    // $AA55
+    if (collect_officers(cmd_target, 5)) goto L_AA63;    // $AA58
     draw_command_msg(23);    // $AA5D
     return 0;    // $AA62
 L_AA63:
     reset_turn_counters();    // $AA63
     mem_7C88 = 1;    // $AA67
-    mem_7916 = -128;    // $AA6C
-    mem_7D42 = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 14);    // $AA82
+    select_mode = -128;    // $AA6C
+    cmd_target_officer = select_one_officer(0, *(byte*)(fp - 1), 0, 0, 14);    // $AA82
     begin_screen_transition();    // $AA85
-    if (mem_7D42) {    // $AA8B
-    mem_7D38 = select_target_officer(3);    // $AA93
+    if (cmd_target_officer) {    // $AA8B
+    cmd_officer = select_target_officer(3);    // $AA93
     begin_screen_transition();    // $AA96
-    if (mem_7D38) {    // $AA9C
+    if (cmd_officer) {    // $AA9C
     redraw_map_w1();    // $AA9F
     }
     }
@@ -546,7 +546,7 @@ L_AAA5:
 
 word cmd_lure_officer(void) {
     if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $AAB1
-    if (!(highlight_foreign_pick(mem_BB16))) return enter_province_screen(mem_782F, 1);    // $AABC
+    if (!(highlight_foreign_pick(mem_BB16))) return enter_province_screen(active_record, 1);    // $AABC
     setup_lure_officer();    // $AAC8
     return finish_diplomacy_command();    // $AACE
 }
@@ -556,23 +556,23 @@ word cmd_lure_officer(void) {
 // (body @ $AAD4)
 
 word execute_spy(void) {
-    *(byte*)(fp - 1) = roll_percent(score_search(get_province_owner(mem_7D34), mem_7D42, mem_7D38));    // $AAEB
-    mark_acted(mem_7D38);    // $AAF1
+    *(byte*)(fp - 1) = roll_percent(score_search(get_province_owner(cmd_target), cmd_target_officer, cmd_officer));    // $AAEB
+    mark_acted(cmd_officer);    // $AAF1
     if (!(attempt_persuade(*(byte*)(fp - 1), 27, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 27, 2, 0);    // $AB01
-    mem_7D30 = 7;    // $AB06
-    mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $AB14
+    cmd_type = 7;    // $AB06
+    cmd_result = (*(byte*)(fp - 1) ? 0 : 1);    // $AB14
     run_command_march();    // $AB1E
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $AB2D
-    switch (mem_7D32) {    // $AB34
+    switch (cmd_result) {    // $AB34
     case 0:
         strcpy(0x7D7A, 0xBBC1);    // $AB47
-        strcat(0x7D7A, draw_entity_name(mem_7D42, 0));    // $AB57
+        strcat(0x7D7A, draw_entity_name(cmd_target_officer, 0));    // $AB57
         strcat(0x7D7A, 0xBBCC);    // $AB61
         draw_ruler_portrait_once();    // $AB65
         return sfx_cancel();    // $AB6B
     case 1:
         strcpy(0x7D7A, 0xBBE1);    // $AB72
-        strcat(0x7D7A, draw_entity_name(mem_7D42, 0));    // $AB82
+        strcat(0x7D7A, draw_entity_name(cmd_target_officer, 0));    // $AB82
         strcat(0x7D7A, 0xBBEB);    // $AB8C
         draw_ruler_portrait_once();    // $AB90
         return sfx_confirm();    // $AB96
@@ -606,22 +606,22 @@ L_ABEB:
 L_AC0A:
     draw_fmt_mode1(0xBBFB);    // $AC06
     local11 = select_province_on_map(1);    // $AC16
-    if (((local11 == 1))) return enter_province_screen(mem_782F, 0);    // $AC1B
-    mem_7D34 = province_index_to_ptr((local11 - 1));    // $AC2E
-    mem_7D42 = *(word*)((mem_7D34 + 2));    // $AC36
+    if (((local11 == 1))) return enter_province_screen(active_record, 0);    // $AC1B
+    cmd_target = province_index_to_ptr((local11 - 1));    // $AC2E
+    cmd_target_officer = *(word*)((cmd_target + 2));    // $AC36
     find_free_popup_pos((fp - 7), &local8);    // $AC48
     open_window(*(byte*)(fp - 7), *(byte*)&local8, 4);    // $AC5C
-    draw_face_or_icon((*(byte*)(fp - 7) + 3), (*(byte*)&local8 + 2), get_entity_namefield_word(mem_7D42, 1));    // $AC7A
+    draw_face_or_icon((*(byte*)(fp - 7) + 3), (*(byte*)&local8 + 2), get_entity_namefield_word(cmd_target_officer, 1));    // $AC7A
     find_free_popup_pos((fp - 7), &local8);    // $AC8D
     open_window(*(byte*)(fp - 7), *(byte*)&local8, 4);    // $ACA1
-    draw_fmt(0xBC1F, draw_entity_name(mem_7D42, 1));    // $ACB1
+    draw_fmt(0xBC1F, draw_entity_name(cmd_target_officer, 1));    // $ACB1
     if (!(read_button_p0_cc69())) goto L_ACDB;    // $ACB8
     close_all_windows();    // $ACBB
     reset_turn_counters();    // $ACBE
-    mem_7D38 = select_target_officer(3);    // $ACC6
-    if (mem_7D38) goto L_ACE1;    // $ACCC
+    cmd_officer = select_target_officer(3);    // $ACC6
+    if (cmd_officer) goto L_ACE1;    // $ACCC
     begin_screen_transition();    // $ACCF
-    return enter_province_screen(mem_782F, 1);    // $ACDA
+    return enter_province_screen(active_record, 1);    // $ACDA
 L_ACDB:
     close_all_windows();    // $ACDB
     goto L_AC0A;    // $ACDE
@@ -637,7 +637,7 @@ L_ACE1:
 // (body @ $ACF8)
 
 word draw_alliance_result(word arg1, word arg2) {
-    switch (mem_7D32) {    // $ACFB
+    switch (cmd_result) {    // $ACFB
     case 0:
         strcpy(0x7D7A, (*(byte*)&arg2 ? 0xBC27 : 0xBC53));    // $AD1B
         draw_ruler_portrait_once();    // $AD1F
@@ -660,7 +660,7 @@ L_AD25:
 // (body @ $AD59)
 
 word draw_alliance_result2(word arg1) {
-    switch (mem_7D32) {    // $AD5C
+    switch (cmd_result) {    // $AD5C
     case 0:
         strcpy(0x7D7A, 0xBCD5);    // $AD6F
         strcat(0x7D7A, draw_entity_name(*(word*)(arg1), 0));    // $AD7F
@@ -686,8 +686,8 @@ word draw_alliance_result2(word arg1) {
 
 word select_alliance_officer(word arg1) {
     mem_7923 = *(word*)(arg1);    // $ADCB
-    mem_7916 = 1;    // $ADCF
-    return select_one_officer(1, call_in_bank(2, 224, 0xBB75, mem_782F, 1), 3, 3, 255);    // $ADF3
+    select_mode = 1;    // $ADCF
+    return select_one_officer(1, call_in_bank(2, 224, 0xBB75, active_record, 1), 3, 3, 255);    // $ADF3
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank06.asm sub $ADF4
@@ -718,10 +718,10 @@ L_AE2C:
     }
 L_AE65:
     if (!(attempt_persuade(phi_push_ae65, 29, 2, 0))) return attempt_persuade(phi_push_ae65, 29, 2, 0);    // $AE6A
-    mem_7D30 = 6;    // $AE6F
-    mem_7D32 = (*(byte*)(fp - 5) ? 0 : 1);    // $AE7D
-    mem_7D38 = local11;    // $AE81
-    mem_7D34 = arg1->list_next;    // $AE87
+    cmd_type = 6;    // $AE6F
+    cmd_result = (*(byte*)(fp - 5) ? 0 : 1);    // $AE7D
+    cmd_officer = local11;    // $AE81
+    cmd_target = arg1->list_next;    // $AE87
     mem_7D40 = arg2;    // $AE8B
     run_command_march();    // $AE95
     if (draw_attack_result()) {    // $AEA4
@@ -730,9 +730,9 @@ L_AE65:
 L_AEB0:
     *(byte*)(fp - 5) = draw_alliance_result2(arg1);    // $AEB0
     if (!(!(is_alliance_pending()))) return is_alliance_pending();    // $AEB6
-    mem_7D32 = (*(byte*)&local9 ? 0 : 1);    // $AEC5
-    mem_7D38 = local10;    // $AEC9
-    mem_7D34 = arg2->list_next;    // $AECF
+    cmd_result = (*(byte*)&local9 ? 0 : 1);    // $AEC5
+    cmd_officer = local10;    // $AEC9
+    cmd_target = arg2->list_next;    // $AECF
     mem_7D40 = arg1;    // $AED3
     run_command_march();    // $AEDD
     phi_ret_aef8 = draw_attack_result();    // $AEEC
@@ -750,7 +750,7 @@ L_AEF8:
 
 word cmd_marriage(void) {
     if ((!(((unsigned)count_ruler_provinces() >= (unsigned)2)))) return draw_command_msg(1);    // $AF03
-    if (!(multiselect_provinces(7, 0, 1, 2))) return enter_province_screen(mem_782F, 1);    // $AF1B
+    if (!(multiselect_provinces(7, 0, 1, 2))) return enter_province_screen(active_record, 1);    // $AF1B
     *(byte*)&local11 = 0;    // $AF28
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)16)) {    // $AF5F
         if (!(*(byte*)((*(byte*)(fp - 1) + 0x7926)))) goto L_AF5B;    // $AF37
@@ -775,8 +775,8 @@ L_AF6B:
 // (body @ $AF7D)
 
 word collect_captive_officers(word arg1) {
-    *(byte*)&local8 = record_to_ruler_index(mem_782A);    // $AF84
-    collect_officers(mem_7D34, (*(byte*)&arg1 ? 2 : 5));    // $AF9D
+    *(byte*)&local8 = record_to_ruler_index(active_ruler);    // $AF84
+    collect_officers(cmd_target, (*(byte*)&arg1 ? 2 : 5));    // $AF9D
     *(byte*)(fp - 7) = 0;    // $AFA2
     local11 = 0x7A0F;    // $AFA8
     local10 = 0x7A0F;    // $AFA9
@@ -804,17 +804,17 @@ word execute_release_captive(void) {
     reset_turn_counters();    // $AFF5
     *(byte*)(fp - 3) = collect_captive_officers(1);    // $AFFD
     mem_7C88 = 1;    // $B001
-    mem_7916 = -128;    // $B006
+    select_mode = -128;    // $B006
     local11 = select_one_officer(0, *(byte*)(fp - 3), 0, 0, 15);    // $B01C
     begin_screen_transition();    // $B01D
-    enter_province_screen(mem_782F, 1);    // $B024
+    enter_province_screen(active_record, 1);    // $B024
     if (local11) {    // $B029
     mark_acted(local11);    // $B02D
     *(byte*)((local11 + 7)) = *(byte*)((local11 + 10));    // $B037
     *(byte*)((local11 + 9)) = *(byte*)((local11 + 11));    // $B03E
     clear_officer_post(local11);    // $B047
-    relink_town_record(mem_7D34, local11);    // $B056
-    relink_officer(mem_782F, local11);    // $B065
+    relink_town_record(cmd_target, local11);    // $B056
+    relink_officer(active_record, local11);    // $B065
     *(byte*)((local11 + 8)) = 100;    // $B06E
     draw_banner2();    // $B06F
     draw_fmt_mode1_c69d(0xBD1B, draw_entity_name(local11, 0));    // $B07C
@@ -829,23 +829,23 @@ L_B083:
 // (body @ $B08A)
 
 word cmd_release_captive(void) {
-    mem_7D34 = 0x73F4;    // $B08D
+    cmd_target = 0x73F4;    // $B08D
     local10 = 0;    // $B091
     while (((unsigned)local10 < (unsigned)41)) {    // $B0C6
         if (collect_captive_officers(1)) goto L_B0AC;    // $B09A
         goto L_B0B7;    // $B0A9
 L_B0AC:
 L_B0B7:
-        *(byte*)((mem_7D34 + 17)) = (*(byte*)((mem_7D34 + 17)) | 64);    // $B0B7
+        *(byte*)((cmd_target + 17)) = (*(byte*)((cmd_target + 17)) | 64);    // $B0B7
         local10 = (local10 + 1);    // $B0BA
-        mem_7D34 = (mem_7D34 + 25);    // $B0C1
+        cmd_target = (cmd_target + 25);    // $B0C1
     }
     redraw_map_w1();    // $B0CD
     draw_banner2();    // $B0D0
     draw_fmt_mode1(mem_BAFE);    // $B0D6
     local11 = select_province_on_map(1);    // $B0E6
     if (((local11 == 1))) return (local11 == 1);    // $B0EB
-    mem_7D34 = province_index_to_ptr((local11 - 1));    // $B0F6
+    cmd_target = province_index_to_ptr((local11 - 1));    // $B0F6
     return execute_release_captive();    // $B0FC
 }
 
@@ -854,12 +854,12 @@ L_B0B7:
 // (body @ $B102)
 
 word execute_return_officer(void) {
-    mark_acted(mem_7D38);    // $B105
-    mem_7D30 = 8;    // $B10A
-    mem_7D32 = !(((*(byte*)((mem_7D42 + 2)) & 2) && (*(byte*)((mem_7D42 + 10)) == record_to_ruler_index(mem_782A))));    // $B12E
+    mark_acted(cmd_officer);    // $B105
+    cmd_type = 8;    // $B10A
+    cmd_result = !(((*(byte*)((cmd_target_officer + 2)) & 2) && (*(byte*)((cmd_target_officer + 10)) == record_to_ruler_index(active_ruler))));    // $B12E
     run_command_march();    // $B138
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $B147
-    switch (mem_7D32) {    // $B14E
+    switch (cmd_result) {    // $B14E
     case 0:
         strcpy(0x7D7A, 0xBD2D);    // $B161
         draw_ruler_portrait_once();    // $B165
@@ -868,12 +868,12 @@ L_B16B:
         return phi_ret_b16b;    // $B16B
     case 1:
         strcpy(0x7D7A, 0xBD56);    // $B172
-        strcat(0x7D7A, draw_entity_name(mem_7D42, 0));    // $B182
+        strcat(0x7D7A, draw_entity_name(cmd_target_officer, 0));    // $B182
         strcat(0x7D7A, 0xBD67);    // $B18C
         draw_ruler_portrait_once();    // $B190
         sfx_confirm();    // $B193
-        *(byte*)((mem_7D42 + 2)) = (*(byte*)((mem_7D42 + 2)) & 253);    // $B1A1
-        phi_ret_b16b = *(byte*)((mem_7D42 + 2));    // $B1A2
+        *(byte*)((cmd_target_officer + 2)) = (*(byte*)((cmd_target_officer + 2)) & 253);    // $B1A1
+        phi_ret_b16b = *(byte*)((cmd_target_officer + 2));    // $B1A2
         goto L_B16B;    // $B1A2
     default:
         phi_ret_b16b = draw_war_result();    // $B1B0
@@ -888,13 +888,13 @@ L_B16B:
 word setup_return_officer(word arg1) {
     reset_turn_counters();    // $B1B8
     mem_7C88 = 1;    // $B1BC
-    mem_7916 = -128;    // $B1C1
-    mem_7D42 = select_one_officer(0, *(byte*)&arg1, 0, 0, 16);    // $B1D8
+    select_mode = -128;    // $B1C1
+    cmd_target_officer = select_one_officer(0, *(byte*)&arg1, 0, 0, 16);    // $B1D8
     begin_screen_transition();    // $B1DB
-    if (!(mem_7D42)) return mem_7D42;    // $B1E1
-    mem_7D38 = select_target_officer(0);    // $B1EA
+    if (!(cmd_target_officer)) return cmd_target_officer;    // $B1E1
+    cmd_officer = select_target_officer(0);    // $B1EA
     begin_screen_transition();    // $B1ED
-    if (!(mem_7D38)) return mem_7D38;    // $B1F3
+    if (!(cmd_officer)) return cmd_officer;    // $B1F3
     redraw_map_w1();    // $B1F7
     return execute_return_officer();    // $B1FD
 }
@@ -905,25 +905,25 @@ word setup_return_officer(word arg1) {
 
 word cmd_return_officer(void) {
     if (!(!(run_domestic_command(0)))) return run_domestic_command(0);    // $B208
-    mem_7D34 = 0x73F4;    // $B20F
+    cmd_target = 0x73F4;    // $B20F
     local10 = 0;    // $B213
     while (((unsigned)local10 < (unsigned)41)) {    // $B252
-        if (!(is_foreign_officer(mem_7D34))) goto L_B229;    // $B21E
+        if (!(is_foreign_officer(cmd_target))) goto L_B229;    // $B21E
         if (collect_captive_officers(0)) goto L_B238;    // $B226
 L_B229:
         goto L_B243;    // $B235
 L_B238:
 L_B243:
-        *(byte*)((mem_7D34 + 17)) = (*(byte*)((mem_7D34 + 17)) | 64);    // $B243
+        *(byte*)((cmd_target + 17)) = (*(byte*)((cmd_target + 17)) | 64);    // $B243
         local10 = (local10 + 1);    // $B246
-        mem_7D34 = (mem_7D34 + 25);    // $B24D
+        cmd_target = (cmd_target + 25);    // $B24D
     }
     redraw_map_w1();    // $B259
     draw_banner2();    // $B25C
     draw_fmt_mode1(mem_BAFE);    // $B262
     local11 = select_province_on_map(1);    // $B272
     if (((local11 == 1))) return (local11 == 1);    // $B277
-    mem_7D34 = province_index_to_ptr((local11 - 1));    // $B282
+    cmd_target = province_index_to_ptr((local11 - 1));    // $B282
     *(byte*)(fp - 5) = collect_captive_officers(0);    // $B28A
     return setup_return_officer(*(byte*)(fp - 5));    // $B295
 }
@@ -933,7 +933,7 @@ L_B243:
 // (body @ $B29B)
 
 word collect_loyal_officers(void) {
-    collect_officers(mem_782F, 5);    // $B2A6
+    collect_officers(active_record, 5);    // $B2A6
     *(byte*)(fp - 5) = 0;    // $B2AB
     local11 = 0x7A0F;    // $B2B1
     local10 = 0x7A0F;    // $B2B2
@@ -964,17 +964,17 @@ L_B2F3:
 L_B2FA:
     reset_turn_counters();    // $B2FA
     mem_7C88 = 1;    // $B2FE
-    mem_7916 = -128;    // $B303
+    select_mode = -128;    // $B303
     local11 = select_one_officer(4, *(byte*)(fp - 3), 3, 0, 17);    // $B31A
     if (!(!(toggle_fullscreen(local11)))) return 1;    // $B320
     draw_banner2();    // $B325
     draw_fmt_mode1(0xBD79);    // $B32B
     if (!(read_button_p0_cc69())) return 1;    // $B332
-    unlink_record(mem_782F, local11);    // $B342
+    unlink_record(active_record, local11);    // $B342
     *(byte*)((local11 + 2)) = (*(byte*)((local11 + 2)) & 247);    // $B34F
     *(byte*)((local11 + 3)) = (*(byte*)((local11 + 3)) & 15);    // $B357
-    if ((*(word*)((mem_782A + 4)) == local11)) {    // $B35F
-    *(word*)((mem_782A + 4)) = 0;    // $B368
+    if ((*(word*)((active_ruler + 4)) == local11)) {    // $B35F
+    *(word*)((active_ruler + 4)) = 0;    // $B368
     }
 L_B369:
     draw_banner2();    // $B369
@@ -983,11 +983,11 @@ L_B369:
     sfx_confirm();    // $B382
     read_button_p0(0xBDA4);    // $B388
     sfx_confirm();    // $B38C
-    dismiss_officer(mem_7D34, local11);    // $B39A
+    dismiss_officer(cmd_target, local11);    // $B39A
     } else {
     *(byte*)((local11 + 10)) = *(byte*)((local11 + 7));    // $B3A7
     *(byte*)((local11 + 11)) = *(byte*)((local11 + 9));    // $B3AE
-    append_officer_to_pool(mem_7D34, local11);    // $B3BA
+    append_officer_to_pool(cmd_target, local11);    // $B3BA
     *(byte*)((local11 + 2)) = (*(byte*)((local11 + 2)) | 2);    // $B3C5
     draw_fmt_mode1(0xBDCA);    // $B3C9
     }
@@ -1049,7 +1049,7 @@ L_B447:
 // (body @ $B46B)
 
 word ai_pick_lure_officer(word arg1) {
-    local11 = province_total_troops(mem_782F);    // $B472
+    local11 = province_total_troops(active_record);    // $B472
     *(byte*)(arg1) = 0;    // $B475
     phi_val_b4d2 = 0x7BE1;    // $B479
     while (*(word*)(local9)) {    // $B4D2
@@ -1082,7 +1082,7 @@ L_B4C6:
 word build_random_rumor(void) {
 L_B4E0:
     local11 = vm_rng_mod(16);    // $B4F1
-    if (!((vm_rng_mod(16) != ((unsigned)(mem_782A - 0x71D4) / (unsigned)34)))) goto L_B4E0;    // $B4F4
+    if (!((vm_rng_mod(16) != ((unsigned)(active_ruler - 0x71D4) / (unsigned)34)))) goto L_B4E0;    // $B4F4
     local10 = ((local11 * 34) + 0x71D4);    // $B4FF
     if (*(word*)(local10)) goto L_B50A;    // $B502
     return 0;    // $B506
@@ -1119,7 +1119,7 @@ word draw_random_flavor(void) {
 word collect_advisor_candidates(void) {
     *(byte*)(fp - 1) = 0;    // $B57F
     *(word*)(fp - 5) = 0x7A0F;    // $B585
-    phi_val_b5d4 = (mem_782A + 2);    // $B58B
+    phi_val_b5d4 = (active_ruler + 2);    // $B58B
     goto L_B5D4;    // $B58B
 L_B58E:
     if (is_field15_set(*(word*)(fp - 3))) goto L_B5D2;    // $B594
@@ -1150,7 +1150,7 @@ L_B5D4:
 // (body @ $B5E5)
 
 word draw_advisor_rumor(void) {
-    if (!(!((*(byte*)((*(word*)((mem_782A + 4)) + 2)) & 2)))) return 0;    // $B5EE
+    if (!(!((*(byte*)((*(word*)((active_ruler + 4)) + 2)) & 2)))) return 0;    // $B5EE
     *(byte*)(fp - 1) = collect_advisor_candidates();    // $B5F6
     if (collect_advisor_candidates()) {    // $B5F9
     strcat(0x7D7A, 0xBE6D);    // $B602
@@ -1167,7 +1167,7 @@ L_B62F:
 // (body @ $B636)
 
 word draw_recruit_suggestion(void) {
-    build_officer_skill_list(mem_782F);    // $B640
+    build_officer_skill_list(active_record);    // $B640
     local10 = ai_pick_lure_officer(&local11);    // $B64C
     if (ai_pick_lure_officer(&local11)) {    // $B64D
     *(byte*)(fp - 1) = (((*(byte*)&local11 << 1) + wait_for_button_x6_d183(2)) + 2);    // $B65D
@@ -1201,7 +1201,7 @@ L_B6D0:
 // (body @ $B6D7)
 
 word draw_treasury_warning(void) {
-    if (*(word*)((mem_782F + 6))) {    // $B6DC
+    if (*(word*)((active_record + 6))) {    // $B6DC
     draw_banked_msg_string(0);    // $B6E0
     return 1;    // $B6E5
     }
@@ -1217,7 +1217,7 @@ word draw_governor_report(void) {
     phi_val_b727 = 0x7807;    // $B6F0
     while (*(word*)(local11)) {    // $B727
         if (*(word*)(*(word*)(local11))) {    // $B6F6
-        if ((*(byte*)((*(word*)(local11) + 9)) == ((unsigned)(mem_782A - 0x71D4) / (unsigned)34))) {    // $B70A
+        if ((*(byte*)((*(word*)(local11) + 9)) == ((unsigned)(active_ruler - 0x71D4) / (unsigned)34))) {    // $B70A
         strcat(0x7D7A, draw_entity_name(*(word*)(*(word*)(local11)), 0));    // $B71A
         draw_banked_msg_string(1);    // $B71F
         return 1;    // $B724
@@ -1246,11 +1246,11 @@ word draw_random_advisor_topic(void) {
 // (body @ $B75D)
 
 word run_advisor_audience(void) {
-    local11 = *(word*)((mem_782A + 4));    // $B762
+    local11 = *(word*)((active_ruler + 4));    // $B762
     *(byte*)(fp - 3) = (101 - *(byte*)((local11 + 4)));    // $B76B
-    phi_ret_b7c0 = (*(byte*)((mem_782A + 7)) & 32);    // $B776
+    phi_ret_b7c0 = (*(byte*)((active_ruler + 7)) & 32);    // $B776
     if (phi_ret_b7c0) goto L_B7C0;    // $B776
-    *(byte*)((mem_782A + 7)) = (*(byte*)((mem_782A + 7)) | 32);    // $B783
+    *(byte*)((active_ruler + 7)) = (*(byte*)((active_ruler + 7)) | 32);    // $B783
     if ((!(((unsigned)wait_for_button_x6_d183(30) >= (unsigned)*(byte*)(fp - 3))))) return ((unsigned)wait_for_button_x6_d183(30) < (unsigned)*(byte*)(fp - 3));    // $B790
     draw_banner2();    // $B794
     draw_fmt_mode1(0xBEB3);    // $B79A
@@ -1293,12 +1293,12 @@ L_B825:
 // (body @ $B844)
 
 word draw_province_detail(void) {
-    local11 = (((mem_782E & 63) * 25) + 0x73F4);    // $B851
-    if ((mem_7C82 & 240)) {    // $B859
+    local11 = (((cur_command & 63) * 25) + 0x73F4);    // $B851
+    if ((redraw_flags & 240)) {    // $B859
     }
 L_B85F:
     draw_status_gauges();    // $B85C
-    if ((mem_7C82 & 15)) {    // $B864
+    if ((redraw_flags & 15)) {    // $B864
     *(word*)(fp - 28) = *(word*)((local11 + 12));    // $B86A
     *(word*)(fp - 26) = *(word*)((local11 + 8));    // $B86F
     local0 = province_total_troops(local11);    // $B876
@@ -1326,6 +1326,6 @@ L_B89D:
     }
     }
 L_B917:
-    mem_7C82 = 0;    // $B918
+    redraw_flags = 0;    // $B918
     return 0;    // $B91B
 }

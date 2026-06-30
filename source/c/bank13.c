@@ -160,35 +160,35 @@ word redraw_map_wrap(void) {
 // (body @ $823A)
 
 word process_world_turn(void) {
-    if (!(!((mem_7845 & 32)))) return (mem_7845 & 32);    // $8240
+    if (!(!((option_flags & 32)))) return (option_flags & 32);    // $8240
     if (check_unification()) {    // $8247
     maybe_reset_audio();    // $824A
     }
 L_8250:
     os_enter_mode_242();    // $824D
-    mem_6008 = (mem_6008 + 1);    // $8254
-    if ((mem_6008 == 12)) {    // $8259
-    mem_6006 = (mem_6006 + 1);    // $8260
-    mem_6008 = 0;    // $8264
+    cur_month = (cur_month + 1);    // $8254
+    if ((cur_month == 12)) {    // $8259
+    cur_year = (cur_year + 1);    // $8260
+    cur_month = 0;    // $8264
     }
 L_8267:
     draw_date_header();    // $8267
     draw_season_banner(0);    // $8272
-    if (mem_6008) goto L_827F;    // $8279
+    if (cur_month) goto L_827F;    // $8279
 L_827F:
     run_recruit_and_events();    // $827C
-    if (((unsigned)mem_6008 % (unsigned)3)) goto L_8294;    // $8284
-    run_seasonal_event(((unsigned)mem_6008 / (unsigned)3));    // $828D
+    if (((unsigned)cur_month % (unsigned)3)) goto L_8294;    // $8284
+    run_seasonal_event(((unsigned)cur_month / (unsigned)3));    // $828D
 L_8294:
     redraw_map_wrap();    // $8291
     run_officer_aging();    // $8294
     recompute_province_power();    // $8297
-    if (!((mem_7845 & 64))) goto L_82BC;    // $82A0
-    mem_7845 = (mem_7845 & 191);    // $82AB
-    while (mem_7920) {    // $82BC
+    if (!((option_flags & 64))) goto L_82BC;    // $82A0
+    option_flags = (option_flags & 191);    // $82AB
+    while (open_window_count) {    // $82BC
         close_window();    // $82B8
     }
-    return mem_7920;    // $82C2
+    return open_window_count;    // $82C2
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank13.asm sub $82C3
@@ -528,7 +528,7 @@ L_8912:
 // (body @ $893A)
 
 word run_defection_sweep(void) {
-    *(byte*)&local9 = (60 - (mem_7844 * 10));    // $8944
+    *(byte*)&local9 = (60 - (difficulty * 10));    // $8944
     *(byte*)&local8 = 0;    // $8948
     local11 = 0x73F4;    // $894E
     *(byte*)(fp - 5) = 0;    // $8950
@@ -557,7 +557,7 @@ L_89B8:
     local10 = *(word*)((local11 + 2));    // $89EC
     if (is_list_head(local10)) goto L_8A58;    // $89F2
     if ((*(byte*)((local10 + 2)) & 2)) goto L_8A58;    // $89FA
-    *(byte*)(fp - 7) = (((mem_7844 * 10) + get_entity_namefield_byte(local10, 2)) + 5);    // $8A0C
+    *(byte*)(fp - 7) = (((difficulty * 10) + get_entity_namefield_byte(local10, 2)) + 5);    // $8A0C
     sub_byte_floored((fp - 7), (*(byte*)((local10 + 8)) + get_entity_namefield_byte(local10, 0)));    // $8A20
     if ((*(byte*)((local10 + 2)) & 8)) goto L_8A43;    // $8A29
     if (!((((unsigned)vm_rng_mod(100) < (unsigned)*(byte*)(fp - 7)) ? 1 : 0))) goto L_8A58;    // $8A40
@@ -624,7 +624,7 @@ L_8B00:
 
 word highlight_event_provinces(word arg1) {
     play_alert_sfx();    // $8B2B
-    while (mem_7920) {    // $8B3C
+    while (open_window_count) {    // $8B3C
         close_window();    // $8B38
     }
     *(word*)(fp - 3) = 0x73F4;    // $8B45
@@ -679,7 +679,7 @@ L_8C37:
 
 word run_revolt_event(void) {
     memset(0x7D00, 41, 0);    // $8C96
-    *(byte*)&local10 = ((mem_7844 * 5) + 45);    // $8CA1
+    *(byte*)&local10 = ((difficulty * 5) + 45);    // $8CA1
     *(byte*)(fp - 5) = 0;    // $8CA5
     *(byte*)(fp - 3) = 0;    // $8CA9
     local11 = 0x73F4;    // $8CAF
@@ -699,7 +699,7 @@ L_8D19:
     if (phi_ret_8db7) {    // $8D33
     draw_map_popup(4);    // $8D3E
     play_alert_sfx();    // $8D42
-    while (mem_7920) {    // $8D53
+    while (open_window_count) {    // $8D53
         close_window();    // $8D4F
     }
     *(byte*)(fp - 3) = 0;    // $8D5A
@@ -969,7 +969,7 @@ L_92E0:
 
 word roll_random_event(word arg1) {
     phi_ret_938f = 0;    // $9335
-    if (!((((unsigned)vm_rng_mod(100) < (unsigned)((mem_7844 * 5) + 20)) ? 1 : phi_ret_938f))) goto L_938F;    // $9335
+    if (!((((unsigned)vm_rng_mod(100) < (unsigned)((difficulty * 5) + 20)) ? 1 : phi_ret_938f))) goto L_938F;    // $9335
     *(byte*)(fp - 1) = vm_rng_mod(2);    // $933D
     if (!(*(byte*)&arg1)) goto L_9385;    // $9343
     if (!((((unsigned)vm_rng_mod(100) < (unsigned)80) ? 1 : 0))) goto L_9363;    // $9357
@@ -1109,7 +1109,7 @@ L_9601:
 // (body @ $9620)
 
 word run_gold_tax(void) {
-    if (!(!((mem_7845 & 64)))) return (mem_7845 & 64);    // $9626
+    if (!(!((option_flags & 64)))) return (option_flags & 64);    // $9626
     *(word*)(fp - 3) = 0x73F4;    // $962D
     *(byte*)(fp - 1) = 0;    // $9630
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)41)) {    // $96F2
@@ -1154,7 +1154,7 @@ word init_officer_record(word arg1, word arg2) {
 // (body @ $9740)
 
 word run_monthly_upkeep(void) {
-    if (!(!((mem_7845 & 64)))) return (mem_7845 & 64);    // $9746
+    if (!(!((option_flags & 64)))) return (option_flags & 64);    // $9746
     local10 = 0x73F4;    // $974D
     *(byte*)(fp - 1) = 0;    // $974F
     goto L_97CB;    // $9752
@@ -1250,7 +1250,7 @@ L_9934:
 // (body @ $993A)
 
 word check_officer_death(word arg1, word arg2) {
-    *(byte*)(fp - 3) = ((mem_6006 - get_entity_namefield_b847(arg1, 1)) + 1);    // $9947
+    *(byte*)(fp - 3) = ((cur_year - get_entity_namefield_b847(arg1, 1)) + 1);    // $9947
     if (((unsigned)*(byte*)(fp - 3) > (unsigned)65)) {    // $9950
     if ((((unsigned)vm_rng_mod(100) < (unsigned)((*(byte*)(fp - 3) + -65) << 1)) ? 1 : 0)) {    // $996A
     *(byte*)((arg1 + 2)) = (*(byte*)((arg1 + 2)) | 16);    // $9975
@@ -1266,7 +1266,7 @@ L_9982:
     local11 = (get_entity_namefield_word(arg1, 1) - 1);    // $9989
     phi_ret_99c6 = ((unsigned)local11 < (unsigned)9);    // $998D
     if (phi_ret_99c6) {    // $998D
-    phi_ret_99c6 = ((unsigned)*(word*)(((local11 << 1) + 0xAAB6)) <= (unsigned)mem_6006);    // $999B
+    phi_ret_99c6 = ((unsigned)*(word*)(((local11 << 1) + 0xAAB6)) <= (unsigned)cur_year);    // $999B
     if (phi_ret_99c6) {    // $999B
     phi_ret_99c6 = 0;    // $99AF
     if ((((unsigned)vm_rng_mod(100) < (unsigned)50) ? 1 : phi_ret_99c6)) {    // $99AF
@@ -1416,12 +1416,12 @@ L_9BB4:
     }
     sweep_free_officers();    // $9BCB
     if (mem_7D29) {    // $9BD1
-    while (mem_7920) {    // $9BE2
+    while (open_window_count) {    // $9BE2
         close_window();    // $9BDE
     }
     }
 L_9BE8:
-    return mem_7920;    // $9BE8
+    return open_window_count;    // $9BE8
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank13.asm sub $9BE9
@@ -1493,7 +1493,7 @@ word process_officer_appearance(word arg1) {
     if (!(local9)) goto L_9CBF;    // $9CAA
     if (((*(byte*)((local9 + 15)) != 255) ? 1 : 0)) {    // $9CBC
 L_9CBF:
-    if (((unsigned)mem_7847 < (unsigned)(mem_6006 + -3))) {    // $9CCA
+    if (((unsigned)mem_7847 < (unsigned)(cur_year + -3))) {    // $9CCA
     mem_7848 = 255;    // $9CD0
     }
 L_9CD3:
@@ -1545,7 +1545,7 @@ L_9DB0:
     sub_A6CA();    // $9DAD
     phi_ret_9dd5 = mem_77F5;    // $9DB3
     if (!(phi_ret_9dd5)) goto L_9DD5;    // $9DB3
-    phi_ret_9dd5 = ((unsigned)mem_7847 > (unsigned)mem_6006);    // $9DBD
+    phi_ret_9dd5 = ((unsigned)mem_7847 > (unsigned)cur_year);    // $9DBD
     if (phi_ret_9dd5) goto L_9DD5;    // $9DBD
     local11 = mem_77F5;    // $9DC3
     mem_77F5 = *(word*)(local11);    // $9DC6
