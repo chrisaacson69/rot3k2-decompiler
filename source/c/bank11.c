@@ -608,9 +608,9 @@ L_ABF1:
 word draw_combat_matchup(word arg1, word arg2) {
     set_cursor_in_window(0, 1);    // $ABF9
     draw_fmt(0xBD90, draw_entity_name(arg2, 2));    // $AC07
-    draw_fmt(0xBD96, draw_entity_name(arg2, 3), ((unsigned)arg2->loyalty / (unsigned)100));    // $AC1C
+    draw_fmt(0xBD96, draw_entity_name(arg2, 3), ((unsigned)arg2->troops / (unsigned)100));    // $AC1C
     draw_fmt(0xBDA0, draw_entity_name(arg1, 2));    // $AC2A
-    draw_fmt(0xBDA6, draw_entity_name(arg1, 3), ((unsigned)arg1->loyalty / (unsigned)100));    // $AC3F
+    draw_fmt(0xBDA6, draw_entity_name(arg1, 3), ((unsigned)arg1->troops / (unsigned)100));    // $AC3F
     return wait_for_button(3);    // $AC48
 }
 
@@ -946,7 +946,7 @@ word roll_unit_escape(word arg1) {
     if (!(!((*(byte*)((arg1 + 2)) & 64)))) return 1;    // $B49B
     sub_99AF(arg1);    // $B4A1
     *(byte*)(fp - 1) = count_attackable_adjacent(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local11, *(byte*)(fp - 3));    // $B4B9
-    *(word*)(fp - 5) = (((((unsigned)((((*(byte*)((arg1 + 17)) * 10) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->loyalty / (unsigned)100)) / (unsigned)(*(byte*)(fp - 1) + 2)) + ((get_entity_namefield_word(arg1, 1) == 163) ? 20 : 0)) + (is_list_head(arg1) ? 20 : 0)) + vm_rng_mod(10));    // $B50E
+    *(word*)(fp - 5) = (((((unsigned)((((*(byte*)((arg1 + 17)) * 10) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->troops / (unsigned)100)) / (unsigned)(*(byte*)(fp - 1) + 2)) + ((get_entity_namefield_word(arg1, 1) == 163) ? 20 : 0)) + (is_list_head(arg1) ? 20 : 0)) + vm_rng_mod(10));    // $B50E
     return (((unsigned)vm_rng_mod(100) < (unsigned)min16(*(word*)(fp - 5), 100)) ? 1 : 0);    // $B529
 }
 
@@ -977,7 +977,7 @@ L_B596:
     *(word*)(arg1) = 0;    // $B598
 L_B599:
     if (((*(byte*)((local11 + 15)) != 255) ? 1 : 0)) goto L_B5B4;    // $B5A8
-    arg1->loyalty = ((unsigned)arg1->loyalty / (unsigned)100);    // $B5B3
+    arg1->troops = ((unsigned)arg1->troops / (unsigned)100);    // $B5B3
 L_B5B4:
     phi_ret_b604 = relink_officer(local11, arg1);    // $B5C1
     } else {

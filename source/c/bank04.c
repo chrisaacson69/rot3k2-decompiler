@@ -547,7 +547,7 @@ L_ABF5:
 // (body @ $AC11)
 
 word roll_officer_stays(word arg1) {
-    local11 = ((unsigned)((((vm_rng_mod(50) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 4))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->loyalty / (unsigned)10)) / (unsigned)(vm_rng_mod(3) + 5));    // $AC3B
+    local11 = ((unsigned)((((vm_rng_mod(50) + *(byte*)((arg1 + 5))) + *(byte*)((arg1 + 4))) + *(byte*)((arg1 + 16))) + ((unsigned)arg1->troops / (unsigned)10)) / (unsigned)(vm_rng_mod(3) + 5));    // $AC3B
     if (mem_7D00) {    // $AC3F
     local11 = (local11 + 50);    // $AC47
     }
@@ -592,14 +592,14 @@ L_ACC8:
 // (body @ $ACE3)
 
 word redistribute_side_officers(word arg1, word arg2) {
-    phi_val_addf = arg1->town;    // $ACE6
+    phi_val_addf = arg1->general;    // $ACE6
     while (local9) {    // $ADDF
         local10 = *(word*)(local9);    // $ACEB
         if ((*(byte*)&arg2 == 2)) {    // $ACF1
         if ((arg1 != 0x7BF5)) goto L_AD06;    // $ACF9
         phi_val_ad09 = find_skilled_officer_elsewhere(*(word*)(arg1));    // $AD03
         } else {
-        phi_val_ad09 = arg1->debt;    // $AD08
+        phi_val_ad09 = arg1->list_next;    // $AD08
         }
 L_AD09:
         local11 = phi_val_ad09;    // $AD09

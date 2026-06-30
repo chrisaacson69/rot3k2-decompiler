@@ -237,8 +237,8 @@ word list_position_status(word arg1) {
 // (body @ $C352)
 
 word calc_loyalty_pct(word arg1) {
-    if (!(arg1->loyalty)) return 100;    // $C355
-    return min16(mul_div(arg1->wealth, 100, arg1->loyalty), 100);    // $C370
+    if (!(arg1->troops)) return 100;    // $C355
+    return min16(mul_div(arg1->field_14, 100, arg1->troops), 100);    // $C370
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $C371
@@ -246,8 +246,8 @@ word calc_loyalty_pct(word arg1) {
 // (body @ $C376)
 
 word calc_loyalty_pct_div(word arg1) {
-    if (!(arg1->loyalty)) return 100;    // $C379
-    return min16(((unsigned)arg1->wealth / (unsigned)arg1->loyalty), 100);    // $C38F
+    if (!(arg1->troops)) return 100;    // $C379
+    return min16(((unsigned)arg1->field_14 / (unsigned)arg1->troops), 100);    // $C38F
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $C390
@@ -1672,7 +1672,7 @@ word is_province_flag_set(word arg1) {
 // (body @ $D501)
 
 word pred_debt_self(word arg1) {
-    local11 = arg1->debt;    // $D504
+    local11 = arg1->list_next;    // $D504
     if (!(local11)) return 0;    // $D506
     if ((*(word*)((local11 + 2)) == *(word*)(arg1))) {    // $D513
     if (is_field15_set(local11)) goto L_D522;    // $D51B
@@ -1690,7 +1690,7 @@ L_D523:
 // (body @ $D529)
 
 word is_province_bit_set(word arg1, word arg2) {
-    return (((1 << record_to_ruler_index(arg2)) & arg1->dams) ? 1 : 0);    // $D540
+    return (((1 << record_to_ruler_index(arg2)) & arg1->rice) ? 1 : 0);    // $D540
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank30.asm sub $D541

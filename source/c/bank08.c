@@ -193,7 +193,7 @@ L_82F9:
 // (body @ $8319)
 
 word unit_take_casualty(word arg1, word arg2) {
-    if (((unsigned)arg1->loyalty < (unsigned)100)) {    // $831F
+    if (((unsigned)arg1->troops < (unsigned)100)) {    // $831F
     if (mem_7F63) {    // $8325
     mem_7F62 = 1;    // $8329
     mem_7F63 = 0;    // $832D
@@ -204,9 +204,9 @@ L_8330:
     }
 L_8337:
     *(byte*)(fp - 1) = (*(byte*)&arg2 ? 5 : 30);    // $8343
-    *(word*)(fp - 3) = vm_rng_mod(scale_pct(arg1->loyalty, *(byte*)(fp - 1)));    // $8357
+    *(word*)(fp - 3) = vm_rng_mod(scale_pct(arg1->troops, *(byte*)(fp - 1)));    // $8357
     reduce_unit_troops(arg1, scale_pct(*(word*)(fp - 3), calc_loyalty_pct(arg1)));    // $8367
-    arg1->loyalty = (arg1->loyalty - *(word*)(fp - 3));    // $8373
+    arg1->troops = (arg1->troops - *(word*)(fp - 3));    // $8373
     call_in_bank(2, 238, 0xADB2, arg1);    // $837C
     return 0;    // $8381
 }
@@ -680,8 +680,8 @@ L_8CB7:
 word eliminate_unit(word arg1, word arg2, word arg3, word arg4) {
     if (*(byte*)&arg3) {    // $8CC0
     *(byte*)((arg1 + 16)) = 100;    // $8CC9
-    arg1->loyalty = 0;    // $8CCE
-    arg1->wealth = 0;    // $8CD3
+    arg1->troops = 0;    // $8CCE
+    arg1->field_14 = 0;    // $8CD3
     }
 L_8CD4:
     *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA82B, arg1);    // $8CE0
@@ -839,8 +839,8 @@ L_900D:
 // (body @ $9025)
 
 word reduce_unit_troops(word arg1, word arg2) {
-    arg1->wealth = (arg1->wealth - min16(arg1->wealth, arg2));    // $9035
-    return arg1->wealth;    // $9036
+    arg1->field_14 = (arg1->field_14 - min16(arg1->field_14, arg2));    // $9035
+    return arg1->field_14;    // $9036
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank08.asm sub $9037
@@ -848,8 +848,8 @@ word reduce_unit_troops(word arg1, word arg2) {
 // (body @ $903C)
 
 word apply_morale_troop_loss(word arg1, word arg2) {
-    local11 = scale_pct(arg1->loyalty, arg2);    // $9045
-    return reduce_unit_troops(arg1, scale_pct(min16(local11, arg1->loyalty), calc_loyalty_pct(arg1)));    // $9060
+    local11 = scale_pct(arg1->troops, arg2);    // $9045
+    return reduce_unit_troops(arg1, scale_pct(min16(local11, arg1->troops), calc_loyalty_pct(arg1)));    // $9060
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank08.asm sub $9061
@@ -969,7 +969,7 @@ word is_unit_active(word arg1) {
 // (body @ $9246)
 
 word is_unit_town_active(word arg1) {
-    return is_unit_active(arg1->town);    // $924E
+    return is_unit_active(arg1->general);    // $924E
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank08.asm sub $924F

@@ -398,7 +398,7 @@ word collect_allied_provinces(word arg1) {
         local8 = *(word*)((local11 + 2));    // $888F
         if (local8) {    // $8891
         if ((local8 != local7)) {    // $8897
-        if ((arg1->town != local8)) {    // $889F
+        if ((arg1->general != local8)) {    // $889F
         local9 = (local9 + 2);    // $88A4
         *(word*)((local9 + -2)) = local8;    // $88A9
         *(byte*)&local10 = (*(byte*)&local10 + 1);    // $88AE

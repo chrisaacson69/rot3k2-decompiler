@@ -3,23 +3,23 @@
 // (body @ $A008)
 
 word relink_conquered_units(word arg1) {
-    if (arg1->town) goto L_A031;    // $A00B
-    arg1->town = *(word*)((arg1->debt + 2));    // $A016
-    *(word*)(fp - 5) = *(word*)((arg1->debt + 2));    // $A017
-    relink_unit_list(arg1->debt, *(word*)((arg1->debt + 2)));    // $A02A
+    if (arg1->general) goto L_A031;    // $A00B
+    arg1->general = *(word*)((arg1->list_next + 2));    // $A016
+    *(word*)(fp - 5) = *(word*)((arg1->list_next + 2));    // $A017
+    relink_unit_list(arg1->list_next, *(word*)((arg1->list_next + 2)));    // $A02A
     goto L_A042;    // $A02E
 L_A031:
-    *(word*)(fp - 5) = list_tail(arg1->town);    // $A040
+    *(word*)(fp - 5) = list_tail(arg1->general);    // $A040
 L_A042:
     *(word*)(fp - 3) = 0x7A0F;    // $A045
     *(byte*)(fp - 1) = 0;    // $A048
     goto L_A0A3;    // $A04B
 L_A04E:
     if (!(*(byte*)((*(byte*)(fp - 1) + 0x7926)))) goto L_A094;    // $A056
-    relink_unit_list(arg1->debt, *(word*)(*(word*)(fp - 3)));    // $A068
+    relink_unit_list(arg1->list_next, *(word*)(*(word*)(fp - 3)));    // $A068
     if (!(is_list_head(*(word*)(*(word*)(fp - 3))))) goto L_A089;    // $A074
-    *(word*)(*(word*)(*(word*)(fp - 3))) = arg1->town;    // $A07E
-    arg1->town = *(word*)(*(word*)(fp - 3));    // $A085
+    *(word*)(*(word*)(*(word*)(fp - 3))) = arg1->general;    // $A07E
+    arg1->general = *(word*)(*(word*)(fp - 3));    // $A085
     goto L_A094;    // $A086
 L_A089:
     *(word*)(*(word*)(fp - 5)) = *(word*)(*(word*)(fp - 3));    // $A08E
@@ -62,7 +62,7 @@ L_A15C:
     if (((unsigned)mem_7D00 < (unsigned)55)) goto L_A1D0;    // $A1A2
     if (((unsigned)*(word*)((mem_7C0B + 12)) < (unsigned)0x03E8)) goto L_A1D0;    // $A1AE
     if ((*(byte*)((((*(byte*)(fp - 5) * 13) + *(byte*)&local10) + 0x7D58)) == 1)) goto L_A1DA;    // $A1C3
-    if (((unsigned)arg2->loyalty > (unsigned)0x05DB)) {    // $A1CD
+    if (((unsigned)arg2->troops > (unsigned)0x05DB)) {    // $A1CD
 L_A1D0:
     *(byte*)((arg2 + 2)) = (*(byte*)((arg2 + 2)) | 128);    // $A1D9
     }
@@ -104,7 +104,7 @@ L_A26F:
         *(byte*)((arg1 + 18)) = ((*(byte*)(fp - 3) << 4) | *(byte*)&local10);    // $A2E8
         if (((unsigned)*(word*)((mem_7C0B + 12)) < (unsigned)0x03E8)) goto L_A337;    // $A2F2
         if ((0 || ((unsigned)*(byte*)((arg1 + 5)) > (unsigned)84))) {    // $A312
-        if (((unsigned)arg1->loyalty > (unsigned)0x07CF)) {    // $A31C
+        if (((unsigned)arg1->troops > (unsigned)0x07CF)) {    // $A31C
         if (((unsigned)*(byte*)(fp - 9) > (unsigned)*(byte*)(fp - 7))) {    // $A328
         if (((unsigned)*(word*)((mem_7BF9 + 12)) > (unsigned)0x02BC)) {    // $A334
 L_A337:
@@ -516,17 +516,17 @@ word deploy_one_group(word arg1, word arg2, word arg3) {
     if (!(arg1)) return arg1;    // $A9CE
     if (is_unit_town_active(arg1)) {    // $A9D7
     if (*(byte*)((arg1 + 8))) goto L_A9F7;    // $A9DD
-    deploy_group_input(arg1->town, *(byte*)&arg2, *(byte*)&arg3, arg1->debt);    // $A9F0
+    deploy_group_input(arg1->general, *(byte*)&arg2, *(byte*)&arg3, arg1->list_next);    // $A9F0
     } else {
     if (*(byte*)&arg2) goto L_AA00;    // $A9FA
 L_AA00:
     draw_battle_init_stats();    // $A9FD
-    place_unit_chain(*(byte*)&arg2, arg1->town, arg1->debt);    // $AA0C
+    place_unit_chain(*(byte*)&arg2, arg1->general, arg1->list_next);    // $AA0C
     phi_ret_aa27 = (*(byte*)&arg2 == 2);    // $AA15
     if (!(phi_ret_aa27)) goto L_AA27;    // $AA15
     }
 L_AA18:
-    phi_ret_aa27 = call_in_bank(2, 244, 0xBDF5, arg1->debt);    // $AA23
+    phi_ret_aa27 = call_in_bank(2, 244, 0xBDF5, arg1->list_next);    // $AA23
 L_AA27:
     return phi_ret_aa27;    // $AA27
     }
@@ -1141,10 +1141,10 @@ word calc_stat_b7e9(word arg1, word arg2, word arg3) {
 // (body @ $B805)
 
 word ai_should_flee_b800(word arg1) {
-    if (!(arg1->debt)) return 0;    // $B808
-    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA7F5, arg1->debt, 0);    // $B81D
+    if (!(arg1->list_next)) return 0;    // $B808
+    *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA7F5, arg1->list_next, 0);    // $B81D
     // ext_op ext_store_a_at_pop
-    call_in_bank(2, 244, 0xA867, arg1->debt, 0);    // $B82C
+    call_in_bank(2, 244, 0xA867, arg1->list_next, 0);    // $B82C
     // ext_op ext_pop_cmp
     *(word*)(fp - 3) = calc_stat_b7e9(*(byte*)(fp - 1), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B840
     // ext_op ext_pop_to_a

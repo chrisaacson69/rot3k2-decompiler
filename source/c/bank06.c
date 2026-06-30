@@ -50,7 +50,7 @@ word execute_gift(word arg1) {
     if (((local11 == 1))) return (local11 == 1);    // $A0CB
     mark_acted(mem_7D38);    // $A0D2
     mem_7D30 = 3;    // $A0D7
-    mem_7D34 = arg1->debt;    // $A0DD
+    mem_7D34 = arg1->list_next;    // $A0DD
     mem_7D44 = local11;    // $A0E1
     mem_7D46 = 0;    // $A0E5
     *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) - local11);    // $A0F1
@@ -117,7 +117,7 @@ word execute_threaten(word arg1) {
     redraw_map_w1();    // $A229
     if (!(attempt_persuade(*(byte*)(fp - 1), 17, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 17, 2, 0);    // $A238
     mem_7D30 = 2;    // $A23D
-    mem_7D34 = arg1->debt;    // $A243
+    mem_7D34 = arg1->list_next;    // $A243
     mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A251
     run_command_march();    // $A25B
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A26A
@@ -177,7 +177,7 @@ word execute_propose_alliance(word arg1) {
     redraw_map_w1();    // $A361
     if (!(attempt_persuade(*(byte*)(fp - 1), 19, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 19, 2, 0);    // $A370
     mem_7D30 = 1;    // $A375
-    mem_7D34 = arg1->debt;    // $A37B
+    mem_7D34 = arg1->list_next;    // $A37B
     mem_7D3E = mem_7BF2;    // $A381
     mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A38F
     run_command_march();    // $A399
@@ -247,10 +247,10 @@ word highlight_alliance_targets(word arg1) {
     local10 = 0;    // $A4AB
     while (((unsigned)local10 < (unsigned)41)) {    // $A512
         if (is_d8ba_zero(mem_7BF2)) goto L_A4E9;    // $A4B6
-        if (same_d8ba(mem_7BF2, arg1->debt)) goto L_A4E9;    // $A4C4
+        if (same_d8ba(mem_7BF2, arg1->list_next)) goto L_A4E9;    // $A4C4
         if (is_field15_set(mem_7BF2)) goto L_A4E9;    // $A4CE
         if (same_d8ba(mem_7BF2, mem_782F)) goto L_A4E9;    // $A4DB
-        if (officers_share_skill_province(arg1->debt)) goto L_A4F8;    // $A4E6
+        if (officers_share_skill_province(arg1->list_next)) goto L_A4F8;    // $A4E6
 L_A4E9:
         goto L_A503;    // $A4F5
 L_A4F8:
@@ -308,7 +308,7 @@ word execute_request_support(word arg1) {
     redraw_map_w1();    // $A613
     if (!(attempt_persuade(*(byte*)(fp - 1), 21, 2, 0))) return attempt_persuade(*(byte*)(fp - 1), 21, 2, 0);    // $A622
     mem_7D30 = 0;    // $A627
-    mem_7D34 = arg1->debt;    // $A62D
+    mem_7D34 = arg1->list_next;    // $A62D
     mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A63B
     run_command_march();    // $A645
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A654
@@ -721,7 +721,7 @@ L_AE65:
     mem_7D30 = 6;    // $AE6F
     mem_7D32 = (*(byte*)(fp - 5) ? 0 : 1);    // $AE7D
     mem_7D38 = local11;    // $AE81
-    mem_7D34 = arg1->debt;    // $AE87
+    mem_7D34 = arg1->list_next;    // $AE87
     mem_7D40 = arg2;    // $AE8B
     run_command_march();    // $AE95
     if (draw_attack_result()) {    // $AEA4
@@ -732,7 +732,7 @@ L_AEB0:
     if (!(!(is_alliance_pending()))) return is_alliance_pending();    // $AEB6
     mem_7D32 = (*(byte*)&local9 ? 0 : 1);    // $AEC5
     mem_7D38 = local10;    // $AEC9
-    mem_7D34 = arg2->debt;    // $AECF
+    mem_7D34 = arg2->list_next;    // $AECF
     mem_7D40 = arg1;    // $AED3
     run_command_march();    // $AEDD
     phi_ret_aef8 = draw_attack_result();    // $AEEC

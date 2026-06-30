@@ -1020,21 +1020,21 @@ L_B4B4:
 
 word relink_deployed_unit(word arg1, word arg2, word arg3) {
     if ((!((!(arg2) || (*(byte*)((arg2 + 18)) != 255))))) return (*(byte*)((arg2 + 18)) == 255);    // $B4C6
-    if (arg1->town) goto L_B4DD;    // $B4CD
-    arg1->town = arg2;    // $B4D4
+    if (arg1->general) goto L_B4DD;    // $B4CD
+    arg1->general = arg2;    // $B4D4
     local10 = *(word*)(arg2);    // $B4D7
     goto L_B4F1;    // $B4DA
 L_B4DD:
     if (is_list_head(arg2)) {    // $B4E2
     local10 = *(word*)(arg2);    // $B4E7
-    *(word*)(arg2) = arg1->town;    // $B4EC
+    *(word*)(arg2) = arg1->general;    // $B4EC
 L_B4F1:
-    arg1->town = arg2;    // $B4F1
+    arg1->general = arg2;    // $B4F1
     arg2 = local10;    // $B4FE
     *(word*)(((((unsigned)*(byte*)&arg3 >> 1) << 1) + 0x7C27)) = local10;    // $B4FF
     }
 L_B500:
-    local11 = list_tail(arg1->town);    // $B50F
+    local11 = list_tail(arg1->general);    // $B50F
     while (arg2) {    // $B539
         if ((!((*(byte*)((arg2 + 18)) != 255)))) return (*(byte*)((arg2 + 18)) == 255);    // $B51B
         local10 = *(word*)(arg2);    // $B521
@@ -1053,21 +1053,21 @@ L_B500:
 
 word relink_cell_unit(word arg1, word arg2, word arg3, word arg4) {
     if ((!((*(byte*)((arg2 + 18)) != 255)))) return (*(byte*)((arg2 + 18)) == 255);    // $B54B
-    if (arg1->town) goto L_B562;    // $B552
-    arg1->town = arg2;    // $B559
+    if (arg1->general) goto L_B562;    // $B552
+    arg1->general = arg2;    // $B559
     local10 = *(word*)(arg2);    // $B55C
     goto L_B576;    // $B55F
 L_B562:
     if (is_list_head(arg2)) {    // $B567
     local10 = *(word*)(arg2);    // $B56C
-    *(word*)(arg2) = arg1->town;    // $B571
+    *(word*)(arg2) = arg1->general;    // $B571
 L_B576:
-    arg1->town = arg2;    // $B576
+    arg1->general = arg2;    // $B576
     arg2 = local10;    // $B58B
     *(word*)((((((unsigned)*(byte*)&arg3 >> 1) * 12) + (*(byte*)&arg4 << 1)) + 0x7C45)) = local10;    // $B58C
     }
 L_B58D:
-    local11 = list_tail(arg1->town);    // $B59C
+    local11 = list_tail(arg1->general);    // $B59C
     while (arg2) {    // $B5CE
         if ((!((*(byte*)((arg2 + 18)) != 255)))) return (*(byte*)((arg2 + 18)) == 255);    // $B5A8
         local10 = *(word*)(arg2);    // $B5AE

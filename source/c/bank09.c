@@ -59,7 +59,7 @@ word ai_attack_worthwhile(word arg1, word arg2) {
     *(byte*)(fp - 5) = *(byte*)((*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)) + 18));    // $A157
     local11 = (unit_combat_rating(*(word*)(fp - 7)) + ((unsigned)*(word*)((*(word*)(fp - 7) + 12)) / (unsigned)50));    // $A16A
     if (arg2) {    // $A16C
-    phi_val_a182 = (unit_combat_rating(arg2) + ((unsigned)arg2->loyalty / (unsigned)50));    // $A17D
+    phi_val_a182 = (unit_combat_rating(arg2) + ((unsigned)arg2->troops / (unsigned)50));    // $A17D
     } else {
     phi_val_a182 = (local11 + 1);    // $A181
     }
@@ -96,7 +96,7 @@ word ai_any_unit_should_flee(word arg1) {
         *(byte*)(fp - 1) = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $A1F8
         *(byte*)&local11 = (*(byte*)((arg1 + 18)) & 15);    // $A201
         if (!(ai_should_flee_cell(arg1, *(byte*)(fp - 1), *(byte*)&local11))) goto L_A220;    // $A211
-        if ((!(((unsigned)arg1->loyalty <= (unsigned)0x1388)))) return 1;    // $A21B
+        if ((!(((unsigned)arg1->troops <= (unsigned)0x1388)))) return 1;    // $A21B
         arg1 = *(word*)(arg1);    // $A222
     }
     return 0;    // $A228
@@ -154,14 +154,14 @@ word ai_decide_movement(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 1) = *(byte*)((mem_7C0B + 18));    // $A337
     *(byte*)&local9 = call_in_bank(2, 238, 0xAD12, arg1);    // $A346
     if (!(*(byte*)&local9)) goto L_A381;    // $A34C
-    if (!(((unsigned)arg1->loyalty < (unsigned)0x07D0))) goto L_A381;    // $A356
+    if (!(((unsigned)arg1->troops < (unsigned)0x07D0))) goto L_A381;    // $A356
     if (!(sub_97CA(*(byte*)&arg2, *(byte*)&arg3, 0))) goto L_A381;    // $A366
     if (!(!(ai_any_unit_should_flee(*(word*)(arg1))))) return ai_move_to_safest_cell(arg1, *(byte*)&arg2, *(byte*)&arg3);    // $A370
     if ((!((*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58)) != 6)))) return (*(byte*)((((*(byte*)&arg3 * 13) + *(byte*)&arg2) + 0x7D58)) == 6);    // $A393
     *(byte*)(fp - 5) = has_adjacent_cell_type(*(byte*)&arg2, *(byte*)&arg3, 6);    // $A3A4
     if ((*(byte*)((((mem_7D0E * 13) + mem_7D0D) + 0x7DF4)) & 15)) goto L_A3C3;    // $A3B9
     if (!(!(*(byte*)(fp - 5)))) return *(byte*)(fp - 5);    // $A3BF
-    if (!((*(byte*)(fp - 5) || (!(((unsigned)*(word*)((*(word*)(fp - 3) + 12)) < (unsigned)0x07D0)) || (!(((unsigned)arg1->loyalty > (unsigned)*(word*)((*(word*)(fp - 3) + 12)))) || !((*(byte*)((arg1 + 2)) & 128))))))) goto L_A403;    // $A3E8
+    if (!((*(byte*)(fp - 5) || (!(((unsigned)*(word*)((*(word*)(fp - 3) + 12)) < (unsigned)0x07D0)) || (!(((unsigned)arg1->troops > (unsigned)*(word*)((*(word*)(fp - 3) + 12)))) || !((*(byte*)((arg1 + 2)) & 128))))))) goto L_A403;    // $A3E8
     if (*(byte*)&local9) goto L_A414;    // $A3EE
     if ((*(byte*)((arg1 + 2)) & 128)) goto L_A403;    // $A3F8
     if ((mem_7D07 == 1)) {    // $A400
@@ -188,7 +188,7 @@ word ai_should_retreat(word arg1) {
     *(byte*)&local11 = ((unsigned)*(byte*)((arg1 + 18)) >> 4);    // $A4AA
     *(byte*)(fp - 3) = (*(byte*)((arg1 + 18)) & 15);    // $A4B3
     *(byte*)&local9 = count_attackable_adjacent(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)&local11, *(byte*)(fp - 3));    // $A4CA
-    local7 = arg1->loyalty;    // $A4D0
+    local7 = arg1->troops;    // $A4D0
     local6 = ((call_in_bank(2, 238, 0xAD12, arg1) ? 0x0320 : 0x01F4) * *(byte*)&local9);    // $A4EF
     if (((unsigned)local7 < (unsigned)100)) {    // $A4F4
     if ((call_in_bank(2, 244, 0xA82B, arg1) & 12)) goto L_A51C;    // $A505
@@ -234,7 +234,7 @@ L_A618:
     if (!((*(byte*)((((*(byte*)(fp - 3) * 13) + *(byte*)&local11) + 0x7DF4)) & 32))) goto L_A6DC;    // $A62B
     if (has_adjacent_ally(*(byte*)&local11, *(byte*)(fp - 3), *(byte*)(fp - 7))) {    // $A63E
     if (((unsigned)*(word*)((*(word*)(((*(byte*)(fp - 7) * 9) + 0x7BF9)) + 12)) < (unsigned)0x03E8)) {    // $A651
-    if (((unsigned)arg2->loyalty > (unsigned)0x0BB8)) {    // $A65B
+    if (((unsigned)arg2->troops > (unsigned)0x0BB8)) {    // $A65B
     set_target_cell(*(byte*)&local11, *(byte*)(fp - 3));    // $A666
     mem_7D2A = *(word*)(((*(byte*)(fp - 7) * 9) + 0x7BF9));    // $A674
     return *(word*)(((*(byte*)(fp - 7) * 9) + 0x7BF9));    // $A677
@@ -256,11 +256,11 @@ L_A6DC:
     if (!(ai_should_retreat(arg2))) return ai_move_to_safest_cell(arg2, *(byte*)&local11, *(byte*)(fp - 3));    // $A706
     if (!(call_in_bank(2, 238, 0xAD12, arg2))) goto L_A74B;    // $A723
     if (!(*(word*)(arg2))) goto L_A74B;    // $A728
-    if (((unsigned)arg2->loyalty < (unsigned)0x0BB8)) goto L_A754;    // $A732
+    if (((unsigned)arg2->troops < (unsigned)0x0BB8)) goto L_A754;    // $A732
     if (!(((unsigned)mem_7D1C < (unsigned)*(byte*)&local8))) goto L_A74B;    // $A73E
     if (!(is_field16_bit4(mem_7BF2))) goto L_A754;    // $A748
 L_A74B:
-    if (((unsigned)arg2->loyalty < (unsigned)100)) {    // $A751
+    if (((unsigned)arg2->troops < (unsigned)100)) {    // $A751
 L_A754:
     return set_target_cell(*(byte*)&local11, *(byte*)(fp - 3));    // $A760
     }
@@ -316,7 +316,7 @@ L_A7FE:
 
 word ai_find_charge_target(word arg1) {
     *(byte*)&local8 = sub_996C(arg1);    // $A814
-    local10 = arg1->loyalty;    // $A81A
+    local10 = arg1->troops;    // $A81A
     mem_7D2A = 0;    // $A81C
     while (((unsigned)*(byte*)(fp - 5) < (unsigned)6)) {    // $A899
         *(byte*)(fp - 9) = *(byte*)((*(byte*)(fp - 5) + 0x78FF));    // $A82B
@@ -355,7 +355,7 @@ word ai_consider_special(word arg1, word arg2) {
 L_A91D:
     if (!((*(byte*)((((*(byte*)&local11 * 13) + *(byte*)(fp - 1)) + 0x7DF4)) & 32))) goto L_A94D;    // $A930
     if (!(all_adjacent_blocked(*(byte*)(fp - 1), *(byte*)&local11, arg1))) goto L_A94D;    // $A940
-    if (((unsigned)arg1->loyalty < (unsigned)0x0BB8)) goto L_A963;    // $A94A
+    if (((unsigned)arg1->troops < (unsigned)0x0BB8)) goto L_A963;    // $A94A
 L_A94D:
     if (((*(byte*)&arg2 & 1) == 1)) {    // $A954
     if ((mem_7C5F & *(byte*)(fp - 3))) {    // $A960
@@ -413,7 +413,7 @@ word ai_resolve_melee_decision(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 7) = call_in_bank(2, 244, 0xA82B, arg1);    // $AA30
     *(byte*)&local9 = ((*(byte*)(fp - 7) & 3) ? 0 : 2);    // $AA40
     *(byte*)(fp - 5) = ((*(byte*)(fp - 7) & 3) ? 2 : 0);    // $AA50
-    local11 = arg1->loyalty;    // $AA56
+    local11 = arg1->troops;    // $AA56
     ai_pick_move_target(arg1);    // $AA58
     if (!(mem_7D2A)) return 0;    // $AA5F
     local10 = *(word*)((mem_7D2A + 12));    // $AA69
@@ -638,14 +638,14 @@ word ai_evaluate_attack(word arg1, word arg2, word arg3) {
     local8 = unit_combat_rating(arg1);    // $AF49
     local6 = *(word*)(((((*(byte*)&local10 == 2) ? 0 : 2) * 9) + 0x7BF9));    // $AF5E
     local7 = unit_combat_rating(local6);    // $AF64
-    *(byte*)(fp - 3) = (((unsigned)arg1->loyalty > (unsigned)0x0BB8) ? 2 : 0);    // $AF74
+    *(byte*)(fp - 3) = (((unsigned)arg1->troops > (unsigned)0x0BB8) ? 2 : 0);    // $AF74
     local9 = (*(byte*)&local11 * 0x03E8);    // $AF7E
     if (!(call_in_bank(2, 238, 0xAD12, arg1))) goto L_AFCC;    // $AF8B
     if (!(((unsigned)*(byte*)(fp - 1) > (unsigned)2))) goto L_AFCC;    // $AF93
-    if (!(((local8 < local7) || ((unsigned)*(word*)((local6 + 12)) > (unsigned)arg1->loyalty)))) goto L_AFCC;    // $AFA5
+    if (!(((local8 < local7) || ((unsigned)*(word*)((local6 + 12)) > (unsigned)arg1->troops)))) goto L_AFCC;    // $AFA5
     if (all_adjacent_blocked(*(byte*)&arg2, *(byte*)&arg3, arg1)) goto L_AFCC;    // $AFB5
     if (((unsigned)*(byte*)&local11 > (unsigned)*(byte*)(fp - 3))) goto L_AFD0;    // $AFC1
-    if (((unsigned)arg1->loyalty < (unsigned)local9)) goto L_AFD0;    // $AFC9
+    if (((unsigned)arg1->troops < (unsigned)local9)) goto L_AFD0;    // $AFC9
 L_AFCC:
     phi_ret_afd1 = 0;    // $AFCD
     goto L_AFD1;    // $AFCD
@@ -980,8 +980,8 @@ word redraw_units(word arg1, word arg2, word arg3) {
 // (body @ $B6E6)
 
 word duel_outcome(word arg1, word arg2) {
-    if ((!(((unsigned)arg1->loyalty >= (unsigned)mem_7D16)))) return (((unsigned)arg2->loyalty < (unsigned)mem_7D18) ? 2 : 1);    // $B6ED
-    return (((unsigned)arg2->loyalty < (unsigned)mem_7D18) ? 0 : 255);    // $B711
+    if ((!(((unsigned)arg1->troops >= (unsigned)mem_7D16)))) return (((unsigned)arg2->troops < (unsigned)mem_7D18) ? 2 : 1);    // $B6ED
+    return (((unsigned)arg2->troops < (unsigned)mem_7D18) ? 0 : 255);    // $B711
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $B712
@@ -994,7 +994,7 @@ word apply_duel_result(word arg1, word arg2, word arg3, word arg4, word arg5) {
     local11 = arg1->field_19;    // $B722
     local10 = arg2->field_19;    // $B727
     eliminate_unit(arg1, arg2, *(byte*)&arg4, *(byte*)&arg5);    // $B732
-    arg2->loyalty = (arg2->loyalty - arg3);    // $B73D
+    arg2->troops = (arg2->troops - arg3);    // $B73D
     if ((arg1->field_19 == 1)) {    // $B745
     arg1->field_19 = local11;    // $B74D
     *(byte*)(fp - 5) = 1;    // $B74F
@@ -1038,8 +1038,8 @@ L_B7AF:
     local10 = unit_combat_rating(arg2);    // $B7BC
     mem_7D16 = (-calc_melee_damage(local11, local10, mem_7D13, arg3, arg2));    // $B7CA
     mem_7D18 = (-calc_melee_damage(local10, local11, mem_7D14, *(word*)(fp - 7), arg1));    // $B7DB
-    reduce_unit_troops(arg1, scale_pct(min16(arg1->loyalty, mem_7D16), calc_loyalty_pct(arg1)));    // $B7F6
-    reduce_unit_troops(arg2, scale_pct(min16(arg2->loyalty, mem_7D18), calc_loyalty_pct(arg2)));    // $B812
+    reduce_unit_troops(arg1, scale_pct(min16(arg1->troops, mem_7D16), calc_loyalty_pct(arg1)));    // $B7F6
+    reduce_unit_troops(arg2, scale_pct(min16(arg2->troops, mem_7D18), calc_loyalty_pct(arg2)));    // $B812
     if ((mem_7D0C != 4)) goto L_B84C;    // $B81B
 L_B836:
     if (is_unit_active(arg2)) goto L_B7AE;    // $B83B
@@ -1078,8 +1078,8 @@ L_B889:
     *(byte*)((arg1 + 16)) = 100;    // $B88F
     goto L_B872;    // $B899
 L_B89C:
-    arg2->loyalty = (arg2->loyalty - mem_7D18);    // $B8A5
-    arg1->loyalty = (arg1->loyalty - mem_7D16);    // $B8AF
+    arg2->troops = (arg2->troops - mem_7D18);    // $B8A5
+    arg1->troops = (arg1->troops - mem_7D16);    // $B8AF
     goto L_B878;    // $B8B0
     }
 }
@@ -1104,7 +1104,7 @@ L_B908:
 
 word relink_unit_list(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $B924
-    local10 = list_find(arg1->debt, arg2);    // $B935
+    local10 = list_find(arg1->list_next, arg2);    // $B935
     if (local10) goto L_B940;    // $B937
     goto L_B941;    // $B93D
 L_B940:
@@ -1119,7 +1119,7 @@ L_B941:
 
 word draw_unit_label(word arg1, word arg2) {
     set_cursor_xy_signed(((((unsigned)*(byte*)&arg2 / (unsigned)6) * 13) + 54), ((((unsigned)*(byte*)&arg2 % (unsigned)6) << 4) + 24));    // $B95D
-    return draw_fmt_mode1_c69d(0xBC7D, draw_entity_name(arg1, 0), arg1->loyalty);    // $B973
+    return draw_fmt_mode1_c69d(0xBC7D, draw_entity_name(arg1, 0), arg1->troops);    // $B973
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank09.asm sub $B974

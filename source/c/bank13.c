@@ -60,7 +60,7 @@ L_80FB:
 
 word relink_rice_record(word arg1, word arg2) {
     local11 = *(word*)(arg2);    // $8110
-    local10 = list_find(arg1->rice, arg2);    // $8121
+    local10 = list_find(arg1->field_6, arg2);    // $8121
     if (local10) goto L_812C;    // $8123
     goto L_812D;    // $8129
 L_812C:
@@ -393,7 +393,7 @@ L_8680:
 // (body @ $8689)
 
 word process_officer_loyalty(word arg1, word arg2) {
-    local9 = arg2->debt;    // $868C
+    local9 = arg2->list_next;    // $868C
     phi_val_86f3 = *(word*)(local9);    // $868F
     while (local11) {    // $86F3
         local10 = *(word*)(local11);    // $8694
@@ -454,12 +454,12 @@ word init_province_owner(word arg1, word arg2) {
 
 word init_province_record(word arg1, word arg2) {
     *(word*)(arg1) = arg2;    // $879C
-    arg1->town = 0;    // $87A1
+    arg1->general = 0;    // $87A1
     *(byte*)((arg1 + 6)) = 50;    // $87A7
     *(byte*)((arg1 + 7)) = 0;    // $87AC
     *(byte*)((arg1 + 8)) = 255;    // $87B3
     *(byte*)((arg1 + 9)) = 255;    // $87BA
-    arg1->dams = 0;    // $87BF
+    arg1->rice = 0;    // $87BF
     *(byte*)((arg1 + 30)) = 255;    // $87C7
     *(byte*)((arg1 + 31)) = 255;    // $87CF
     *(byte*)((arg1 + 32)) = 255;    // $87D7
@@ -517,7 +517,7 @@ L_8912:
     draw_fmt(0xA862, draw_entity_name(*(word*)(local11), 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1));    // $890E
     wait_for_button_x6(25);    // $8914
     draw_window_msg_df12();    // $8918
-    draw_fmt_mode1_c69d(0xA893, draw_entity_name(arg1->debt, 0));    // $8928
+    draw_fmt_mode1_c69d(0xA893, draw_entity_name(arg1->list_next, 0));    // $8928
     sfx_cancel();    // $892C
     return wait_for_button_x6(10);    // $8934
     }
@@ -655,8 +655,8 @@ word highlight_event_provinces(word arg1) {
 word boost_province_stats(word arg1) {
     *(byte*)((arg1 + 21)) = scale_pct(*(byte*)((arg1 + 21)), (vm_rng_mod(21) + 10));    // $8BCE
     *(byte*)((arg1 + 20)) = scale_pct(*(byte*)((arg1 + 20)), (vm_rng_mod(21) + 50));    // $8BE5
-    arg1->output = scale_pct(arg1->output, (vm_rng_mod(21) + 50));    // $8BFA
-    arg1->dams = scale_pct(arg1->dams, (vm_rng_mod(21) + 50));    // $8C0F
+    arg1->gold = scale_pct(arg1->gold, (vm_rng_mod(21) + 50));    // $8BFA
+    arg1->rice = scale_pct(arg1->rice, (vm_rng_mod(21) + 50));    // $8C0F
     phi_val_8c38 = (arg1 + 2);    // $8C12
     while (local11) {    // $8C38
         *(word*)((local11 + 12)) = scale_pct(*(word*)((local11 + 12)), (vm_rng_mod(21) + 60));    // $8C29
@@ -666,9 +666,9 @@ L_8C37:
         phi_val_8c38 = local11;    // $8C37
         local11 = *(word*)(phi_val_8c38);    // $8C39
     }
-    local10 = arg1->loyalty;    // $8C41
-    arg1->loyalty = (scale_pct(arg1->loyalty, (vm_rng_mod(21) + 60)) + 1);    // $8C57
-    add_word_capped((*(word*)(((vm_rng_mod(build_officer_skill_list(arg1)) << 1) + 0x7BE1)) + 12), (local10 - arg1->loyalty), 0x7530);    // $8C7C
+    local10 = arg1->troops;    // $8C41
+    arg1->troops = (scale_pct(arg1->troops, (vm_rng_mod(21) + 60)) + 1);    // $8C57
+    add_word_capped((*(word*)(((vm_rng_mod(build_officer_skill_list(arg1)) << 1) + 0x7BE1)) + 12), (local10 - arg1->troops), 0x7530);    // $8C7C
     *(byte*)((arg1 + 17)) = (*(byte*)((arg1 + 17)) | 48);    // $8C89
     return *(byte*)((arg1 + 17));    // $8C8A
 }
@@ -1053,8 +1053,8 @@ L_9498:
 // (body @ $94A5)
 
 word calc_gold_income(word arg1) {
-    local11 = mul_div(((((unsigned)*(byte*)((arg1 + 22)) >> 1) + *(byte*)((arg1 + 20))) + 15), ((min16(list_count(arg1->debt), 20) * 5) + (isqrt(arg1->loyalty) / 2)), 10);    // $94D8
-    return scale_pct(local11, ((*(byte*)((arg1 + 21)) + *(byte*)((arg1->debt + 6))) + 5));    // $94EC
+    local11 = mul_div(((((unsigned)*(byte*)((arg1 + 22)) >> 1) + *(byte*)((arg1 + 20))) + 15), ((min16(list_count(arg1->list_next), 20) * 5) + (isqrt(arg1->troops) / 2)), 10);    // $94D8
+    return scale_pct(local11, ((*(byte*)((arg1 + 21)) + *(byte*)((arg1->list_next + 6))) + 5));    // $94EC
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank13.asm sub $94ED
@@ -1063,7 +1063,7 @@ word calc_gold_income(word arg1) {
 
 word calc_food_income(word arg1) {
     local10 = get_province_owner(arg1);    // $94F7
-    local11 = mul_div((*(byte*)((arg1 + 20)) + 10), ((isqrt(arg1->loyalty) / 2) + 15), 10);    // $950F
+    local11 = mul_div((*(byte*)((arg1 + 20)) + 10), ((isqrt(arg1->troops) / 2) + 15), 10);    // $950F
     if (((unsigned)((unsigned)(local10 - 0x71D4) / (unsigned)34) <= (unsigned)2)) {    // $951A
     local11 = scale_pct(local11, 125);    // $9524
     }
@@ -1187,7 +1187,7 @@ word officer_dies(word arg1, word arg2) {
     local11 = get_officer_liege(arg2);    // $97DF
     if (is_province_flag_set(local11)) {    // $97E5
     draw_window_msg_df12();    // $97E8
-    draw_fmt_mode1_c69d(0xAA0E, draw_entity_name(*(word*)(local11), 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1), ((arg1->debt == arg2) ? 0xAA2D : 0xAA36));    // $9813
+    draw_fmt_mode1_c69d(0xAA0E, draw_entity_name(*(word*)(local11), 0), (((unsigned)(arg1 - 0x73F4) / (unsigned)25) + 1), ((arg1->list_next == arg2) ? 0xAA2D : 0xAA36));    // $9813
     draw_fmt_mode1_c69d(0xAA3E, draw_entity_name(arg2, 0));    // $9821
     draw_face_or_icon(2, 21, get_entity_namefield_word(arg2, 1));    // $9836
     sfx_confirm();    // $983A
@@ -1203,7 +1203,7 @@ L_9859:
     push_free_record(arg2);    // $986E
     phi_ret_98c9 = *(byte*)(fp - 3);    // $9875
     if (phi_ret_98c9) {    // $9875
-    if (arg1->debt) goto L_98BD;    // $987B
+    if (arg1->list_next) goto L_98BD;    // $987B
     clear_officer_record(arg1);    // $9886
     draw_province_owner_sprite(arg1);    // $9892
     phi_ret_98c9 = is_province_flag_set(local11);    // $989B
@@ -1374,7 +1374,7 @@ L_9B43:
 // (body @ $9B52)
 
 word process_ruler_officers(word arg1) {
-    phi_val_9b90 = arg1->debt;    // $9B55
+    phi_val_9b90 = arg1->list_next;    // $9B55
     goto L_9B90;    // $9B55
 L_9B58:
     local10 = *(word*)(local11);    // $9B5A
@@ -1429,8 +1429,8 @@ L_9BE8:
 // (body @ $9BEE)
 
 word relink_to_rice_list(word arg1, word arg2) {
-    local11 = arg1->rice;    // $9BF1
-    if (arg1->rice) goto L_9BFB;    // $9BF2
+    local11 = arg1->field_6;    // $9BF1
+    if (arg1->field_6) goto L_9BFB;    // $9BF2
     goto L_9C09;    // $9BF8
 L_9BFB:
     local10 = list_tail(local11);    // $9C07

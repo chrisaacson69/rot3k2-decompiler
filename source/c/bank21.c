@@ -203,11 +203,11 @@ L_A3DA:
     if (check_all_one_ruler()) goto L_A3ED;    // $A3E8
     return 0;    // $A3EC
 L_A3ED:
-    local7 = arg1->debt;    // $A3F0
-    if (!(*(word*)(arg1->debt))) goto L_A3F7;    // $A3F2
+    local7 = arg1->list_next;    // $A3F0
+    if (!(*(word*)(arg1->list_next))) goto L_A3F7;    // $A3F2
     return 0;    // $A3F6
 L_A3F7:
-    build_officer_skill_list(arg1->debt);    // $A402
+    build_officer_skill_list(arg1->list_next);    // $A402
     phi_val_a41a = 0x7BE1;    // $A409
     goto L_A41A;    // $A409
 L_A40C:
@@ -249,7 +249,7 @@ word execute_audience(word arg1) {
     *(word*)(fp - 3) = draw_entity_name(*(word*)(arg1), 0);    // $A4B8
     mem_7D30 = 4;    // $A4BB
     mem_7D40 = arg1;    // $A4BF
-    mem_7D34 = arg1->debt;    // $A4C5
+    mem_7D34 = arg1->list_next;    // $A4C5
     mem_7D32 = (*(byte*)(fp - 1) ? 0 : 1);    // $A4D3
     run_command_march();    // $A4DD
     if (!(!(draw_attack_result()))) return draw_attack_result();    // $A4EC
@@ -532,7 +532,7 @@ L_AE0B:
     mem_7D32 = phi_val_ae0b;    // $AE0B
     mark_acted(mem_7D72);    // $AE11
     mem_7D38 = mem_7D72;    // $AE18
-    mem_7D34 = arg1->debt;    // $AE1E
+    mem_7D34 = arg1->list_next;    // $AE1E
     run_command_march();    // $AE28
     if ((mem_7D30 == 3)) {    // $AE31
     if ((mem_7D31 == 2)) goto L_AE5C;    // $AE39

@@ -757,7 +757,7 @@ L_ADA9:
 // (body @ $ADC1)
 
 word cmd_recruit_from_province(word arg1) {
-    mem_7860 = arg1->debt;    // $ADC4
+    mem_7860 = arg1->list_next;    // $ADC4
     highlight_recruit_targets2(arg1);    // $ADC8
     draw_banner2();    // $ADCC
     draw_fmt_mode1(0xBF6F);    // $ADD2
@@ -813,15 +813,15 @@ L_AE49:
 // (body @ $AECB)
 
 word redistribute_loyalty(word arg1, word arg2) {
-    local10 = arg2->loyalty;    // $AECE
-    arg2->loyalty = 0;    // $AED3
+    local10 = arg2->troops;    // $AECE
+    arg2->troops = 0;    // $AED3
     *(byte*)((arg2 + 16)) = 100;    // $AEDA
     phi_val_af03 = (arg1 + 2);    // $AEDD
     goto L_AF03;    // $AEDD
 L_AEE0:
     if ((arg2 != local11)) {    // $AEE3
-    local9 = min16((100 - arg2->loyalty), local10);    // $AEF4
-    arg2->loyalty = (arg2->loyalty + local9);    // $AEFC
+    local9 = min16((100 - arg2->troops), local10);    // $AEF4
+    arg2->troops = (arg2->troops + local9);    // $AEFC
     local10 = (local10 - local9);    // $AF01
     }
 L_AF02:
@@ -1342,11 +1342,11 @@ L_B866:
 
 word adjust_officer_loyalty_ui(word arg1, word arg2, word arg3) {
     if (!((*(byte*)&arg3 == 1))) goto L_B8E8;    // $B872
-    local10 = (arg1->loyalty + arg2);    // $B87A
+    local10 = (arg1->troops + arg2);    // $B87A
     local11 = (((unsigned)local10 > (unsigned)100) ? 100 : local10);    // $B888
 L_B889:
-    if (!(((unsigned)local11 < (unsigned)arg1->loyalty))) goto L_B90D;    // $B890
-    *(byte*)(fp - 5) = (arg1->loyalty - local11);    // $B898
+    if (!(((unsigned)local11 < (unsigned)arg1->troops))) goto L_B90D;    // $B890
+    *(byte*)(fp - 5) = (arg1->troops - local11);    // $B898
     // ext_op clear_a_high16
     // ext_op ext_store_a_frame
     // ext_op clear_a_high16
@@ -1374,19 +1374,19 @@ L_B889:
     goto L_B939;    // $B8E5
 L_B8E8:
     set_cursor_clamped(3, 25);    // $B8EB
-    local11 = set_cursor_clamped_cbe0(0xBFD4, 0, min16(100, (arg1->loyalty + arg2)));    // $B904
+    local11 = set_cursor_clamped_cbe0(0xBFD4, 0, min16(100, (arg1->troops + arg2)));    // $B904
     if ((local11 != 1)) goto L_B889;    // $B909
     return (local11 == 1);    // $B90C
 L_B90D:
-    *(byte*)(fp - 5) = (local11 - arg1->loyalty);    // $B914
-    *(byte*)((arg1 + 16)) = weighted_avg(*(byte*)((arg1 + 16)), arg1->loyalty, mem_7D04, *(byte*)(fp - 5));    // $B930
+    *(byte*)(fp - 5) = (local11 - arg1->troops);    // $B914
+    *(byte*)((arg1 + 16)) = weighted_avg(*(byte*)((arg1 + 16)), arg1->troops, mem_7D04, *(byte*)(fp - 5));    // $B930
     phi_val_b939 = (mem_7D02 - *(byte*)(fp - 5));    // $B938
 L_B939:
     mem_7D02 = phi_val_b939;    // $B939
     if (local11) goto L_B947;    // $B93D
     *(byte*)((arg1 + 16)) = 100;    // $B946
 L_B947:
-    arg1->loyalty = local11;    // $B94B
+    arg1->troops = local11;    // $B94B
     return local11;    // $B94C
 }
 

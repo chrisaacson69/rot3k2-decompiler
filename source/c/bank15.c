@@ -22,9 +22,9 @@ L_802B:
 word merge_officer_list(word arg1, word arg2) {
     *(byte*)(fp - 1) = 0;    // $803C
     if (*(word*)(arg1)) {    // $8041
-    if (arg1->debt) {    // $8047
-    local10 = find_officer_liege(*(word*)(arg1), arg1->debt);    // $8055
-    if (find_officer_liege(*(word*)(arg1), arg1->debt)) goto L_8063;    // $8056
+    if (arg1->list_next) {    // $8047
+    local10 = find_officer_liege(*(word*)(arg1), arg1->list_next);    // $8055
+    if (find_officer_liege(*(word*)(arg1), arg1->list_next)) goto L_8063;    // $8056
     local10 = mem_7BF2;    // $805C
     phi_val_8080 = 0xA784;    // $8060
     goto L_8080;    // $8060
@@ -46,7 +46,7 @@ L_8081:
         local9 = *(word*)(arg2);    // $808A
         if ((local8 == 0xAA33)) {    // $8090
         if (((*(byte*)((local10 + 15)) != 255) ? 1 : 0)) goto L_80AE;    // $80A2
-        arg2->loyalty = ((unsigned)arg2->loyalty / (unsigned)100);    // $80AD
+        arg2->troops = ((unsigned)arg2->troops / (unsigned)100);    // $80AD
         }
 L_80AE:
         call_in_bank(2, 224, local8, local10, arg2);    // $80B5
@@ -133,7 +133,7 @@ word consolidate_province_officers(void) {
 
 word relink_rice_record_15(word arg1, word arg2) {
     local11 = *(word*)(arg1);    // $81C8
-    local10 = list_find(arg2->rice, arg1);    // $81D9
+    local10 = list_find(arg2->field_6, arg1);    // $81D9
     if (local10) goto L_81E4;    // $81DB
     goto L_81E5;    // $81E1
 L_81E4:
@@ -180,7 +180,7 @@ L_8246:
 
 word distribute_officers(word arg1) {
     if (!(arg1)) return arg1;    // $8253
-    phi_val_826c = arg1->rice;    // $825A
+    phi_val_826c = arg1->field_6;    // $825A
     while (local11) {    // $826C
         local10 = *(word*)(local11);    // $825F
         relink_rice_record_15(local11, arg1);    // $8262
@@ -196,20 +196,20 @@ word distribute_officers(word arg1) {
 // (body @ $8277)
 
 word extract_faction_officers(word arg1, word arg2) {
-    if (!(arg1->debt)) return arg1->debt;    // $827A
-    if (arg1->town) goto L_8288;    // $8281
+    if (!(arg1->list_next)) return arg1->list_next;    // $827A
+    if (arg1->general) goto L_8288;    // $8281
     phi_val_8297 = 0;    // $8285
     goto L_8297;    // $8285
 L_8288:
-    phi_val_8297 = list_tail(arg1->town);    // $8293
+    phi_val_8297 = list_tail(arg1->general);    // $8293
 L_8297:
     local11 = phi_val_8297;    // $8297
-    phi_val_82c6 = arg2->rice;    // $829B
+    phi_val_82c6 = arg2->field_6;    // $829B
     while (local10) {    // $82C6
         local9 = *(word*)(local10);    // $82A0
         if ((get_officer_liege(local10) == *(word*)(arg1))) {    // $82AB
         if (local11) goto L_82BA;    // $82AF
-        arg1->town = local10;    // $82B6
+        arg1->general = local10;    // $82B6
         phi_val_82be = local10;    // $82B7
         goto L_82BE;    // $82B7
 L_82BA:
@@ -724,7 +724,7 @@ L_8ADA:
 L_8ADE:
     read_button_p0(phi_8ada_0);    // $8ADA
     set_cursor_clamped(15, 11);    // $8AE0
-    return draw_fmt(0xA698, ((mem_6006 - get_entity_namefield_b847(arg1, 1)) + 1), arg1->loyalty, *(byte*)((arg1 + 4)), *(byte*)((arg1 + 5)), *(byte*)((arg1 + 6)));    // $8B09
+    return draw_fmt(0xA698, ((mem_6006 - get_entity_namefield_b847(arg1, 1)) + 1), arg1->troops, *(byte*)((arg1 + 4)), *(byte*)((arg1 + 5)), *(byte*)((arg1 + 6)));    // $8B09
     }
 }
 
@@ -1280,7 +1280,7 @@ L_93EA:
 
 word relink_rescale_loyalty(word arg1, word arg2) {
     if (((*(byte*)((arg1 + 15)) != 255) ? 1 : 0)) {    // $9406
-    arg2->loyalty = (arg2->loyalty * 100);    // $9411
+    arg2->troops = (arg2->troops * 100);    // $9411
     }
 L_9412:
     return relink_officer(arg1, arg2);    // $941F
@@ -1329,7 +1329,7 @@ L_94D8:
 L_94DA:
     local11 = find_loyal_officer(arg1);    // $94DF
     if (!(!(find_loyal_officer(arg1)))) return local11;    // $94E0
-    return arg1->debt;    // $94E8
+    return arg1->list_next;    // $94E8
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank15.asm sub $94E9
@@ -1390,7 +1390,7 @@ word is_rebel_province_officer(word arg1) {
 
 word relink_under_faction(word arg1, word arg2) {
     if ((arg2 == mem_7E08)) goto L_95EB;    // $95C7
-    local10 = arg2->debt;    // $95CD
+    local10 = arg2->list_next;    // $95CD
     local9 = *(word*)(arg2);    // $95D0
     local11 = find_officer_liege(local9, local10);    // $95D7
     if (find_officer_liege(local9, local10)) goto L_95F3;    // $95D8
@@ -1432,7 +1432,7 @@ L_96A2:
 // (body @ $96A9)
 
 word handle_captured_officer(word arg1, word arg2) {
-    arg2->loyalty = ((unsigned)arg2->loyalty / (unsigned)100);    // $96B1
+    arg2->troops = ((unsigned)arg2->troops / (unsigned)100);    // $96B1
     if (!(!((*(byte*)((get_officer_liege(arg2) + 7)) & 128)))) return 1;    // $96BD
     if (is_rebel_province_officer(arg1)) goto L_96DB;    // $96C7
     if (!(!(roll_officer_recruit(arg1, arg2)))) return 1;    // $96D0

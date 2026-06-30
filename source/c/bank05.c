@@ -514,10 +514,10 @@ L_AA6E:
     add_word_capped((arg1 + 12), *(word*)((local11 + 12)), 0x7530);    // $AAA3
     dismiss_officer(*(word*)(((wait_for_button_x6_d183(call_in_bank(2, 224, 0xA909, arg1)) << 1) + 0x7BE1)), local11);    // $AAC7
     if (!(*(byte*)(fp - 3))) goto L_AAE5;    // $AACE
-    if ((arg1->debt == local11)) goto L_AAE5;    // $AAD6
+    if ((arg1->list_next == local11)) goto L_AAE5;    // $AAD6
 L_AAE5:
     choose_province_officer(arg1);    // $AAE1
-    phi_ret_ab03 = arg1->debt;    // $AAE8
+    phi_ret_ab03 = arg1->list_next;    // $AAE8
     if (phi_ret_ab03) goto L_AB03;    // $AAE8
     clear_officer_record(arg1);    // $AAF3
     phi_ret_ab03 = draw_province_owner_sprite(arg1);    // $AAFF
@@ -1114,7 +1114,7 @@ word set_officer_battle_orders(word arg1) {
     open_window(*(byte*)(fp - 5), *(byte*)&local9, 4);    // $B5F6
     mem_7C90 = (*(byte*)(fp - 5) + 1);    // $B5FE
     draw_fmt(0xBCA4, (record_to_province_index(arg1) + 1));    // $B60B
-    local8 = arg1->debt;    // $B612
+    local8 = arg1->list_next;    // $B612
     draw_icon_2x2((*(byte*)(fp - 5) + 1), (*(byte*)&local9 + 2), 5);    // $B625
     set_cursor_clamped((*(byte*)(fp - 5) + 3), (*(byte*)&local9 + 2));    // $B633
     draw_fmt(0xBCAE, draw_entity_name(local8, 2));    // $B641

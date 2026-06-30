@@ -240,8 +240,8 @@ L_8408:
 // (body @ $841B)
 
 word get_lord_lead(word arg1) {
-    if (!(arg1->town)) return scale_pct(*(byte*)((*(word*)(arg1) + 4)), 80);    // $841E
-    return *(byte*)((arg1->town + 4));    // $8432
+    if (!(arg1->general)) return scale_pct(*(byte*)((*(word*)(arg1) + 4)), 80);    // $841E
+    return *(byte*)((arg1->general + 4));    // $8432
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $8433
@@ -365,7 +365,7 @@ L_86F9:
 // (body @ $8702)
 
 word count_rice_officers(word arg1) {
-    local11 = arg1->rice;    // $8705
+    local11 = arg1->field_6;    // $8705
     *(byte*)(fp - 3) = 0;    // $8707
     while (local11) {    // $8718
         local11 = *(word*)(local11);    // $870F
@@ -381,7 +381,7 @@ word count_rice_officers(word arg1) {
 word score_market(word arg1, word arg2) {
     *(byte*)(fp - 1) = (((unsigned)*(byte*)((arg2 + 4)) / (unsigned)3) + ((unsigned)*(byte*)((arg2 + 6)) >> 1));    // $8732
     sub_byte_floored((fp - 1), vm_rng_mod(20));    // $8740
-    if (arg1->rice) goto L_874E;    // $8747
+    if (arg1->field_6) goto L_874E;    // $8747
     phi_ret_8751 = 0;    // $874B
     goto L_8751;    // $874B
 L_874E:
@@ -602,7 +602,7 @@ word draw_province_panel(word arg1) {
     set_cursor_clamped(14, 7);    // $8B63
     read_button_p0(0x9EBE);    // $8B6A
     } else {
-    draw_face_or_icon(9, 5, get_entity_namefield_word(arg1->debt, 1));    // $8B84
+    draw_face_or_icon(9, 5, get_entity_namefield_word(arg1->list_next, 1));    // $8B84
     set_cursor_clamped(14, 5);    // $8B8A
     draw_fmt(0x9EC8);    // $8B91
     set_cursor_clamped(15, 6);    // $8B97
@@ -614,11 +614,11 @@ word draw_province_panel(word arg1) {
     set_cursor_clamped(14, 8);    // $8BCD
     draw_fmt(0x9ED8);    // $8BD4
     set_cursor_clamped(15, 9);    // $8BDA
-    local11 = arg1->debt;    // $8BE2
-    draw_fmt(0x9EE1, draw_entity_name(arg1->debt, 2));    // $8BEC
+    local11 = arg1->list_next;    // $8BE2
+    draw_fmt(0x9EE1, draw_entity_name(arg1->list_next, 2));    // $8BEC
     set_cursor_clamped(15, 10);    // $8BF2
-    local11 = arg1->debt;    // $8BFA
-    draw_fmt(0x9EE6, draw_entity_name(arg1->debt, 3));    // $8C04
+    local11 = arg1->list_next;    // $8BFA
+    draw_fmt(0x9EE6, draw_entity_name(arg1->list_next, 3));    // $8C04
     local11 = *(word*)((get_province_owner(arg1) + 4));    // $8C0F
     if (!(*(word*)((get_province_owner(arg1) + 4)))) goto L_8C57;    // $8C10
     if (!(list_contains(local11, arg1))) goto L_8C57;    // $8C19
@@ -914,8 +914,8 @@ word calc_support_amount(word arg1, word arg2) {
 word break_alliance(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 1) = ((unsigned)(arg2 - 0x71D4) / (unsigned)34);    // $90E0
     *(byte*)&local11 = ((unsigned)(arg1 - 0x71D4) / (unsigned)34);    // $90EB
-    arg2->dams = (arg2->dams & (~(1 << *(byte*)&local11)));    // $90FD
-    arg1->dams = (arg1->dams & (~(1 << *(byte*)(fp - 1))));    // $910D
+    arg2->rice = (arg2->rice & (~(1 << *(byte*)&local11)));    // $90FD
+    arg1->rice = (arg1->rice & (~(1 << *(byte*)(fp - 1))));    // $910D
     if ((*(byte*)((arg2 + 30)) == *(byte*)&local11)) {    // $9118
     *(byte*)((arg2 + 30)) = 255;    // $9122
     }
@@ -1148,7 +1148,7 @@ word calc_conscript_amount(word arg1) {
 // (body @ $95D6)
 
 word calc_town_dev_cap(word arg1) {
-    return min16(*(word*)((mem_782F + 8)), (0x7530 - arg1->output));    // $95EA
+    return min16(*(word*)((mem_782F + 8)), (0x7530 - arg1->gold));    // $95EA
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $95EB
@@ -1156,7 +1156,7 @@ word calc_town_dev_cap(word arg1) {
 // (body @ $95F0)
 
 word calc_flood_dev_cap(word arg1) {
-    return min16(*(word*)((mem_782F + 10)), (0x7530 - arg1->dams));    // $9604
+    return min16(*(word*)((mem_782F + 10)), (0x7530 - arg1->rice));    // $9604
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $9605
@@ -1164,9 +1164,9 @@ word calc_flood_dev_cap(word arg1) {
 // (body @ $960A)
 
 word deduct_develop_spend(word arg1) {
-    arg1->output = (arg1->output - mem_7D44);    // $9613
-    arg1->dams = (arg1->dams - mem_7D46);    // $961D
-    return arg1->dams;    // $961E
+    arg1->gold = (arg1->gold - mem_7D44);    // $9613
+    arg1->rice = (arg1->rice - mem_7D46);    // $961D
+    return arg1->rice;    // $961E
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank01.asm sub $961F
@@ -1189,7 +1189,7 @@ word is_valid_recruit_province(word arg1, word arg2) {
 L_966F:
     return 0;    // $9670
 L_9671:
-    phi_val_9699 = arg1->debt;    // $9674
+    phi_val_9699 = arg1->list_next;    // $9674
     while (local10) {    // $9699
         if (!(*(byte*)&arg2)) goto L_9686;    // $967A
         if (((unsigned)*(word*)((local10 + 12)) < (unsigned)30)) goto L_9698;    // $9683

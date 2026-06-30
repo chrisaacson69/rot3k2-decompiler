@@ -1287,12 +1287,12 @@ word apply_market_sale(word arg1) {
 // (body @ $B5FC)
 
 word apply_battle_casualties_one(word arg1, word arg2, word arg3, word arg4) {
-    *(byte*)&local11 = scale_pct((((unsigned)arg1->loyalty / (unsigned)100) + 1), (vm_rng_mod(31) + 85));    // $B611
+    *(byte*)&local11 = scale_pct((((unsigned)arg1->troops / (unsigned)100) + 1), (vm_rng_mod(31) + 85));    // $B611
     *(byte*)(fp - 1) = (((unsigned)mul_div(*(byte*)&local11, arg2, arg3) / (unsigned)(vm_rng_mod(3) + 3)) + *(byte*)&arg4);    // $B62D
-    local10 = min16(((*(byte*)(fp - 1) * 100) + vm_rng_mod(100)), arg1->loyalty);    // $B648
-    arg1->wealth = (arg1->wealth - scale_pct(local10, calc_loyalty_pct(arg1)));    // $B65B
+    local10 = min16(((*(byte*)(fp - 1) * 100) + vm_rng_mod(100)), arg1->troops);    // $B648
+    arg1->field_14 = (arg1->field_14 - scale_pct(local10, calc_loyalty_pct(arg1)));    // $B65B
     sub_word_floored((arg1 + 12), local10);    // $B660
-    phi_ret_b671 = arg1->loyalty;    // $B667
+    phi_ret_b671 = arg1->troops;    // $B667
     if (phi_ret_b671) goto L_B671;    // $B667
     *(byte*)((arg1 + 16)) = 100;    // $B670
     phi_ret_b671 = 100;    // $B670
@@ -1576,11 +1576,11 @@ word prompt_develop_amounts(word arg1, word arg2) {
     mem_7D46 = 0;    // $BAF0
     if (is_field15_set(arg1)) {    // $BAF8
     load_officer_to_workbuf(arg1);    // $BB03
-    local11 = min16(*(word*)((mem_782F + 8)), ((0x7530 - arg1->output) - mem_7C19));    // $BB1F
+    local11 = min16(*(word*)((mem_782F + 8)), ((0x7530 - arg1->gold) - mem_7C19));    // $BB1F
     // ext_op ext_pop_cmp2
     // ext_op sdiv32
     // ext_op ext_noop
-    phi_val_bb53 = min16(*(word*)((mem_782F + 10)), ((0x7530 - arg1->dams) - (min16(*(word*)((mem_782F + 8)), ((0x7530 - arg1->output) - mem_7C19)) + 12)));    // $BB45
+    phi_val_bb53 = min16(*(word*)((mem_782F + 10)), ((0x7530 - arg1->rice) - (min16(*(word*)((mem_782F + 8)), ((0x7530 - arg1->gold) - mem_7C19)) + 12)));    // $BB45
     } else {
     local11 = calc_town_dev_cap(arg1);    // $BB4D
     phi_val_bb53 = calc_flood_dev_cap(arg1);    // $BB4F

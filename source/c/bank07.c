@@ -406,16 +406,16 @@ word cmd_build_levee(void) {
 // (body @ $A827)
 
 word cmd_gift_gold_to_officer(word arg1) {
-    if (((arg1->wealth == 0x2710))) return draw_command_msg(29);    // $A82E
+    if (((arg1->field_14 == 0x2710))) return draw_command_msg(29);    // $A82E
     if (!(*(word*)((mem_782F + 8)))) return draw_command_msg(2);    // $A83D
     draw_banner2();    // $A846
-    local11 = set_cursor_clamped_cbe0(0xBA11, 1, min16(*(word*)((mem_782F + 8)), (100 - ((unsigned)arg1->wealth / (unsigned)100))));    // $A868
+    local11 = set_cursor_clamped_cbe0(0xBA11, 1, min16(*(word*)((mem_782F + 8)), (100 - ((unsigned)arg1->field_14 / (unsigned)100))));    // $A868
     if (((local11 == 1))) return (local11 == 1);    // $A86D
     mark_acted(arg1);    // $A872
     *(word*)((mem_782F + 8)) = (*(word*)((mem_782F + 8)) - local11);    // $A87F
     add_word_capped((arg1 + 14), (local11 * 100), 0x2710);    // $A88B
     draw_banner2();    // $A88F
-    draw_fmt_mode1_c69d(0xBA30, draw_entity_name(arg1, 0), ((unsigned)arg1->wealth / (unsigned)100), calc_loyalty_pct_div(arg1));    // $A8A9
+    draw_fmt_mode1_c69d(0xBA30, draw_entity_name(arg1, 0), ((unsigned)arg1->field_14 / (unsigned)100), calc_loyalty_pct_div(arg1));    // $A8A9
     sfx_cancel();    // $A8AD
     mem_7C82 = (mem_7C82 | 15);    // $A8B6
     return mem_7C82;    // $A8B9
@@ -535,7 +535,7 @@ L_AB25:
         read_button_p0(phi_ab21_0);    // $AB21
         read_button_p0(0xBB43);    // $AB28
         set_cursor_clamped(9, 16);    // $AB2F
-        draw_fmt(0xBB47, calc_loyalty_pct_div(arg2), *(byte*)((arg2 + 16)), arg2->loyalty);    // $AB45
+        draw_fmt(0xBB47, calc_loyalty_pct_div(arg2), *(byte*)((arg2 + 16)), arg2->troops);    // $AB45
         set_cursor_clamped(15, 16);    // $AB4C
         if (!((!(*(byte*)(fp - 5)) || (*(byte*)(fp - 5) == 4)))) goto L_ABA8;    // $AB5B
         read_button_p0(0xBB6C);    // $AB61
@@ -747,7 +747,7 @@ L_AFDC:
 // (body @ $AFED)
 
 word officer_in_province(word arg1, word arg2) {
-    phi_val_affd = (arg2->debt + 2);    // $AFF1
+    phi_val_affd = (arg2->list_next + 2);    // $AFF1
     while (local11) {    // $AFFD
         if (((arg1 == local11))) return 1;    // $AFF7
         phi_val_affd = local11;    // $AFFC
@@ -1105,7 +1105,7 @@ L_B6A2:
         mem_7D34 = *(word*)((local10 + 2));    // $B6AD
         mem_7D32 = (roll_percent(score_develop_arms(local10, arg2)) ? 0 : 1);    // $B6C3
         unlink_record(mem_782F, arg2);    // $B6D1
-        arg2->loyalty = (arg2->loyalty * 100);    // $B6DD
+        arg2->troops = (arg2->troops * 100);    // $B6DD
         *(word*)(arg2) = 0;    // $B6E0
         mem_7C5D = arg2;    // $B6E2
         mem_7C2B = 2;    // $B6E6
