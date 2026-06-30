@@ -11,6 +11,63 @@
 "0x00" = { name = "vm_dispatch_ptr", comment = "indirect handler addr; JMP ($00) dispatch" }
 
 [prg.bank31]
+# --- Bank 30 bytecode UI/widget/record library (resolve in every bank) ---
+"0xC019" = { name = "get_entity_namefield_byte", comment = "read 1 byte for entity (field_19) from banked table $A844 (bank249); arg2 variant" }
+"0xC05F" = { name = "get_entity_namefield_word", comment = "read word for entity from $A848 (bank249) by field_19; arg2 case" }
+"0xC0C1" = { name = "get_entity_namefield_b847", comment = "read byte from $A847 (bank249) by field_19; arg2 case" }
+"0xC12D" = { name = "draw_entity_name", comment = "format entity name string into $7905 by field_19 + arg2 case (title/full/short)" }
+"0xC234" = { name = "get_record_map_coord", comment = "record (arg-$73F4)/25 -> bank248 table $B944 stride8; arg2=0 x /1 y (word)" }
+"0xC272" = { name = "get_record_field248", comment = "record -> bank248 $B944 table; arg2 selects byte field (+5/+6/+7)" }
+"0xC2CC" = { name = "draw_record_icon", comment = "format record icon/portrait into $7905 via bank248 table $BAE2 (stride6)" }
+"0xC311" = { name = "list_position_status", comment = "walk linked list, return 0-4 status of arg1's position/membership" }
+"0xC34D" = { name = "calc_loyalty_pct", comment = "if !loyalty:100 else cap100(D763(wealth,100,loyalty)); fields NA1-derived (data-walk later)" }
+"0xC371" = { name = "calc_loyalty_pct_div", comment = "if !loyalty:100 else cap100(wealth/loyalty)" }
+"0xC3D6" = { name = "set_cursor_xy_signed", comment = "set mem_7C8C/mem_7C8E from args if >=0, then clamp_cursor" }
+"0xC6AE" = { name = "itoa_append", comment = "recursively append decimal digits of arg2 to *arg1 buffer; return digit count" }
+"0xC6DE" = { name = "draw_framed_number", comment = "render a boxed/framed number (border tiles + itoa_append) via syscall8 metasprite" }
+"0xC8B3" = { name = "draw_selection_cursors", comment = "draw map cursors for the 2 selected records (mem_785E/mem_7860) via syscall24" }
+"0xC917" = { name = "draw_record_cursor_sprite", comment = "draw a record's selection sprite at its map xy (syscall7)" }
+"0xC958" = { name = "blink_selection_cursors", comment = "toggle mem_7C89 blink state, redraw both selection cursors" }
+"0xC9A4" = { name = "blink_wait_input", comment = "blink selection cursors, wait up to 20 frames for input; return button" }
+"0xC9D8" = { name = "prompt_number_input", comment = "numeric-entry widget at cursor; validate arg1<=value<=arg2" }
+"0xCBF1" = { name = "prompt_confirm_updown", comment = "confirm via up/down + button; arg suppresses cursor-row move" }
+"0xCC5E" = { name = "prompt_confirm", comment = "prompt_confirm_updown(1)" }
+"0xCC74" = { name = "prompt_msg_confirm", comment = "draw msg $DDE2, then prompt_confirm" }
+"0xCCEB" = { name = "wait_button_change_or_timeout", comment = "wait until button != arg1 or arg2*12 frames elapse" }
+"0xCD0F" = { name = "menu_grid_select", comment = "grid cursor menu selector (cols=arg7); returns selected cell index or -1 cancel" }
+"0xCF98" = { name = "set_screen_enable", comment = "wait_nmi + syscall set_nt_exram_mode(arg) -- rendering/screen on-off" }
+"0xCFAD" = { name = "redraw_full_screen", comment = "alloc 32x30 VRAM, load palette/attrs, enable screen, fill (D681 arg or D218)" }
+"0xD002" = { name = "load_attr_buffer", comment = "copy 32 attr bytes from $00B0 into mem_7C61 attribute buffer" }
+"0xD043" = { name = "fade_in_palette", comment = "ramp palette brightness up over 4 steps (syscall palette_write)" }
+"0xD0AD" = { name = "fade_out_palette", comment = "ramp palette brightness down, clear region, wait_nmi" }
+"0xD191" = { name = "sfx_confirm", comment = "play sfx 2 (D283) + wait_blink -- confirm beep" }
+"0xD1A2" = { name = "sfx_cancel", comment = "play sfx 1 + wait_blink -- cancel beep" }
+"0xD1B3" = { name = "play_record_theme", comment = "play music track for record arg (bank248 $BAD4 table)" }
+"0xD1E4" = { name = "play_current_record_theme", comment = "play track for mem_7BF2 record (+5 offset)" }
+"0xD218" = { name = "load_palette_set", comment = "load palette set arg from bank249 $BE5A (32 bytes); set mem_7C87 dirty" }
+"0xD24F" = { name = "draw_banked_message", comment = "load string idx arg from bank250 ($B1C8 ptr table, 26 bytes) and display" }
+"0xD283" = { name = "play_sfx", comment = "if sound enabled: syscall30(arg+19) play sfx; else wait 5 frames" }
+"0xD2AB" = { name = "play_music_track", comment = "play music track arg via syscall26, dedup vs mem_7862 current track" }
+"0xD350" = { name = "draw_window_msg_df12", comment = "draw a 30x6 window (syscall7) + cursor + message $DF12" }
+"0xD371" = { name = "draw_date_header", comment = "draw year (mem_6006) + month/season (mem_6008) header lines" }
+"0xD3C9" = { name = "set_cursor_in_window", comment = "set_cursor_clamped relative to active window origin ($791A/B by mem_7920)" }
+"0xD3EF" = { name = "set_cursor_col_in_window", comment = "set cursor column relative to window origin" }
+"0xD407" = { name = "set_cursor_row_in_window", comment = "set cursor row relative to window origin" }
+"0xD41F" = { name = "menu_grid_select_in_window", comment = "menu_grid_select with coords offset by active window origin" }
+"0xD453" = { name = "scan_records_for_flag", comment = "loop 16 records ($71D4 stride34); return 0 if any flagged (D4E2), else 1" }
+"0xD48B" = { name = "pred_active_undammed", comment = "!is_field2_bit0(arg) && is_field3_lonib_zero(arg)" }
+"0xD4A6" = { name = "is_field3_lonib_zero", comment = "((arg+3)&15)==0 -- record byte+3 low nibble (schema TBD)" }
+"0xD4B9" = { name = "is_field15_set", comment = "(arg+15)!=255 -- record byte+15 valid/assigned" }
+"0xD4CE" = { name = "is_field16_bit2", comment = "(arg+16)&4 -- record flag bit2" }
+"0xD4E2" = { name = "is_province_flag_set", comment = "table[E1C6(arg)+$77F7] > 0 -- province-indexed flag" }
+"0xD4FC" = { name = "pred_debt_self", comment = "arg->debt set and debt+2 == arg id and !is_field15_set(debt)" }
+"0xD524" = { name = "is_province_bit_set", comment = "(1<<E1C6(arg2)) & arg1->dams -- per-province bitfield test" }
+"0xD541" = { name = "is_field2_bit0", comment = "(arg+2)&1 -- record byte+2 bit0" }
+"0xD554" = { name = "is_field16_bit7", comment = "(arg+16)&128 -- record flag bit7" }
+"0xD56A" = { name = "list_contains", comment = "walk linked list from arg2+2; return 1 if arg1 in list" }
+"0xD585" = { name = "same_d8ba", comment = "D8BA(arg1)==D8BA(arg2)" }
+"0xD5A0" = { name = "is_d8ba_zero", comment = "D8BA(arg)==0" }
+"0xD5B3" = { name = "is_list_head", comment = "D8A3(arg) valid and *D8A3==arg" }
 "0xEEE6" = { name = "vm_syscall", comment = "bytecode->syscall bridge: copy VM frame arg block -> $004E+, id->$50, jmp ($FFDE)=$F91A dispatcher" }
 "0xDCFE" = { name = "read_banked_data", comment = "read N bytes from banked data (window,bank=arg&31,src) into dest via syscall; record/table fetch" }
 "0xC003" = { name = "draw_prompt_and_wait_button", comment = "cursor(10,10), draw prompt string $DDBE, wait button release+press" }
