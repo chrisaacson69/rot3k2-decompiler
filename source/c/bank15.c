@@ -1802,8 +1802,7 @@ word run_special_event(word arg1) {
     default:
 L_9D37:
         run_reward_ceremony(arg1, local10, *(byte*)&local11);    // $9D33
-        // TODO: COMPL
-        mem_784E = (mem_784E & (1 << *(byte*)(fp - 1)));    // $9D44
+        mem_784E = (mem_784E & (~(1 << *(byte*)(fp - 1))));    // $9D44
         return mem_784E;    // $9D47
     case 4:
         grant_special_status(arg1);    // $9D49

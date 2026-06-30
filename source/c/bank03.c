@@ -1347,45 +1347,29 @@ word apply_battle_casualties_all(word arg1, word arg2) {
 
 word setup_battle_troop_counts(word arg1) {
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     sum_side_troops((*(byte*)&arg1 << 1));    // $B714
     if (*(byte*)&arg1) goto L_B73F;    // $B71F
     // ext_op ext_swap_ab
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_add32
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
 L_B73F:
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_mod32
     // ext_op ext_add32
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     sum_list_troops(*(word*)((mem_7BF7 + 2)));    // $B72F
     // ext_op ext_store_a_indirect
     // ext_op ext_store_a_frame
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_load_b_frame
     // ext_op ext_cmp_le32
     if ((((*(byte*)&arg1 << 1) << 1) + 0x7C1D)) {    // $B76C
     // ext_op ext_store_a_indirect
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     }
 L_B77E:
     // ext_op ext_pop_cmp
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_load_b_frame
     // ext_op ext_store_a_indirect
     // ext_op ext_sub32

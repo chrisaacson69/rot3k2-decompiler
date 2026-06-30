@@ -419,8 +419,7 @@ L_86F2:
 word init_ruler_relations(word arg1, word arg2) {
     memset((arg1 + 14), 16, 50);    // $8705
     *(byte*)(fp - 3) = ((unsigned)(arg1 - 0x71D4) / (unsigned)34);    // $8711
-    // TODO: COMPL
-    local9 = (1 << *(byte*)(fp - 3));    // $871C
+    local9 = (~(1 << *(byte*)(fp - 3)));    // $871C
     local11 = 0x71D4;    // $8720
     *(byte*)&local10 = 0;    // $8722
     while (((unsigned)*(byte*)&local10 < (unsigned)16)) {    // $875E

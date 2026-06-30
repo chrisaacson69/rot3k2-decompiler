@@ -370,15 +370,11 @@ word launch_attack(word arg1, word arg2) {
     // ext_op clear_a_high16
     // ext_op umul32
     // ext_op ext_store_a_at_pop
-    // TODO: trigger_syscall_EB_FE
-    // TODO: op_FF
     if (!(mem_7D50)) goto L_A729;    // $A6CC
     *(word*)((((mem_7D51 * 12) + (*(byte*)&arg1 << 1)) + 0x7C2D)) = mem_782F;    // $A6E3
     add_word_capped(((mem_7D51 << 1) + 0x7C19), mem_7D6E, 0x7530);    // $A6F3
     local11 = (((mem_7D51 << 1) << 1) + 0x7C1D);    // $A700
     // ext_op ext_pop_cmp
-    // TODO: trigger_syscall_EB_FE
-    // TODO: op_FF
     // ext_op ext_load_b_frame
     // ext_op ext_store_a_indirect
     // ext_op ext_add32
@@ -395,8 +391,6 @@ L_A729:
     mem_7C09 = mem_782F;    // $A732
     mem_7C1B = mem_7D6E;    // $A738
     // ext_op ext_pop_to_a
-    // TODO: trigger_syscall_EB_FE
-    // TODO: op_FF
     // ext_op ext_pop_cmp_tail
     local1 = mem_7D6E;    // $A741
     mem_7BF5 = get_province_owner(mem_7BF2);    // $A74A
@@ -1427,23 +1421,15 @@ word calc_province_military_power(word arg1) {
 
 word sum_list_troops(word arg1) {
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     while (arg1) {    // $B9EC
         // ext_op clear_a_high16
         // ext_op ext_swap_ab
         // ext_op ext_pop_to_a
-        // TODO: UNK
-        // TODO: op_FF
         // ext_op ext_add32
         // ext_op ext_store_a_at_pop
-        // TODO: UNK
-        // TODO: op_FF
         arg1 = *(word*)(arg1);    // $B9EB
     }
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     return arg1;    // $B9F4
 }
 
@@ -1453,20 +1439,12 @@ word sum_list_troops(word arg1) {
 
 word sum_side_troops(word arg1) {
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     sum_list_troops(*(word*)(((*(byte*)&arg1 * 9) + 0x7BF9)));    // $BA05
     // ext_op ext_swap_ab
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_add32
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     return sum_list_troops(*(word*)((((*(byte*)&arg1 + 1) * 9) + 0x7BF9)));    // $BA2D
 }
 

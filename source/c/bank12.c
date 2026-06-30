@@ -494,14 +494,10 @@ L_A967:
 word draw_battle_init_stats(void) {
     while (((unsigned)*(byte*)(fp - 1) < (unsigned)2)) {    // $A9BC
         // ext_op ext_store_a_at_pop
-        // TODO: trigger_syscall_EB_FE
-        // TODO: op_FF
         // ext_op ext_cmp_le32
         if (calc_battle_stat_a5ae((*(byte*)(fp - 1) << 1))) {    // $A9A8
         } else {
         // ext_op ext_pop_to_a
-        // TODO: trigger_syscall_EB_FE
-        // TODO: op_FF
         // ext_op ext_noop
         }
 L_A9B7:
@@ -809,25 +805,17 @@ word ai_should_coordinate_attack(word arg1, word arg2) {
     *(byte*)&local6 = *(byte*)(((*(byte*)&arg2 ? 0 : 1) + 0x7D00));    // $AEDD
     *(byte*)(fp - 9) = ((30 - mem_7D1C) + 1);    // $AEE9
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     call_in_bank(2, 244, 0xA31A, *(byte*)&arg2, 0);    // $AEF8
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     call_in_bank(2, 244, 0xA31A, (*(byte*)&arg2 ? 0 : 2), 0);    // $AF14
     *(byte*)&local7 = *(byte*)((*(word*)(((*(byte*)&arg2 * 9) + 0x7BF9)) + 18));    // $AF29
     if (mem_7F5F) {    // $AF2F
     if ((!(((unsigned)*(byte*)(fp - 11) >= (unsigned)min16(*(byte*)(fp - 9), min16(*(byte*)&local6, 4)))))) return 1;    // $AF4A
     if (((unsigned)*(byte*)&local6 > (unsigned)*(byte*)(fp - 9))) {    // $AF58
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op umul32
     // ext_op ext_store_a_frame
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_load_b_frame
     // ext_op ext_cmp_gt32
     if (((unsigned)*(byte*)&local6 > (unsigned)*(byte*)(fp - 9))) {    // $AF71
@@ -1156,27 +1144,19 @@ word ai_should_flee_b800(word arg1) {
     if (!(arg1->debt)) return 0;    // $B808
     *(byte*)(fp - 1) = call_in_bank(2, 244, 0xA7F5, arg1->debt, 0);    // $B81D
     // ext_op ext_store_a_at_pop
-    // TODO: trigger_syscall_EB_FE
-    // TODO: op_FF
     call_in_bank(2, 244, 0xA867, arg1->debt, 0);    // $B82C
     // ext_op ext_pop_cmp
-    // TODO: trigger_syscall_EB_FE
-    // TODO: op_FF
     *(word*)(fp - 3) = calc_stat_b7e9(*(byte*)(fp - 1), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B840
-    if (!(((unsigned)*(byte*)(fp - 1) > (unsigned)2))) goto L_B862;    // $B847
     // ext_op ext_pop_to_a
-    // TODO: trigger_syscall_EB_FE
-    // TODO: op_FF
     // ext_op ext_cmp_le32
-    if (!(((unsigned)*(byte*)(fp - 1) > (unsigned)2))) goto L_B862;    // $B856
-    if (((unsigned)*(word*)(fp - 3) > (unsigned)0x07D0)) goto L_B866;    // $B85F
-L_B862:
+    if ((!(((unsigned)*(byte*)(fp - 1) > (unsigned)2)) || (!(((unsigned)*(byte*)(fp - 1) > (unsigned)2)) || !(((unsigned)*(word*)(fp - 3) > (unsigned)0x07D0))))) {    // $B85F
     phi_ret_b867 = 0;    // $B863
-    goto L_B867;    // $B863
-L_B866:
+    } else {
     phi_ret_b867 = 1;    // $B866
+    }
 L_B867:
     return phi_ret_b867;    // $B867
+    }
 }
 
 // Decompiled from C:\Users\Chris.Isaacson\rot3k2-decompiler\source\asm\bank12.asm sub $B868
@@ -1199,15 +1179,11 @@ word any_ally_wants_flee(void) {
 
 word calc_side_battle_power(word arg1, word arg2) {
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     call_in_bank(2, 244, 0xA31A, *(byte*)&arg1, arg2);    // $B89A
     *(word*)(fp - 9) = sum_formation_strength(*(byte*)&arg1, 0, arg2);    // $B8AC
     *(word*)(fp - 11) = sum_formation_strength(*(byte*)&arg1, 1, arg2);    // $B8B8
     *(byte*)(fp - 5) = call_in_bank(2, 244, 0xA37E, *(byte*)&arg1, arg2);    // $B8CA
     // ext_op ext_pop_cmp
-    // TODO: UNK
-    // TODO: op_FF
     *(word*)(fp - 7) = calc_stat_b7e9(*(byte*)(fp - 5), /*stack underflow*/ regA, /*stack underflow*/ regA);    // $B8D9
     // ext_op clear_a_high16
     // ext_op ext_store_a_frame
@@ -1243,8 +1219,6 @@ L_B974:
         phi_b97a_1 = 0;    // $B979
 L_B97A:
         // ext_op ext_store_a_at_pop
-        // TODO: UNK
-        // TODO: op_FF
         call_in_bank(2, 244, 0xA31A, phi_b97a_0, phi_b97a_1);    // $B981
         if (*(byte*)(fp - 3)) goto L_B996;    // $B98C
         phi_b99c_0 = 0;    // $B993
@@ -1255,8 +1229,6 @@ L_B996:
         phi_b99c_1 = 0;    // $B99B
 L_B99C:
         // ext_op ext_store_a_at_pop
-        // TODO: trigger_syscall_EB_FE
-        // TODO: op_FF
         call_in_bank(2, 244, 0xA31A, phi_b99c_0, phi_b99c_1);    // $B9A3
         if (ai_should_coordinate_attack(*(word*)((((*(byte*)&local11 << 1) * 9) + 0x7BF9)), (*(byte*)&local11 << 1))) {    // $B9C0
         } else {
@@ -1268,11 +1240,7 @@ L_B9EF:
 L_B9F3:
         if (!(ge_unsigned(*(word*)(fp - 7), *(word*)(fp - 9)))) goto L_BA17;    // $B9FB
         // ext_op ext_pop_to_a
-        // TODO: UNK
-        // TODO: op_FF
         // ext_op ext_pop_to_b
-        // TODO: trigger_syscall_EB_FE
-        // TODO: op_FF
         // ext_op ext_cmp_le32
         if (!((*(byte*)&local11 + 0x7D06))) goto L_BAA6;    // $BA10
         goto L_BA49;    // $BA14

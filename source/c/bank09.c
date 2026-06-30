@@ -767,18 +767,10 @@ L_B208:
 
 word apply_battle_ploy(word arg1, word arg2) {
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     call_in_bank(2, 244, 0xA31A, *(byte*)&arg2, arg1);    // $B22A
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_pop_to_b
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_cmp_gt32
     return call_in_bank(2, 244, 0xA31A, (*(byte*)&arg2 ? 0 : 2), 0);    // $B258
 }

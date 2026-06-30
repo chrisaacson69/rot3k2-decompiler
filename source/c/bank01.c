@@ -854,13 +854,9 @@ word apply_develop_town(word arg1) {
     // ext_op ext_load_b_frame
     // ext_op ext_add32
     // ext_op ext_store_a_at_pop
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op clear_a_high16
     // ext_op ext_store_a_frame
     // ext_op ext_pop_to_a
-    // TODO: UNK
-    // TODO: op_FF
     // ext_op ext_load_b_frame
     // ext_op sdiv32
     // ext_op ext_noop
@@ -918,10 +914,8 @@ word calc_support_amount(word arg1, word arg2) {
 word break_alliance(word arg1, word arg2, word arg3) {
     *(byte*)(fp - 1) = ((unsigned)(arg2 - 0x71D4) / (unsigned)34);    // $90E0
     *(byte*)&local11 = ((unsigned)(arg1 - 0x71D4) / (unsigned)34);    // $90EB
-    // TODO: COMPL
-    arg2->dams = (arg2->dams & (1 << *(byte*)&local11));    // $90FD
-    // TODO: COMPL
-    arg1->dams = (arg1->dams & (1 << *(byte*)(fp - 1)));    // $910D
+    arg2->dams = (arg2->dams & (~(1 << *(byte*)&local11)));    // $90FD
+    arg1->dams = (arg1->dams & (~(1 << *(byte*)(fp - 1))));    // $910D
     if ((*(byte*)((arg2 + 30)) == *(byte*)&local11)) {    // $9118
     *(byte*)((arg2 + 30)) = 255;    // $9122
     }
